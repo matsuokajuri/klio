@@ -3,6 +3,8 @@ name = "klio"
 description = "看懂 Windows 事件日志：蓝屏、断电、崩溃一条时间线"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+repository.workspace = true
 
 [[bin]]
 name = "klio"

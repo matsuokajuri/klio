@@ -3,6 +3,8 @@ name = "klio-core"
 description = "Windows 事件日志读取与诊断规则（不依赖界面）"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+repository.workspace = true
 
 [dependencies]
 anyhow = "1"

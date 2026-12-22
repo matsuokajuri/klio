@@ -75,3 +75,7 @@ cargo run --release -p klio-core --example dump
 - 搜索的是事件附带的参数，不包括系统说明文字。
 - 系统原文的语言取决于 Windows 的显示语言。打开别人的文件时，如果本机没有装对应的程序，可能没有说明文字。
 - Windows 会覆盖最旧的记录，所以能查到多久以前取决于日志的大小上限。
+
+## 许可证
+
+[MIT](LICENSE)

@@ -145,7 +145,7 @@ pub struct Motion {
     pub frame: f32,
     pub ticks: Vec<Tick>,
     /// 每类标记的不透明度，只看某一类时其余变淡。
-    pub dims: [Eased; 5],
+    pub dims: [Eased; Kind::COUNT],
     /// 选中之后过了多少，用于标记变大、列表的选中条伸长。
     pub pick: Eased,
     /// 选中线从哪里移过来。None 表示原地出现。
@@ -170,7 +170,7 @@ impl Motion {
             glide: None,
             frame: 0.,
             ticks: Vec::new(),
-            dims: [Eased::at(1.); 5],
+            dims: [Eased::at(1.); Kind::COUNT],
             pick: Eased::at(1.),
             line_from: None,
             intro: Eased::at(1.),

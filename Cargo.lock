@@ -3151,6 +3151,7 @@ checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 name = "klio"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
  "embed-resource",
  "futures",
  "gpui",
@@ -3159,7 +3160,10 @@ dependencies = [
  "gpui_platform",
  "jiff 0.2.46",
  "klio-core",
+ "raw-window-handle",
  "rfd",
+ "serde",
+ "serde_json",
  "windows 0.62.2",
  "windows-version",
 ]

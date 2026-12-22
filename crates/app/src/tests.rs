@@ -10,8 +10,10 @@ use jiff::{SignedDuration, Timestamp, tz::TimeZone};
 use klio_core::{Event, Kind, Origin};
 
 use crate::app::{Current, Klio, Mode, Row};
+use crate::autopsy::Examined;
 use crate::data::tests::{at, crash, event, file};
 use crate::data::{Loaded, Range, source_of};
+use crate::settings::Look;
 use crate::theme;
 
 const START: &str = "2026-12-01T00:00:00Z";
@@ -107,7 +109,7 @@ fn a_file_opens_with_everything_visible(cx: &mut TestAppContext) {
     let (view, cx) = start(cx);
     view.read_with(&cx, |klio, _| {
         assert_eq!(klio.preset, Some(Range::All));
-        assert_eq!(klio.counts, [0, 3, 1, 0, 0]);
+        assert_eq!(klio.counts, [0, 3, 1, 0, 0, 0]);
         assert_eq!(titles(klio).len(), 4);
         assert_eq!(klio.listed.as_ref().unwrap().rows.len(), 105);
         assert!(klio.current().is_none());
@@ -122,7 +124,7 @@ fn arrows_choose_results_while_typing_a_search(cx: &mut TestAppContext) {
     cx.run_until_parked();
     view.read_with(&cx, |klio, _| {
         assert_eq!(titles(klio), ["alpha.exe", "alpha.exe"]);
-        assert_eq!(klio.counts, [0, 2, 0, 0, 0]);
+        assert_eq!(klio.counts, [0, 2, 0, 0, 0, 0]);
         assert_eq!(klio.listed.as_ref().unwrap().rows.len(), 2);
     });
     cx.simulate_keystrokes("down");
@@ -548,4 +550,91 @@ fn new_records_glow_for_a_moment(cx: &mut TestAppContext) {
     }
     assert_eq!(glow(&cx), None);
     assert_eq!(settle(&mut cx), 0, "淡去之后不该再重画");
+}
+
+#[gpui::test]
+fn settings_cover_the_page_and_escape_goes_back(cx: &mut TestAppContext) {
+    let (view, mut cx) = start(cx);
+    cx.simulate_keystrokes("down");
+    let before = view.read_with(&cx, |klio, _| picked(klio));
+    assert!(before.is_some());
+    cx.simulate_keystrokes("ctrl-,");
+    settle(&mut cx);
+    // 看不见的列表不该跟着按键动。
+    cx.simulate_keystrokes("down down ctrl-c");
+    view.read_with(&cx, |klio, _| {
+        assert!(klio.settings.is_some());
+        assert_eq!(picked(klio), before);
+        assert_eq!(klio.copied, None);
+    });
+    cx.simulate_keystrokes("escape");
+    view.read_with(&cx, |klio, _| {
+        assert!(klio.settings.is_none());
+        assert_eq!(picked(klio), before, "只离开设置，不取消选中");
+    });
+}
+
+/// 被点的按钮随页面一起消失时，键盘不能跟着失灵。
+#[gpui::test]
+fn keys_still_work_after_the_clicked_button_is_gone(cx: &mut TestAppContext) {
+    let (view, mut cx) = start(cx);
+    settle(&mut cx);
+    // 齿轮在窗口按钮左边。
+    let gear = cx.update(|window, _| point(window.viewport_size().width - px(162.), px(24.)));
+    cx.simulate_click(gear, Modifiers::none());
+    settle(&mut cx);
+    view.read_with(&cx, |klio, _| assert!(klio.settings.is_some()));
+    cx.simulate_keystrokes("escape");
+    settle(&mut cx);
+    view.read_with(&cx, |klio, _| assert!(klio.settings.is_none()));
+    cx.simulate_keystrokes("down");
+    view.read_with(&cx, |klio, _| assert_eq!(picked(klio), Some(1003)));
+}
+
+#[gpui::test]
+fn settings_take_effect_at_once(cx: &mut TestAppContext) {
+    let (view, mut cx) = start(cx);
+    let dark = |cx: &mut VisualTestContext| cx.update(|_, cx| theme::Palette::get(cx).dark);
+    for (look, expected) in [(Look::Dark, true), (Look::Light, false)] {
+        cx.update(|window, cx| {
+            view.update(cx, |klio, cx| {
+                klio.change_settings(|s| s.look = look, window, cx)
+            })
+        });
+        assert_eq!(dark(&mut cx), expected);
+    }
+    cx.update(|window, cx| {
+        view.update(cx, |klio, cx| {
+            klio.change_settings(|s| (s.motion, s.range) = (false, Range::Week), window, cx)
+        })
+    });
+    assert!(cx.update(|_, cx| cx.reduce_motion()));
+    // 时间范围从下次打开本机日志开始用，眼前的不变。
+    view.read_with(&cx, |klio, _| assert_eq!(klio.preset, Some(Range::All)));
+    let local = Loaded::build(Origin::Local, sample(), vec![], &TimeZone::system());
+    install(&view, local, &mut cx);
+    view.read_with(&cx, |klio, _| assert_eq!(klio.preset, Some(Range::Week)));
+}
+
+#[gpui::test]
+fn an_opened_dump_takes_the_page_until_something_is_picked(cx: &mut TestAppContext) {
+    let (view, mut cx) = start(cx);
+    cx.simulate_keystrokes("down");
+    let missing = std::env::temp_dir().join("klio-no-such-file.dmp");
+    cx.update(|window, cx| {
+        view.update(cx, |klio, cx| klio.open_path(&missing, window, cx));
+    });
+    cx.run_until_parked();
+    view.read_with(&cx, |klio, _| {
+        let Some(Current::Dump(opened)) = klio.current() else {
+            panic!("应当显示转储");
+        };
+        assert!(matches!(opened.state, Examined::Failed(_)));
+        assert!(klio.data.is_some(), "日志还在");
+    });
+    settle(&mut cx);
+    cx.simulate_keystrokes("down");
+    view.read_with(&cx, |klio, _| {
+        assert!(matches!(klio.current(), Some(Current::Incident(_))));
+    });
 }

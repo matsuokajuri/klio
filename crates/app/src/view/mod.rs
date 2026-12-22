@@ -1,8 +1,10 @@
 //! 窗口骨架和各处共用的小部件。
 
+mod autopsy;
 mod lanes;
 mod list;
 mod reader;
+mod settings;
 
 use std::time::Duration;
 
@@ -42,6 +44,7 @@ pub fn kind_icon(kind: Kind) -> &'static str {
         Kind::Hang => "hourglass",
         Kind::Service => "cog",
         Kind::Hardware => "hard-drive",
+        Kind::Update => "package",
     }
 }
 
@@ -209,7 +212,6 @@ impl Klio {
         time.to_zoned(self.tz.clone()).strftime(format).to_string()
     }
 
-    /// 顶栏从左到右是：看哪份日志、找什么、看哪段时间。它们决定下面的一切。
     /// 按屏幕的实际像素画标志，缩放比例改变时重画。交给 gpui 去缩放会发虚。
     fn fit_logo(&mut self, window: &Window, cx: &App) {
         let pixels = (LOGO_SIZE * window.scale_factor()).round() as i32;
@@ -224,9 +226,27 @@ impl Klio {
         self.logo = Some((pixels, logo.expect("标志是随程序编译进来的，必定能画")));
     }
 
+    /// 顶栏从左到右是：看哪份日志、找什么、看哪段时间。它们决定下面的一切。
     fn top_bar(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
         let p = Palette::get(cx);
         let drag = || div().h_full().window_control_area(WindowControlArea::Drag);
+        let tools = if self.settings.is_some() {
+            vec![
+                self.settings_title(cx).into_any_element(),
+                drag().flex_1().into_any_element(),
+            ]
+        } else {
+            vec![
+                self.origin_switch(cx).into_any_element(),
+                drag().w(px(12.)).into_any_element(),
+                self.search_box(window, cx).into_any_element(),
+                drag().flex_1().min_w(px(12.)).into_any_element(),
+                self.range_switch(cx).into_any_element(),
+                drag().w(px(8.)).into_any_element(),
+                self.settings_button(cx).into_any_element(),
+                drag().w(px(8.)).into_any_element(),
+            ]
+        };
         div()
             .h(theme::TOP_BAR_H)
             .flex_none()
@@ -245,12 +265,7 @@ impl Klio {
                             .children(self.logo.clone().map(|(_, logo)| img(logo).size_full())),
                     ),
             )
-            .child(self.origin_switch(cx))
-            .child(drag().w(px(12.)))
-            .child(self.search_box(window, cx))
-            .child(drag().flex_1().min_w(px(12.)))
-            .child(self.range_switch(cx))
-            .child(drag().w(px(12.)))
+            .children(tools)
             .child(self.window_button("min", "\u{E921}", WindowControlArea::Min, p))
             .child(self.window_button(
                 "max",
@@ -281,7 +296,7 @@ impl Klio {
         });
         let tip = match &file {
             Some(path) => format!("{}\n点一下打开别的文件（Ctrl+O）", path.display()),
-            None => "打开导出的 .evtx 文件（Ctrl+O），也可以直接拖进来".into(),
+            None => "打开导出的 .evtx 日志或 .dmp 蓝屏转储（Ctrl+O），也可以直接拖进来".into(),
         };
         let on = match (local, opened) {
             (true, _) => Some(0),
@@ -471,6 +486,10 @@ impl Render for Klio {
         self.fit_logo(window, cx);
         let p = Palette::get(cx);
         let body = match (&self.data, &self.loading) {
+            _ if self.settings.is_some() => div()
+                .size_full()
+                .children(self.settings.as_ref().map(|s| self.settings_page(s, cx)))
+                .into_any_element(),
             (None, None) => empty_state(
                 "file-search",
                 "还没有打开日志",
@@ -522,12 +541,11 @@ impl Render for Klio {
             .font(theme::sans())
             .text_size(theme::FS_ROW)
             .text_color(p.text)
-            .when(!crate::has_mica() || theme::forced().is_some(), |d| {
-                d.bg(p.frame)
-            })
+            .when(!crate::has_mica(), |d| d.bg(p.frame))
             .key_context("Klio")
             .track_focus(&self.focus)
             .on_action(cx.listener(|this, _: &FocusSearch, window, cx| {
+                this.close_settings(cx);
                 this.search.update(cx, |input, cx| input.focus(window, cx));
             }))
             .on_action(cx.listener(|this, _: &Dismiss, window, cx| this.dismiss(window, cx)))
@@ -538,14 +556,17 @@ impl Render for Klio {
             .on_action(cx.listener(|this, _: &OpenFile, window, cx| this.choose_file(window, cx)))
             .on_action(cx.listener(|this, _: &Reload, window, cx| this.reload(window, cx)))
             .on_action(cx.listener(|this, _: &Copy, _, cx| this.copy_current(cx)))
+            .on_action(cx.listener(|this, _: &OpenSettings, _, cx| this.open_settings(cx)))
             .drag_over::<ExternalPaths>(move |s, _, _, _| s.bg(p.accent_wash))
             .on_drop(cx.listener(|this, paths: &ExternalPaths, window, cx| {
                 if let Some(path) = paths.paths().first() {
-                    this.open(Origin::File(path.as_path().into()), window, cx);
+                    this.open_path(path, window, cx);
                 }
             }))
             .child(self.top_bar(window, cx))
-            .when(self.data.is_some(), |d| d.child(self.lanes(cx)))
+            .when(self.data.is_some() && self.settings.is_none(), |d| {
+                d.child(self.lanes(cx))
+            })
             .children(self.notice(cx))
             .child(div().flex_1().min_h_0().child(body))
             .children(self.busy_line(p))

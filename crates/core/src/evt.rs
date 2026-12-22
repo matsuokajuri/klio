@@ -492,3 +492,36 @@ fn until_nul(buffer: &[u16]) -> String {
     let end = buffer.iter().position(|&c| c == 0).unwrap_or(buffer.len());
     String::from_utf16_lossy(&buffer[..end])
 }
+
+/// 一个日志能占多大。写满后系统会从最早的开始覆盖。
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Capacity {
+    pub used: u64,
+    pub limit: u64,
+}
+
+pub fn capacity(channel: Channel) -> Result<Capacity> {
+    let path = HSTRING::from(channel.name());
+    let mut value = EVT_VARIANT::default();
+    let size = size_of::<EVT_VARIANT>() as u32;
+    let mut used = 0u32;
+    // SAFETY: 传入的字节数等于 value 的大小；这两项都是数字，不含指向别处的指针。
+    unsafe {
+        let log = Handle(EvtOpenLog(None, &path, EvtOpenChannelPath.0)?);
+        EvtGetLogInfo(log.0, EvtLogFileSize, size, Some(&mut value), &mut used)?;
+        let file = number(&value);
+        let config = Handle(EvtOpenChannelConfig(None, &path, 0)?);
+        EvtGetChannelConfigProperty(
+            config.0,
+            EvtChannelLoggingConfigMaxSize,
+            0,
+            size,
+            Some(&mut value),
+            &mut used,
+        )?;
+        Ok(Capacity {
+            used: file,
+            limit: number(&value),
+        })
+    }
+}

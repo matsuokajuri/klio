@@ -12,14 +12,18 @@ path = "src/main.rs"
 
 [dependencies]
 klio-core = { path = "../core" }
+anyhow = "1"
 futures = "0.3"
 jiff = "0.2"
 gpui = "0.3"
 gpui_platform = "0.3"
 gpui-component = "1.1"
 gpui-kit-assets = "1.1"
+raw-window-handle = "0.6"
 rfd = "0.18"
-windows = { version = "0.62", features = ["UI_ViewManagement"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+windows = { version = "0.62", features = ["UI_ViewManagement", "Win32_Graphics_Dwm"] }
 windows-version = "0.1"
 
 [dev-dependencies]

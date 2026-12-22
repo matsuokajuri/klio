@@ -5,7 +5,7 @@ use gpui::{
     Transformation, div, percentage, prelude::*, px,
 };
 use gpui_component::scroll::ScrollableElement as _;
-use klio_core::{Event, Incident, Kind, Level, Source, span};
+use klio_core::{Event, Incident, Kind, Level, Source, remark, span};
 
 use super::{count, icon, kind_icon, level_icon, pressable, short_provider, text_button, tile};
 use crate::app::{Current, Klio, Mode};
@@ -13,7 +13,7 @@ use crate::data::{Nearby, Range, channel_of, source_of};
 use crate::motion::{MOVE, SWAP, ease};
 use crate::theme::{self, Palette};
 
-fn section(title: &'static str, p: &Palette) -> Div {
+pub(super) fn section(title: &'static str, p: &Palette) -> Div {
     div().flex().flex_col().gap(px(6.)).child(
         div()
             .text_size(theme::FS_CAPTION)
@@ -23,7 +23,7 @@ fn section(title: &'static str, p: &Palette) -> Div {
     )
 }
 
-fn bullets(items: &[String], p: &Palette) -> Div {
+pub(super) fn bullets(items: &[String], p: &Palette) -> Div {
     div()
         .flex()
         .flex_col()
@@ -49,7 +49,7 @@ fn bullets(items: &[String], p: &Palette) -> Div {
         }))
 }
 
-fn facts(items: impl Iterator<Item = (&'static str, String)>, p: &Palette) -> Div {
+pub(super) fn facts(items: impl Iterator<Item = (&'static str, String)>, p: &Palette) -> Div {
     div()
         .flex()
         .flex_col()
@@ -71,7 +71,13 @@ fn facts(items: impl Iterator<Item = (&'static str, String)>, p: &Palette) -> Di
 }
 
 /// 标题区：图标、标题、副标题，右侧放操作。
-fn heading(tile: Div, title: String, note: String, actions: Vec<AnyElement>, p: &Palette) -> Div {
+pub(super) fn heading(
+    tile: Div,
+    title: String,
+    note: String,
+    actions: Vec<AnyElement>,
+    p: &Palette,
+) -> Div {
     div()
         .flex()
         .items_center()
@@ -104,6 +110,7 @@ impl Klio {
         let content = match self.current() {
             Some(Current::Incident(incident)) => self.incident_page(incident, cx),
             Some(Current::Record(event)) => self.record_page(event, cx),
+            Some(Current::Dump(opened)) => self.dump_page(opened, cx),
             None => self.overview(cx),
         };
         div()
@@ -137,7 +144,12 @@ impl Klio {
             .vertical_scrollbar(&self.reader_scroll)
     }
 
-    fn copy_button(&self, id: &'static str, normal: &'static str, p: Palette) -> Stateful<Div> {
+    pub(super) fn copy_button(
+        &self,
+        id: &'static str,
+        normal: &'static str,
+        p: Palette,
+    ) -> Stateful<Div> {
         let done = self.copied == Some(id);
         let (name, label) = if done {
             ("check", "已复制")
@@ -161,11 +173,15 @@ impl Klio {
             .flex()
             .flex_col()
             .gap(px(18.))
-            .child(section("发生了什么", &p).child(incident.what.clone()));
-        for (title, items) in [
-            ("可能的原因", &incident.causes),
-            ("可以这样做", &incident.advice),
-        ] {
+            .child(section("发生了什么", &p).child(incident.what.clone()))
+            .children(self.dump_section(incident, cx));
+        // 从转储里得出的建议更具体，排在前面。
+        let mut advice = incident.advice.clone();
+        if let Some(autopsy) = self.autopsy(incident) {
+            advice.splice(0..0, autopsy.verdict.advice.iter().cloned());
+        }
+        for (title, items) in [("可能的原因", &incident.causes), ("可以这样做", &advice)]
+        {
             if !items.is_empty() {
                 story = story.child(section(title, &p).child(bullets(items, &p)));
             }
@@ -196,11 +212,50 @@ impl Klio {
                         .when(!incident.facts.is_empty(), |d| {
                             d.child(section("日志里的依据", &p).child(evidence))
                         })
+                        .children(self.dump_evidence(incident, &p))
+                        .children(self.changes(incident, &p))
                         .children(self.occurrences(incident, cx)),
                 )
                 .into_any_element(),
             self.nearby(cx).into_any_element(),
         ]
+    }
+
+    /// 出事前几天装过什么。
+    fn changes(&self, incident: &Incident, p: &Palette) -> Option<Div> {
+        if incident.changes.is_empty() {
+            return None;
+        }
+        let rows = incident.changes.iter().map(|(time, text)| {
+            div()
+                .flex()
+                .gap(px(12.))
+                .child(
+                    div()
+                        .w(px(84.))
+                        .flex_none()
+                        .text_color(p.text_subtle)
+                        .child(self.clock(*time, "%-m-%d %H:%M")),
+                )
+                .child(div().flex_1().min_w_0().child(text.clone()))
+        });
+        Some(
+            section("出事前三天的变化", p)
+                .child(
+                    div()
+                        .flex()
+                        .flex_col()
+                        .gap(px(5.))
+                        .text_size(theme::FS_BODY)
+                        .children(rows),
+                )
+                .child(
+                    div()
+                        .text_size(theme::FS_CAPTION)
+                        .text_color(p.text_subtle)
+                        .child("只是时间上接近，不代表就是原因。"),
+                ),
+        )
     }
 
     /// 所选时间内同一对象的每一次，点一下就换到那一次。
@@ -316,6 +371,20 @@ impl Klio {
                     )
                     .child(icon("chevron-right", 16., p.text_subtle))
                     .on_click(cx.listener(move |this, _, _, cx| this.pick_incident(index, cx)))
+                    .into_any_element(),
+            );
+        }
+        let all = self.data.as_ref().map_or(&[][..], |d| &d.events);
+        if let Some(remark) = remark(all, event) {
+            let title = if remark.ignorable {
+                "通常可以忽略"
+            } else {
+                "这条记录的意思"
+            };
+            out.push(
+                section(title, &p)
+                    .max_w(theme::PROSE_W)
+                    .child(remark.text)
                     .into_any_element(),
             );
         }

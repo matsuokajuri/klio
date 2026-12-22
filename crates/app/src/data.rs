@@ -3,6 +3,7 @@
 use std::collections::{BTreeSet, HashSet};
 
 use jiff::{SignedDuration, Timestamp, ToSpan as _, civil::Date, tz::TimeZone};
+use klio_core::dump::{Dump, Verdict};
 use klio_core::{Channel, Event, Incident, Kind, Origin, Source, between, diagnose, evt};
 
 pub fn source_of(event: &Event) -> Source {
@@ -135,7 +136,8 @@ pub fn channel_of(kind: Kind) -> Channel {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "lowercase")]
 pub enum Range {
     Day,
     Week,
@@ -526,7 +528,12 @@ pub fn nearby(
 }
 
 /// 可以直接发给别人求助的一段文字。
-pub fn report(incident: &Incident, message: Option<&str>, tz: &TimeZone) -> String {
+pub fn report(
+    incident: &Incident,
+    verdict: Option<&Verdict>,
+    message: Option<&str>,
+    tz: &TimeZone,
+) -> String {
     let time = incident.time.to_zoned(tz.clone());
     let mut out = format!(
         "{}（{}）\n时间：{}\n\n{}\n",
@@ -548,9 +555,38 @@ pub fn report(incident: &Incident, message: Option<&str>, tz: &TimeZone) -> Stri
         out.push_str("\n日志里的依据：\n");
         out.extend(incident.facts.iter().map(|(l, v)| format!("- {l}：{v}\n")));
     }
+    if let Some(verdict) = verdict {
+        out.push_str("\n转储分析：\n");
+        out.push_str(&verdict_text(verdict));
+    }
+    if !incident.changes.is_empty() {
+        out.push_str("\n出事前三天的变化（只是时间上接近）：\n");
+        out.extend(incident.changes.iter().map(|(time, text)| {
+            let time = time.to_zoned(tz.clone());
+            format!("- {} {text}\n", time.strftime("%m-%d %H:%M"))
+        }));
+    }
     if let Some(message) = message.filter(|m| !m.is_empty()) {
         out.push_str(&format!("\n系统原文：\n{message}\n"));
     }
+    out
+}
+
+/// 单独打开的转储的分析结果。
+pub fn dump_report(dump: &Dump, verdict: &Verdict, tz: &TimeZone) -> String {
+    let time = dump.time.to_zoned(tz.clone());
+    format!(
+        "蓝屏转储\n时间：{}\n\n{}",
+        time.strftime("%Y-%m-%d %H:%M:%S"),
+        verdict_text(verdict)
+    )
+}
+
+fn verdict_text(verdict: &Verdict) -> String {
+    let mut out = format!("{}\n", verdict.headline);
+    let lines = verdict.reasons.iter().chain(&verdict.advice);
+    out.extend(lines.map(|line| format!("- {line}\n")));
+    out.extend(verdict.facts.iter().map(|(l, v)| format!("- {l}：{v}\n")));
     out
 }
 
@@ -816,7 +852,7 @@ pub mod tests {
     #[test]
     fn report_reads_on_its_own() {
         let data = load(vec![crash(at("2026-12-22T09:00:00Z"), 1, "a.exe")]);
-        let text = report(&data.incidents[0], Some("原文"), &TimeZone::UTC);
+        let text = report(&data.incidents[0], None, Some("原文"), &TimeZone::UTC);
         for part in [
             "a.exe（程序崩溃）",
             "2026-12-22 09:00:00",

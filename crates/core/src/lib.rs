@@ -2,8 +2,11 @@
 
 pub mod codes;
 pub mod diagnose;
+pub mod dump;
 pub mod evt;
 pub mod model;
 
-pub use diagnose::{Day, Group, Incident, Kind, Source, between, by_day, diagnose, span};
+pub use diagnose::{
+    Day, DumpWindow, Group, Incident, Kind, Remark, Source, between, by_day, diagnose, remark, span,
+};
 pub use model::{Channel, Event, Level, Origin};

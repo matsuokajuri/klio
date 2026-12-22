@@ -1,8 +1,11 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod app;
+mod autopsy;
 mod data;
+mod mcp;
 mod motion;
+mod settings;
 mod theme;
 mod view;
 
@@ -18,6 +21,8 @@ use gpui::{
 
 use app::*;
 use klio_core::Origin;
+use klio_core::dump::admin;
+use settings::Settings;
 
 /// 云母材质从 Windows 11 22H2 起才有公开接口，更早的系统用纯色背景。
 pub fn has_mica() -> bool {
@@ -28,6 +33,12 @@ pub fn has_mica() -> bool {
 /// 组件库和快捷键。测试也从这里开始，保证测的是真正的按键。
 fn init(cx: &mut App) {
     gpui_component::init(cx);
+    // 测试不受这台电脑上的设置影响。
+    cx.set_global(if cfg!(test) {
+        Settings::default()
+    } else {
+        Settings::load()
+    });
     gpui_component::set_locale("zh-CN");
     let (scope, in_search) = (Some("Klio"), Some("Klio > Input"));
     cx.bind_keys([
@@ -44,18 +55,25 @@ fn init(cx: &mut App) {
         KeyBinding::new("ctrl-o", OpenFile, scope),
         KeyBinding::new("ctrl-c", Copy, scope),
         KeyBinding::new("f5", Reload, scope),
+        KeyBinding::new("ctrl-,", OpenSettings, scope),
     ]);
 }
 
 fn main() {
+    let arguments: Vec<String> = std::env::args_os()
+        .skip(1)
+        .map(|a| a.to_string_lossy().into_owned())
+        .collect();
+    match arguments.first().map(String::as_str) {
+        Some(mcp::FLAG) => return mcp::run(),
+        // 出错时对方会收到管道关闭，这里没有窗口可以显示。
+        Some(admin::FLAG) => return drop(admin::serve(&arguments[1..])),
+        _ => {}
+    }
     // “打开方式”和命令行都会把文件路径作为第一个参数传进来。
-    let origin = match std::env::args_os().nth(1) {
-        Some(path) => {
-            let path = std::path::absolute(&path).unwrap_or_else(|_| path.into());
-            Origin::File(path.into())
-        }
-        None => Origin::Local,
-    };
+    let path = std::env::args_os()
+        .nth(1)
+        .map(|path| std::path::absolute(&path).unwrap_or_else(|_| path.into()));
     let app = gpui_platform::application().with_assets(gpui_kit_assets::AllAssets);
     app.run(|cx: &mut App| {
         init(cx);
@@ -66,12 +84,17 @@ fn main() {
         })
         .detach();
 
+        let place = Settings::get(cx).place.and_then(|place| place.restore(cx));
+        let (bounds, display_id) = match place {
+            Some((bounds, display)) => (bounds, Some(display)),
+            None => {
+                let bounds = Bounds::centered(None, size(px(1280.), px(820.)), cx);
+                (WindowBounds::Windowed(bounds), None)
+            }
+        };
         let options = WindowOptions {
-            window_bounds: Some(WindowBounds::Windowed(Bounds::centered(
-                None,
-                size(px(1280.), px(820.)),
-                cx,
-            ))),
+            window_bounds: Some(bounds),
+            display_id,
             window_min_size: Some(size(px(960.), px(600.))),
             titlebar: Some(TitlebarOptions {
                 title: Some("Klio".into()),
@@ -86,9 +109,21 @@ fn main() {
             ..Default::default()
         };
         cx.open_window(options, |window, cx| {
+            window.on_window_should_close(cx, |window, cx| {
+                Settings::remember_place(window, cx);
+                true
+            });
             let view = cx.new(|cx| {
                 let mut klio = Klio::new(window, cx);
-                klio.open(origin, window, cx);
+                match path {
+                    Some(path) if autopsy::is_dump(&path) => {
+                        // 转储只占阅读区，旁边照常是本机的日志。
+                        klio.open(Origin::Local, window, cx);
+                        klio.open_dump(&path, cx);
+                    }
+                    Some(path) => klio.open(Origin::File(path.into()), window, cx),
+                    None => klio.open(Origin::Local, window, cx),
+                }
                 // 这个设置没有通用的变更通知，所以在切回窗口时再看一次。
                 theme::follow_motion_setting(cx);
                 cx.observe_window_activation(window, |_, _, cx| {

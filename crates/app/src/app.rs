@@ -2,6 +2,7 @@
 
 use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
+use std::path::Path;
 use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
@@ -16,11 +17,13 @@ use gpui::{
 use gpui_component::VirtualListScrollHandle;
 use gpui_component::input::{InputEvent, InputState};
 use jiff::{Timestamp, civil::Date, tz::TimeZone};
-use klio_core::evt::{self, Raw};
-use klio_core::{Event, Group, Incident, Kind, Level, Origin, Source, by_day};
+use klio_core::evt::{self, Capacity, Raw};
+use klio_core::{Channel, Event, Group, Incident, Kind, Level, Origin, Source, by_day};
 
+use crate::autopsy::{self, Examined, OpenedDump};
 use crate::data::{self, Loaded, Nearby, Range, Rank, View, source_of};
 use crate::motion::{MOVE, Motion, Thumb};
+use crate::settings::Settings;
 use crate::theme;
 
 actions!(
@@ -34,7 +37,8 @@ actions!(
         ShowRecords,
         OpenFile,
         Reload,
-        Copy
+        Copy,
+        OpenSettings
     ]
 );
 
@@ -70,6 +74,17 @@ pub struct Drag {
 pub enum Current<'a> {
     Incident(&'a Incident),
     Record(&'a Event),
+    Dump(&'a OpenedDump),
+}
+
+/// 设置页打开期间的状态。各项设置本身在 [`Settings`] 里。
+pub struct SettingsPage {
+    /// 每排选项各有一个滑动的底色。
+    pub thumbs: [Thumb; 4],
+    pub capacity: Vec<(Channel, Result<Capacity, String>)>,
+    /// 写进 MCP 配置的路径。
+    pub exe: Option<String>,
+    pub scroll: ScrollHandle,
 }
 
 pub struct Klio {
@@ -92,7 +107,7 @@ pub struct Klio {
     /// 符合搜索词的问题，不限时间；`incidents` 的下标，从新到旧。
     pub matched: Arc<Vec<usize>>,
     /// 所选时间内每类问题的次数。
-    pub counts: [usize; 5],
+    pub counts: [usize; Kind::COUNT],
     pub ranking: Vec<Rank>,
     pub rows: Vec<Row>,
     pub row_sizes: Rc<Vec<Size<Pixels>>>,
@@ -108,6 +123,12 @@ pub struct Klio {
     pub expanded: HashSet<Source>,
     /// 系统原文，内层 None 表示正在读取。
     pub raws: HashMap<Source, Option<Result<Raw, String>>>,
+    /// 各个问题的转储，以问题的第一条记录为准。
+    pub dumps: HashMap<Source, Examined>,
+    /// 单独打开的转储文件，盖在选中的内容上面。
+    pub opened_dump: Option<OpenedDump>,
+    /// None 表示没有打开设置页。
+    pub settings: Option<SettingsPage>,
     pub copied: Option<&'static str>,
 
     /// 上一次绘制时时间轴的位置，用来把鼠标坐标换成时刻。
@@ -132,7 +153,7 @@ pub struct Klio {
     filter_task: Task<()>,
     copied_task: Task<()>,
     _tick: Task<()>,
-    _subscriptions: [Subscription; 2],
+    _subscriptions: [Subscription; 3],
 }
 
 impl Klio {
@@ -149,8 +170,12 @@ impl Klio {
             }),
             cx.observe_window_appearance(window, |_, window, cx| {
                 theme::apply(window, cx);
+                // 界面框架随后会按系统的深浅重设窗口边框，等它做完再改回来。
+                window.on_next_frame(|window, cx| theme::tint_frame(window, cx));
                 cx.notify();
             }),
+            // 有焦点的按钮随页面消失后，快捷键要照样能用。
+            cx.on_focus_lost(window, |this, window, cx| window.focus(&this.focus, cx)),
         ];
         // “现在”一直在往前走，时间轴和“今天”“昨天”要跟上。
         let tick = cx.spawn(async move |this, cx| {
@@ -175,13 +200,14 @@ impl Klio {
         let focus = cx.focus_handle();
         window.focus(&focus, cx);
         let now = Timestamp::now();
+        let range = Settings::get(cx).range;
         Self {
             tz: TimeZone::system(),
             focus,
             search,
             mode: Mode::Issues,
-            preset: Some(Range::Month),
-            last_preset: Range::Month,
+            preset: Some(range),
+            last_preset: range,
             view: View::new(now, now),
             kind: None,
             levels: [true; 4],
@@ -189,7 +215,7 @@ impl Klio {
             loading: None,
             notice: None,
             matched: Arc::default(),
-            counts: [0; 5],
+            counts: [0; Kind::COUNT],
             ranking: Vec::new(),
             rows: Vec::new(),
             row_sizes: Rc::default(),
@@ -200,6 +226,9 @@ impl Klio {
             opened: Vec::new(),
             expanded: HashSet::new(),
             raws: HashMap::new(),
+            dumps: HashMap::new(),
+            opened_dump: None,
+            settings: None,
             copied: None,
             chart: Rc::default(),
             hover: None,
@@ -220,6 +249,41 @@ impl Klio {
             _tick: tick,
             _subscriptions: subscriptions,
         }
+    }
+
+    pub fn open_settings(&mut self, cx: &mut Context<Self>) {
+        if self.settings.is_some() {
+            return;
+        }
+        let read = |channel| evt::capacity(channel).map_err(|err| format!("{err:#}"));
+        let exe = std::env::current_exe().ok();
+        self.settings = Some(SettingsPage {
+            thumbs: Default::default(),
+            capacity: Channel::LOCAL.map(|c| (c, read(c))).into(),
+            exe: exe.map(|path| path.to_string_lossy().into_owned()),
+            scroll: ScrollHandle::new(),
+        });
+        self.hover = None;
+        cx.notify();
+    }
+
+    pub fn close_settings(&mut self, cx: &mut Context<Self>) {
+        if self.settings.take().is_some() {
+            cx.notify();
+        }
+    }
+
+    /// 改一项设置，立即生效并存下。
+    pub fn change_settings(
+        &mut self,
+        change: impl FnOnce(&mut Settings),
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.notice = Settings::change(cx, change).err();
+        theme::apply(window, cx);
+        theme::follow_motion_setting(cx);
+        cx.notify();
     }
 
     /// 载入一份日志。成功前保留现在的内容，打不开文件时什么都不会丢。
@@ -310,7 +374,7 @@ impl Klio {
             .is_some_and(|d| d.origin == loaded.origin);
         if !same {
             let range = match loaded.origin {
-                Origin::Local => Range::Month,
+                Origin::Local => Settings::get(cx).range,
                 // 别人发来的文件可能是很久以前的，先看全部。
                 Origin::File(_) => Range::All,
             };
@@ -326,6 +390,7 @@ impl Klio {
             self.records_scroll.scroll_to_item(0, ScrollStrategy::Top);
         }
         self.adopt(loaded);
+        self.seek_dump(cx);
         self.refilter(cx);
         if !same {
             self.sweep(cx);
@@ -353,19 +418,31 @@ impl Klio {
 
     pub fn reload(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let origin = self.data.as_ref().map(|d| d.origin.clone());
+        // 刚开机时转储可能还没写好，重新读取时也重新找。
+        self.dumps.clear();
         self.open(origin.unwrap_or(Origin::Local), window, cx);
+    }
+
+    /// 按扩展名决定是日志还是蓝屏转储。
+    pub fn open_path(&mut self, path: &Path, window: &mut Window, cx: &mut Context<Self>) {
+        self.close_settings(cx);
+        if autopsy::is_dump(path) {
+            self.open_dump(path, cx);
+        } else {
+            self.open(Origin::File(path.into()), window, cx);
+        }
     }
 
     pub fn choose_file(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let dialog = rfd::AsyncFileDialog::new()
-            .set_title("打开事件日志文件")
-            .add_filter("Windows 事件日志", &["evtx"])
+            .set_title("打开事件日志或蓝屏转储")
+            .add_filter("事件日志和蓝屏转储", &["evtx", "dmp"])
             .set_parent(window)
             .pick_file();
         cx.spawn_in(window, async move |this, cx| {
             if let Some(file) = dialog.await {
                 this.update_in(cx, |this, window, cx| {
-                    this.open(Origin::File(file.path().into()), window, cx)
+                    this.open_path(file.path(), window, cx)
                 })
                 .ok();
             }
@@ -403,7 +480,7 @@ impl Klio {
         let matched: Vec<usize> = (0..data.incidents.len())
             .filter(|&n| data.incidents[n].matches(&needle))
             .collect();
-        self.counts = [0; 5];
+        self.counts = [0; Kind::COUNT];
         let mut picked = Vec::new();
         for &n in &matched {
             let incident = &data.incidents[n];
@@ -489,6 +566,9 @@ impl Klio {
     }
 
     pub fn current(&self) -> Option<Current<'_>> {
+        if let Some(opened) = &self.opened_dump {
+            return Some(Current::Dump(opened));
+        }
         let source = self.picked?;
         if self.mode == Mode::Issues
             && let Some(incident) = self.linked.get(&source).and_then(|&n| self.incident(n))
@@ -512,10 +592,11 @@ impl Klio {
     }
 
     pub fn pick(&mut self, source: Option<Source>, cx: &mut Context<Self>) {
-        if source != self.picked {
+        if source != self.picked || self.opened_dump.is_some() {
             self.leave_picked(cx);
             self.turn_page(cx);
         }
+        self.opened_dump = None;
         self.picked = source;
         self.opened.clear();
         self.expanded = source.into_iter().collect();
@@ -524,6 +605,7 @@ impl Klio {
         if let Some(source) = source {
             self.load_raw(source, cx);
         }
+        self.seek_dump(cx);
         cx.notify();
     }
 
@@ -614,6 +696,7 @@ impl Klio {
     }
 
     pub fn set_mode(&mut self, mode: Mode, cx: &mut Context<Self>) {
+        self.close_settings(cx);
         if self.mode == mode {
             return;
         }
@@ -716,6 +799,9 @@ impl Klio {
 
     /// 方向键移动选中项，`step` 为 1 或 -1。
     pub fn step(&mut self, step: isize, cx: &mut Context<Self>) {
+        if self.settings.is_some() {
+            return;
+        }
         match self.mode {
             Mode::Issues => {
                 let mut row = match self.picked_row() {
@@ -747,14 +833,16 @@ impl Klio {
         }
     }
 
-    /// Esc：依次取消搜索、选中、分类和缩放。
+    /// Esc：先离开设置，再依次取消搜索、选中、分类和缩放。
     pub fn dismiss(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if self.drag.take().is_some() {
+        if self.settings.is_some() {
+            self.close_settings(cx);
+        } else if self.drag.take().is_some() {
             cx.notify();
         } else if !self.search.read(cx).value().is_empty() {
             self.clear_search(window, cx);
             self.refilter(cx);
-        } else if self.picked.is_some() {
+        } else if self.picked.is_some() || self.opened_dump.is_some() {
             self.pick(None, cx);
         } else if self.kind.is_some() {
             self.kind = None;
@@ -772,12 +860,21 @@ impl Klio {
 
     /// Ctrl+C：选中问题时复制诊断，选中记录时复制原文。
     pub fn copy_current(&mut self, cx: &mut Context<Self>) {
+        if self.settings.is_some() {
+            return;
+        }
         let text = match self.current() {
             Some(Current::Incident(incident)) => {
                 let message = incident.sources.first().and_then(|&s| self.message(s));
-                Some(data::report(incident, message, &self.tz))
+                let verdict = incident.sources.first().and_then(|s| self.dumps.get(s));
+                let verdict = verdict.and_then(|e| e.done()).map(|a| &a.verdict);
+                Some(data::report(incident, verdict, message, &self.tz))
             }
             Some(Current::Record(event)) => self.message(source_of(event)).map(str::to_owned),
+            Some(Current::Dump(opened)) => {
+                let autopsy = opened.state.done();
+                autopsy.map(|a| data::dump_report(&a.dump, &a.verdict, &self.tz))
+            }
             None => None,
         };
         if let Some(text) = text {

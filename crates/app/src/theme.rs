@@ -4,7 +4,13 @@ use gpui::{
     App, Font, FontFallbacks, Global, Hsla, Pixels, SharedString, Window, font, px, rgb, rgba,
 };
 use klio_core::{Kind, Level};
+use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use windows::UI::ViewManagement::{UIColorType, UISettings};
+use windows::Win32::Foundation::HWND;
+use windows::Win32::Graphics::Dwm::{DWMWA_USE_IMMERSIVE_DARK_MODE, DwmSetWindowAttribute};
+use windows::core::BOOL;
+
+use crate::settings::{Look, Settings};
 
 pub const TOP_BAR_H: Pixels = px(48.);
 /// 时间轴里每一类问题的行高，以及下方刻度的高度。
@@ -54,6 +60,10 @@ pub fn display() -> Font {
     with_fallbacks(DISPLAY, &["Segoe UI", "Microsoft YaHei UI"])
 }
 
+pub fn mono() -> Font {
+    with_fallbacks(MONO, &["Consolas", "Microsoft YaHei UI"])
+}
+
 pub fn window_icons() -> Font {
     with_fallbacks(WINDOW_ICONS, &["Segoe MDL2 Assets"])
 }
@@ -80,7 +90,7 @@ pub struct Palette {
     pub accent_wash: Hsla,
     pub danger: Hsla,
     /// 时间轴上相邻的两类要让色觉异常的人也分得开，改动后需重新校验。
-    kinds: [Hsla; 5],
+    kinds: [Hsla; Kind::COUNT],
     levels: [Hsla; 4],
 }
 
@@ -119,7 +129,7 @@ impl Palette {
                 accent,
                 accent_wash: accent.opacity(0.16),
                 danger: hex(0xFF7A6B),
-                kinds: [0xEB6263, 0x338CED, 0xD28E05, 0x9887EF, 0x00A888].map(hex),
+                kinds: [0xEB6263, 0x338CED, 0xD28E05, 0x9887EF, 0x00A888, 0xC04097].map(hex),
                 levels: [0xFF7A6B, 0xFF9C7A, 0xF2B24C, 0x8D919E].map(hex),
             }
         } else {
@@ -140,7 +150,7 @@ impl Palette {
                 accent,
                 accent_wash: accent.opacity(0.12),
                 danger: hex(0xC0301F),
-                kinds: [0xC0301F, 0x257DE0, 0xB87400, 0x6A4CE2, 0x00906F].map(hex),
+                kinds: [0xC0301F, 0x257DE0, 0xB87400, 0x6A4CE2, 0x00906F, 0xA8277F].map(hex),
                 levels: [0xC0301F, 0xC24A1C, 0xA86400, 0x6C707C].map(hex),
             }
         }
@@ -173,19 +183,48 @@ fn system_accent(dark: bool) -> Hsla {
         .unwrap_or_else(|_| hex(if dark { 0x4CC2FF } else { 0x005FB8 }))
 }
 
-/// 系统设置“辅助功能 > 视觉效果 > 动画效果”关掉时，界面也不加动画。
+/// 系统设置“辅助功能 > 视觉效果 > 动画效果”和 Klio 的设置里，任何一处关掉就不加动画。
 pub fn follow_motion_setting(cx: &mut App) {
     let on = UISettings::new().and_then(|s| s.AnimationsEnabled());
-    cx.set_reduce_motion(!on.unwrap_or(true));
+    let on = on.unwrap_or(true) && Settings::get(cx).motion;
+    cx.set_reduce_motion(!on);
 }
 
-/// 开发时用 `KLIO_THEME=light` 或 `dark` 固定配色，不必改系统设置。
-pub fn forced() -> Option<bool> {
-    match std::env::var("KLIO_THEME").ok()?.as_str() {
-        "dark" => Some(true),
-        "light" => Some(false),
-        _ => None,
+/// 用户指定的深浅色，None 表示跟随系统。
+/// 开发时用 `KLIO_THEME=light` 或 `dark` 盖过它，不必改设置。
+fn forced(cx: &App) -> Option<bool> {
+    match std::env::var("KLIO_THEME").as_deref() {
+        Ok("dark") => return Some(true),
+        Ok("light") => return Some(false),
+        _ => {}
     }
+    match Settings::get(cx).look {
+        Look::System => None,
+        Look::Light => Some(false),
+        Look::Dark => Some(true),
+    }
+}
+
+/// 云母和窗口边框由系统来画，深浅要单独告诉它，否则和界面对不上。
+pub fn tint_frame(window: &Window, cx: &App) {
+    let Ok(handle) = HasWindowHandle::window_handle(window) else {
+        return;
+    };
+    let RawWindowHandle::Win32(handle) = handle.as_raw() else {
+        return;
+    };
+    let dark = BOOL::from(Palette::get(cx).dark);
+    // SAFETY: 窗口在引用存在期间有效，传入的大小就是 dark 的大小。
+    let done = unsafe {
+        DwmSetWindowAttribute(
+            HWND(handle.hwnd.get() as _),
+            DWMWA_USE_IMMERSIVE_DARK_MODE,
+            std::ptr::from_ref(&dark).cast(),
+            size_of::<BOOL>() as u32,
+        )
+    };
+    // 旧系统没有这个属性，那时窗口底色由 Klio 自己画。
+    let _ = done;
 }
 
 /// 按系统的深浅色刷新调色板，并同步给组件库（输入框、滚动条、提示）。
@@ -193,7 +232,7 @@ pub fn apply(window: &mut Window, cx: &mut App) {
     use gpui::WindowAppearance::*;
     use gpui_component::{Theme, ThemeMode};
 
-    let dark = match forced() {
+    let dark = match forced(cx) {
         Some(dark) => dark,
         None => matches!(window.appearance(), Dark | VibrantDark),
     };
@@ -204,6 +243,7 @@ pub fn apply(window: &mut Window, cx: &mut App) {
     } else {
         ThemeMode::Light
     };
+    tint_frame(window, cx);
     Theme::change(mode, Some(window), cx);
     Theme::update(cx, |theme| {
         theme.font_family = SharedString::from(SANS);

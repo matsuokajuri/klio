@@ -1,0 +1,27 @@
+[package]
+name = "klio"
+description = "看懂 Windows 事件日志：蓝屏、断电、崩溃一条时间线"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "klio"
+path = "src/main.rs"
+
+[dependencies]
+klio-core = { path = "../core" }
+futures = "0.3"
+jiff = "0.2"
+gpui = "0.3"
+gpui_platform = "0.3"
+gpui-component = "1.1"
+gpui-kit-assets = "1.1"
+rfd = "0.18"
+windows = { version = "0.62", features = ["UI_ViewManagement"] }
+windows-version = "0.1"
+
+[dev-dependencies]
+gpui = { version = "0.3", features = ["test-support"] }
+
+[build-dependencies]
+embed-resource = "3"

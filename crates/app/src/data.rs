@@ -1,0 +1,780 @@
+//! 载入日志，并按界面上的条件计算要显示的内容。这里没有界面代码，方便测试。
+
+use std::collections::{BTreeSet, HashSet};
+
+use jiff::{SignedDuration, Timestamp, ToSpan as _, civil::Date, tz::TimeZone};
+use klio_core::{Channel, Event, Incident, Kind, Origin, Source, between, diagnose, evt};
+
+pub fn source_of(event: &Event) -> Source {
+    Source {
+        channel: event.channel,
+        record: event.record,
+    }
+}
+
+pub struct Loaded {
+    pub origin: Origin,
+    /// 从新到旧。
+    pub events: Vec<Event>,
+    pub incidents: Vec<Incident>,
+    /// 每个日志最早的一条记录，决定了能往回看多远。
+    pub oldest: Vec<(Channel, Timestamp)>,
+    pub errors: Vec<String>,
+}
+
+impl Loaded {
+    pub fn read(origin: Origin, tz: &TimeZone) -> Self {
+        let (mut events, mut errors) = (Vec::new(), Vec::new());
+        // 读到一半出错时，已读到的部分仍然有用。
+        match &origin {
+            Origin::File(path) => {
+                if let Err(err) = evt::read_file(path, |batch| events.extend(batch)) {
+                    errors.push(format!("{err:#}"));
+                }
+            }
+            Origin::Local => {
+                let results = std::thread::scope(|scope| {
+                    let workers = Channel::LOCAL.map(|channel| {
+                        scope.spawn(move || {
+                            let mut read = Vec::new();
+                            let result = evt::read_channel(channel, |batch| read.extend(batch));
+                            (channel, read, result)
+                        })
+                    });
+                    workers.map(|w| w.join())
+                });
+                for result in results {
+                    let Ok((channel, read, result)) = result else {
+                        errors.push("读取线程意外退出".to_owned());
+                        continue;
+                    };
+                    if let Err(err) = result {
+                        errors.push(format!("{}日志：{err:#}", channel.label()));
+                    }
+                    events.extend(read);
+                }
+            }
+        }
+        Self::build(origin, events, errors, tz)
+    }
+
+    pub fn build(
+        origin: Origin,
+        mut events: Vec<Event>,
+        errors: Vec<String>,
+        tz: &TimeZone,
+    ) -> Self {
+        events.sort_by_key(|e| std::cmp::Reverse((e.time, e.record)));
+        let mut oldest: Vec<(Channel, Timestamp)> = Vec::new();
+        for event in &events {
+            match oldest.iter_mut().find(|(c, _)| *c == event.channel) {
+                Some((_, time)) => *time = event.time,
+                None => oldest.push((event.channel, event.time)),
+            }
+        }
+        let incidents = diagnose(&events, tz);
+        Self {
+            origin,
+            events,
+            incidents,
+            oldest,
+            errors,
+        }
+    }
+
+    /// 并入实时收到的记录。都已经有了时得 None。
+    pub fn extended(&self, fresh: Vec<Event>, tz: &TimeZone) -> Option<Self> {
+        // 订阅早于读取，所以两边会有重叠。只需和同一时段的记录比较。
+        let since = fresh.iter().map(|e| e.time).min()?;
+        let known = self.events.iter().take_while(|e| e.time >= since);
+        let mut known: HashSet<Source> = known.map(source_of).collect();
+        let fresh: Vec<Event> = fresh
+            .into_iter()
+            .filter(|e| known.insert(source_of(e)))
+            .collect();
+        if fresh.is_empty() {
+            return None;
+        }
+        let events = fresh.into_iter().chain(self.events.iter().cloned());
+        Some(Self::build(
+            self.origin.clone(),
+            events.collect(),
+            self.errors.clone(),
+            tz,
+        ))
+    }
+
+    /// 时间轴的右端：本机是现在，文件是其中最新的一条。
+    pub fn end(&self) -> Timestamp {
+        match (&self.origin, self.events.first()) {
+            (Origin::File(_), Some(newest)) => newest.time,
+            _ => Timestamp::now(),
+        }
+    }
+
+    pub fn start(&self) -> Timestamp {
+        self.events.last().map_or_else(|| self.end(), |e| e.time)
+    }
+
+    /// 这类问题最早能查到什么时候。None 表示根本没有对应的日志。
+    pub fn coverage(&self, kind: Kind) -> Option<Timestamp> {
+        let channel = channel_of(kind);
+        let found = self.oldest.iter().find(|(c, _)| *c == channel);
+        found.map(|(_, time)| *time)
+    }
+}
+
+/// 程序类问题记在应用程序日志里，其余都在系统日志里。
+pub fn channel_of(kind: Kind) -> Channel {
+    match kind {
+        Kind::Crash | Kind::Hang => Channel::APPLICATION,
+        _ => Channel::SYSTEM,
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Range {
+    Day,
+    Week,
+    Month,
+    All,
+}
+
+impl Range {
+    pub const ALL: [Self; 4] = [Self::Day, Self::Week, Self::Month, Self::All];
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Day => "24 小时",
+            Self::Week => "7 天",
+            Self::Month => "30 天",
+            Self::All => "全部",
+        }
+    }
+
+    pub fn view(self, start: Timestamp, end: Timestamp, tz: &TimeZone) -> View {
+        // 按天显示时从当地零点起算，这样“7 天”就是含当天在内的 7 个日历日。
+        let midnight = |days_ago: i64| {
+            end.to_zoned(tz.clone())
+                .checked_sub(days_ago.days())
+                .and_then(|z| z.start_of_day())
+                .map_or(end, |z| z.timestamp())
+        };
+        let from = match self {
+            Self::Day => end - SignedDuration::from_hours(24),
+            Self::Week => midnight(6),
+            Self::Month => midnight(29),
+            Self::All => start,
+        };
+        View::new(from, end)
+    }
+}
+
+/// 时间轴上看得见的一段。
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct View {
+    pub from: Timestamp,
+    pub to: Timestamp,
+}
+
+impl View {
+    /// 再短就没有意义了：日志里多数记录只精确到秒。
+    const MIN: SignedDuration = SignedDuration::from_secs(60);
+
+    pub fn new(from: Timestamp, to: Timestamp) -> Self {
+        let from = from.min(to);
+        if to.duration_since(from) < Self::MIN {
+            return Self {
+                from: to - Self::MIN,
+                to,
+            };
+        }
+        Self { from, to }
+    }
+
+    pub fn span(&self) -> SignedDuration {
+        self.to.duration_since(self.from)
+    }
+
+    pub fn contains(&self, time: Timestamp) -> bool {
+        self.from <= time && time <= self.to
+    }
+
+    /// 时刻在这段里的位置，0 是左端，1 是右端，可以超出。
+    pub fn fraction(&self, time: Timestamp) -> f32 {
+        let offset = time.duration_since(self.from).as_secs_f64();
+        (offset / self.span().as_secs_f64()) as f32
+    }
+
+    pub fn at(&self, fraction: f32) -> Timestamp {
+        let millis = self.span().as_millis() as f64 * f64::from(fraction.clamp(0., 1.));
+        self.from + SignedDuration::from_millis(millis as i64)
+    }
+
+    /// 以 `anchor` 处为中心缩放，`factor` 小于 1 是放大。不会超出 `limits`。
+    pub fn zoom(&self, anchor: f32, factor: f32, limits: View) -> View {
+        let anchor = anchor.clamp(0., 1.);
+        let span = self.span().as_secs_f64();
+        let next = (span * f64::from(factor))
+            .max(Self::MIN.as_secs_f64())
+            .min(limits.span().as_secs_f64());
+        let left = SignedDuration::from_secs_f64((span - next) * f64::from(anchor));
+        View {
+            from: self.from + left,
+            to: self.from + left + SignedDuration::from_secs_f64(next),
+        }
+        .within(limits)
+    }
+
+    /// 平移自身长度的 `fraction` 倍，正数向右。
+    pub fn pan(&self, fraction: f32, limits: View) -> View {
+        let shift = SignedDuration::from_secs_f64(self.span().as_secs_f64() * f64::from(fraction));
+        View {
+            from: self.from + shift,
+            to: self.to + shift,
+        }
+        .within(limits)
+    }
+
+    /// 保持长度不变，移回 `limits` 之内。
+    fn within(self, limits: View) -> View {
+        let span = self.span();
+        if self.to > limits.to {
+            View::new((limits.to - span).max(limits.from), limits.to)
+        } else if self.from < limits.from {
+            View::new(limits.from, (limits.from + span).min(limits.to))
+        } else {
+            self
+        }
+    }
+}
+
+/// 时间轴刻度，最多 `max` 个，落在整点、零点或月初。
+pub fn ticks(view: View, max: usize, tz: &TimeZone) -> Vec<(Timestamp, String)> {
+    const SECS: [i64; 12] = [
+        10, 30, 60, 300, 600, 1800, 3600, 7200, 10_800, 21_600, 43_200, 86_400,
+    ];
+    let span = view.span().as_secs();
+    let max = max.max(1) as i64;
+    let mut date = view.from.to_zoned(tz.clone()).date();
+    let midnight = |date: Date| date.to_zoned(tz.clone()).map(|z| z.timestamp());
+    let mut out = Vec::new();
+
+    if let Some(step) = SECS.into_iter().find(|s| span / s < max) {
+        while let Ok(start) = midnight(date) {
+            if start > view.to {
+                break;
+            }
+            // 每天从零点重新数，夏令时切换日也能对齐。
+            let Ok(next) = date.tomorrow() else { break };
+            let end = midnight(next).unwrap_or(view.to);
+            let skipped = view.from.duration_since(start).as_secs().max(0) / step;
+            for n in skipped.. {
+                let time = start + SignedDuration::from_secs(n * step);
+                if time >= end || time > view.to {
+                    break;
+                }
+                if time >= view.from {
+                    let format = match (n, step) {
+                        (0, _) => "%-m-%d",
+                        (_, ..60) => "%H:%M:%S",
+                        _ => "%H:%M",
+                    };
+                    let label = time.to_zoned(tz.clone()).strftime(format).to_string();
+                    out.push((time, label));
+                }
+            }
+            date = next;
+        }
+        // 全在一天之内时没有零点，日期就写在第一个刻度上。
+        let dated = |(time, _): &(Timestamp, String)| {
+            let zoned = time.to_zoned(tz.clone());
+            zoned.start_of_day().is_ok_and(|day| day == zoned)
+        };
+        if !out.iter().any(dated)
+            && let Some((time, label)) = out.first_mut()
+        {
+            let day = time.to_zoned(tz.clone()).strftime("%-m-%d").to_string();
+            *label = format!("{day} {label}");
+        }
+        return out;
+    }
+
+    let days = span / 86_400;
+    // 按周时对齐到周一，按月时对齐到一号。
+    let fits = |date: Date| -> bool {
+        let epoch = i64::from(
+            date.since(Date::constant(2024, 1, 1))
+                .map_or(0, |s| s.get_days()),
+        );
+        let month = i64::from(date.month() - 1);
+        let first = date.day() == 1;
+        match () {
+            _ if days / 2 < max => epoch % 2 == 0,
+            _ if days / 7 < max => epoch % 7 == 0,
+            _ if days / 14 < max => epoch % 14 == 0,
+            _ if days / 30 < max => first,
+            _ if days / 91 < max => first && month % 3 == 0,
+            _ => {
+                let years = days / 365 / max + 1;
+                first && month == 0 && i64::from(date.year()) % years == 0
+            }
+        }
+    };
+    let long = days / 14 >= max;
+    while let Ok(time) = midnight(date) {
+        if time > view.to {
+            break;
+        }
+        if time >= view.from && fits(date) {
+            let label = match (long, date.month()) {
+                (false, _) => date.strftime("%-m-%d").to_string(),
+                (true, 1) => format!("{} 年", date.year()),
+                (true, month) => format!("{month} 月"),
+            };
+            out.push((time, label));
+        }
+        let Ok(next) = date.tomorrow() else { break };
+        date = next;
+    }
+    out
+}
+
+/// 泳道上的一个标记：离得太近、分不开的几次合成一个。
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Mark {
+    /// 第几个标记位，从左数。
+    pub slot: usize,
+    /// `incidents` 的下标，从新到旧。
+    pub members: Vec<usize>,
+}
+
+/// 时刻落在第几个标记位。
+pub fn slot(view: View, time: Timestamp, slots: usize) -> usize {
+    let slot = (view.fraction(time).max(0.) * slots as f32) as usize;
+    slot.min(slots.saturating_sub(1))
+}
+
+/// 把 `picked`（从新到旧）中属于 `kind` 的问题放进 `slots` 个等宽的标记位。
+pub fn marks(
+    incidents: &[Incident],
+    picked: &[usize],
+    kind: Kind,
+    view: View,
+    slots: usize,
+) -> Vec<Mark> {
+    let mut out: Vec<Mark> = Vec::new();
+    for &n in picked {
+        let incident = &incidents[n];
+        if incident.kind != kind || !view.contains(incident.time) || slots == 0 {
+            continue;
+        }
+        let slot = slot(view, incident.time, slots);
+        match out.last_mut() {
+            Some(last) if last.slot == slot => last.members.push(n),
+            _ => out.push(Mark {
+                slot,
+                members: vec![n],
+            }),
+        }
+    }
+    out
+}
+
+/// 同一个对象出问题的次数。
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Rank {
+    pub kind: Kind,
+    pub subject: String,
+    pub count: usize,
+    /// 最近一次，`incidents` 的下标。
+    pub newest: usize,
+}
+
+/// 按对象统计次数，从多到少；次数相同时最近出现的在前。`picked` 从新到旧。
+pub fn ranking(incidents: &[Incident], picked: &[usize]) -> Vec<Rank> {
+    let mut out: Vec<Rank> = Vec::new();
+    for &n in picked {
+        let incident = &incidents[n];
+        let known = out
+            .iter_mut()
+            .find(|r| r.kind == incident.kind && r.subject.eq_ignore_ascii_case(&incident.subject));
+        match known {
+            Some(rank) => rank.count += 1,
+            None => out.push(Rank {
+                kind: incident.kind,
+                subject: incident.subject.clone(),
+                count: 1,
+                newest: n,
+            }),
+        }
+    }
+    out.sort_by_key(|r| std::cmp::Reverse(r.count));
+    out
+}
+
+/// “前后记录”里的一行，按时间从早到晚。
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Nearby {
+    /// `events` 的下标。
+    Record(usize),
+    /// 相邻两条之间隔了很久，电脑当时多半没有运行。
+    Gap(SignedDuration),
+    /// 没有列出的记录。展开时把 `open` 这段时间加入已展开的范围。
+    Folded {
+        count: usize,
+        open: (Timestamp, Timestamp),
+    },
+}
+
+/// 一次展开多少条。
+const UNFOLD: usize = 20;
+
+/// 列出 `anchors` 前后的记录。第一个是重点，多列几条。
+/// `opened` 是用户展开过的时间段。用时间而不是下标，这样有新记录写入也不会错位。
+pub fn nearby(
+    events: &[Event],
+    anchors: &[Source],
+    moment: Timestamp,
+    opened: &[(Timestamp, Timestamp)],
+) -> Vec<Nearby> {
+    const LONG: SignedDuration = SignedDuration::from_mins(10);
+    if events.is_empty() {
+        return Vec::new();
+    }
+    let last = events.len() - 1;
+    let mut shown = BTreeSet::new();
+    let mut around = |at: usize, reach: usize| {
+        shown.extend(at.saturating_sub(reach)..=(at + reach).min(last));
+    };
+    let start = events.partition_point(|e| e.time > moment).min(last);
+    around(start, 4);
+    for anchor in anchors {
+        if let Some(at) = events.iter().position(|e| source_of(e) == *anchor) {
+            around(at, 1);
+        }
+    }
+    for &(from, to) in opened {
+        let first = events.partition_point(|e| e.time > to);
+        shown.extend(first..first + between(events, from, to).len());
+    }
+
+    // `newer` 与 `older` 是下标，下标越小越新。把两者之间没列出的折叠成一行。
+    let fold = |older: usize, newer: usize, from_newer: bool| {
+        let (far, near) = if from_newer {
+            ((newer + UNFOLD - 1).min(older), newer)
+        } else {
+            (older, older.saturating_sub(UNFOLD - 1).max(newer))
+        };
+        Nearby::Folded {
+            count: older - newer + 1,
+            open: (events[far].time, events[near].time),
+        }
+    };
+    let mut out = Vec::new();
+    let oldest = *shown.last().expect("至少有一条");
+    if oldest < last {
+        out.push(fold(last, oldest + 1, true));
+    }
+    let mut previous: Option<usize> = None;
+    for &at in shown.iter().rev() {
+        if let Some(previous) = previous {
+            let gap = events[at].time.duration_since(events[previous].time);
+            if previous - at > 1 {
+                out.push(fold(previous - 1, at + 1, false));
+            } else if gap >= LONG {
+                out.push(Nearby::Gap(gap));
+            }
+        }
+        out.push(Nearby::Record(at));
+        previous = Some(at);
+    }
+    let newest = *shown.first().expect("至少有一条");
+    if newest > 0 {
+        out.push(fold(newest - 1, 0, false));
+    }
+    out
+}
+
+/// 可以直接发给别人求助的一段文字。
+pub fn report(incident: &Incident, message: Option<&str>, tz: &TimeZone) -> String {
+    let time = incident.time.to_zoned(tz.clone());
+    let mut out = format!(
+        "{}（{}）\n时间：{}\n\n{}\n",
+        incident.title,
+        incident.kind.label(),
+        time.strftime("%Y-%m-%d %H:%M:%S"),
+        incident.what
+    );
+    for (title, items) in [
+        ("可能的原因", &incident.causes),
+        ("可以这样做", &incident.advice),
+    ] {
+        if !items.is_empty() {
+            out.push_str(&format!("\n{title}：\n"));
+            out.extend(items.iter().map(|i| format!("- {i}\n")));
+        }
+    }
+    if !incident.facts.is_empty() {
+        out.push_str("\n日志里的依据：\n");
+        out.extend(incident.facts.iter().map(|(l, v)| format!("- {l}：{v}\n")));
+    }
+    if let Some(message) = message.filter(|m| !m.is_empty()) {
+        out.push_str(&format!("\n系统原文：\n{message}\n"));
+    }
+    out
+}
+
+#[cfg(test)]
+pub mod tests {
+    use klio_core::Level;
+
+    use super::*;
+
+    pub fn at(s: &str) -> Timestamp {
+        s.parse().unwrap()
+    }
+
+    pub fn event(time: Timestamp, record: u64, provider: &str, id: u32, data: &[&str]) -> Event {
+        Event {
+            channel: Channel::APPLICATION,
+            record,
+            time,
+            level: Level::Error,
+            provider: provider.into(),
+            id,
+            data: data.iter().map(|s| s.to_string()).collect(),
+        }
+    }
+
+    pub fn crash(time: Timestamp, record: u64, app: &str) -> Event {
+        let data = [
+            app, "1.0", "0", "bad.dll", "1.0", "0", "c0000005", "0", "0", "0", "C:\\app",
+        ];
+        event(time, record, "Application Error", 1000, &data)
+    }
+
+    pub fn file() -> Origin {
+        Origin::File(std::path::Path::new("D:\\test.evtx").into())
+    }
+
+    fn load(events: Vec<Event>) -> Loaded {
+        Loaded::build(file(), events, vec![], &TimeZone::UTC)
+    }
+
+    #[test]
+    fn week_covers_seven_local_calendar_days() {
+        let tz = TimeZone::fixed(jiff::tz::offset(9));
+        let now = at("2026-12-22T09:00:00Z"); // 当地 18:00
+        let view = Range::Week.view(now, now, &tz);
+        assert_eq!(view.from, at("2026-12-15T15:00:00Z"));
+        assert_eq!(view.to, now);
+    }
+
+    #[test]
+    fn a_view_is_never_empty() {
+        let now = at("2026-12-22T09:00:00Z");
+        let view = Range::All.view(now, now, &TimeZone::UTC);
+        assert_eq!(view.span(), View::MIN);
+        assert!(view.contains(now));
+    }
+
+    #[test]
+    fn zoom_keeps_the_moment_under_the_cursor() {
+        let limits = View::new(at("2026-12-01T00:00:00Z"), at("2026-12-31T00:00:00Z"));
+        let under = limits.at(0.25);
+        let near = limits.zoom(0.25, 0.1, limits);
+        assert!((near.fraction(under) - 0.25).abs() < 0.001);
+        assert_eq!(near.span().as_hours(), 72);
+        // 缩小时不超出范围，放大时不短于下限。
+        assert_eq!(near.zoom(0.9, 100., limits), limits);
+        assert_eq!(limits.zoom(0.5, 0., limits).span(), View::MIN);
+    }
+
+    #[test]
+    fn pan_stops_at_the_ends() {
+        let limits = View::new(at("2026-12-01T00:00:00Z"), at("2026-12-31T00:00:00Z"));
+        let day = View::new(at("2026-12-10T00:00:00Z"), at("2026-12-11T00:00:00Z"));
+        assert_eq!(day.pan(1., limits).from, at("2026-12-11T00:00:00Z"));
+        assert_eq!(day.pan(99., limits).to, limits.to);
+        assert_eq!(day.pan(-99., limits).from, limits.from);
+        assert_eq!(day.pan(-99., limits).span(), day.span());
+    }
+
+    #[test]
+    fn ticks_fall_on_round_times_and_never_crowd() {
+        let to = at("2026-12-22T09:17:23Z");
+        for secs in [
+            60,
+            200,
+            3_000,
+            40_000,
+            86_400,
+            300_000,
+            2_600_000,
+            9_000_000,
+            99_000_000,
+            900_000_000,
+        ] {
+            let view = View::new(to - SignedDuration::from_secs(secs), to);
+            let ticks = ticks(view, 8, &TimeZone::UTC);
+            assert!((1..=8).contains(&ticks.len()), "{secs}: {ticks:?}");
+            assert!(ticks.iter().all(|(t, _)| view.contains(*t)), "{secs}");
+        }
+        let day = View::new(at("2026-12-21T09:17:23Z"), to);
+        let labels: Vec<_> = ticks(day, 9, &TimeZone::UTC)
+            .into_iter()
+            .map(|(_, l)| l)
+            .collect();
+        assert_eq!(
+            labels,
+            [
+                "12:00", "15:00", "18:00", "21:00", "12-22", "03:00", "06:00", "09:00"
+            ]
+        );
+    }
+
+    #[test]
+    fn ticks_within_one_day_still_tell_the_date() {
+        let view = View::new(at("2026-12-17T13:04:00Z"), at("2026-12-17T16:30:00Z"));
+        let labels = ticks(view, 6, &TimeZone::UTC).into_iter().map(|(_, l)| l);
+        assert_eq!(
+            labels.collect::<Vec<_>>(),
+            ["12-17 14:00", "15:00", "16:00"]
+        );
+    }
+
+    #[test]
+    fn close_incidents_share_a_mark() {
+        let start = at("2026-12-22T00:00:00Z");
+        let mins = |n| start + SignedDuration::from_mins(n);
+        let data = load(vec![
+            crash(mins(1), 1, "a.exe"),
+            crash(mins(2), 2, "a.exe"),
+            crash(mins(90), 3, "b.exe"),
+        ]);
+        let picked: Vec<usize> = (0..3).collect();
+        let view = View::new(start, mins(100));
+        let found = marks(&data.incidents, &picked, Kind::Crash, view, 10);
+        let shape: Vec<_> = found.iter().map(|m| (m.slot, m.members.len())).collect();
+        assert_eq!(shape, [(9, 1), (0, 2)]);
+        assert!(marks(&data.incidents, &picked, Kind::Hang, view, 10).is_empty());
+    }
+
+    #[test]
+    fn ranking_puts_the_most_frequent_first() {
+        let start = at("2026-12-22T00:00:00Z");
+        let mins = |n| start + SignedDuration::from_mins(n);
+        let data = load(vec![
+            crash(mins(1), 1, "B.exe"),
+            crash(mins(2), 2, "b.exe"),
+            crash(mins(3), 3, "a.exe"),
+        ]);
+        let ranks = ranking(&data.incidents, &[0, 1, 2]);
+        assert_eq!(ranks[0].subject, "b.exe");
+        assert_eq!((ranks[0].count, ranks[0].newest), (2, 1));
+        assert_eq!(ranks.len(), 2);
+    }
+
+    #[test]
+    fn live_events_already_read_are_not_added_twice() {
+        let start = at("2026-12-22T00:00:00Z");
+        let mins = |n| start + SignedDuration::from_mins(n);
+        let data = load(vec![crash(mins(1), 1, "a.exe"), crash(mins(2), 2, "a.exe")]);
+        assert!(
+            data.extended(vec![crash(mins(2), 2, "a.exe")], &TimeZone::UTC)
+                .is_none()
+        );
+        let more = data
+            .extended(
+                vec![crash(mins(2), 2, "a.exe"), crash(mins(3), 3, "a.exe")],
+                &TimeZone::UTC,
+            )
+            .unwrap();
+        assert_eq!(more.incidents.len(), 3);
+        assert_eq!(more.events[0].record, 3);
+    }
+
+    #[test]
+    fn nearby_shows_context_folds_the_rest_and_marks_long_gaps() {
+        let start = at("2026-12-22T00:00:00Z");
+        // 记录 0..=49 每秒一条，隔两小时后再有 50..=99。
+        let events: Vec<Event> = (0..100u64)
+            .map(|n| {
+                let pause = if n >= 50 { 7200 } else { 0 };
+                let time = start + SignedDuration::from_secs(n as i64 + pause);
+                event(time, n, "test", 1, &[])
+            })
+            .collect();
+        let data = load(events);
+        let moment = start + SignedDuration::from_secs(49);
+        let far = Source {
+            channel: Channel::APPLICATION,
+            record: 80,
+        };
+        let records = |items: &[Nearby]| -> Vec<u64> {
+            let records = items.iter().filter_map(|i| match i {
+                Nearby::Record(n) => Some(data.events[*n].record),
+                _ => None,
+            });
+            records.collect()
+        };
+        let items = nearby(&data.events, &[far], moment, &[]);
+        assert_eq!(
+            records(&items),
+            [45, 46, 47, 48, 49, 50, 51, 52, 53, 79, 80, 81]
+        );
+        let gaps: Vec<_> = items
+            .iter()
+            .filter(|i| matches!(i, Nearby::Gap(_)))
+            .collect();
+        assert_eq!(gaps, [&Nearby::Gap(SignedDuration::from_secs(7201))]);
+        let folded: Vec<_> = items
+            .iter()
+            .filter_map(|i| match i {
+                Nearby::Folded { count, open } => Some((*count, *open)),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(
+            folded.iter().map(|(n, _)| *n).collect::<Vec<_>>(),
+            [45, 25, 18]
+        );
+
+        // 展开后紧挨着原来的内容继续，不会跳着显示。
+        let opened: Vec<_> = folded.iter().map(|(_, open)| *open).collect();
+        let more = records(&nearby(&data.events, &[far], moment, &opened));
+        assert_eq!(
+            more,
+            [
+                (25..=73).collect::<Vec<u64>>(),
+                (79..=99).collect::<Vec<u64>>()
+            ]
+            .concat()
+        );
+    }
+
+    #[test]
+    fn report_reads_on_its_own() {
+        let data = load(vec![crash(at("2026-12-22T09:00:00Z"), 1, "a.exe")]);
+        let text = report(&data.incidents[0], Some("原文"), &TimeZone::UTC);
+        for part in [
+            "a.exe（程序崩溃）",
+            "2026-12-22 09:00:00",
+            "可以这样做",
+            "bad.dll",
+            "系统原文：\n原文",
+        ] {
+            assert!(text.contains(part), "缺少 {part}：\n{text}");
+        }
+    }
+
+    #[test]
+    fn a_file_ends_at_its_newest_record() {
+        let time = at("2020-01-05T09:00:00Z");
+        let data = load(vec![crash(time, 1, "a.exe")]);
+        assert_eq!(data.end(), time);
+        assert_eq!(data.coverage(Kind::Crash), Some(time));
+        assert_eq!(data.coverage(Kind::Stop), None);
+    }
+}

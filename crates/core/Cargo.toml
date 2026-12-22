@@ -1,0 +1,10 @@
+[package]
+name = "klio-core"
+description = "Windows 事件日志读取与诊断规则（不依赖界面）"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow = "1"
+jiff = "0.2"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Security", "Win32_System_EventLog", "Win32_System_Threading"] }

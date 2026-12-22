@@ -1,0 +1,98 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod app;
+mod data;
+mod theme;
+mod view;
+
+#[cfg(test)]
+mod tests;
+
+use std::sync::OnceLock;
+
+use gpui::{
+    App, AppContext as _, Bounds, KeyBinding, TaskExt as _, TitlebarOptions,
+    WindowBackgroundAppearance, WindowBounds, WindowOptions, px, size,
+};
+
+use app::*;
+use klio_core::Origin;
+
+/// 云母材质从 Windows 11 22H2 起才有公开接口，更早的系统用纯色背景。
+pub fn has_mica() -> bool {
+    static MICA: OnceLock<bool> = OnceLock::new();
+    *MICA.get_or_init(|| windows_version::OsVersion::current().build >= 22621)
+}
+
+/// 组件库和快捷键。测试也从这里开始，保证测的是真正的按键。
+fn init(cx: &mut App) {
+    gpui_component::init(cx);
+    gpui_component::set_locale("zh-CN");
+    let (scope, in_search) = (Some("Klio"), Some("Klio > Input"));
+    cx.bind_keys([
+        KeyBinding::new("ctrl-f", FocusSearch, scope),
+        KeyBinding::new("escape", Dismiss, scope),
+        KeyBinding::new("down", SelectNext, scope),
+        KeyBinding::new("up", SelectPrev, scope),
+        // 输入框自己也用这几个键，这里要盖过它：搜索时可以直接上下挑选结果。
+        KeyBinding::new("escape", Dismiss, in_search),
+        KeyBinding::new("down", SelectNext, in_search),
+        KeyBinding::new("up", SelectPrev, in_search),
+        KeyBinding::new("ctrl-1", ShowIssues, scope),
+        KeyBinding::new("ctrl-2", ShowRecords, scope),
+        KeyBinding::new("ctrl-o", OpenFile, scope),
+        KeyBinding::new("ctrl-c", Copy, scope),
+        KeyBinding::new("f5", Reload, scope),
+    ]);
+}
+
+fn main() {
+    // “打开方式”和命令行都会把文件路径作为第一个参数传进来。
+    let origin = match std::env::args_os().nth(1) {
+        Some(path) => {
+            let path = std::path::absolute(&path).unwrap_or_else(|_| path.into());
+            Origin::File(path.into())
+        }
+        None => Origin::Local,
+    };
+    let app = gpui_platform::application().with_assets(gpui_kit_assets::AllAssets);
+    app.run(|cx: &mut App| {
+        init(cx);
+        cx.on_window_closed(|cx, _| {
+            if cx.windows().is_empty() {
+                cx.quit();
+            }
+        })
+        .detach();
+
+        let options = WindowOptions {
+            window_bounds: Some(WindowBounds::Windowed(Bounds::centered(
+                None,
+                size(px(1280.), px(820.)),
+                cx,
+            ))),
+            window_min_size: Some(size(px(960.), px(600.))),
+            titlebar: Some(TitlebarOptions {
+                title: Some("Klio".into()),
+                appears_transparent: true,
+                traffic_light_position: None,
+            }),
+            window_background: if has_mica() {
+                WindowBackgroundAppearance::MicaBackdrop
+            } else {
+                WindowBackgroundAppearance::Opaque
+            },
+            ..Default::default()
+        };
+        cx.open_window(options, |window, cx| {
+            let view = cx.new(|cx| {
+                let mut klio = Klio::new(window, cx);
+                klio.open(origin, window, cx);
+                klio
+            });
+            cx.new(|cx| gpui_component::Root::new(view, window, cx))
+        })
+        .detach_and_log_err(cx);
+        cx.activate(true);
+    });
+}

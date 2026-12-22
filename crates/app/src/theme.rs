@@ -1,0 +1,219 @@
+//! 界面用到的全部颜色和尺寸。其他文件只按用途取用，不写具体数值。
+
+use gpui::{
+    App, Font, FontFallbacks, Global, Hsla, Pixels, SharedString, Window, font, px, rgb, rgba,
+};
+use klio_core::{Kind, Level};
+use windows::UI::ViewManagement::{UIColorType, UISettings};
+
+pub const TOP_BAR_H: Pixels = px(48.);
+/// 时间轴里每一类问题的行高，以及下方刻度的高度。
+pub const LANE_H: Pixels = px(23.);
+pub const AXIS_H: Pixels = px(24.);
+pub const LANE_LABEL_W: Pixels = px(176.);
+pub const DAY_H: Pixels = px(34.);
+pub const ISSUE_H: Pixels = px(48.);
+pub const RECORD_H: Pixels = px(46.);
+/// 左侧列表的初始、最小和最大宽度。
+pub const LIST_W: [Pixels; 3] = [px(384.), px(360.), px(640.)];
+/// 正文再宽就不好读了。
+pub const PROSE_W: Pixels = px(620.);
+/// 窗口边缘到内容的距离。
+pub const GUTTER: Pixels = px(16.);
+
+pub const R_SMALL: Pixels = px(4.);
+pub const R_CONTROL: Pixels = px(8.);
+pub const R_SURFACE: Pixels = px(10.);
+
+pub const FS_CAPTION: Pixels = px(12.);
+pub const FS_BODY: Pixels = px(13.);
+pub const FS_ROW: Pixels = px(14.);
+pub const FS_TITLE: Pixels = px(20.);
+
+const SANS: &str = "Segoe UI Variable Text";
+const DISPLAY: &str = "Segoe UI Variable Display";
+const MONO: &str = "Cascadia Mono";
+/// 窗口按钮的图标字体。Windows 10 没有 Fluent 版，会用后面的 MDL2。
+const WINDOW_ICONS: &str = "Segoe Fluent Icons";
+
+fn with_fallbacks(family: &'static str, fallbacks: &[&str]) -> Font {
+    Font {
+        // 必须指明中文字体：在日文等系统上，默认回退会让汉字混用几种字形。
+        fallbacks: Some(FontFallbacks::from_fonts(
+            fallbacks.iter().map(|s| s.to_string()).collect(),
+        )),
+        ..font(family)
+    }
+}
+
+pub fn sans() -> Font {
+    with_fallbacks(SANS, &["Segoe UI", "Microsoft YaHei UI", "Yu Gothic UI"])
+}
+
+pub fn display() -> Font {
+    with_fallbacks(DISPLAY, &["Segoe UI", "Microsoft YaHei UI"])
+}
+
+pub fn window_icons() -> Font {
+    with_fallbacks(WINDOW_ICONS, &["Segoe MDL2 Assets"])
+}
+
+#[derive(Clone, Copy)]
+pub struct Palette {
+    pub dark: bool,
+    /// 没有云母材质时的窗口底色。
+    pub frame: Hsla,
+    /// 卡片底色，叠在窗口底色上。
+    pub layer: Hsla,
+    /// 卡片里再高一层的块，例如原文框。
+    pub inset: Hsla,
+    pub text: Hsla,
+    pub text_muted: Hsla,
+    pub text_subtle: Hsla,
+    pub line: Hsla,
+    pub line_strong: Hsla,
+    pub control: Hsla,
+    pub wash: Hsla,
+    pub wash_strong: Hsla,
+    pub overlay: Hsla,
+    pub accent: Hsla,
+    pub accent_wash: Hsla,
+    pub danger: Hsla,
+    /// 时间轴上相邻的两类要让色觉异常的人也分得开，改动后需重新校验。
+    kinds: [Hsla; 5],
+    levels: [Hsla; 4],
+}
+
+impl Global for Palette {}
+
+fn hex(value: u32) -> Hsla {
+    rgb(value).into()
+}
+
+fn hexa(value: u32) -> Hsla {
+    rgba(value).into()
+}
+
+impl Palette {
+    pub fn get(cx: &App) -> Self {
+        *cx.global::<Self>()
+    }
+
+    fn new(dark: bool) -> Self {
+        let accent = system_accent(dark);
+        if dark {
+            Self {
+                dark,
+                frame: hex(0x1F2022),
+                layer: hexa(0xFFFFFF0A),
+                inset: hexa(0xFFFFFF0B),
+                text: hex(0xF2F3F5),
+                text_muted: hex(0xB1B5C0),
+                text_subtle: hex(0x8D919E),
+                line: hexa(0xFFFFFF14),
+                line_strong: hexa(0xFFFFFF2B),
+                control: hexa(0xFFFFFF0F),
+                wash: hexa(0xFFFFFF0D),
+                wash_strong: hexa(0xFFFFFF1A),
+                overlay: hex(0x2C2D31),
+                accent,
+                accent_wash: accent.opacity(0.16),
+                danger: hex(0xFF7A6B),
+                kinds: [0xEB6263, 0x338CED, 0xD28E05, 0x9887EF, 0x00A888].map(hex),
+                levels: [0xFF7A6B, 0xFF9C7A, 0xF2B24C, 0x8D919E].map(hex),
+            }
+        } else {
+            Self {
+                dark,
+                frame: hex(0xF3F3F4),
+                layer: hexa(0xFFFFFFA6),
+                inset: hexa(0x0000000A),
+                text: hex(0x1B1C20),
+                text_muted: hex(0x555965),
+                text_subtle: hex(0x6C707C),
+                line: hexa(0x00000014),
+                line_strong: hexa(0x0000002E),
+                control: hexa(0xFFFFFFB3),
+                wash: hexa(0x0000000A),
+                wash_strong: hexa(0x00000014),
+                overlay: hex(0xFCFCFD),
+                accent,
+                accent_wash: accent.opacity(0.12),
+                danger: hex(0xC0301F),
+                kinds: [0xC0301F, 0x257DE0, 0xB87400, 0x6A4CE2, 0x00906F].map(hex),
+                levels: [0xC0301F, 0xC24A1C, 0xA86400, 0x6C707C].map(hex),
+            }
+        }
+    }
+
+    pub fn kind(&self, kind: Kind) -> Hsla {
+        self.kinds[kind as usize]
+    }
+
+    pub fn level(&self, level: Level) -> Hsla {
+        self.levels[level as usize]
+    }
+
+    /// 图标方块等处的同色淡底。
+    pub fn tint(&self, color: Hsla) -> Hsla {
+        color.opacity(if self.dark { 0.18 } else { 0.13 })
+    }
+}
+
+/// 读取系统强调色，按 WinUI 的做法在深色下用浅一档、浅色下用深一档。
+fn system_accent(dark: bool) -> Hsla {
+    let shade = if dark {
+        UIColorType::AccentLight2
+    } else {
+        UIColorType::AccentDark1
+    };
+    UISettings::new()
+        .and_then(|s| s.GetColorValue(shade))
+        .map(|c| hex(u32::from_be_bytes([0, c.R, c.G, c.B])))
+        .unwrap_or_else(|_| hex(if dark { 0x4CC2FF } else { 0x005FB8 }))
+}
+
+/// 开发时用 `KLIO_THEME=light` 或 `dark` 固定配色，不必改系统设置。
+pub fn forced() -> Option<bool> {
+    match std::env::var("KLIO_THEME").ok()?.as_str() {
+        "dark" => Some(true),
+        "light" => Some(false),
+        _ => None,
+    }
+}
+
+/// 按系统的深浅色刷新调色板，并同步给组件库（输入框、滚动条、提示）。
+pub fn apply(window: &mut Window, cx: &mut App) {
+    use gpui::WindowAppearance::*;
+    use gpui_component::{Theme, ThemeMode};
+
+    let dark = match forced() {
+        Some(dark) => dark,
+        None => matches!(window.appearance(), Dark | VibrantDark),
+    };
+    let palette = Palette::new(dark);
+    cx.set_global(palette);
+    let mode = if dark {
+        ThemeMode::Dark
+    } else {
+        ThemeMode::Light
+    };
+    Theme::change(mode, Some(window), cx);
+    Theme::update(cx, |theme| {
+        theme.font_family = SharedString::from(SANS);
+        theme.font_size = FS_ROW;
+        theme.mono_font_family = SharedString::from(MONO);
+        theme.background = gpui::transparent_black();
+        theme.foreground = palette.text;
+        theme.muted_foreground = palette.text_subtle;
+        theme.popover = palette.overlay;
+        theme.popover_foreground = palette.text;
+        theme.border = palette.line;
+        theme.caret = palette.text;
+        theme.ring = palette.accent;
+        theme.selection = palette.accent.opacity(0.35);
+        theme.scrollbar = gpui::transparent_black();
+        theme.scrollbar_thumb = palette.line_strong;
+        theme.scrollbar_thumb_hover = palette.text_subtle;
+    });
+}

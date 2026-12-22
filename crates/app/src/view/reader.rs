@@ -1,0 +1,670 @@
+//! 右侧阅读区：解释选中的问题，并列出它前后的原始记录。
+
+use gpui::{AnyElement, Context, Div, FontWeight, SharedString, Stateful, div, prelude::*, px};
+use gpui_component::scroll::ScrollableElement as _;
+use klio_core::{Event, Incident, Kind, Level, Source, span};
+
+use super::{count, icon, kind_icon, level_icon, pressable, short_provider, text_button, tile};
+use crate::app::{Current, Klio, Mode};
+use crate::data::{Nearby, Range, channel_of, source_of};
+use crate::theme::{self, Palette};
+
+fn section(title: &'static str, p: &Palette) -> Div {
+    div().flex().flex_col().gap(px(6.)).child(
+        div()
+            .text_size(theme::FS_CAPTION)
+            .font_weight(FontWeight::SEMIBOLD)
+            .text_color(p.text_muted)
+            .child(title),
+    )
+}
+
+fn bullets(items: &[String], p: &Palette) -> Div {
+    div()
+        .flex()
+        .flex_col()
+        .gap(px(4.))
+        .children(items.iter().map(|item| {
+            div()
+                .flex()
+                .gap(px(8.))
+                .child(
+                    div()
+                        .mt(px(9.))
+                        .size(px(4.))
+                        .flex_none()
+                        .rounded_full()
+                        .bg(p.text_subtle),
+                )
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .child(SharedString::from(item.clone())),
+                )
+        }))
+}
+
+fn facts(items: impl Iterator<Item = (&'static str, String)>, p: &Palette) -> Div {
+    div()
+        .flex()
+        .flex_col()
+        .gap(px(5.))
+        .text_size(theme::FS_BODY)
+        .children(items.map(|(label, value)| {
+            div()
+                .flex()
+                .gap(px(12.))
+                .child(
+                    div()
+                        .w(px(84.))
+                        .flex_none()
+                        .text_color(p.text_subtle)
+                        .child(label),
+                )
+                .child(div().flex_1().min_w_0().child(value))
+        }))
+}
+
+/// 标题区：图标、标题、副标题，右侧放操作。
+fn heading(tile: Div, title: String, note: String, actions: Vec<AnyElement>, p: &Palette) -> Div {
+    div()
+        .flex()
+        .items_center()
+        .gap(px(12.))
+        .child(tile)
+        .child(
+            div()
+                .flex_1()
+                .min_w_0()
+                .child(
+                    div()
+                        .font(theme::display())
+                        .text_size(theme::FS_TITLE)
+                        .line_height(px(27.))
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .child(title),
+                )
+                .child(
+                    div()
+                        .text_size(theme::FS_CAPTION)
+                        .text_color(p.text_muted)
+                        .child(note),
+                ),
+        )
+        .child(div().flex().flex_none().gap(px(6.)).children(actions))
+}
+
+impl Klio {
+    pub(super) fn reader(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let content = match self.current() {
+            Some(Current::Incident(incident)) => self.incident_page(incident, cx),
+            Some(Current::Record(event)) => self.record_page(event, cx),
+            None => self.overview(cx),
+        };
+        div()
+            .size_full()
+            .relative()
+            .child(
+                div()
+                    .id("reader")
+                    .size_full()
+                    .overflow_y_scroll()
+                    .track_scroll(&self.reader_scroll)
+                    .child(
+                        div()
+                            .px(px(24.))
+                            .py(px(20.))
+                            .flex()
+                            .flex_col()
+                            .gap(px(22.))
+                            .children(content),
+                    ),
+            )
+            .vertical_scrollbar(&self.reader_scroll)
+    }
+
+    fn copy_button(&self, id: &'static str, normal: &'static str, p: Palette) -> Stateful<Div> {
+        let done = self.copied == Some(id);
+        let (name, label) = if done {
+            ("check", "已复制")
+        } else {
+            ("copy", normal)
+        };
+        text_button(id, name, label, p)
+    }
+
+    fn incident_page(&self, incident: &Incident, cx: &Context<Self>) -> Vec<AnyElement> {
+        let p = Palette::get(cx);
+        let time = self.clock(incident.time, "%Y-%m-%d %H:%M:%S");
+        let copy = self
+            .copy_button("report", "复制诊断", p)
+            .on_click(cx.listener(|this, _, _, cx| this.copy_current(cx)));
+        let mut story = div()
+            .flex_1()
+            .flex_basis(px(340.))
+            .min_w(px(280.))
+            .max_w(theme::PROSE_W)
+            .flex()
+            .flex_col()
+            .gap(px(18.))
+            .child(section("发生了什么", &p).child(incident.what.clone()));
+        for (title, items) in [
+            ("可能的原因", &incident.causes),
+            ("可以这样做", &incident.advice),
+        ] {
+            if !items.is_empty() {
+                story = story.child(section(title, &p).child(bullets(items, &p)));
+            }
+        }
+        let evidence = facts(incident.facts.iter().cloned(), &p);
+        vec![
+            heading(
+                tile(kind_icon(incident.kind), p.kind(incident.kind), &p),
+                incident.title.clone(),
+                format!("{} · {time}", incident.kind.label()),
+                vec![copy.into_any_element()],
+                &p,
+            )
+            .into_any_element(),
+            div()
+                .flex()
+                .flex_wrap()
+                .gap(px(32.))
+                .child(story)
+                .child(
+                    div()
+                        .flex_1()
+                        .flex_basis(px(280.))
+                        .min_w(px(260.))
+                        .flex()
+                        .flex_col()
+                        .gap(px(18.))
+                        .when(!incident.facts.is_empty(), |d| {
+                            d.child(section("日志里的依据", &p).child(evidence))
+                        })
+                        .children(self.occurrences(incident, cx)),
+                )
+                .into_any_element(),
+            self.nearby(cx).into_any_element(),
+        ]
+    }
+
+    /// 所选时间内同一对象的每一次，点一下就换到那一次。
+    fn occurrences(&self, current: &Incident, cx: &Context<Self>) -> Option<Div> {
+        const SHOWN: usize = 12;
+        let p = Palette::get(cx);
+        let data = self.data.as_ref()?;
+        let same = data.incidents.iter().enumerate().filter(|(_, i)| {
+            i.kind == current.kind
+                && self.view.contains(i.time)
+                && i.subject.eq_ignore_ascii_case(&current.subject)
+        });
+        let same: Vec<_> = same.collect();
+        if same.len() < 2 {
+            return None;
+        }
+        // 次数很多时，显示当前这一次附近的，而不是总停在最近几次。
+        let here = same
+            .iter()
+            .position(|(_, i)| i.sources == current.sources)
+            .unwrap_or(0);
+        let first = here
+            .saturating_sub(SHOWN / 2)
+            .min(same.len().saturating_sub(SHOWN));
+        let chips = same.iter().enumerate().skip(first).take(SHOWN);
+        let chips = chips.map(|(n, &(index, incident))| {
+            let on = n == here;
+            pressable(("occurrence", index), p)
+                .h(px(24.))
+                .px(px(8.))
+                .rounded(px(6.))
+                .border_color(if on { p.accent } else { p.line })
+                .text_size(theme::FS_CAPTION)
+                .text_color(if on { p.text } else { p.text_muted })
+                .when(on, |d| d.bg(p.accent_wash))
+                .child(self.clock(incident.time, "%-m-%d %H:%M"))
+                .on_click(cx.listener(move |this, _, _, cx| this.pick_incident(index, cx)))
+        });
+        let rest = same.len().saturating_sub(SHOWN);
+        Some(
+            section("同样的问题", &p)
+                .child(div().text_size(theme::FS_BODY).child(format!(
+                    "{}一共出现 {} 次",
+                    self.period(),
+                    same.len()
+                )))
+                .child(
+                    div()
+                        .flex()
+                        .flex_wrap()
+                        .items_center()
+                        .gap(px(6.))
+                        .children(chips)
+                        .when(rest > 0, |d| {
+                            d.child(
+                                div()
+                                    .text_size(theme::FS_CAPTION)
+                                    .text_color(p.text_subtle)
+                                    .child(format!("另有 {rest} 次")),
+                            )
+                        }),
+                ),
+        )
+    }
+
+    fn record_page(&self, event: &Event, cx: &Context<Self>) -> Vec<AnyElement> {
+        let p = Palette::get(cx);
+        let color = p.level(event.level);
+        let note = format!(
+            "{} · 事件 ID {} · {} · {}日志第 {} 条",
+            event.level.label(),
+            event.id,
+            self.clock(event.time, "%Y-%m-%d %H:%M:%S%.3f"),
+            event.channel.label(),
+            event.record
+        );
+        let mut out = vec![
+            heading(
+                tile(level_icon(event.level), color, &p),
+                short_provider(&event.provider).to_owned(),
+                note,
+                Vec::new(),
+                &p,
+            )
+            .into_any_element(),
+        ];
+        let linked = self.linked.get(&source_of(event)).copied();
+        if let Some((index, incident)) = linked.and_then(|n| Some((n, self.incident(n)?))) {
+            let color = p.kind(incident.kind);
+            out.push(
+                pressable("linked", p)
+                    .w_full()
+                    .px(px(12.))
+                    .py(px(8.))
+                    .gap(px(10.))
+                    .border_color(p.line)
+                    .bg(p.inset)
+                    .child(icon(kind_icon(incident.kind), 17., color))
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .truncate()
+                            .text_size(theme::FS_BODY)
+                            .child(format!("{}：{}", incident.kind.label(), incident.title)),
+                    )
+                    .child(
+                        div()
+                            .flex_none()
+                            .text_size(theme::FS_CAPTION)
+                            .text_color(p.text_subtle)
+                            .child("看诊断"),
+                    )
+                    .child(icon("chevron-right", 16., p.text_subtle))
+                    .on_click(cx.listener(move |this, _, _, cx| this.pick_incident(index, cx)))
+                    .into_any_element(),
+            );
+        }
+        out.push(self.nearby(cx).into_any_element());
+        out
+    }
+
+    /// 选中内容前后的原始记录，从早到晚。点开就地看原文，不用离开这一页。
+    fn nearby(&self, cx: &Context<Self>) -> Div {
+        let p = Palette::get(cx);
+        let last = self.near.len().saturating_sub(1);
+        let own: &[Source] = match self.current() {
+            Some(Current::Incident(incident)) => &incident.sources,
+            _ => self.picked.as_slice(),
+        };
+        let mark = match self.current() {
+            Some(Current::Incident(incident)) => p.kind(incident.kind),
+            _ => p.accent,
+        };
+        let rows = self.near.iter().enumerate().map(|(n, item)| match item {
+            Nearby::Record(index) => {
+                let Some(event) = self.data.as_ref().and_then(|d| d.events.get(*index)) else {
+                    return div().into_any_element();
+                };
+                let mine = own.contains(&source_of(event));
+                self.nearby_row(n, event, mine.then_some(mark), cx)
+                    .into_any_element()
+            }
+            Nearby::Gap(gap) => div()
+                .h(px(32.))
+                .flex()
+                .items_center()
+                .gap(px(12.))
+                .text_size(theme::FS_CAPTION)
+                .text_color(p.text_muted)
+                .child(div().w(px(24.)).h(px(1.)).bg(p.line_strong))
+                .child(format!("这 {}里没有任何记录", span(*gap)))
+                .child(div().flex_1().h(px(1.)).bg(p.line_strong))
+                .into_any_element(),
+            Nearby::Folded { count: total, open } => {
+                let open = *open;
+                let place = match n {
+                    0 => "更早",
+                    n if n == last => "之后",
+                    _ => "中间",
+                };
+                pressable(("unfold", n), p)
+                    .h(px(28.))
+                    .w_full()
+                    .px(px(6.))
+                    .gap(px(8.))
+                    .justify_start()
+                    .text_size(theme::FS_CAPTION)
+                    .text_color(p.text_subtle)
+                    .child(icon("unfold-vertical", 14., p.text_subtle))
+                    .child(format!("{place}还有 {} 条", count(*total)))
+                    .on_click(cx.listener(move |this, _, _, cx| this.unfold(open, cx)))
+                    .into_any_element()
+            }
+        });
+        section("前后记录", &p).child(div().flex().flex_col().children(rows))
+    }
+
+    fn nearby_row(
+        &self,
+        n: usize,
+        event: &Event,
+        mark: Option<gpui::Hsla>,
+        cx: &Context<Self>,
+    ) -> Div {
+        let p = Palette::get(cx);
+        let source = source_of(event);
+        let open = self.expanded.contains(&source);
+        let mine = mark.is_some();
+        let color = p.level(event.level);
+        let cell = |width: f32| div().w(px(width)).flex_none().truncate();
+        let line = pressable(("nearby", n), p)
+            .relative()
+            .h(px(30.))
+            .w_full()
+            .px(px(6.))
+            .gap(px(8.))
+            .justify_start()
+            .rounded(theme::R_SMALL)
+            .text_size(theme::FS_BODY)
+            .text_color(if mine { p.text } else { p.text_muted })
+            .when_some(mark, |d, mark| {
+                d.bg(p.tint(mark)).font_weight(FontWeight::MEDIUM)
+            })
+            .child(icon(
+                if open {
+                    "chevron-down"
+                } else {
+                    "chevron-right"
+                },
+                14.,
+                p.text_subtle,
+            ))
+            .child(cell(106.).child(self.clock(event.time, "%-m-%d %H:%M:%S")))
+            .child(icon(
+                level_icon(event.level),
+                14.,
+                if event.level == Level::Info {
+                    p.text_subtle
+                } else {
+                    color
+                },
+            ))
+            .child(cell(168.).child(SharedString::from(
+                short_provider(&event.provider).to_owned(),
+            )))
+            .child(
+                cell(46.)
+                    .text_color(p.text_subtle)
+                    .child(event.id.to_string()),
+            )
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .truncate()
+                    .text_color(p.text_subtle)
+                    .font_weight(FontWeight::NORMAL)
+                    .child(SharedString::from(event.brief())),
+            )
+            .on_click(cx.listener(move |this, _, _, cx| this.toggle_record(source, cx)));
+        div()
+            .child(line)
+            .when(open, |d| d.child(self.raw(n, source, cx)))
+    }
+
+    /// 系统写下的原文，语言取决于 Windows 的显示语言。
+    fn raw(&self, n: usize, source: Source, cx: &Context<Self>) -> Div {
+        let p = Palette::get(cx);
+        let boxed = |text: String, color| {
+            div()
+                .ml(px(28.))
+                .mt(px(4.))
+                .mb(px(10.))
+                .p(px(12.))
+                .rounded(theme::R_CONTROL)
+                .bg(p.inset)
+                .text_size(theme::FS_BODY)
+                .line_height(px(20.))
+                .text_color(color)
+                .child(text)
+        };
+        let raw = match self.raws.get(&source) {
+            None | Some(None) => return boxed("正在读取…".into(), p.text_subtle),
+            Some(Some(Err(err))) => return boxed(err.clone(), p.danger),
+            Some(Some(Ok(raw))) => raw,
+        };
+        let message = raw.message.clone().filter(|m| !m.is_empty());
+        let shown = message.clone().unwrap_or_else(|| {
+            "写下这条记录的程序没有提供说明文字，可能没有安装在这台电脑上。可以复制 XML 查看全部字段。"
+                .into()
+        });
+        let xml = raw.xml.clone();
+        let button = |id: &'static str, name: &str, label: &'static str| {
+            text_button((id, n), name, label, p)
+        };
+        boxed(shown, p.text).child(
+            div()
+                .mt(px(10.))
+                .flex()
+                .flex_wrap()
+                .gap(px(6.))
+                .children(message.map(|text| {
+                    button("copy-text", "copy", "复制原文").on_click(
+                        cx.listener(move |this, _, _, cx| this.copy("text", text.clone(), cx)),
+                    )
+                }))
+                .child(
+                    button("copy-xml", "copy", "复制 XML").on_click(
+                        cx.listener(move |this, _, _, cx| this.copy("xml", xml.clone(), cx)),
+                    ),
+                )
+                .when(
+                    self.mode == Mode::Issues || self.picked != Some(source),
+                    |d| {
+                        d.child(
+                            button("reveal", "locate-fixed", "在全部记录中定位").on_click(
+                                cx.listener(move |this, _, window, cx| {
+                                    this.reveal(source, window, cx)
+                                }),
+                            ),
+                        )
+                    },
+                )
+                .when(matches!(self.copied, Some("text" | "xml")), |d| {
+                    d.child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap(px(4.))
+                            .text_size(theme::FS_CAPTION)
+                            .text_color(p.text_muted)
+                            .child(icon("check", 14., p.text_muted))
+                            .child("已复制"),
+                    )
+                }),
+        )
+    }
+
+    /// 所选时间的说法，放在句首。
+    fn period(&self) -> String {
+        match self.preset {
+            Some(Range::All) => "全部日志里".into(),
+            Some(range) => format!("最近 {}里", range.label()),
+            None => {
+                let day = |time| self.clock(time, "%-m-%d");
+                let (from, to) = (self.view.from, self.view.to);
+                let until = if day(from) == day(to) {
+                    "%H:%M"
+                } else {
+                    "%-m-%d %H:%M"
+                };
+                let (from, to) = (self.clock(from, "%-m-%d %H:%M"), self.clock(to, until));
+                format!("{from} 到 {to} 之间")
+            }
+        }
+    }
+
+    /// 什么都没选中时：这段时间总的情况，以及先看哪些。
+    fn overview(&self, cx: &Context<Self>) -> Vec<AnyElement> {
+        const SHOWN: usize = 10;
+        let p = Palette::get(cx);
+        let total: usize = self.ranking.iter().map(|r| r.count).sum();
+        let period = self.period();
+        let title = match (total, self.kind) {
+            (0, None) => format!("{period}没有发现问题"),
+            (0, Some(kind)) => format!("{period}没有{}", kind.label()),
+            (_, None) => format!("{period}有 {total} 个问题"),
+            (_, Some(kind)) => format!("{period}有 {total} 次{}", kind.label()),
+        };
+        let mut out = vec![
+            div()
+                .font(theme::display())
+                .text_size(theme::FS_TITLE)
+                .font_weight(FontWeight::SEMIBOLD)
+                .child(title)
+                .into_any_element(),
+        ];
+        // 日志没有覆盖到的时段不能算“没有问题”，要说出来。
+        let kinds = || {
+            Kind::ALL
+                .into_iter()
+                .filter(|k| self.kind.is_none_or(|o| o == *k))
+        };
+        let mut short: Vec<(&str, String)> = Vec::new();
+        for kind in kinds() {
+            let channel = channel_of(kind).label();
+            if short.iter().any(|(c, _)| *c == channel) {
+                continue;
+            }
+            match self.data.as_ref().and_then(|d| d.coverage(kind)) {
+                Some(start) if start > self.view.from && self.preset != Some(Range::Day) => {
+                    let since = self.clock(start, "%Y-%m-%d");
+                    short.push((
+                        channel,
+                        format!("{channel}日志最早只到 {since}，更早的情况查不到。"),
+                    ));
+                }
+                None => {
+                    let hidden: Vec<_> = kinds()
+                        .filter(|&k| channel_of(k) == channel_of(kind))
+                        .map(Kind::label)
+                        .collect();
+                    let hidden = hidden.join("、");
+                    short.push((
+                        channel,
+                        format!("这里没有{channel}日志，所以看不到{hidden}。"),
+                    ));
+                }
+                _ => {}
+            }
+        }
+        if !short.is_empty() {
+            out.push(
+                div()
+                    .mt(px(-14.))
+                    .text_color(p.text_muted)
+                    .children(short.into_iter().map(|(_, text)| div().child(text)))
+                    .into_any_element(),
+            );
+        }
+        if !self.ranking.is_empty() {
+            let max = self.ranking[0].count as f32;
+            let title = if max > 1. {
+                "出现最多"
+            } else {
+                "各出现一次"
+            };
+            let rows =
+                self.ranking
+                    .iter()
+                    .take(SHOWN)
+                    .enumerate()
+                    .map(|(n, rank)| {
+                        let color = p.kind(rank.kind);
+                        let newest = self.incident(rank.newest).map(|i| i.time);
+                        let picked = rank.clone();
+                        pressable(("rank", n), p)
+                            .h(px(34.))
+                            .w_full()
+                            .px(px(8.))
+                            .gap(px(12.))
+                            .justify_start()
+                            .child(icon(kind_icon(rank.kind), 16., color))
+                            .child(
+                                div()
+                                    .flex_1()
+                                    .min_w_0()
+                                    .truncate()
+                                    .child(rank.subject.clone()),
+                            )
+                            .child(div().w(px(120.)).flex_none().when(max > 1., |d| {
+                                d.child(
+                                    div()
+                                        .h(px(6.))
+                                        .w(gpui::relative(rank.count as f32 / max))
+                                        .min_w(px(3.))
+                                        .rounded(px(3.))
+                                        .bg(color),
+                                )
+                            }))
+                            .child(
+                                div()
+                                    .w(px(48.))
+                                    .flex_none()
+                                    .child(format!("{} 次", rank.count)),
+                            )
+                            .child(
+                                div()
+                                    .w(px(130.))
+                                    .flex_none()
+                                    .text_size(theme::FS_CAPTION)
+                                    .text_color(p.text_subtle)
+                                    .children(newest.map(|t| {
+                                        format!("最近 {}", self.clock(t, "%-m-%d %H:%M"))
+                                    })),
+                            )
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                this.focus_subject(&picked, window, cx)
+                            }))
+                    });
+            let rest = self.ranking.len().saturating_sub(SHOWN);
+            out.push(
+                section(title, &p)
+                    .max_w(px(760.))
+                    .child(div().mx(px(-8.)).flex().flex_col().children(rows))
+                    .when(rest > 0, |d| {
+                        d.child(
+                            div()
+                                .text_size(theme::FS_CAPTION)
+                                .text_color(p.text_subtle)
+                                .child(format!("另有 {rest} 个出现较少，见左侧列表")),
+                        )
+                    })
+                    .into_any_element(),
+            );
+        }
+        out
+    }
+}

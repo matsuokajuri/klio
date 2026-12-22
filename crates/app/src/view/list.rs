@@ -1,0 +1,340 @@
+//! 左侧列表：诊断出的问题，或全部原始记录。
+
+use gpui::{
+    AnyElement, Context, Div, ElementId, FontWeight, SharedString, Stateful, div, prelude::*, px,
+    uniform_list,
+};
+use gpui_component::scroll::ScrollableElement as _;
+use gpui_component::tooltip::Tooltip;
+use gpui_component::v_virtual_list;
+use jiff::civil::{Date, Weekday};
+use jiff::{Timestamp, ToSpan as _};
+use klio_core::{Group, Level};
+
+use super::{
+    count, count_badge, empty_state, icon, kind_icon, level_icon, pressable, segment, segmented,
+    short_provider,
+};
+use crate::app::{Klio, Mode, Row};
+use crate::data::source_of;
+use crate::theme::{self, Palette};
+
+/// 两种列表共用的行：悬停、选中的样子一致。
+fn row(id: impl Into<ElementId>, on: bool, p: Palette) -> Stateful<Div> {
+    div()
+        .id(id)
+        .relative()
+        .w_full()
+        .pl(theme::GUTTER)
+        .pr(px(14.))
+        .flex()
+        .items_center()
+        .gap(px(12.))
+        .cursor_pointer()
+        .hover(move |s| s.bg(p.wash))
+        .active(move |s| s.bg(p.wash_strong))
+        .when(on, |d| {
+            d.bg(p.accent_wash).child(
+                div()
+                    .absolute()
+                    .left_0()
+                    .top(px(10.))
+                    .bottom(px(10.))
+                    .w(px(3.))
+                    .rounded_full()
+                    .bg(p.accent),
+            )
+        })
+}
+
+/// 行内的两行文字：上面是标题和时间，下面是说明。
+fn two_lines(title: impl IntoElement, time: String, note: String, p: Palette) -> Div {
+    div()
+        .flex_1()
+        .min_w_0()
+        .child(
+            div()
+                .flex()
+                .items_center()
+                .gap(px(8.))
+                .line_height(px(20.))
+                .child(title)
+                .child(div().flex_1())
+                .child(
+                    div()
+                        .flex_none()
+                        .text_size(theme::FS_CAPTION)
+                        .text_color(p.text_subtle)
+                        .child(time),
+                ),
+        )
+        .child(
+            div()
+                .truncate()
+                .line_height(px(17.))
+                .text_size(theme::FS_CAPTION)
+                .text_color(p.text_subtle)
+                .child(SharedString::from(note)),
+        )
+}
+
+impl Klio {
+    pub(super) fn list(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let p = Palette::get(cx);
+        let issues: usize = match self.kind {
+            Some(kind) => self.counts[kind as usize],
+            None => self.counts.iter().sum(),
+        };
+        let records = self.listed.as_ref().map_or(0, |l| l.rows.len());
+        let tab = |mode: Mode,
+                   id: &'static str,
+                   label: &'static str,
+                   total: usize,
+                   cx: &mut Context<Self>| {
+            let on = self.mode == mode;
+            segment(id, on, p)
+                .child(label)
+                .child(
+                    div()
+                        .font_weight(FontWeight::NORMAL)
+                        .text_color(p.text_subtle)
+                        .child(count(total)),
+                )
+                .on_click(cx.listener(move |this, _, _, cx| this.set_mode(mode, cx)))
+        };
+        let tabs = [
+            tab(Mode::Issues, "tab-issues", "问题", issues, cx),
+            tab(Mode::Records, "tab-records", "全部记录", records, cx),
+        ];
+        let levels = Level::ALL.map(|level| {
+            let on = self.levels[level as usize];
+            let color = if on { p.level(level) } else { p.text_subtle };
+            pressable(level.label(), p)
+                .size(px(26.))
+                .rounded(px(6.))
+                .when(on, |d| d.bg(p.wash_strong))
+                .child(icon(level_icon(level), 14., color))
+                .tooltip(move |window, cx| {
+                    let action = if on { "隐藏" } else { "显示" };
+                    Tooltip::new(format!("{action}“{}”级别的记录", level.label())).build(window, cx)
+                })
+                .on_click(cx.listener(move |this, _, _, cx| this.toggle_level(level, cx)))
+        });
+        div()
+            .size_full()
+            .flex()
+            .flex_col()
+            .child(
+                div()
+                    .h(px(42.))
+                    .flex_none()
+                    .px(px(12.))
+                    .flex()
+                    .items_center()
+                    .gap(px(3.))
+                    .child(segmented(&p).children(tabs))
+                    .child(div().flex_1())
+                    .when(self.mode == Mode::Records, |d| d.children(levels)),
+            )
+            .child(div().flex_1().min_h_0().child(match self.mode {
+                Mode::Issues => self.issues(cx),
+                Mode::Records => self.records(cx),
+            }))
+    }
+
+    fn filtering(&self, cx: &Context<Self>) -> bool {
+        !self.search.read(cx).value().is_empty()
+    }
+
+    fn issues(&self, cx: &mut Context<Self>) -> AnyElement {
+        let p = Palette::get(cx);
+        if self.rows.is_empty() {
+            return if self.filtering(cx) || self.kind.is_some() {
+                empty_state(
+                    "search-x",
+                    "没有符合条件的问题",
+                    "按 Esc 取消搜索和筛选",
+                    &p,
+                )
+            } else {
+                empty_state(
+                    "circle-check",
+                    "这段时间没有发现问题",
+                    "可以在右上角选择更长的时间",
+                    &p,
+                )
+            };
+        }
+        let picked = self.picked_row();
+        div()
+            .size_full()
+            .relative()
+            .child(
+                v_virtual_list(
+                    cx.entity(),
+                    "issues",
+                    self.row_sizes.clone(),
+                    move |this, range, _, cx| {
+                        range
+                            .map(|n| match this.rows.get(n) {
+                                Some(Row::Day { date, total }) => {
+                                    this.day_row(*date, *total, cx).into_any_element()
+                                }
+                                Some(Row::Group(group)) => this
+                                    .issue_row(n, group, picked == Some(n), cx)
+                                    .into_any_element(),
+                                None => div().into_any_element(),
+                            })
+                            .collect()
+                    },
+                )
+                .track_scroll(&self.issues_scroll),
+            )
+            .vertical_scrollbar(&self.issues_scroll)
+            .into_any_element()
+    }
+
+    fn day_row(&self, date: Date, total: usize, cx: &Context<Self>) -> Div {
+        let p = Palette::get(cx);
+        div()
+            .h(theme::DAY_H)
+            .w_full()
+            .pl(theme::GUTTER)
+            .pr(px(14.))
+            .pb(px(5.))
+            .flex()
+            .items_end()
+            .justify_between()
+            .text_size(theme::FS_CAPTION)
+            .text_color(p.text_muted)
+            .child(
+                div()
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .child(self.day_label(date)),
+            )
+            .child(div().text_color(p.text_subtle).child(format!("{total} 次")))
+    }
+
+    fn day_label(&self, date: Date) -> String {
+        let today = Timestamp::now().to_zoned(self.tz.clone()).date();
+        let week = match date.weekday() {
+            Weekday::Monday => "周一",
+            Weekday::Tuesday => "周二",
+            Weekday::Wednesday => "周三",
+            Weekday::Thursday => "周四",
+            Weekday::Friday => "周五",
+            Weekday::Saturday => "周六",
+            Weekday::Sunday => "周日",
+        };
+        let near = if date == today {
+            "今天 · "
+        } else if today.checked_sub(1.day()).is_ok_and(|y| y == date) {
+            "昨天 · "
+        } else {
+            ""
+        };
+        let year = if date.year() == today.year() {
+            String::new()
+        } else {
+            format!("{} 年 ", date.year())
+        };
+        format!("{near}{year}{} 月 {} 日 {week}", date.month(), date.day())
+    }
+
+    fn issue_row(&self, n: usize, group: &Group, on: bool, cx: &Context<Self>) -> Stateful<Div> {
+        let p = Palette::get(cx);
+        let index = group.members[0];
+        let Some(incident) = self.incident(index) else {
+            return div().id(n);
+        };
+        let color = p.kind(group.kind);
+        let title = div()
+            .flex()
+            .min_w_0()
+            .items_center()
+            .gap(px(8.))
+            .child(
+                div()
+                    .min_w_0()
+                    .truncate()
+                    .child(SharedString::from(incident.title.clone())),
+            )
+            .children(count_badge(group.members.len(), color, &p));
+        let time = self.clock(incident.time, "%H:%M");
+        row(n, on, p)
+            .h(theme::ISSUE_H)
+            .child(icon(kind_icon(group.kind), 17., color))
+            .child(two_lines(title, time, incident.note.clone(), p))
+            .on_click(cx.listener(move |this, _, window, cx| {
+                window.focus(&this.focus, cx);
+                this.pick_incident(index, cx);
+            }))
+    }
+
+    fn records(&self, cx: &mut Context<Self>) -> AnyElement {
+        let p = Palette::get(cx);
+        let total = self.listed.as_ref().map_or(0, |l| l.rows.len());
+        if total == 0 {
+            return empty_state(
+                "search-x",
+                "没有符合条件的记录",
+                "换个搜索词，或放宽级别和时间",
+                &p,
+            );
+        }
+        div()
+            .size_full()
+            .relative()
+            .child(
+                uniform_list(
+                    "records",
+                    total,
+                    cx.processor(|this, range: std::ops::Range<usize>, _, cx| {
+                        range.map(|n| this.record_row(n, cx)).collect::<Vec<_>>()
+                    }),
+                )
+                .size_full()
+                .track_scroll(&self.records_scroll),
+            )
+            .vertical_scrollbar(&self.records_scroll)
+            .into_any_element()
+    }
+
+    fn record_row(&self, position: usize, cx: &Context<Self>) -> Stateful<Div> {
+        let p = Palette::get(cx);
+        let Some(event) = self.record_at(position) else {
+            return div().id(position).h(theme::RECORD_H);
+        };
+        let source = source_of(event);
+        let loud = event.level <= Level::Error;
+        let title = div()
+            .flex()
+            .min_w_0()
+            .gap(px(8.))
+            .text_size(theme::FS_BODY)
+            .child(
+                div()
+                    .min_w_0()
+                    .truncate()
+                    .when(loud, |d| d.font_weight(FontWeight::MEDIUM))
+                    .child(SharedString::from(
+                        short_provider(&event.provider).to_owned(),
+                    )),
+            )
+            .child(
+                div()
+                    .flex_none()
+                    .text_color(p.text_subtle)
+                    .child(event.id.to_string()),
+            );
+        let time = self.clock(event.time, "%-m-%d %H:%M:%S");
+        row(position, self.picked == Some(source), p)
+            .h(theme::RECORD_H)
+            .child(icon(level_icon(event.level), 15., p.level(event.level)))
+            .child(two_lines(title, time, event.brief(), p))
+            .on_click(cx.listener(move |this, _, window, cx| {
+                window.focus(&this.focus, cx);
+                this.pick(Some(source), cx);
+            }))
+    }
+}

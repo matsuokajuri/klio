@@ -1,0 +1,475 @@
+//! 时间轴：五类问题各占一行，共用一条横轴，同一时刻出了哪些事一眼可见。
+
+use gpui::{
+    AnyElement, Bounds, Context, CursorStyle, DispatchPhase, FontWeight, MouseButton,
+    MouseMoveEvent, MouseUpEvent, Pixels, Point, ScrollEvent, Window, canvas, deferred, div, fill,
+    pattern_slash, point, prelude::*, px, size,
+};
+use gpui_component::tooltip::Tooltip;
+use klio_core::Kind;
+
+use super::{icon, kind_icon, pressable, text_button};
+use crate::app::{Drag, Klio};
+use crate::data::{self, Mark, View, channel_of};
+use crate::theme::{self, Palette};
+
+/// 一个标记位的宽度，其中标记占 4，间隔占 2。
+const SLOT: f32 = 6.;
+/// 标记很细，点在它两侧这么多个标记位之内都算点中。
+const REACH: usize = 2;
+const TIP_W: f32 = 260.;
+
+fn slots(width: Pixels) -> usize {
+    (width / px(SLOT)) as usize
+}
+
+impl Klio {
+    /// 把时间轴内的位置换成泳道。
+    fn lane_at(&self, y: Pixels) -> Option<Kind> {
+        (y >= px(0.))
+            .then(|| Kind::ALL.get((y / theme::LANE_H) as usize).copied())
+            .flatten()
+    }
+
+    /// 离这个位置最近的标记。
+    fn mark_at(&self, at: Point<Pixels>) -> Option<(Kind, Mark)> {
+        let kind = self.lane_at(at.y)?;
+        let slots = slots(self.chart.get().size.width);
+        let slot = (at.x.max(px(0.)) / px(SLOT)) as usize;
+        let incidents = &self.data.as_ref()?.incidents;
+        let marks = data::marks(incidents, &self.matched, kind, self.view, slots);
+        let nearest = marks.into_iter().min_by_key(|m| m.slot.abs_diff(slot))?;
+        (nearest.slot.abs_diff(slot) <= REACH).then_some((kind, nearest))
+    }
+
+    fn fraction_at(&self, x: Pixels) -> f32 {
+        let width = self.chart.get().size.width.max(px(1.));
+        (x / width).clamp(0., 1.)
+    }
+
+    fn drag_to(&mut self, event: &MouseMoveEvent, cx: &mut Context<Self>) {
+        if self.drag.is_none() {
+            return;
+        }
+        // 在窗口外松开时收不到松开的消息，回来时按钮已经不在按下状态。
+        if event.pressed_button != Some(MouseButton::Left) {
+            self.finish_drag(cx);
+            return;
+        }
+        let x = event.position.x - self.chart.get().left();
+        if let Some(drag) = &mut self.drag {
+            drag.now = x;
+            cx.notify();
+        }
+    }
+
+    fn finish_drag(&mut self, cx: &mut Context<Self>) {
+        let Some(drag) = self.drag.take() else {
+            return;
+        };
+        cx.notify();
+        if (drag.now - drag.start.x).abs() < px(4.) {
+            if let Some((_, mark)) = self.mark_at(drag.start) {
+                self.pick_incident(mark.members[0], cx);
+            }
+            return;
+        }
+        let (a, b) = (self.fraction_at(drag.start.x), self.fraction_at(drag.now));
+        let view = View::new(self.view.at(a.min(b)), self.view.at(a.max(b)));
+        self.set_view(view, cx);
+    }
+
+    fn wheel(&mut self, event: &ScrollEvent, cx: &mut Context<Self>) {
+        let delta = event.delta.pixel_delta(px(20.));
+        let limits = self.limits();
+        let sideways = delta.x.abs() > delta.y.abs();
+        let view = if sideways || event.modifiers.shift {
+            let amount = if sideways { delta.x } else { delta.y };
+            let width = self.chart.get().size.width.max(px(1.));
+            self.view.pan(-(amount * 2. / width), limits)
+        } else {
+            let x = event.position.x - self.chart.get().left();
+            let factor = (-(delta.y / px(240.))).exp();
+            self.view.zoom(self.fraction_at(x), factor, limits)
+        };
+        self.set_view(view, cx);
+    }
+
+    pub(super) fn lanes(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let p = Palette::get(cx);
+        let width = window.viewport_size().width - theme::LANE_LABEL_W - theme::GUTTER * 2.;
+        let ticks = data::ticks(self.view, (width / px(96.)) as usize, &self.tz);
+        let labels = ticks.iter().map(|(time, label)| {
+            div()
+                .absolute()
+                .bottom_0()
+                .left(gpui::relative(self.view.fraction(*time)))
+                .ml(px(-48.))
+                .w(px(96.))
+                .h(theme::AXIS_H)
+                .flex()
+                .items_center()
+                .justify_center()
+                .child(label.clone())
+        });
+        div()
+            .flex_none()
+            .px(theme::GUTTER)
+            .pt(px(6.))
+            .pb(px(8.))
+            .flex()
+            .child(
+                div()
+                    .w(theme::LANE_LABEL_W)
+                    .flex_none()
+                    .pr(px(8.))
+                    .children(Kind::ALL.map(|kind| self.lane_label(kind, cx)))
+                    .child(self.zoom_hint(cx)),
+            )
+            .child(
+                div()
+                    .id("chart")
+                    .relative()
+                    .flex_1()
+                    .min_w_0()
+                    .h(theme::LANE_H * Kind::ALL.len() as f32 + theme::AXIS_H)
+                    .text_size(theme::FS_CAPTION)
+                    .text_color(p.text_subtle)
+                    .cursor(CursorStyle::Crosshair)
+                    .child(self.plot(ticks.iter().map(|(t, _)| *t).collect(), cx))
+                    .children(labels)
+                    .children(self.readout(p))
+                    .on_mouse_down(
+                        MouseButton::Left,
+                        cx.listener(|this, event: &gpui::MouseDownEvent, window, cx| {
+                            window.focus(&this.focus, cx);
+                            let start = event.position - this.chart.get().origin;
+                            this.drag = Some(Drag {
+                                start,
+                                now: start.x,
+                            });
+                            cx.notify();
+                        }),
+                    )
+                    .on_mouse_move(cx.listener(|this, event: &MouseMoveEvent, _, cx| {
+                        this.hover = Some(event.position - this.chart.get().origin);
+                        cx.notify();
+                    }))
+                    .on_hover(cx.listener(|this, inside: &bool, _, cx| {
+                        if !inside {
+                            this.hover = None;
+                            cx.notify();
+                        }
+                    }))
+                    .on_scroll(cx.listener(|this, event, _, cx| this.wheel(event, cx))),
+            )
+    }
+
+    /// 行首兼作图例和筛选按钮。
+    fn lane_label(&self, kind: Kind, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+        let p = Palette::get(cx);
+        let total = self.counts[kind as usize];
+        let on = self.kind == Some(kind);
+        let quiet = total == 0;
+        pressable(kind.label(), p)
+            .h(theme::LANE_H)
+            .w_full()
+            .px(px(6.))
+            .gap(px(8.))
+            .justify_start()
+            .rounded(theme::R_SMALL)
+            .text_size(theme::FS_BODY)
+            .text_color(if quiet { p.text_subtle } else { p.text })
+            .when(on, |d| {
+                d.bg(p.wash_strong).font_weight(FontWeight::SEMIBOLD)
+            })
+            .child(icon(kind_icon(kind), 14., p.kind(kind)))
+            .child(div().flex_1().min_w_0().truncate().child(kind.label()))
+            .child(super::count(total))
+            .tooltip(move |window, cx| {
+                Tooltip::new(if on {
+                    "点一下恢复显示全部类别"
+                } else {
+                    "点一下只看这一类"
+                })
+                .build(window, cx)
+            })
+            .on_click(cx.listener(move |this, _, _, cx| this.toggle_kind(kind, cx)))
+    }
+
+    fn zoom_hint(&self, cx: &mut Context<Self>) -> AnyElement {
+        let p = Palette::get(cx);
+        let row = div().h(theme::AXIS_H).flex().items_center();
+        if self.preset.is_some() {
+            return row
+                .px(px(7.))
+                .text_size(theme::FS_CAPTION)
+                .text_color(p.text_subtle)
+                .child("拖选或滚轮可放大")
+                .into_any_element();
+        }
+        row.child(
+            text_button("leave-zoom", "undo-2", "退出放大", p)
+                .h(px(22.))
+                .on_click(cx.listener(|this, _, _, cx| this.leave_zoom(cx))),
+        )
+        .into_any_element()
+    }
+
+    fn plot(&self, ticks: Vec<jiff::Timestamp>, cx: &Context<Self>) -> impl IntoElement + use<> {
+        let p = Palette::get(cx);
+        let klio = cx.entity();
+        let (chart, view) = (self.chart.clone(), self.view);
+        let (data, matched) = (self.data.clone(), self.matched.clone());
+        let (only, drag, hover) = (self.kind, self.drag, self.hover);
+        let picked = self
+            .picked
+            .and_then(|s| self.linked.get(&s).copied())
+            .filter(|&n| self.incident(n).is_some_and(|i| view.contains(i.time)));
+        canvas(
+            move |bounds, _, _| chart.set(bounds),
+            move |bounds, _, window, _| {
+                // 拖选时鼠标可能移到时间轴甚至窗口外面，所以直接监听整个窗口。
+                window.on_mouse_event({
+                    let klio = klio.clone();
+                    move |event: &MouseMoveEvent, phase, _, cx| {
+                        if phase == DispatchPhase::Capture {
+                            klio.update(cx, |klio, cx| klio.drag_to(event, cx));
+                        }
+                    }
+                });
+                window.on_mouse_event(move |event: &MouseUpEvent, phase, _, cx| {
+                    if phase == DispatchPhase::Capture && event.button == MouseButton::Left {
+                        klio.update(cx, |klio, cx| klio.finish_drag(cx));
+                    }
+                });
+                let Some(data) = data else { return };
+                let (left, width) = (bounds.left(), bounds.size.width);
+                let lanes_h = theme::LANE_H * Kind::ALL.len() as f32;
+                let x = |time| left + width * view.fraction(time).clamp(0., 1.);
+                let hairline =
+                    |x: Pixels| Bounds::new(point(x, bounds.top()), size(px(1.), lanes_h));
+                let slots = slots(width);
+                let slot_of = |time| data::slot(view, time, slots);
+                let center = |slot: usize| left + px((slot as f32 + 0.5) * SLOT);
+                for time in ticks {
+                    window.paint_quad(fill(hairline(x(time)), p.line));
+                }
+                for (row, kind) in Kind::ALL.into_iter().enumerate() {
+                    let top = bounds.top() + theme::LANE_H * row as f32;
+                    let middle = top + theme::LANE_H / 2.;
+                    // 日志够不到的时段画上斜纹，免得被当成“没有出过问题”。
+                    let start = data.coverage(kind).map_or(bounds.right(), x);
+                    if start - left > px(1.) {
+                        let blank = Bounds::new(
+                            point(left, top + px(1.)),
+                            size(start - left, theme::LANE_H - px(1.)),
+                        );
+                        window.paint_quad(fill(blank, pattern_slash(p.line_strong, 1., 5.)));
+                    }
+                    let floor = Bounds::new(
+                        point(left, top + theme::LANE_H - px(1.)),
+                        size(width, px(1.)),
+                    );
+                    window.paint_quad(fill(floor, p.line));
+
+                    let mut color = p.kind(kind);
+                    if only.is_some_and(|k| k != kind) {
+                        color = color.opacity(0.25);
+                    }
+                    // 停机期间画成横条，一直连到重新开机。
+                    for &n in matched.iter() {
+                        let incident = &data.incidents[n];
+                        let Some(until) = incident.until.filter(|_| incident.kind == kind) else {
+                            continue;
+                        };
+                        if incident.time < view.to && until > view.from {
+                            // 从标记的正中画起，和它连成一体。
+                            let from = if incident.time < view.from {
+                                left
+                            } else {
+                                center(slot_of(incident.time))
+                            };
+                            let bar = Bounds::new(
+                                point(from, middle - px(3.)),
+                                size((x(until) - from).max(px(0.)), px(6.)),
+                            );
+                            window.paint_quad(fill(bar, color.opacity(color.a * 0.35)));
+                        }
+                    }
+                    let marks = data::marks(&data.incidents, &matched, kind, view, slots);
+                    for mark in marks {
+                        let on = picked.is_some_and(|n| mark.members.contains(&n));
+                        let height = px((8. + 2. * mark.members.len() as f32).min(18.));
+                        let thick = px(if on { 6. } else { 4. });
+                        let height = if on { px(20.) } else { height };
+                        let center = center(mark.slot);
+                        let bar = Bounds::new(
+                            point(center - thick / 2., middle - height / 2.),
+                            size(thick, height),
+                        );
+                        window.paint_quad(fill(bar, color).corner_radii(px(2.)));
+                    }
+                }
+                if let Some(incident) = picked.map(|n| &data.incidents[n]) {
+                    let line = hairline(center(slot_of(incident.time)) - px(0.5));
+                    window.paint_quad(fill(line, p.text_muted));
+                }
+                match (drag, hover) {
+                    (Some(drag), _) => {
+                        let clamp = |x: Pixels| left + x.clamp(px(0.), width);
+                        let (a, b) = (clamp(drag.start.x), clamp(drag.now));
+                        let area = Bounds::new(
+                            point(a.min(b), bounds.top()),
+                            size((a - b).abs(), lanes_h),
+                        );
+                        window.paint_quad(fill(area, p.accent_wash));
+                        window.paint_quad(fill(hairline(a), p.accent));
+                        window.paint_quad(fill(hairline(b), p.accent));
+                    }
+                    (None, Some(at)) if at.x >= px(0.) && at.x <= width => {
+                        window.paint_quad(fill(hairline(left + at.x), p.line_strong));
+                    }
+                    _ => {}
+                }
+            },
+        )
+        .absolute()
+        .size_full()
+    }
+
+    /// 鼠标所在处的时刻，以及那里发生了什么。
+    fn readout(&self, p: Palette) -> Vec<AnyElement> {
+        let width = self.chart.get().size.width;
+        let Some(at) = self
+            .hover
+            .filter(|at| at.x >= px(0.) && at.x <= width && width > px(0.))
+        else {
+            return Vec::new();
+        };
+        let short = self.view.span().as_mins() < 10;
+        let format = if short {
+            "%-m-%d %H:%M:%S"
+        } else {
+            "%-m-%d %H:%M"
+        };
+        let pill = |x: Pixels, text: String| {
+            div()
+                .absolute()
+                .bottom(px(2.))
+                .left((x - px(48.)).clamp(px(0.), (width - px(96.)).max(px(0.))))
+                .w(px(96.))
+                .h(px(20.))
+                .flex()
+                .items_center()
+                .justify_center()
+                .rounded(theme::R_SMALL)
+                .bg(p.overlay)
+                .border_1()
+                .border_color(p.line_strong)
+                .text_color(p.text)
+                .child(text)
+                .into_any_element()
+        };
+        let time_at = |x: Pixels| self.clock(self.view.at(self.fraction_at(x)), format);
+        if let Some(drag) = self.drag {
+            // 两端都标出来，松手前就知道会选中哪一段。
+            let mut ends = [drag.start.x, drag.now.clamp(px(0.), width)];
+            ends.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+            if ends[1] - ends[0] < px(100.) {
+                ends[1] = (ends[0] + px(100.)).min(width);
+            }
+            let real = [drag.start.x.min(drag.now), drag.start.x.max(drag.now)];
+            return vec![
+                pill(ends[0], time_at(real[0])),
+                pill(ends[1], time_at(real[1])),
+            ];
+        }
+        let tip = self.tip(at, p);
+        let mut out = Vec::new();
+        // 提示里已经写明了时间，不必再重复，也免得被它盖住。
+        if tip.is_none() {
+            out.push(pill(at.x, time_at(at.x)));
+        }
+        if let Some(tip) = tip {
+            let left = (at.x + px(12.)).min(width - px(TIP_W)).max(px(0.));
+            let boxed = div()
+                .absolute()
+                // 放在时间轴下方，不挡住其他几行。
+                .top(theme::LANE_H * Kind::ALL.len() as f32 + px(4.))
+                .left(left)
+                .w(px(TIP_W))
+                .p(px(10.))
+                .rounded(theme::R_CONTROL)
+                .bg(p.overlay)
+                .border_1()
+                .border_color(p.line_strong)
+                .shadow_md()
+                .text_color(p.text)
+                .child(tip);
+            out.push(deferred(boxed).into_any_element());
+        }
+        out
+    }
+
+    fn tip(&self, at: Point<Pixels>, p: Palette) -> Option<gpui::Div> {
+        const SHOWN: usize = 6;
+        let data = self.data.as_ref()?;
+        let Some((kind, mark)) = self.mark_at(at) else {
+            let kind = self.lane_at(at.y)?;
+            let channel = channel_of(kind).label();
+            let text = match data.coverage(kind) {
+                None => format!("这个文件里没有{channel}日志，无法判断有没有出过问题。"),
+                Some(start) if self.view.at(self.fraction_at(at.x)) < start => format!(
+                    "{channel}日志最早只到 {}，更早的情况查不到。",
+                    self.clock(start, "%Y-%m-%d %H:%M")
+                ),
+                Some(_) => return None,
+            };
+            return Some(div().text_color(p.text_muted).child(text));
+        };
+        let total = mark.members.len();
+        let lines = mark.members.iter().take(SHOWN).map(|&n| {
+            let incident = &data.incidents[n];
+            div()
+                .flex()
+                .gap(px(8.))
+                .child(
+                    div()
+                        .flex_none()
+                        .text_color(p.text_subtle)
+                        .child(self.clock(incident.time, "%-m-%d %H:%M")),
+                )
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .truncate()
+                        .child(incident.title.clone()),
+                )
+        });
+        Some(
+            div()
+                .flex()
+                .flex_col()
+                .gap(px(3.))
+                .child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .gap(px(6.))
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .child(icon(kind_icon(kind), 13., p.kind(kind)))
+                        .child(format!("{} {total} 次", kind.label())),
+                )
+                .children(lines)
+                .when(total > SHOWN, |d| {
+                    d.child(
+                        div()
+                            .text_color(p.text_subtle)
+                            .child(format!("另有 {} 次，放大可逐个查看", total - SHOWN)),
+                    )
+                }),
+        )
+    }
+}

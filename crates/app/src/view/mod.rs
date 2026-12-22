@@ -7,9 +7,9 @@ mod reader;
 use std::time::Duration;
 
 use gpui::{
-    Animation, AnimationExt as _, AnyElement, Context, Div, ElementId, ExternalPaths,
-    Focusable as _, FontWeight, Hsla, SharedString, Stateful, Svg, Window, WindowControlArea,
-    canvas, div, prelude::*, px, svg,
+    Animation, AnimationExt as _, AnyElement, App, Context, Div, ElementId, ExternalPaths,
+    Focusable as _, FontWeight, Hsla, SharedString, Stateful, Svg, SvgSize, Window,
+    WindowControlArea, canvas, div, img, prelude::*, px, size, svg,
 };
 use gpui_component::input::Input;
 use gpui_component::resizable::{h_resizable, resizable_panel};
@@ -23,6 +23,9 @@ use crate::motion::{QUICK, Thumb, ease};
 use crate::theme::{self, Palette};
 
 pub use lanes::chart_width;
+
+const LOGO: &[u8] = include_bytes!("../../assets/klio.svg");
+const LOGO_SIZE: f32 = 24.;
 
 pub fn icon(name: &str, size: f32, color: Hsla) -> Svg {
     svg()
@@ -207,6 +210,20 @@ impl Klio {
     }
 
     /// 顶栏从左到右是：看哪份日志、找什么、看哪段时间。它们决定下面的一切。
+    /// 按屏幕的实际像素画标志，缩放比例改变时重画。交给 gpui 去缩放会发虚。
+    fn fit_logo(&mut self, window: &Window, cx: &App) {
+        let pixels = (LOGO_SIZE * window.scale_factor()).round() as i32;
+        if self.logo.as_ref().is_some_and(|(size, _)| *size == pixels) {
+            return;
+        }
+        let renderer = cx.svg_renderer();
+        let size = SvgSize::ExactSize(size(pixels.into(), pixels.into()));
+        let logo = renderer
+            .parse_svg(LOGO)
+            .and_then(|svg| renderer.render_parsed(&svg, size));
+        self.logo = Some((pixels, logo.expect("标志是随程序编译进来的，必定能画")));
+    }
+
     fn top_bar(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
         let p = Palette::get(cx);
         let drag = || div().h_full().window_control_area(WindowControlArea::Drag);
@@ -224,17 +241,8 @@ impl Klio {
                     .items_center()
                     .child(
                         div()
-                            .size(px(24.))
-                            .flex()
-                            .items_center()
-                            .justify_center()
-                            .rounded(px(6.))
-                            .bg(p.accent)
-                            .child(icon(
-                                "activity",
-                                15.,
-                                if p.dark { gpui::black() } else { gpui::white() },
-                            )),
+                            .size(px(LOGO_SIZE))
+                            .children(self.logo.clone().map(|(_, logo)| img(logo).size_full())),
                     ),
             )
             .child(self.origin_switch(cx))
@@ -460,6 +468,7 @@ impl Klio {
 impl Render for Klio {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.animate(window, cx);
+        self.fit_logo(window, cx);
         let p = Palette::get(cx);
         let body = match (&self.data, &self.loading) {
             (None, None) => empty_state(
@@ -473,7 +482,12 @@ impl Render for Klio {
                 let animation = Animation::new(Duration::from_millis(1400)).repeat();
                 div()
                     .size_full()
-                    .child(empty_state("activity", "正在读取日志…", "通常不到一秒", &p))
+                    .child(empty_state(
+                        "chart-gantt",
+                        "正在读取日志…",
+                        "通常不到一秒",
+                        &p,
+                    ))
                     .with_animation("loading", animation.with_easing(breath), |d, t| {
                         d.opacity(t)
                     })

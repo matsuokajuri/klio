@@ -10,8 +10,8 @@ use futures::StreamExt as _;
 use futures::channel::mpsc;
 use gpui::{
     AppContext as _, Bounds, ClipboardItem, Context, Entity, FocusHandle, Pixels, Point,
-    ScrollHandle, ScrollStrategy, Size, Subscription, Task, UniformListScrollHandle, Window,
-    actions, px, size,
+    RenderImage, ScrollHandle, ScrollStrategy, Size, Subscription, Task, UniformListScrollHandle,
+    Window, actions, px, size,
 };
 use gpui_component::VirtualListScrollHandle;
 use gpui_component::input::{InputEvent, InputState};
@@ -119,6 +119,8 @@ pub struct Klio {
     pub records_scroll: UniformListScrollHandle,
     pub reader_scroll: ScrollHandle,
     pub motion: Motion,
+    /// 左上角的标志，以及它是按多少像素画的。
+    pub logo: Option<(i32, Arc<RenderImage>)>,
     pub origin_thumb: Thumb,
     pub range_thumb: Thumb,
     pub mode_thumb: Thumb,
@@ -206,6 +208,7 @@ impl Klio {
             records_scroll: UniformListScrollHandle::new(),
             reader_scroll: ScrollHandle::new(),
             motion: Motion::new(View::new(now, now), cx.background_executor().now()),
+            logo: None,
             origin_thumb: Thumb::default(),
             range_thumb: Thumb::default(),
             mode_thumb: Thumb::default(),

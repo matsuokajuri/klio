@@ -4,9 +4,12 @@ mod lanes;
 mod list;
 mod reader;
 
+use std::time::Duration;
+
 use gpui::{
-    AnyElement, Context, Div, ElementId, ExternalPaths, Focusable as _, FontWeight, Hsla,
-    SharedString, Stateful, Svg, Window, WindowControlArea, div, prelude::*, px, svg,
+    Animation, AnimationExt as _, AnyElement, Context, Div, ElementId, ExternalPaths,
+    Focusable as _, FontWeight, Hsla, SharedString, Stateful, Svg, Window, WindowControlArea,
+    canvas, div, prelude::*, px, svg,
 };
 use gpui_component::input::Input;
 use gpui_component::resizable::{h_resizable, resizable_panel};
@@ -16,7 +19,10 @@ use klio_core::{Kind, Level, Origin};
 
 use crate::app::*;
 use crate::data::Range;
+use crate::motion::{QUICK, Thumb, ease};
 use crate::theme::{self, Palette};
+
+pub use lanes::chart_width;
 
 pub fn icon(name: &str, size: f32, color: Hsla) -> Svg {
     svg()
@@ -156,9 +162,24 @@ fn empty_state(
         .into_any_element()
 }
 
-/// 一组互斥选项的外框。
-fn segmented(p: &Palette) -> Div {
+/// 一组互斥选项。`on` 是当前项的序号，它的底色由 `thumb` 画，换选时滑过去。
+fn segmented(
+    thumb: &Thumb,
+    on: Option<usize>,
+    parts: impl IntoIterator<Item = Stateful<Div>>,
+    p: Palette,
+) -> Div {
+    let (place, paint) = (thumb.clone(), thumb.clone());
+    let under = canvas(
+        |_, _, _| (),
+        move |_, _, window, cx| paint.paint(on, p, window, cx),
+    );
     div()
+        // 第一个是底色自己。
+        .on_children_prepainted(move |bounds, _, _| place.place(&bounds[1..]))
+        .child(under.absolute().size_full())
+        .children(parts)
+        .relative()
         .flex()
         .flex_none()
         .p(px(2.))
@@ -177,9 +198,7 @@ fn segment(id: impl Into<ElementId>, on: bool, p: Palette) -> Stateful<Div> {
         .rounded(px(6.))
         .text_size(theme::FS_CAPTION)
         .text_color(if on { p.text } else { p.text_muted })
-        .when(on, |d| {
-            d.bg(p.wash_strong).font_weight(FontWeight::SEMIBOLD)
-        })
+        .when(on, |d| d.font_weight(FontWeight::SEMIBOLD))
 }
 
 impl Klio {
@@ -256,40 +275,43 @@ impl Klio {
             Some(path) => format!("{}\n点一下打开别的文件（Ctrl+O）", path.display()),
             None => "打开导出的 .evtx 文件（Ctrl+O），也可以直接拖进来".into(),
         };
-        segmented(&p)
-            .child(
-                segment("origin-local", local, p)
-                    .child(icon(
-                        "monitor",
-                        14.,
-                        if local { p.accent } else { p.text_subtle },
-                    ))
-                    .child("本机")
-                    .tooltip(|window, cx| {
-                        Tooltip::new("这台电脑的日志，有新记录时自动更新").build(window, cx)
-                    })
-                    .on_click(cx.listener(move |this, _, window, cx| {
-                        if !local {
-                            this.open(Origin::Local, window, cx);
-                        }
-                    })),
-            )
-            .child(
-                segment("origin-file", opened, p)
-                    .child(icon(
-                        "folder-open",
-                        14.,
-                        if opened { p.accent } else { p.text_subtle },
-                    ))
-                    .child(
-                        div()
-                            .max_w(px(150.))
-                            .truncate()
-                            .child(name.unwrap_or_else(|| "打开文件".into())),
-                    )
-                    .tooltip(move |window, cx| Tooltip::new(tip.clone()).build(window, cx))
-                    .on_click(cx.listener(|this, _, window, cx| this.choose_file(window, cx))),
-            )
+        let on = match (local, opened) {
+            (true, _) => Some(0),
+            (_, true) => Some(1),
+            _ => None,
+        };
+        let parts = [
+            segment("origin-local", local, p)
+                .child(icon(
+                    "monitor",
+                    14.,
+                    if local { p.accent } else { p.text_subtle },
+                ))
+                .child("本机")
+                .tooltip(|window, cx| {
+                    Tooltip::new("这台电脑的日志，有新记录时自动更新").build(window, cx)
+                })
+                .on_click(cx.listener(move |this, _, window, cx| {
+                    if !local {
+                        this.open(Origin::Local, window, cx);
+                    }
+                })),
+            segment("origin-file", opened, p)
+                .child(icon(
+                    "folder-open",
+                    14.,
+                    if opened { p.accent } else { p.text_subtle },
+                ))
+                .child(
+                    div()
+                        .max_w(px(150.))
+                        .truncate()
+                        .child(name.unwrap_or_else(|| "打开文件".into())),
+                )
+                .tooltip(move |window, cx| Tooltip::new(tip.clone()).build(window, cx))
+                .on_click(cx.listener(|this, _, window, cx| this.choose_file(window, cx))),
+        ];
+        segmented(&self.origin_thumb, on, parts, p)
     }
 
     fn search_box(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
@@ -337,11 +359,13 @@ impl Klio {
 
     fn range_switch(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let p = Palette::get(cx);
-        segmented(&p).children(Range::ALL.map(|range| {
+        let on = Range::ALL.iter().position(|&r| self.preset == Some(r));
+        let parts = Range::ALL.map(|range| {
             segment(range.label(), self.preset == Some(range), p)
                 .child(range.label())
                 .on_click(cx.listener(move |this, _, _, cx| this.set_range(range, cx)))
-        }))
+        });
+        segmented(&self.range_thumb, on, parts, p)
     }
 
     /// 点击由系统处理，因此最大化按钮能弹出贴靠布局。
@@ -401,13 +425,41 @@ impl Klio {
                             this.notice = None;
                             cx.notify();
                         })),
-                ),
+                )
+                .with_animation("notice", Animation::new(QUICK).with_easing(ease), |d, t| {
+                    d.opacity(t).relative().top(px(-8. * (1. - t)))
+                }),
         )
+    }
+
+    /// 已经有内容时再读取别的日志，用一条来回走的细线表示正在进行。
+    fn busy_line(&self, p: Palette) -> Option<impl IntoElement + use<>> {
+        (self.loading.is_some() && self.data.is_some()).then(|| {
+            let animation = Animation::new(Duration::from_millis(1100)).repeat();
+            div()
+                .absolute()
+                .top(theme::TOP_BAR_H - px(2.))
+                .left_0()
+                .w_full()
+                .h(px(2.))
+                .overflow_hidden()
+                .child(
+                    div()
+                        .absolute()
+                        .h_full()
+                        .w(gpui::relative(0.3))
+                        .bg(p.accent)
+                        .with_animation("busy", animation, |d, t| {
+                            d.left(gpui::relative(t * 1.3 - 0.3))
+                        }),
+                )
+        })
     }
 }
 
 impl Render for Klio {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        self.animate(window, cx);
         let p = Palette::get(cx);
         let body = match (&self.data, &self.loading) {
             (None, None) => empty_state(
@@ -416,7 +468,17 @@ impl Render for Klio {
                 "按 Ctrl+O 打开文件，或点左上角的“本机”",
                 &p,
             ),
-            (None, Some(_)) => empty_state("activity", "正在读取日志…", "通常不到一秒", &p),
+            (None, Some(_)) => {
+                let breath = gpui::pulsating_between(0.45, 1.);
+                let animation = Animation::new(Duration::from_millis(1400)).repeat();
+                div()
+                    .size_full()
+                    .child(empty_state("activity", "正在读取日志…", "通常不到一秒", &p))
+                    .with_animation("loading", animation.with_easing(breath), |d, t| {
+                        d.opacity(t)
+                    })
+                    .into_any_element()
+            }
             (Some(_), _) => h_resizable("main")
                 .child(
                     resizable_panel()
@@ -469,8 +531,9 @@ impl Render for Klio {
                 }
             }))
             .child(self.top_bar(window, cx))
-            .when(self.data.is_some(), |d| d.child(self.lanes(window, cx)))
+            .when(self.data.is_some(), |d| d.child(self.lanes(cx)))
             .children(self.notice(cx))
             .child(div().flex_1().min_h_0().child(body))
+            .children(self.busy_line(p))
     }
 }

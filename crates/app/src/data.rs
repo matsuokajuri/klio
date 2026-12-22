@@ -20,6 +20,8 @@ pub struct Loaded {
     /// 每个日志最早的一条记录，决定了能往回看多远。
     pub oldest: Vec<(Channel, Timestamp)>,
     pub errors: Vec<String>,
+    /// 最近一次实时并入的记录。
+    pub fresh: HashSet<Source>,
 }
 
 impl Loaded {
@@ -79,6 +81,7 @@ impl Loaded {
             incidents,
             oldest,
             errors,
+            fresh: HashSet::new(),
         }
     }
 
@@ -95,13 +98,13 @@ impl Loaded {
         if fresh.is_empty() {
             return None;
         }
+        let sources = fresh.iter().map(source_of).collect();
         let events = fresh.into_iter().chain(self.events.iter().cloned());
-        Some(Self::build(
-            self.origin.clone(),
-            events.collect(),
-            self.errors.clone(),
-            tz,
-        ))
+        let (origin, errors) = (self.origin.clone(), self.errors.clone());
+        Some(Self {
+            fresh: sources,
+            ..Self::build(origin, events.collect(), errors, tz)
+        })
     }
 
     /// 时间轴的右端：本机是现在，文件是其中最新的一条。
@@ -236,6 +239,28 @@ impl View {
         .within(limits)
     }
 
+    /// 变向 `to` 的途中看得见的一段，`t` 从 0 到 1。
+    /// 长度按比例变化而不是匀速增减，否则大幅放大时会先几乎不动，最后突然冲过去。
+    pub fn toward(self, to: View, t: f32) -> View {
+        if t >= 1. {
+            return to;
+        }
+        let t = f64::from(t.max(0.));
+        let ratio = to.span().as_secs_f64() / self.span().as_secs_f64();
+        let share = if (ratio - 1.).abs() < 0.01 {
+            t
+        } else {
+            (1. - ratio.powf(t)) / (1. - ratio)
+        };
+        let mix = |a: Timestamp, b: Timestamp| {
+            a + SignedDuration::from_secs_f64(b.duration_since(a).as_secs_f64() * share)
+        };
+        View {
+            from: mix(self.from, to.from),
+            to: mix(self.to, to.to),
+        }
+    }
+
     /// 保持长度不变，移回 `limits` 之内。
     fn within(self, limits: View) -> View {
         let span = self.span();
@@ -341,43 +366,47 @@ pub fn ticks(view: View, max: usize, tz: &TimeZone) -> Vec<(Timestamp, String)> 
 }
 
 /// 泳道上的一个标记：离得太近、分不开的几次合成一个。
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Mark {
-    /// 第几个标记位，从左数。
-    pub slot: usize,
+    /// 离时间轴左端多远，单位是像素。
+    pub x: f32,
     /// `incidents` 的下标，从新到旧。
     pub members: Vec<usize>,
 }
 
-/// 时刻落在第几个标记位。
-pub fn slot(view: View, time: Timestamp, slots: usize) -> usize {
-    let slot = (view.fraction(time).max(0.) * slots as f32) as usize;
-    slot.min(slots.saturating_sub(1))
-}
-
-/// 把 `picked`（从新到旧）中属于 `kind` 的问题放进 `slots` 个等宽的标记位。
+/// 把 `picked`（从新到旧）中属于 `kind` 的问题画在 `width` 宽的时间轴上，
+/// 相隔不到 `gap` 的合成一个标记。结果从左到右。
+///
+/// 看不见的也参与合并，标记的位置又只取决于其中最早的一次，所以平移和缩放时不会来回跳。
 pub fn marks(
     incidents: &[Incident],
     picked: &[usize],
     kind: Kind,
     view: View,
-    slots: usize,
+    width: f32,
+    gap: f32,
 ) -> Vec<Mark> {
     let mut out: Vec<Mark> = Vec::new();
-    for &n in picked {
+    for &n in picked.iter().rev() {
         let incident = &incidents[n];
-        if incident.kind != kind || !view.contains(incident.time) || slots == 0 {
+        if incident.kind != kind {
             continue;
         }
-        let slot = slot(view, incident.time, slots);
+        let x = view.fraction(incident.time) * width;
         match out.last_mut() {
-            Some(last) if last.slot == slot => last.members.push(n),
+            Some(last) if x - last.x < gap => last.members.push(n),
             _ => out.push(Mark {
-                slot,
+                x,
                 members: vec![n],
             }),
         }
     }
+    for mark in &mut out {
+        mark.members.retain(|&n| view.contains(incidents[n].time));
+        mark.members.reverse();
+        mark.x = mark.x.clamp(0., width);
+    }
+    out.retain(|mark| !mark.members.is_empty());
     out
 }
 
@@ -655,10 +684,38 @@ pub mod tests {
         ]);
         let picked: Vec<usize> = (0..3).collect();
         let view = View::new(start, mins(100));
-        let found = marks(&data.incidents, &picked, Kind::Crash, view, 10);
-        let shape: Vec<_> = found.iter().map(|m| (m.slot, m.members.len())).collect();
-        assert_eq!(shape, [(9, 1), (0, 2)]);
-        assert!(marks(&data.incidents, &picked, Kind::Hang, view, 10).is_empty());
+        let marks = |kind, view| marks(&data.incidents, &picked, kind, view, 100., 6.);
+        let shape: Vec<_> = marks(Kind::Crash, view)
+            .into_iter()
+            .map(|m| (m.x.round(), m.members))
+            .collect();
+        assert_eq!(shape, [(1., vec![1, 2]), (90., vec![0])]);
+        assert!(marks(Kind::Hang, view).is_empty());
+        // 只看得见其中一次时，标记留在边上，只算看得见的那次。
+        let cut = View::new(start + SignedDuration::from_secs(90), mins(100));
+        assert_eq!(marks(Kind::Crash, cut)[0].members, [1]);
+        assert_eq!(marks(Kind::Crash, cut)[0].x, 0.);
+    }
+
+    #[test]
+    fn a_view_changes_shape_steadily_around_a_fixed_moment() {
+        let limits = View::new(at("2026-12-01T00:00:00Z"), at("2026-12-31T00:00:00Z"));
+        let near = limits.zoom(0.25, 0.001, limits);
+        let under = limits.at(0.25);
+        let steps: Vec<_> = (0..=10)
+            .map(|n| limits.toward(near, n as f32 / 10.))
+            .collect();
+        assert_eq!((steps[0], steps[10]), (limits, near));
+        for pair in steps.windows(2) {
+            let ratio = pair[1].span().as_secs_f64() / pair[0].span().as_secs_f64();
+            assert!((ratio - 0.501).abs() < 0.01, "{ratio}");
+            assert!((pair[1].fraction(under) - 0.25).abs() < 0.001);
+        }
+        // 只平移时匀速移动，长度不变。
+        let next = near.pan(1., limits);
+        let half = near.toward(next, 0.5);
+        assert_eq!(half.span().as_secs(), near.span().as_secs());
+        assert!((near.fraction(half.from) - 0.5).abs() < 0.001);
     }
 
     #[test]
@@ -693,6 +750,8 @@ pub mod tests {
             .unwrap();
         assert_eq!(more.incidents.len(), 3);
         assert_eq!(more.events[0].record, 3);
+        let fresh: Vec<_> = more.fresh.iter().map(|s| s.record).collect();
+        assert_eq!(fresh, [3]);
     }
 
     #[test]

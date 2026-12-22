@@ -1,5 +1,7 @@
 //! 用真正的按键和鼠标事件检查界面操作。不读取本机日志，也不显示窗口。
 
+use std::time::Duration;
+
 use gpui::{
     AppContext as _, Entity, Modifiers, MouseButton, Pixels, Point, ScrollDelta, ScrollEvent,
     TestAppContext, VisualTestContext, point, px,
@@ -53,6 +55,21 @@ fn start(cx: &mut TestAppContext) -> (Entity<Klio>, VisualTestContext) {
 fn install(view: &Entity<Klio>, loaded: Loaded, cx: &mut VisualTestContext) {
     cx.update(|window, cx| view.update(cx, |klio, cx| klio.install(loaded, window, cx)));
     cx.run_until_parked();
+}
+
+/// 过去一帧的时间并画出来，返回有多少处请求了这一帧。
+fn frame(cx: &mut VisualTestContext) -> usize {
+    cx.executor().advance_clock(Duration::from_millis(16));
+    let asked = cx.update(|window, cx| window.simulate_next_frame(cx));
+    cx.run_until_parked();
+    asked
+}
+
+/// 一直画到动画停下，返回画了多少帧。停不下来说明空闲时也在白白重画。
+fn settle(cx: &mut VisualTestContext) -> usize {
+    let frames = (0..200).take_while(|_| frame(cx) > 0).count();
+    assert!(frames < 200, "动画没有停下");
+    frames
 }
 
 fn titles(klio: &Klio) -> Vec<String> {
@@ -358,4 +375,177 @@ fn an_empty_file_is_not_a_crash(cx: &mut TestAppContext) {
     view.read_with(&cx, |klio, _| {
         assert!(klio.rows.is_empty() && klio.picked.is_none())
     });
+}
+
+#[gpui::test]
+fn every_animation_comes_to_rest(cx: &mut TestAppContext) {
+    let (view, mut cx) = start(cx);
+    assert!(settle(&mut cx) > 10, "打开日志时应当有动画");
+    // 展开、收起、换选、切换列表、筛选、缩放，每一步之后都要能停下来。
+    for keys in ["down", "down", "ctrl-2", "up", "ctrl-1", "escape"] {
+        cx.simulate_keystrokes(keys);
+        assert!(settle(&mut cx) > 0, "{keys} 没有动画");
+    }
+    type Act = fn(&mut Klio, &mut gpui::Context<Klio>);
+    let acts: [(&str, Act); 6] = [
+        ("筛选", |k, cx| k.toggle_kind(Kind::Crash, cx)),
+        ("范围", |k, cx| k.set_range(Range::Day, cx)),
+        ("选中", |k, cx| k.pick_incident(0, cx)),
+        ("收起", |k, cx| k.toggle_record(k.picked.unwrap(), cx)),
+        ("展开", |k, cx| k.toggle_record(k.picked.unwrap(), cx)),
+        ("更多", |k, cx| k.unfold((hours(0), hours(100)), cx)),
+    ];
+    for (name, act) in acts {
+        cx.update(|_, cx| view.update(cx, act));
+        cx.run_until_parked();
+        assert!(settle(&mut cx) > 0, "{name}没有动画");
+        view.read_with(&cx, |klio, _| {
+            assert_eq!(klio.motion.seen, klio.view);
+            assert!(klio.motion.reveal(klio.picked.unwrap_or(FAR)).is_none());
+        });
+    }
+}
+
+const FAR: klio_core::Source = klio_core::Source {
+    channel: klio_core::Channel::SYSTEM,
+    record: 0,
+};
+
+#[gpui::test]
+fn clicks_land_on_what_is_drawn_while_zooming(cx: &mut TestAppContext) {
+    let (view, mut cx) = start(cx);
+    settle(&mut cx);
+    let from = spot(&view, Kind::Stop, hours(40), &cx);
+    let to = spot(&view, Kind::Stop, hours(60), &cx);
+    drag(from, to, &mut cx);
+    for _ in 0..4 {
+        frame(&mut cx);
+    }
+    // 结果已经生效，画面还在半路。
+    let crash = hours(50) + SignedDuration::from_mins(5);
+    let at = view.read_with(&cx, |klio, _| {
+        assert_eq!(titles(klio).len(), 2);
+        let (seen, target) = (klio.motion.seen, klio.view);
+        assert!(seen.span() < SignedDuration::from_hours(100) && seen.span() > target.span());
+        let chart = klio.chart.get();
+        point(
+            chart.left() + chart.size.width * seen.fraction(crash),
+            chart.top() + theme::LANE_H * (Kind::Crash as usize as f32 + 0.5),
+        )
+    });
+    cx.simulate_click(at, Modifiers::none());
+    view.read_with(&cx, |klio, _| assert_eq!(picked(klio), Some(1002)));
+}
+
+#[gpui::test]
+fn without_motion_everything_is_immediate(cx: &mut TestAppContext) {
+    let (view, mut cx) = start(cx);
+    cx.update(|_, cx| cx.set_reduce_motion(true));
+    cx.run_until_parked();
+    settle(&mut cx);
+    cx.simulate_keystrokes("down ctrl-2 up ctrl-1");
+    cx.update(|_, cx| {
+        view.update(cx, |klio, cx| {
+            klio.set_range(Range::Day, cx);
+            klio.toggle_record(klio.picked.unwrap(), cx);
+            klio.toggle_kind(Kind::Crash, cx);
+        })
+    });
+    cx.run_until_parked();
+    assert_eq!(frame(&mut cx), 0, "关掉动画后不该请求新的帧");
+    view.read_with(&cx, |klio, _| assert_eq!(klio.motion.seen, klio.view));
+}
+
+#[gpui::test]
+fn holding_an_arrow_key_does_not_blink_the_page(cx: &mut TestAppContext) {
+    let (view, mut cx) = start(cx);
+    settle(&mut cx);
+    let page = |cx: &VisualTestContext| view.read_with(cx, |klio, _| klio.motion.page);
+    let before = page(&cx);
+    for _ in 0..4 {
+        cx.simulate_keystrokes("down");
+        frame(&mut cx);
+    }
+    assert_eq!(page(&cx), before + 1);
+    cx.executor().advance_clock(Duration::from_millis(400));
+    cx.simulate_keystrokes("up");
+    assert_eq!(page(&cx), before + 2);
+}
+
+#[gpui::test]
+fn the_list_slides_to_a_row_unless_the_user_takes_over(cx: &mut TestAppContext) {
+    let (view, mut cx) = start(cx);
+    // 每 30 小时一次，每一次都单独占一天，列表比窗口长得多。
+    let many = (0..60)
+        .map(|n| crash(hours(n * 30), n as u64, &format!("app{n}.exe")))
+        .collect();
+    install(&view, load(many), &mut cx);
+    settle(&mut cx);
+    let offset = |cx: &VisualTestContext| {
+        view.read_with(cx, |klio, _| f32::from(klio.issues_scroll.offset().y))
+    };
+    let show = |n: usize, cx: &mut VisualTestContext| {
+        cx.update(|_, cx| view.update(cx, |klio, cx| klio.pick_incident(n, cx)));
+        cx.run_until_parked();
+    };
+    assert_eq!(offset(&cx), 0.);
+    show(12, &mut cx);
+    for _ in 0..4 {
+        frame(&mut cx);
+    }
+    let halfway = offset(&cx);
+    assert!(halfway < 0.);
+    settle(&mut cx);
+    let there = offset(&cx);
+    assert!(there < halfway, "{there} {halfway}");
+    // 那一行现在完整地看得见。
+    view.read_with(&cx, |klio, _| {
+        let row = klio.picked_row().unwrap();
+        let bottom: f32 = klio.row_sizes[..=row]
+            .iter()
+            .map(|r| f32::from(r.height))
+            .sum();
+        let height = f32::from(klio.issues_scroll.bounds().size.height);
+        assert!(
+            (bottom - height + there).abs() < 1.,
+            "{bottom} {height} {there}"
+        );
+    });
+    show(0, &mut cx);
+    frame(&mut cx);
+    view.read_with(&cx, |klio, _| {
+        klio.issues_scroll.set_offset(point(px(0.), px(-500.)));
+    });
+    settle(&mut cx);
+    assert_eq!(offset(&cx), -500.);
+}
+
+#[gpui::test]
+fn new_records_glow_for_a_moment(cx: &mut TestAppContext) {
+    let (view, mut cx) = start(cx);
+    settle(&mut cx);
+    let more = view.read_with(&cx, |klio, _| {
+        let fresh = vec![crash(hours(101), 2000, "gamma.exe")];
+        let data = klio.data.as_ref().unwrap();
+        data.extended(fresh, &klio.tz).unwrap()
+    });
+    install(&view, more, &mut cx);
+    cx.update(|_, cx| view.update(cx, |klio, cx| klio.note_arrival(cx)));
+    let glow = |cx: &VisualTestContext| {
+        view.read_with(cx, |klio, cx| {
+            let fresh = &klio.data.as_ref().unwrap().fresh;
+            assert_eq!(fresh.len(), 1);
+            klio.glow(*fresh.iter().next().unwrap(), cx)
+        })
+    };
+    assert_eq!(glow(&cx), Some(1.));
+    for _ in 0..60 {
+        frame(&mut cx);
+    }
+    assert!(glow(&cx).is_some_and(|alpha| alpha > 0. && alpha < 1.));
+    for _ in 0..100 {
+        frame(&mut cx);
+    }
+    assert_eq!(glow(&cx), None);
+    assert_eq!(settle(&mut cx), 0, "淡去之后不该再重画");
 }

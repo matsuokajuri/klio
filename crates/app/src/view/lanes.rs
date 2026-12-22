@@ -2,8 +2,8 @@
 
 use gpui::{
     AnyElement, Bounds, Context, CursorStyle, DispatchPhase, FontWeight, MouseButton,
-    MouseMoveEvent, MouseUpEvent, Pixels, Point, ScrollEvent, Window, canvas, deferred, div, fill,
-    pattern_slash, point, prelude::*, px, size,
+    MouseMoveEvent, MouseUpEvent, Pixels, Point, ScrollDelta, ScrollEvent, Window, canvas,
+    deferred, div, fill, pattern_slash, point, prelude::*, px, size,
 };
 use gpui_component::tooltip::Tooltip;
 use klio_core::Kind;
@@ -11,16 +11,19 @@ use klio_core::Kind;
 use super::{icon, kind_icon, pressable, text_button};
 use crate::app::{Drag, Klio};
 use crate::data::{self, Mark, View, channel_of};
+use crate::motion::{MOVE, QUICK, fade_in};
 use crate::theme::{self, Palette};
 
-/// 一个标记位的宽度，其中标记占 4，间隔占 2。
-const SLOT: f32 = 6.;
-/// 标记很细，点在它两侧这么多个标记位之内都算点中。
-const REACH: usize = 2;
+/// 标记的宽度，以及两个标记至少相隔多远才分开画。
+const MARK_W: f32 = 4.;
+const MARK_GAP: f32 = 6.;
+/// 标记很细，点在它两侧这么远之内都算点中。
+const REACH: f32 = 14.;
 const TIP_W: f32 = 260.;
 
-fn slots(width: Pixels) -> usize {
-    (width / px(SLOT)) as usize
+/// 时间轴的宽度。
+pub fn chart_width(window: &Window) -> Pixels {
+    window.viewport_size().width - theme::LANE_LABEL_W - theme::GUTTER * 2.
 }
 
 impl Klio {
@@ -34,12 +37,15 @@ impl Klio {
     /// 离这个位置最近的标记。
     fn mark_at(&self, at: Point<Pixels>) -> Option<(Kind, Mark)> {
         let kind = self.lane_at(at.y)?;
-        let slots = slots(self.chart.get().size.width);
-        let slot = (at.x.max(px(0.)) / px(SLOT)) as usize;
+        let (x, width) = (f32::from(at.x), f32::from(self.chart.get().size.width));
         let incidents = &self.data.as_ref()?.incidents;
-        let marks = data::marks(incidents, &self.matched, kind, self.view, slots);
-        let nearest = marks.into_iter().min_by_key(|m| m.slot.abs_diff(slot))?;
-        (nearest.slot.abs_diff(slot) <= REACH).then_some((kind, nearest))
+        let seen = self.motion.seen;
+        let marks = data::marks(incidents, &self.matched, kind, seen, width, MARK_GAP);
+        let away = |mark: &Mark| (mark.x - x).abs();
+        let nearest = marks
+            .into_iter()
+            .min_by(|a, b| away(a).total_cmp(&away(b)))?;
+        (away(&nearest) <= REACH).then_some((kind, nearest))
     }
 
     fn fraction_at(&self, x: Pixels) -> f32 {
@@ -75,7 +81,9 @@ impl Klio {
             return;
         }
         let (a, b) = (self.fraction_at(drag.start.x), self.fraction_at(drag.now));
-        let view = View::new(self.view.at(a.min(b)), self.view.at(a.max(b)));
+        let seen = self.motion.seen;
+        let view = View::new(seen.at(a.min(b)), seen.at(a.max(b)));
+        self.glide(MOVE, true, cx);
         self.set_view(view, cx);
     }
 
@@ -92,25 +100,34 @@ impl Klio {
             let factor = (-(delta.y / px(240.))).exp();
             self.view.zoom(self.fraction_at(x), factor, limits)
         };
+        // 滚轮一格一格地跳，需要补上中间的过程；触摸板本来就连续，要跟手。
+        match event.delta {
+            ScrollDelta::Lines(_) => self.glide(QUICK, false, cx),
+            ScrollDelta::Pixels(_) => self.stop_glide(),
+        }
         self.set_view(view, cx);
     }
 
-    pub(super) fn lanes(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
+    pub(super) fn lanes(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let p = Palette::get(cx);
-        let width = window.viewport_size().width - theme::LANE_LABEL_W - theme::GUTTER * 2.;
-        let ticks = data::ticks(self.view, (width / px(96.)) as usize, &self.tz);
-        let labels = ticks.iter().map(|(time, label)| {
+        let seen = self.motion.seen;
+        // 缩放途中，移到外面的刻度不画。
+        let ticks = self.motion.ticks.iter().map(|t| (seen.fraction(t.time), t));
+        let ticks: Vec<_> = ticks.filter(|(x, _)| (0. ..=1.).contains(x)).collect();
+        let lines = ticks.iter().map(|(x, tick)| (*x, tick.alpha)).collect();
+        let labels = ticks.iter().map(|(x, tick)| {
             div()
                 .absolute()
                 .bottom_0()
-                .left(gpui::relative(self.view.fraction(*time)))
+                .left(gpui::relative(*x))
+                .opacity(tick.alpha)
                 .ml(px(-48.))
                 .w(px(96.))
                 .h(theme::AXIS_H)
                 .flex()
                 .items_center()
                 .justify_center()
-                .child(label.clone())
+                .child(tick.label.clone())
         });
         div()
             .flex_none()
@@ -136,7 +153,7 @@ impl Klio {
                     .text_size(theme::FS_CAPTION)
                     .text_color(p.text_subtle)
                     .cursor(CursorStyle::Crosshair)
-                    .child(self.plot(ticks.iter().map(|(t, _)| *t).collect(), cx))
+                    .child(self.plot(lines, cx))
                     .children(labels)
                     .children(self.readout(p))
                     .on_mouse_down(
@@ -216,16 +233,18 @@ impl Klio {
         .into_any_element()
     }
 
-    fn plot(&self, ticks: Vec<jiff::Timestamp>, cx: &Context<Self>) -> impl IntoElement + use<> {
+    /// `ticks` 是刻度线的位置（0 到 1）和不透明度。
+    fn plot(&self, ticks: Vec<(f32, f32)>, cx: &Context<Self>) -> impl IntoElement + use<> {
         let p = Palette::get(cx);
         let klio = cx.entity();
-        let (chart, view) = (self.chart.clone(), self.view);
+        let (chart, view, target) = (self.chart.clone(), self.motion.seen, self.view);
         let (data, matched) = (self.data.clone(), self.matched.clone());
-        let (only, drag, hover) = (self.kind, self.drag, self.hover);
-        let picked = self
-            .picked
-            .and_then(|s| self.linked.get(&s).copied())
-            .filter(|&n| self.incident(n).is_some_and(|i| view.contains(i.time)));
+        let (drag, hover) = (self.drag, self.hover);
+        let picked = self.picked.and_then(|s| self.linked.get(&s).copied());
+        let motion = &self.motion;
+        let dims = motion.dims.map(|d| d.get());
+        let (intro, pick) = (motion.intro.get(), motion.pick.get());
+        let (frame, line_from) = (motion.frame, motion.line_from);
         canvas(
             move |bounds, _, _| chart.set(bounds),
             move |bounds, _, window, _| {
@@ -249,12 +268,19 @@ impl Klio {
                 let x = |time| left + width * view.fraction(time).clamp(0., 1.);
                 let hairline =
                     |x: Pixels| Bounds::new(point(x, bounds.top()), size(px(1.), lanes_h));
-                let slots = slots(width);
-                let slot_of = |time| data::slot(view, time, slots);
-                let center = |slot: usize| left + px((slot as f32 + 0.5) * SLOT);
-                for time in ticks {
-                    window.paint_quad(fill(hairline(x(time)), p.line));
+                // 对齐到屏幕像素，停下来以后边缘才清晰。
+                let scale = window.scale_factor();
+                let snap = |x: Pixels| px((f32::from(x) * scale).round() / scale);
+                // 打开日志时从左到右依次长出来。
+                let grown = |x: Pixels| {
+                    let share = (x - left) / width.max(px(1.));
+                    (intro * 1.6 - share * 0.6).clamp(0., 1.)
+                };
+                for (at, alpha) in ticks {
+                    let line = hairline(snap(left + width * at));
+                    window.paint_quad(fill(line, p.line.opacity(alpha)));
                 }
+                let mut line = None;
                 for (row, kind) in Kind::ALL.into_iter().enumerate() {
                     let top = bounds.top() + theme::LANE_H * row as f32;
                     let middle = top + theme::LANE_H / 2.;
@@ -273,10 +299,7 @@ impl Klio {
                     );
                     window.paint_quad(fill(floor, p.line));
 
-                    let mut color = p.kind(kind);
-                    if only.is_some_and(|k| k != kind) {
-                        color = color.opacity(0.25);
-                    }
+                    let color = p.kind(kind).opacity(dims[kind as usize]);
                     // 停机期间画成横条，一直连到重新开机。
                     for &n in matched.iter() {
                         let incident = &data.incidents[n];
@@ -284,36 +307,46 @@ impl Klio {
                             continue;
                         };
                         if incident.time < view.to && until > view.from {
-                            // 从标记的正中画起，和它连成一体。
-                            let from = if incident.time < view.from {
-                                left
-                            } else {
-                                center(slot_of(incident.time))
-                            };
+                            let from = x(incident.time);
                             let bar = Bounds::new(
                                 point(from, middle - px(3.)),
-                                size((x(until) - from).max(px(0.)), px(6.)),
+                                size((x(until) - from) * grown(from), px(6.)),
                             );
-                            window.paint_quad(fill(bar, color.opacity(color.a * 0.35)));
+                            window.paint_quad(fill(bar, color.opacity(0.35)));
                         }
                     }
-                    let marks = data::marks(&data.incidents, &matched, kind, view, slots);
-                    for mark in marks {
+                    let (incidents, w) = (&data.incidents, f32::from(width));
+                    for mark in data::marks(incidents, &matched, kind, view, w, MARK_GAP) {
                         let on = picked.is_some_and(|n| mark.members.contains(&n));
-                        let height = px((8. + 2. * mark.members.len() as f32).min(18.));
-                        let thick = px(if on { 6. } else { 4. });
-                        let height = if on { px(20.) } else { height };
-                        let center = center(mark.slot);
-                        let bar = Bounds::new(
-                            point(center - thick / 2., middle - height / 2.),
-                            size(thick, height),
-                        );
-                        window.paint_quad(fill(bar, color).corner_radii(px(2.)));
+                        let center = snap(left + px(mark.x));
+                        let mut height = (8. + 2. * mark.members.len() as f32).min(18.);
+                        let mut thick = MARK_W;
+                        if on {
+                            height += (20. - height) * pick;
+                            thick += 2. * pick;
+                            line = Some(center);
+                        }
+                        let size = size(px(thick), px(height * grown(center)));
+                        let corner = point(center - size.width / 2., middle - size.height / 2.);
+                        let bar = fill(Bounds::new(corner, size), color);
+                        window.paint_quad(bar.corner_radii(px(2.)));
                     }
                 }
-                if let Some(incident) = picked.map(|n| &data.incidents[n]) {
-                    let line = hairline(center(slot_of(incident.time)) - px(0.5));
-                    window.paint_quad(fill(line, p.text_muted));
+                if let Some(to) = line {
+                    // 换选时从上一个问题的位置移过来，看得出是往前还是往后。
+                    let from = line_from.map(x);
+                    let at = from.map_or(to, |from| from + (to - from) * pick);
+                    let alpha = if from.is_some() { 1. } else { pick };
+                    let color = p.text_muted.opacity(alpha);
+                    window.paint_quad(fill(hairline(snap(at - px(0.5))), color));
+                }
+                if frame > 0. {
+                    let (a, b) = (x(target.from), x(target.to));
+                    let area = Bounds::new(point(a, bounds.top()), size(b - a, lanes_h));
+                    window.paint_quad(fill(area, p.accent_wash.opacity(frame)));
+                    let edge = p.accent.opacity(frame);
+                    window.paint_quad(fill(hairline(a), edge));
+                    window.paint_quad(fill(hairline(b - px(1.)), edge));
                 }
                 match (drag, hover) {
                     (Some(drag), _) => {
@@ -347,7 +380,7 @@ impl Klio {
         else {
             return Vec::new();
         };
-        let short = self.view.span().as_mins() < 10;
+        let short = self.motion.seen.span().as_mins() < 10;
         let format = if short {
             "%-m-%d %H:%M:%S"
         } else {
@@ -371,7 +404,7 @@ impl Klio {
                 .child(text)
                 .into_any_element()
         };
-        let time_at = |x: Pixels| self.clock(self.view.at(self.fraction_at(x)), format);
+        let time_at = |x: Pixels| self.clock(self.motion.seen.at(self.fraction_at(x)), format);
         if let Some(drag) = self.drag {
             // 两端都标出来，松手前就知道会选中哪一段。
             let mut ends = [drag.start.x, drag.now.clamp(px(0.), width)];
@@ -407,7 +440,8 @@ impl Klio {
                 .shadow_md()
                 .text_color(p.text)
                 .child(tip);
-            out.push(deferred(boxed).into_any_element());
+            // 在标记之间移动时编号不变，所以只有刚出现时淡入一次。
+            out.push(deferred(fade_in("tip", 0., boxed)).into_any_element());
         }
         out
     }
@@ -420,7 +454,7 @@ impl Klio {
             let channel = channel_of(kind).label();
             let text = match data.coverage(kind) {
                 None => format!("这个文件里没有{channel}日志，无法判断有没有出过问题。"),
-                Some(start) if self.view.at(self.fraction_at(at.x)) < start => format!(
+                Some(start) if self.motion.seen.at(self.fraction_at(at.x)) < start => format!(
                     "{channel}日志最早只到 {}，更早的情况查不到。",
                     self.clock(start, "%Y-%m-%d %H:%M")
                 ),

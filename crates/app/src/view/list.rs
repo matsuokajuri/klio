@@ -1,8 +1,8 @@
 //! 左侧列表：诊断出的问题，或全部原始记录。
 
 use gpui::{
-    AnyElement, Context, Div, ElementId, FontWeight, SharedString, Stateful, div, prelude::*, px,
-    uniform_list,
+    Animation, AnimationExt as _, AnyElement, Context, Div, ElementId, FontWeight, SharedString,
+    Stateful, div, prelude::*, px, uniform_list,
 };
 use gpui_component::scroll::ScrollableElement as _;
 use gpui_component::tooltip::Tooltip;
@@ -17,10 +17,25 @@ use super::{
 };
 use crate::app::{Klio, Mode, Row};
 use crate::data::source_of;
+use crate::motion::{GLOW, SWAP, fade_in};
 use crate::theme::{self, Palette};
 
-/// 两种列表共用的行：悬停、选中的样子一致。
-fn row(id: impl Into<ElementId>, on: bool, p: Palette) -> Stateful<Div> {
+/// 刚写入的记录在底下亮一会儿再淡去。亮度由调用方按时间算好，这里只负责按时重画。
+fn glow(alpha: f32, p: Palette) -> impl IntoElement {
+    div()
+        .absolute()
+        .size_full()
+        .left_0()
+        .bg(p.accent_wash)
+        .with_animation(
+            "glow",
+            Animation::new(GLOW).with_max_fps(30.),
+            move |d, _| d.opacity(alpha),
+        )
+}
+
+/// 两种列表共用的行：悬停、选中的样子一致。`on` 是选中条伸长了多少，None 表示没有选中。
+fn row(id: impl Into<ElementId>, on: Option<f32>, p: Palette) -> Stateful<Div> {
     div()
         .id(id)
         .relative()
@@ -31,15 +46,19 @@ fn row(id: impl Into<ElementId>, on: bool, p: Palette) -> Stateful<Div> {
         .items_center()
         .gap(px(12.))
         .cursor_pointer()
-        .hover(move |s| s.bg(p.wash))
-        .active(move |s| s.bg(p.wash_strong))
-        .when(on, |d| {
+        // 选中的行不再变色，否则刚点中时鼠标还在上面，看不出已经选中。
+        .when(on.is_none(), |d| {
+            d.hover(move |s| s.bg(p.wash))
+                .active(move |s| s.bg(p.wash_strong))
+        })
+        .when_some(on, |d, on| {
+            let short = px(10. + 12. * (1. - on));
             d.bg(p.accent_wash).child(
                 div()
                     .absolute()
                     .left_0()
-                    .top(px(10.))
-                    .bottom(px(10.))
+                    .top(short)
+                    .bottom(short)
                     .w(px(3.))
                     .rounded_full()
                     .bg(p.accent),
@@ -132,14 +151,23 @@ impl Klio {
                     .flex()
                     .items_center()
                     .gap(px(3.))
-                    .child(segmented(&p).children(tabs))
+                    .child(segmented(
+                        &self.mode_thumb,
+                        Some(self.mode as usize),
+                        tabs,
+                        p,
+                    ))
                     .child(div().flex_1())
                     .when(self.mode == Mode::Records, |d| d.children(levels)),
             )
-            .child(div().flex_1().min_h_0().child(match self.mode {
-                Mode::Issues => self.issues(cx),
-                Mode::Records => self.records(cx),
-            }))
+            .child(fade_in(
+                ("list", self.mode as usize),
+                SWAP,
+                div().flex_1().min_h_0().child(match self.mode {
+                    Mode::Issues => self.issues(cx),
+                    Mode::Records => self.records(cx),
+                }),
+            ))
     }
 
     fn filtering(&self, cx: &Context<Self>) -> bool {
@@ -261,8 +289,10 @@ impl Klio {
             )
             .children(count_badge(group.members.len(), color, &p));
         let time = self.clock(incident.time, "%H:%M");
-        row(n, on, p)
+        let fresh = incident.sources.iter().find_map(|&s| self.glow(s, cx));
+        row(n, on.then(|| self.motion.pick.get()), p)
             .h(theme::ISSUE_H)
+            .children(fresh.map(|alpha| glow(alpha, p)))
             .child(icon(kind_icon(group.kind), 17., color))
             .child(two_lines(title, time, incident.note.clone(), p))
             .on_click(cx.listener(move |this, _, window, cx| {
@@ -328,8 +358,10 @@ impl Klio {
                     .child(event.id.to_string()),
             );
         let time = self.clock(event.time, "%-m-%d %H:%M:%S");
-        row(position, self.picked == Some(source), p)
+        let on = self.picked == Some(source);
+        row(position, on.then(|| self.motion.pick.get()), p)
             .h(theme::RECORD_H)
+            .children(self.glow(source, cx).map(|alpha| glow(alpha, p)))
             .child(icon(level_icon(event.level), 15., p.level(event.level)))
             .child(two_lines(title, time, event.brief(), p))
             .on_click(cx.listener(move |this, _, window, cx| {

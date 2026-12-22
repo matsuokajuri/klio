@@ -1,12 +1,16 @@
 //! 右侧阅读区：解释选中的问题，并列出它前后的原始记录。
 
-use gpui::{AnyElement, Context, Div, FontWeight, SharedString, Stateful, div, prelude::*, px};
+use gpui::{
+    Animation, AnimationExt as _, AnyElement, Context, Div, FontWeight, SharedString, Stateful,
+    Transformation, div, percentage, prelude::*, px,
+};
 use gpui_component::scroll::ScrollableElement as _;
 use klio_core::{Event, Incident, Kind, Level, Source, span};
 
 use super::{count, icon, kind_icon, level_icon, pressable, short_provider, text_button, tile};
 use crate::app::{Current, Klio, Mode};
 use crate::data::{Nearby, Range, channel_of, source_of};
+use crate::motion::{MOVE, SWAP, ease};
 use crate::theme::{self, Palette};
 
 fn section(title: &'static str, p: &Palette) -> Div {
@@ -118,7 +122,16 @@ impl Klio {
                             .flex()
                             .flex_col()
                             .gap(px(22.))
-                            .children(content),
+                            .children(content)
+                            .with_animation(
+                                ("page", self.motion.page),
+                                Animation::new(MOVE).with_easing(ease),
+                                |d, t| {
+                                    d.opacity(SWAP + (1. - SWAP) * t)
+                                        .relative()
+                                        .top(px(8. * (1. - t)))
+                                },
+                            ),
                     ),
             )
             .vertical_scrollbar(&self.reader_scroll)
@@ -375,7 +388,11 @@ impl Klio {
     ) -> Div {
         let p = Palette::get(cx);
         let source = source_of(event);
-        let open = self.expanded.contains(&source);
+        let (share, height) = match self.motion.reveal(source) {
+            Some((share, height)) => (share, Some(height)),
+            None if self.expanded.contains(&source) => (1., None),
+            None => (0., None),
+        };
         let mine = mark.is_some();
         let color = p.level(event.level);
         let cell = |width: f32| div().w(px(width)).flex_none().truncate();
@@ -392,15 +409,10 @@ impl Klio {
             .when_some(mark, |d, mark| {
                 d.bg(p.tint(mark)).font_weight(FontWeight::MEDIUM)
             })
-            .child(icon(
-                if open {
-                    "chevron-down"
-                } else {
-                    "chevron-right"
-                },
-                14.,
-                p.text_subtle,
-            ))
+            .child(
+                icon("chevron-right", 14., p.text_subtle)
+                    .with_transformation(Transformation::rotate(percentage(share * 0.25))),
+            )
             .child(cell(106.).child(self.clock(event.time, "%-m-%d %H:%M:%S")))
             .child(icon(
                 level_icon(event.level),
@@ -429,9 +441,23 @@ impl Klio {
                     .child(SharedString::from(event.brief())),
             )
             .on_click(cx.listener(move |this, _, _, cx| this.toggle_record(source, cx)));
+        let raw = (share > 0.).then(|| {
+            // 量出内容的高度，展开途中只露出一部分。
+            let whole = div().flex().flex_col().child(self.raw(n, source, cx));
+            match height {
+                Some(height) => div()
+                    .h(height.get() * share)
+                    .overflow_hidden()
+                    .opacity(share)
+                    .on_children_prepainted(move |bounds, _, _| height.set(bounds[0].size.height))
+                    .child(whole),
+                None => whole,
+            }
+        });
         div()
+            .opacity(self.motion.unfolded(source))
             .child(line)
-            .when(open, |d| d.child(self.raw(n, source, cx)))
+            .children(raw)
     }
 
     /// 系统写下的原文，语言取决于 Windows 的显示语言。
@@ -604,6 +630,7 @@ impl Klio {
                     .map(|(n, rank)| {
                         let color = p.kind(rank.kind);
                         let newest = self.incident(rank.newest).map(|i| i.time);
+                        let share = rank.count as f32 / max;
                         let picked = rank.clone();
                         pressable(("rank", n), p)
                             .h(px(34.))
@@ -623,10 +650,14 @@ impl Klio {
                                 d.child(
                                     div()
                                         .h(px(6.))
-                                        .w(gpui::relative(rank.count as f32 / max))
                                         .min_w(px(3.))
                                         .rounded(px(3.))
-                                        .bg(color),
+                                        .bg(color)
+                                        .with_animation(
+                                            ("rank-bar", n),
+                                            Animation::new(MOVE * 2).with_easing(ease),
+                                            move |d, t| d.w(gpui::relative(t * share)),
+                                        ),
                                 )
                             }))
                             .child(

@@ -2,6 +2,7 @@
 
 mod app;
 mod data;
+mod motion;
 mod theme;
 mod view;
 
@@ -88,6 +89,12 @@ fn main() {
             let view = cx.new(|cx| {
                 let mut klio = Klio::new(window, cx);
                 klio.open(origin, window, cx);
+                // 这个设置没有通用的变更通知，所以在切回窗口时再看一次。
+                theme::follow_motion_setting(cx);
+                cx.observe_window_activation(window, |_, _, cx| {
+                    theme::follow_motion_setting(cx);
+                })
+                .detach();
                 klio
             });
             cx.new(|cx| gpui_component::Root::new(view, window, cx))

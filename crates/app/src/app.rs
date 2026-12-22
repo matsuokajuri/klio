@@ -20,6 +20,7 @@ use klio_core::evt::{self, Raw};
 use klio_core::{Event, Group, Incident, Kind, Level, Origin, Source, by_day};
 
 use crate::data::{self, Loaded, Nearby, Range, Rank, View, source_of};
+use crate::motion::{MOVE, Motion, Thumb};
 use crate::theme;
 
 actions!(
@@ -117,6 +118,10 @@ pub struct Klio {
     pub issues_scroll: VirtualListScrollHandle,
     pub records_scroll: UniformListScrollHandle,
     pub reader_scroll: ScrollHandle,
+    pub motion: Motion,
+    pub origin_thumb: Thumb,
+    pub range_thumb: Thumb,
+    pub mode_thumb: Thumb,
     /// 记录列表算好后要滚动到的记录。
     seek: Option<Source>,
 
@@ -200,6 +205,10 @@ impl Klio {
             issues_scroll: VirtualListScrollHandle::new(),
             records_scroll: UniformListScrollHandle::new(),
             reader_scroll: ScrollHandle::new(),
+            motion: Motion::new(View::new(now, now), cx.background_executor().now()),
+            origin_thumb: Thumb::default(),
+            range_thumb: Thumb::default(),
+            mode_thumb: Thumb::default(),
             seek: None,
             load_task: Task::ready(()),
             live_task: Task::ready(()),
@@ -279,6 +288,7 @@ impl Klio {
                 if let Some(merged) = merged {
                     let done = this.update(cx, |this, cx| {
                         this.adopt(merged);
+                        this.note_arrival(cx);
                         this.refilter_keeping_place(cx);
                     });
                     if done.is_err() {
@@ -314,6 +324,9 @@ impl Klio {
         }
         self.adopt(loaded);
         self.refilter(cx);
+        if !same {
+            self.sweep(cx);
+        }
     }
 
     fn adopt(&mut self, loaded: Loaded) {
@@ -496,6 +509,10 @@ impl Klio {
     }
 
     pub fn pick(&mut self, source: Option<Source>, cx: &mut Context<Self>) {
+        if source != self.picked {
+            self.leave_picked(cx);
+            self.turn_page(cx);
+        }
         self.picked = source;
         self.opened.clear();
         self.expanded = source.into_iter().collect();
@@ -513,15 +530,17 @@ impl Klio {
             return;
         };
         let (source, kind) = (incident.sources.first().copied(), incident.kind);
-        self.mode = Mode::Issues;
+        if self.mode != Mode::Issues {
+            self.mode = Mode::Issues;
+            self.turn_page(cx);
+        }
         if self.kind.is_some_and(|k| k != kind) {
             self.kind = None;
             self.refilter(cx);
         }
         self.pick(source, cx);
         if let Some(row) = self.picked_row() {
-            self.issues_scroll
-                .scroll_to_item(row, ScrollStrategy::Nearest);
+            self.show_row(row, cx);
         }
     }
 
@@ -548,8 +567,10 @@ impl Klio {
     }
 
     pub fn unfold(&mut self, open: (Timestamp, Timestamp), cx: &mut Context<Self>) {
-        self.opened.push(open);
-        self.refresh_near();
+        self.fading_in(cx, |this| {
+            this.opened.push(open);
+            this.refresh_near();
+        });
         cx.notify();
     }
 
@@ -558,6 +579,7 @@ impl Klio {
             self.expanded.insert(source);
             self.load_raw(source, cx);
         }
+        self.unroll(source, cx);
         cx.notify();
     }
 
@@ -593,6 +615,9 @@ impl Klio {
             return;
         }
         self.mode = mode;
+        if self.picked.is_some() {
+            self.turn_page(cx);
+        }
         // 切换后仍停在同一条上，这样可以在两种列表之间对照着看。
         match (mode, self.picked) {
             (Mode::Records, Some(source)) => {
@@ -614,6 +639,7 @@ impl Klio {
 
     pub fn set_range(&mut self, range: Range, cx: &mut Context<Self>) {
         (self.preset, self.last_preset) = (Some(range), range);
+        self.glide(MOVE, false, cx);
         self.refilter(cx);
     }
 
@@ -635,6 +661,7 @@ impl Klio {
 
     pub fn leave_zoom(&mut self, cx: &mut Context<Self>) {
         self.preset = Some(self.last_preset);
+        self.glide(MOVE, false, cx);
         self.refilter(cx);
     }
 
@@ -674,6 +701,7 @@ impl Klio {
         });
         if time.is_some_and(|t| !self.view.contains(t)) {
             self.preset = Some(Range::All);
+            self.glide(MOVE, false, cx);
         }
         self.mode = Mode::Records;
         self.levels = [true; 4];

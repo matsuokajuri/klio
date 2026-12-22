@@ -173,6 +173,12 @@ fn system_accent(dark: bool) -> Hsla {
         .unwrap_or_else(|_| hex(if dark { 0x4CC2FF } else { 0x005FB8 }))
 }
 
+/// 系统设置“辅助功能 > 视觉效果 > 动画效果”关掉时，界面也不加动画。
+pub fn follow_motion_setting(cx: &mut App) {
+    let on = UISettings::new().and_then(|s| s.AnimationsEnabled());
+    cx.set_reduce_motion(!on.unwrap_or(true));
+}
+
 /// 开发时用 `KLIO_THEME=light` 或 `dark` 固定配色，不必改系统设置。
 pub fn forced() -> Option<bool> {
     match std::env::var("KLIO_THEME").ok()?.as_str() {

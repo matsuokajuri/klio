@@ -4,6 +4,18 @@
 
 Klio 目前是原型。它只读取日志和蓝屏转储，不会修改或清除任何记录，也不联网。
 
+## 下载
+
+到 [Releases](https://github.com/matsuokajuri/klio/releases) 下载 `klio-v版本号-windows-x64.zip`，解压后运行 `klio.exe`，不需要安装。支持 64 位的 Windows 10 和 11。
+
+程序没有代码签名，第一次运行时 Windows 可能弹出 SmartScreen 提示“Windows 已保护你的电脑”。确认文件是从上面的页面下载的，再点“更多信息”>“仍要运行”。如果开着 Windows 11 的“智能应用控制”，它可能直接拦下没有签名的程序，这时只能自己编译。
+
+想确认下载的文件完整，可以算出它的 SHA-256，和同一页面上 `.sha256` 文件里的对照：
+
+```powershell
+Get-FileHash klio-v0.1.0-windows-x64.zip
+```
+
 ## 怎么用
 
 窗口从上到下就是查问题的顺序：
@@ -109,6 +121,19 @@ cargo run --release -p klio-core --example dump
 
 开发时可以用环境变量 `KLIO_THEME=light` 或 `KLIO_THEME=dark` 固定配色。
 
+## 发布
+
+推送到 `main` 的提交和拉取请求都会自动检查格式、Clippy、测试和第三方许可证（`.github/workflows/check.yml`）。
+
+发布新版本时，先改 `Cargo.toml` 里的 `version`，编译一次让 `Cargo.lock` 跟着更新，提交后推送同名标签，例如 `v0.1.0`。检查全部通过后，`release.yml` 会生成一份 Release 草稿，确认无误再手动发布。
+
+第三方许可证清单由 [cargo-about](https://github.com/EmbarkStudios/cargo-about) 生成，可以接受的许可证列在 `about.toml` 里。在本地生成：
+
+```powershell
+cargo install cargo-about --locked --features cli
+cargo about generate --workspace --locked --fail -o THIRD-PARTY-LICENSES.html about.hbs
+```
+
 ## 已知限制
 
 - 本机只读“系统”和“应用程序”两个日志。“安全”日志需要管理员权限，不读取。
@@ -119,4 +144,4 @@ cargo run --release -p klio-core --example dump
 
 ## 许可证
 
-[MIT](LICENSE)
+[MIT](LICENSE)。用到的第三方组件各有自己的许可证，清单在下载的压缩包里（`THIRD-PARTY-LICENSES.html`）。

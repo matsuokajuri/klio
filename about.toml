@@ -1,0 +1,43 @@
+# 第三方许可证清单的设置，供 cargo-about 使用。用法见 README 的“发布”一节。
+
+# 可以接受的许可证。依赖出现其他许可证时检查会失败，要先确认它与 MIT 相容再加进来。
+# 一个依赖可以任选几种许可证时，按这里的先后挑选。
+accepted = [
+    "Apache-2.0",
+    "MIT",
+    "BSD-3-Clause",
+    "BSD-2-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "BSL-1.0",
+    "CC0-1.0",
+    "Unicode-3.0",
+]
+targets = ["x86_64-pc-windows-msvc"]
+# 只在编译和测试时用到的依赖不会进入 exe。
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+
+# MPL-2.0 只约束它自己的源文件，可以和 MIT 的程序一起发布，但要告诉使用者去哪里取源码；
+# 清单里每个依赖都带有源码链接。逐个放行，不放进上面的总表。
+[option-ext]
+accepted = ["MPL-2.0"]
+
+# 这个包声明的是 Apache-2.0，但里面的图标来自 Lucide（ISC）和 Feather（MIT），
+# 声明在单独的文件里，cargo-about 自己认不出来。checksum 是截取出来那一段的校验值，
+# 升级后对不上时，先重新核对这个文件再更新。
+[gpui-kit-assets.clarify]
+license = "Apache-2.0 AND ISC AND MIT"
+
+[[gpui-kit-assets.clarify.files]]
+path = "LICENSE-LUCIDE"
+license = "ISC"
+end = "THE USE OR PERFORMANCE OF THIS SOFTWARE."
+checksum = "bb4e713d5d93acd16e464fedb99d294f779e6b1bc984357aac96d9524aedcb8c"
+
+[[gpui-kit-assets.clarify.files]]
+path = "LICENSE-LUCIDE"
+license = "MIT"
+start = "The following Lucide icons"
+checksum = "b5e665ef74d9f58eff9140502a615d9438edb7ef96af3bc4ab1fdad7ddc8ad73"

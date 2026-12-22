@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klio 第三方许可证</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 "Segoe UI", "Microsoft YaHei UI", sans-serif; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .25rem .75rem .25rem 0; border-bottom: 1px solid #8884; text-align: left; }
+pre { padding: 1rem; border: 1px solid #8884; font-size: .8125rem; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>Klio 第三方许可证</h1>
+<p>klio.exe 里包含下列组件，版权归各自的作者所有。每个组件都附有源码链接。</p>
+<p>另外包含 Rust 标准库（<a href="https://github.com/rust-lang/rust">源码</a>，按 Apache-2.0 使用）。</p>
+
+<h2>组件</h2>
+<table>
+<tr><th>名称</th><th>版本</th><th>许可证</th><th>源码</th></tr>
+{{#each crates}}
+{{#if package.source}}
+<tr><td>{{package.name}}</td><td>{{package.version}}</td><td>{{license}}</td><td><a href="https://docs.rs/crate/{{package.name}}/{{package.version}}/source/">源码</a>{{#if package.repository}}、<a href="{{package.repository}}">仓库</a>{{/if}}</td></tr>
+{{/if}}
+{{/each}}
+</table>
+
+<h2>许可证原文</h2>
+{{#each licenses}}
+<h3>{{name}}</h3>
+<p>适用于：{{#each used_by}}{{crate.name}} {{crate.version}}{{#unless @last}}、{{/unless}}{{/each}}</p>
+<pre>{{text}}</pre>
+{{/each}}
+</body>
+</html>

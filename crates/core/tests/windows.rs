@@ -1,6 +1,7 @@
 //! 对本机真实日志的检查。只读；唯一写出的是临时文件夹里的导出文件。
 
 use std::collections::HashSet;
+use std::io::Write as _;
 use std::path::PathBuf;
 use std::process::Command;
 use std::time::{Duration, Instant};
@@ -12,6 +13,24 @@ fn key(event: &Event) -> Source {
         channel: event.channel,
         record: event.record,
     }
+}
+
+/// 刚装好的系统和自动检查用的机器可能没有这些日志，或者日志是空的，这时测试无从谈起。
+/// 有没有记录由系统自带的 wevtutil 说了算：被测代码读不出来是失败，不能算作缺少日志。
+fn lacks(test: &str, channels: &[Channel]) -> bool {
+    let missing = channels.iter().find(|channel| {
+        let found = Command::new("wevtutil")
+            .args(["qe", channel.name(), "/c:1"])
+            .output()
+            .unwrap();
+        !found.status.success() || found.stdout.is_empty()
+    });
+    if let Some(channel) = missing {
+        // 不用 eprintln!：它的输出会被测试框架收起来，看不出测试其实没有做。
+        let line = format!("跳过 {test}：{}日志不存在或没有记录\n", channel.label());
+        std::io::stderr().write_all(line.as_bytes()).unwrap();
+    }
+    missing.is_some()
 }
 
 /// 用系统自带的 wevtutil 导出最近一小段日志。
@@ -30,6 +49,12 @@ fn export(name: &str, channel: Channel, query: &str) -> PathBuf {
 
 #[test]
 fn exported_file_matches_the_live_log() {
+    if lacks(
+        "exported_file_matches_the_live_log",
+        &[Channel::APPLICATION],
+    ) {
+        return;
+    }
     let mut newest = Vec::new();
     evt::read_channel(Channel::APPLICATION, |batch| {
         if newest.is_empty() {
@@ -37,7 +62,7 @@ fn exported_file_matches_the_live_log() {
         }
     })
     .unwrap();
-    let floor = newest.last().expect("应用程序日志是空的").record;
+    let floor = newest.last().expect("一条记录都没读到").record;
     let path = export(
         "match",
         Channel::APPLICATION,
@@ -88,6 +113,9 @@ fn a_file_that_is_not_a_log_is_an_error() {
 
 #[test]
 fn watching_stops_promptly_when_dropped() {
+    if lacks("watching_stops_promptly_when_dropped", &Channel::LOCAL) {
+        return;
+    }
     let watch = evt::watch(|_| ()).unwrap();
     std::thread::sleep(Duration::from_millis(50));
     let start = Instant::now();

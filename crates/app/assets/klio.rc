@@ -1,1 +1,30 @@
+#pragma code_page(65001)
+// 由 build.rs 根据 Cargo.toml 里的版本号生成。
+#include "version.h"
+
 1 ICON "klio.ico"
+
+// FileDescription 会显示在任务管理器和“打开方式”里，所以用程序名，不用一句话介绍。
+1 VERSIONINFO
+FILEVERSION KLIO_VERSION_NUMBERS
+PRODUCTVERSION KLIO_VERSION_NUMBERS
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404B0"
+        BEGIN
+            VALUE "FileDescription", "Klio"
+            VALUE "FileVersion", KLIO_VERSION
+            VALUE "InternalName", "klio"
+            VALUE "OriginalFilename", "klio.exe"
+            VALUE "ProductName", "Klio"
+            VALUE "ProductVersion", KLIO_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END

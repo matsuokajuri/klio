@@ -1,8 +1,13 @@
-
+msgid ""
+msgstr ""
+"Project-Id-Version: Klio\n"
+"Language: zh-TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 
 #: app/src/app.rs
-msgid "搜索程序、来源、事件 ID、错误代码"
-msgstr "搜尋程式、來源、事件識別碼、錯誤碼"
+msgid "出错记录没能删除：{err}"
+msgstr "無法刪除錯誤報告：{err}"
 
 #: app/src/app.rs
 msgctxt "分句"
@@ -351,6 +356,10 @@ msgid "打开文件"
 msgstr "開啟檔案"
 
 #: app/src/view/mod.rs
+msgid "搜索程序、来源、事件 ID、错误代码"
+msgstr "搜尋程式、來源、事件識別碼、錯誤碼"
+
+#: app/src/view/mod.rs
 msgid "还没有打开日志"
 msgstr "尚未開啟記錄檔"
 
@@ -625,6 +634,22 @@ msgstr "只讀取記錄檔，不修改任何記錄，也不會連上網路。MIT
 #: app/src/view/settings.rs
 msgid "关于"
 msgstr "關於"
+
+#: app/src/view/settings.rs
+msgid "复制出错记录"
+msgstr "複製錯誤報告"
+
+#: app/src/view/settings.rs
+msgid "删除出错记录"
+msgstr "刪除錯誤報告"
+
+#: app/src/view/settings.rs
+msgid "Klio 出过错"
+msgstr "Klio 曾經發生錯誤"
+
+#: app/src/view/settings.rs
+msgid "下面的记录只存在这台电脑上，反馈问题时可以附上。里面可能带有日志里的文字，发出前请先看一遍"
+msgstr "下方的報告只存在這台電腦上，回報問題時可以附上。裡面可能含有記錄檔中的文字，送出前請先看過一遍"
 
 #: app/src/view/settings.rs
 msgid "设置（Ctrl+,）"

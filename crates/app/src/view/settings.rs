@@ -164,7 +164,7 @@ impl Klio {
             .child(self.general_settings(page, cx))
             .child(self.agent_settings(page, cx))
             .child(self.capacity_settings(page, cx))
-            .child(self.about(cx));
+            .child(self.about(page, cx));
         fade_in(
             "settings",
             SWAP,
@@ -370,7 +370,7 @@ impl Klio {
         known.find(|(c, _)| *c == channel).map(|(_, time)| *time)
     }
 
-    fn about(&self, cx: &Context<Self>) -> Div {
+    fn about(&self, page: &SettingsPage, cx: &Context<Self>) -> Div {
         let p = Palette::get(cx);
         let home = text_button("home", "external-link", t!("项目主页"), p)
             .on_click(cx.listener(|_, _, _, cx| cx.open_url(HOME)));
@@ -380,7 +380,34 @@ impl Klio {
             home,
             &p,
         );
-        group(t!("关于"), vec![line], &p)
+        let crashes = page.crashes.as_deref().map(|text| self.crashes(text, cx));
+        group(
+            t!("关于"),
+            std::iter::once(line).chain(crashes).collect(),
+            &p,
+        )
+    }
+
+    /// Klio 自己出过错时才有这一行。内容先给用户看清，再由用户决定发不发。
+    fn crashes(&self, text: &str, cx: &Context<Self>) -> AnyElement {
+        let p = Palette::get(cx);
+        let copied = text.to_owned();
+        let copy = self
+            .copy_button("crashes", t!("复制出错记录"), p)
+            .on_click(cx.listener(move |this, _, _, cx| this.copy("crashes", copied.clone(), cx)));
+        let forget = text_button("forget-crashes", "trash", t!("删除出错记录"), p)
+            .on_click(cx.listener(|this, _, _, cx| this.forget_crashes(cx)));
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(10.))
+            .child(prose(t!("Klio 出过错")).child(note(
+                t!("下面的记录只存在这台电脑上，反馈问题时可以附上。里面可能带有日志里的文字，发出前请先看一遍"),
+                &p,
+            )))
+            .child(code(text, &p))
+            .child(div().row().flex_wrap().gap(px(6.)).child(copy).child(forget))
+            .into_any_element()
     }
 
     /// 顶栏右侧的齿轮。

@@ -1,8 +1,13 @@
-
+msgid ""
+msgstr ""
+"Project-Id-Version: Klio\n"
+"Language: it\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 
 #: app/src/app.rs
-msgid "搜索程序、来源、事件 ID、错误代码"
-msgstr "Cerca programmi, origini, ID evento, codici di errore"
+msgid "出错记录没能删除：{err}"
+msgstr "Impossibile eliminare il rapporto di errore: {err}"
 
 #: app/src/app.rs
 msgctxt "分句"
@@ -351,6 +356,10 @@ msgid "打开文件"
 msgstr "Apri file"
 
 #: app/src/view/mod.rs
+msgid "搜索程序、来源、事件 ID、错误代码"
+msgstr "Cerca programmi, origini, ID evento, codici di errore"
+
+#: app/src/view/mod.rs
 msgid "还没有打开日志"
 msgstr "Nessun registro aperto"
 
@@ -625,6 +634,22 @@ msgstr "Klio legge soltanto i registri. Non modifica alcun evento e non si colle
 #: app/src/view/settings.rs
 msgid "关于"
 msgstr "Informazioni su Klio"
+
+#: app/src/view/settings.rs
+msgid "复制出错记录"
+msgstr "Copia rapporto di errore"
+
+#: app/src/view/settings.rs
+msgid "删除出错记录"
+msgstr "Elimina rapporto di errore"
+
+#: app/src/view/settings.rs
+msgid "Klio 出过错"
+msgstr "Klio ha riscontrato un errore"
+
+#: app/src/view/settings.rs
+msgid "下面的记录只存在这台电脑上，反馈问题时可以附上。里面可能带有日志里的文字，发出前请先看一遍"
+msgstr "Questo rapporto è salvato solo su questo PC. Puoi allegarlo quando segnali un problema. Può contenere testo preso dai registri, quindi leggilo prima di inviarlo"
 
 #: app/src/view/settings.rs
 msgid "设置（Ctrl+,）"

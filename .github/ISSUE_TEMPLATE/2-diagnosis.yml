@@ -1,0 +1,50 @@
+name: 诊断不对 · Wrong or missing diagnosis
+description: 解释错了、漏了问题，或者把正常的记录当成了问题 · The explanation is wrong, a problem is missing, or a normal record is shown as a problem
+body:
+  - type: markdown
+    attributes:
+      value: |
+        中文或英文都可以。议题是公开的，日志里可能有电脑名、用户名、文件路径和装过的软件，贴之前请先看一遍，可以换成别的字。
+
+        Chinese and English are both fine. Issues are public. Logs may contain the names of your PC and user, file paths and installed software, so check them before you post. You can replace them with something else.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 哪里不对 · What is wrong
+      options:
+        - 解释或建议不对 · The explanation or advice is wrong
+        - 出了问题但没有列出来 · A problem is missing from the list
+        - 其实不是问题 · It is not a problem at all
+        - 蓝屏转储指错了驱动 · The dump analysis blames the wrong driver
+    validations:
+      required: true
+  - type: textarea
+    id: truth
+    attributes:
+      label: 实际情况 · What really happened
+      description: 你知道的真实原因，以及是怎么确认的 · The real cause as far as you know, and how you found out
+    validations:
+      required: true
+  - type: textarea
+    id: diagnosis
+    attributes:
+      label: Klio 的诊断 · What Klio says
+      description: 选中那个问题，按 Ctrl+C，贴在这里 · Select the problem, press Ctrl+C and paste it here
+      render: text
+  - type: textarea
+    id: record
+    attributes:
+      label: 原始记录 · Original record
+      description: |
+        在“全部记录”里找到那条记录，点“复制 XML”。有了它才能照着改规则。里面有电脑名（Computer）和用户编号（UserID），可以删掉。
+
+        Find the record under “All records” and choose “Copy XML”. The rule can only be fixed with it. It contains the name of your PC (Computer) and a user ID (UserID), which you can remove.
+      render: xml
+  - type: input
+    id: version
+    attributes:
+      label: Klio 版本 · Klio version
+      description: 在“设置 > 关于”里 · Under Settings > About
+      placeholder: 0.2.0
+    validations:
+      required: true

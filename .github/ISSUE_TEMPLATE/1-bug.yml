@@ -1,0 +1,42 @@
+name: 程序出错 · Something is broken
+description: Klio 崩溃、卡住、显示不对，或者读不出日志 · Klio crashes, hangs, looks wrong or cannot read a log
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        中文或英文都可以。议题是公开的，出错记录和截图里可能有用户名、文件路径和装过的软件，贴之前请先看一遍。
+
+        Chinese and English are both fine. Issues are public. Error reports and screenshots may show user names, file paths and installed software, so check them before you post.
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 · What happened
+      description: 做了什么、看到了什么、本来应该怎样。能拖一张截图进来更好。 · What you did, what you saw, and what you expected. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: 出错记录 · Error report
+      description: |
+        重新打开 Klio，在“设置 > 关于”里点“复制出错记录”。没有这一项时，看看列表里有没有 klio.exe 的崩溃，选中后按 Ctrl+C，把诊断贴在这里。
+
+        Start Klio again and choose “Copy error report” under Settings > About. If it is not there, look for a crash of klio.exe in the list, select it, press Ctrl+C and paste the diagnosis here.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Klio 版本 · Klio version
+      description: 在“设置 > 关于”里 · Under Settings > About
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows 版本 · Windows version
+      description: 按 Win+R，运行 winver · Press Win+R and run winver
+      placeholder: Windows 11 25H2 (26200.1234)
+    validations:
+      required: true

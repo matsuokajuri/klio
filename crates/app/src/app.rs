@@ -21,6 +21,7 @@ use klio_core::evt::{self, Capacity, Raw};
 use klio_core::{Channel, Event, Group, Incident, Kind, Level, Origin, Source, by_day, lang};
 
 use crate::autopsy::{self, Examined, OpenedDump};
+use crate::crash;
 use crate::data::{self, Loaded, Nearby, Range, Rank, View, source_of};
 use crate::motion::{MOVE, Motion, Thumb};
 use crate::settings::Settings;
@@ -84,6 +85,8 @@ pub struct SettingsPage {
     pub capacity: Vec<(Channel, Result<Capacity, String>)>,
     /// 写进 MCP 配置的路径。
     pub exe: Option<String>,
+    /// Klio 最近几次出错的记录。
+    pub crashes: Option<String>,
     pub scroll: ScrollHandle,
 }
 
@@ -260,6 +263,7 @@ impl Klio {
             thumbs: Default::default(),
             capacity: Channel::LOCAL.map(|c| (c, read(c))).into(),
             exe: exe.map(|path| path.to_string_lossy().into_owned()),
+            crashes: crash::recent(),
             scroll: ScrollHandle::new(),
         });
         self.hover = None;
@@ -270,6 +274,20 @@ impl Klio {
         if self.settings.take().is_some() {
             cx.notify();
         }
+    }
+
+    /// 删掉 Klio 自己的出错记录。
+    pub fn forget_crashes(&mut self, cx: &mut Context<Self>) {
+        self.notice = match crash::clear() {
+            Ok(()) => {
+                if let Some(page) = &mut self.settings {
+                    page.crashes = None;
+                }
+                None
+            }
+            Err(err) => Some(tf!("出错记录没能删除：{err}", err)),
+        };
+        cx.notify();
     }
 
     /// 改一项设置，立即生效并存下。

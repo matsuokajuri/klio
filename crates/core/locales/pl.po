@@ -1,8 +1,13 @@
-
+msgid ""
+msgstr ""
+"Project-Id-Version: Klio\n"
+"Language: pl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 
 #: app/src/app.rs
-msgid "搜索程序、来源、事件 ID、错误代码"
-msgstr "Szukaj programów, ID zdarzeń, błędów"
+msgid "出错记录没能删除：{err}"
+msgstr "Nie udało się usunąć raportu o błędzie: {err}"
 
 #: app/src/app.rs
 msgctxt "分句"
@@ -351,6 +356,10 @@ msgid "打开文件"
 msgstr "Otwórz plik"
 
 #: app/src/view/mod.rs
+msgid "搜索程序、来源、事件 ID、错误代码"
+msgstr "Szukaj programów, ID zdarzeń, błędów"
+
+#: app/src/view/mod.rs
 msgid "还没有打开日志"
 msgstr "Nie otwarto jeszcze żadnego dziennika"
 
@@ -625,6 +634,22 @@ msgstr "Klio tylko odczytuje dzienniki. Nie zmienia żadnych zdarzeń i nigdy ni
 #: app/src/view/settings.rs
 msgid "关于"
 msgstr "Informacje o programie"
+
+#: app/src/view/settings.rs
+msgid "复制出错记录"
+msgstr "Kopiuj raport o błędzie"
+
+#: app/src/view/settings.rs
+msgid "删除出错记录"
+msgstr "Usuń raport o błędzie"
+
+#: app/src/view/settings.rs
+msgid "Klio 出过错"
+msgstr "W Klio wystąpił błąd"
+
+#: app/src/view/settings.rs
+msgid "下面的记录只存在这台电脑上，反馈问题时可以附上。里面可能带有日志里的文字，发出前请先看一遍"
+msgstr "Ten raport jest zapisany tylko na tym komputerze. Możesz go dołączyć, gdy zgłaszasz problem. Może zawierać tekst z dzienników, więc przeczytaj go przed wysłaniem"
 
 #: app/src/view/settings.rs
 msgid "设置（Ctrl+,）"

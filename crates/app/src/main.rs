@@ -5,6 +5,7 @@ extern crate klio_core;
 
 mod app;
 mod autopsy;
+mod crash;
 mod data;
 mod mcp;
 mod motion;
@@ -71,10 +72,14 @@ fn main() {
         .map(|a| a.to_string_lossy().into_owned())
         .collect();
     match arguments.first().map(String::as_str) {
-        Some(mcp::FLAG) => return mcp::run(),
+        Some(mcp::FLAG) => {
+            crash::watch("mcp");
+            return mcp::run();
+        }
         // 出错时对方会收到管道关闭，这里没有窗口可以显示。
+        // 也不留出错记录：这个进程有管理员权限，不该往用户的文件夹里写东西。
         Some(admin::FLAG) => return drop(admin::serve(&arguments[1..])),
-        _ => {}
+        _ => crash::watch("window"),
     }
     // “打开方式”和命令行都会把文件路径作为第一个参数传进来。
     let path = std::env::args_os()

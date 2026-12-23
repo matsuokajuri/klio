@@ -1,8 +1,13 @@
-
+msgid ""
+msgstr ""
+"Project-Id-Version: Klio\n"
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 
 #: app/src/app.rs
-msgid "搜索程序、来源、事件 ID、错误代码"
-msgstr "Buscar programas, ID de evento, errores"
+msgid "出错记录没能删除：{err}"
+msgstr "No se pudo eliminar el informe de error: {err}"
 
 #: app/src/app.rs
 msgctxt "分句"
@@ -351,6 +356,10 @@ msgid "打开文件"
 msgstr "Abrir archivo"
 
 #: app/src/view/mod.rs
+msgid "搜索程序、来源、事件 ID、错误代码"
+msgstr "Buscar programas, ID de evento, errores"
+
+#: app/src/view/mod.rs
 msgid "还没有打开日志"
 msgstr "Todavía no hay ningún registro abierto"
 
@@ -625,6 +634,22 @@ msgstr "Solo lee registros. No modifica ninguna entrada ni se conecta a Internet
 #: app/src/view/settings.rs
 msgid "关于"
 msgstr "Acerca de"
+
+#: app/src/view/settings.rs
+msgid "复制出错记录"
+msgstr "Copiar informe de error"
+
+#: app/src/view/settings.rs
+msgid "删除出错记录"
+msgstr "Eliminar informe de error"
+
+#: app/src/view/settings.rs
+msgid "Klio 出过错"
+msgstr "Klio tuvo un error"
+
+#: app/src/view/settings.rs
+msgid "下面的记录只存在这台电脑上，反馈问题时可以附上。里面可能带有日志里的文字，发出前请先看一遍"
+msgstr "Este informe solo está guardado en este equipo. Puedes adjuntarlo cuando informes de un problema. Puede contener texto de los registros, así que léelo antes de enviarlo"
 
 #: app/src/view/settings.rs
 msgid "设置（Ctrl+,）"

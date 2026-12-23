@@ -28,6 +28,7 @@ cargo test --workspace
 - `crates/app/src/view/`：画面，分为顶栏（`mod.rs`）、时间轴（`lanes.rs`）、列表（`list.rs`）、阅读区（`reader.rs`）、转储（`autopsy.rs`）和设置页（`settings.rs`）。左右方向和从右往左的文字由 `flow.rs` 处理。
 - `crates/app/src/mcp.rs` 和 `mcp/tools.rs`：MCP 协议和各个工具。
 - `crates/app/src/settings.rs`：设置，存在 `%APPDATA%\Klio\settings.json`。
+- `crates/app/src/crash.rs`：Klio 自己出错时的记录，存在同一个文件夹的 `crash.log`，出过错时设置页里会显示。
 - `crates/app/src/theme.rs`：全部颜色、尺寸和各语言的字体。
 
 要增加一条诊断规则，先在 `diagnose/` 里对应类别的文件中按“来源 + 事件 ID”匹配，再到 `crates/core/tests/rules.rs` 加上取自真实日志的样本。不算问题、只是值得说明的记录放在 `diagnose/remark.rs`。

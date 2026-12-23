@@ -574,6 +574,24 @@ fn settings_cover_the_page_and_escape_goes_back(cx: &mut TestAppContext) {
     });
 }
 
+#[gpui::test]
+fn crash_reports_are_shown_until_deleted(cx: &mut TestAppContext) {
+    let (view, mut cx) = start(cx);
+    cx.simulate_keystrokes("ctrl-,");
+    let shown = |klio: &Klio| klio.settings.as_ref().unwrap().crashes.clone();
+    view.read_with(&cx, |klio, _| assert_eq!(shown(klio), None));
+    view.update(&mut cx, |klio, cx| {
+        klio.settings.as_mut().unwrap().crashes = Some("=== 1\nthread main panicked".into());
+        cx.notify();
+    });
+    settle(&mut cx);
+    view.update(&mut cx, |klio, cx| klio.forget_crashes(cx));
+    settle(&mut cx);
+    view.read_with(&cx, |klio, _| {
+        assert_eq!((shown(klio), klio.notice.clone()), (None, None));
+    });
+}
+
 /// 被点的按钮随页面一起消失时，键盘不能跟着失灵。
 #[gpui::test]
 fn keys_still_work_after_the_clicked_button_is_gone(cx: &mut TestAppContext) {

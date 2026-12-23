@@ -1,8 +1,13 @@
-
+msgid ""
+msgstr ""
+"Project-Id-Version: Klio\n"
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 
 #: app/src/app.rs
-msgid "搜索程序、来源、事件 ID、错误代码"
-msgstr "프로그램, 원본, 이벤트 ID, 오류 코드 검색"
+msgid "出错记录没能删除：{err}"
+msgstr "오류 보고서를 삭제하지 못했습니다: {err}"
 
 #: app/src/app.rs
 msgctxt "分句"
@@ -351,6 +356,10 @@ msgid "打开文件"
 msgstr "파일 열기"
 
 #: app/src/view/mod.rs
+msgid "搜索程序、来源、事件 ID、错误代码"
+msgstr "프로그램, 원본, 이벤트 ID, 오류 코드 검색"
+
+#: app/src/view/mod.rs
 msgid "还没有打开日志"
 msgstr "아직 열린 로그가 없습니다"
 
@@ -625,6 +634,22 @@ msgstr "로그를 읽기만 합니다. 기록을 수정하지 않으며 인터�
 #: app/src/view/settings.rs
 msgid "关于"
 msgstr "정보"
+
+#: app/src/view/settings.rs
+msgid "复制出错记录"
+msgstr "오류 보고서 복사"
+
+#: app/src/view/settings.rs
+msgid "删除出错记录"
+msgstr "오류 보고서 삭제"
+
+#: app/src/view/settings.rs
+msgid "Klio 出过错"
+msgstr "Klio에서 오류가 발생했습니다"
+
+#: app/src/view/settings.rs
+msgid "下面的记录只存在这台电脑上，反馈问题时可以附上。里面可能带有日志里的文字，发出前请先看一遍"
+msgstr "아래 보고서는 이 PC에만 저장되어 있으며, 문제를 신고할 때 첨부할 수 있습니다. 로그에 있던 텍스트가 들어 있을 수 있으니 보내기 전에 먼저 확인하세요"
 
 #: app/src/view/settings.rs
 msgid "设置（Ctrl+,）"

@@ -107,8 +107,13 @@ impl Default for Settings {
 
 impl Global for Settings {}
 
+/// Klio 只在这个文件夹里写东西。
+pub fn folder() -> Option<PathBuf> {
+    Some(PathBuf::from(std::env::var_os("APPDATA")?).join("Klio"))
+}
+
 fn file() -> Option<PathBuf> {
-    Some(PathBuf::from(std::env::var_os("APPDATA")?).join("Klio\\settings.json"))
+    Some(folder()?.join("settings.json"))
 }
 
 impl Settings {

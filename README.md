@@ -8,7 +8,7 @@
 
 蓝屏、异常关机、程序崩溃都画在一条时间轴上，并用平实的话解释发生了什么。
 
-[![自动检查](https://github.com/matsuokajuri/klio/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/matsuokajuri/klio/actions/workflows/check.yml)
+[![自动检查](https://img.shields.io/github/actions/workflow/status/matsuokajuri/klio/check.yml?branch=main&label=checks)](https://github.com/matsuokajuri/klio/actions/workflows/check.yml)
 ![支持 Windows 10 和 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 [![MIT 许可证](https://img.shields.io/badge/license-MIT-3DA639)](LICENSE)
 

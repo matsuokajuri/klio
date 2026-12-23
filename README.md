@@ -45,7 +45,7 @@ Klio 目前是原型。它只读取日志和蓝屏转储，不会修改或清除
 想确认下载的文件完整，可以算出它的 SHA-256，和同一页面上 `.sha256` 文件里的对照：
 
 ```powershell
-Get-FileHash klio-v0.1.0-windows-x64.zip
+Get-FileHash klio-v0.2.0-windows-x64.zip
 ```
 
 ## 怎么用
@@ -111,7 +111,7 @@ Get-FileHash klio-v0.1.0-windows-x64.zip
 
 简体中文 · 繁體中文 · English · 日本語 · 한국어 · Deutsch · Español · Français · Italiano · Português (Brasil) · Polski · Русский · Українська · Türkçe · Tiếng Việt · Bahasa Indonesia · ไทย · हिन्दी · বাংলা · العربية
 
-诊断、转储分析、复制出来的报告和 MCP 的输出都用同一种语言。选阿拉伯语时，整个界面左右对调。0.1.0 版只有简体中文，多语言从它之后的版本开始提供。
+诊断、转储分析、复制出来的报告和 MCP 的输出都用同一种语言。选阿拉伯语时，整个界面左右对调。
 
 原文是简体中文，其他语言由 AI 翻译，还没有经过母语者校对。发现译得不对的地方，欢迎[直接改译文](CONTRIBUTING.md#翻译)。
 

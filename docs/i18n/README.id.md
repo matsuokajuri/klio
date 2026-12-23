@@ -40,14 +40,12 @@ Klio masih berupa prototipe. Klio hanya membaca log peristiwa dan dump layar bir
 
 Ambil `klio-v<versi>-windows-x64.zip` dari [Releases](https://github.com/matsuokajuri/klio/releases), ekstrak, lalu jalankan `klio.exe`. Tidak perlu diinstal. Klio berjalan di Windows 10 dan 11 versi 64-bit.
 
-Versi 0.1.0 hanya tersedia dalam bahasa Tionghoa Sederhana. Bahasa lain hadir di versi-versi berikutnya; sementara itu, Anda bisa [mengompilasi Klio sendiri](../../CONTRIBUTING.md#编译和运行) (panduannya berbahasa Tionghoa).
-
-Program ini tidak memiliki tanda tangan digital, jadi saat pertama kali dijalankan, Windows mungkin menampilkan pesan SmartScreen “Windows melindungi PC Anda” (Windows protected your PC). Pastikan file berasal dari halaman di atas, lalu pilih “Info selengkapnya” (More info) > “Tetap jalankan” (Run anyway). Jika Kontrol Aplikasi Pintar (Smart App Control) di Windows 11 aktif, program tanpa tanda tangan bisa saja diblokir sepenuhnya, dan satu-satunya cara adalah mengompilasi Klio sendiri.
+Program ini tidak memiliki tanda tangan digital, jadi saat pertama kali dijalankan, Windows mungkin menampilkan pesan SmartScreen “Windows melindungi PC Anda” (Windows protected your PC). Pastikan file berasal dari halaman di atas, lalu pilih “Info selengkapnya” (More info) > “Tetap jalankan” (Run anyway). Jika Kontrol Aplikasi Pintar (Smart App Control) di Windows 11 aktif, program tanpa tanda tangan bisa saja diblokir sepenuhnya, dan satu-satunya cara adalah [mengompilasi Klio sendiri](../../CONTRIBUTING.md#编译和运行) (panduannya berbahasa Tionghoa).
 
 Untuk memastikan file terunduh dengan utuh, hitung SHA-256-nya, lalu cocokkan dengan file `.sha256` di halaman yang sama:
 
 ```powershell
-Get-FileHash klio-v0.1.0-windows-x64.zip
+Get-FileHash klio-v0.2.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Cara memakai

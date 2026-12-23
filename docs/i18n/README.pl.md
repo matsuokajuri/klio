@@ -40,14 +40,12 @@ Klio to wciąż prototyp. Jedynie odczytuje dzienniki zdarzeń i zrzuty pamięci
 
 Pobierz `klio-v<wersja>-windows-x64.zip` ze strony [Releases](https://github.com/matsuokajuri/klio/releases), rozpakuj i uruchom `klio.exe`. Niczego nie trzeba instalować. Program działa w 64-bitowych systemach Windows 10 i 11.
 
-Wersja 0.1.0 jest dostępna tylko w uproszczonym chińskim. Inne języki pojawią się w następnych wersjach; do tego czasu możesz [samodzielnie skompilować Klio](../../CONTRIBUTING.md#编译和运行) (instrukcja jest po chińsku).
-
-Program nie ma podpisu cyfrowego, więc przy pierwszym uruchomieniu może się pojawić komunikat SmartScreen „System Windows ochronił ten komputer”. Upewnij się, że plik pochodzi z powyższej strony, a potem wybierz „Więcej informacji” > „Uruchom mimo to”. Jeśli w systemie Windows 11 włączona jest Inteligentna kontrola aplikacji (Smart App Control), może ona całkowicie blokować niepodpisane programy. Wtedy pozostaje tylko samodzielna kompilacja.
+Program nie ma podpisu cyfrowego, więc przy pierwszym uruchomieniu może się pojawić komunikat SmartScreen „System Windows ochronił ten komputer”. Upewnij się, że plik pochodzi z powyższej strony, a potem wybierz „Więcej informacji” > „Uruchom mimo to”. Jeśli w systemie Windows 11 włączona jest Inteligentna kontrola aplikacji (Smart App Control), może ona całkowicie blokować niepodpisane programy. Wtedy pozostaje tylko [samodzielna kompilacja](../../CONTRIBUTING.md#编译和运行) (instrukcja jest po chińsku).
 
 Aby sprawdzić, czy plik pobrał się w całości, oblicz jego sumę SHA-256 i porównaj ją z sumą podaną w pliku `.sha256` na tej samej stronie:
 
 ```powershell
-Get-FileHash klio-v0.1.0-windows-x64.zip
+Get-FileHash klio-v0.2.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Jak używać

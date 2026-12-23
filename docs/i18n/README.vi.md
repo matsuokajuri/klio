@@ -40,14 +40,12 @@ Klio hiện vẫn là bản thử nghiệm. Klio chỉ đọc nhật ký sự ki
 
 Tải `klio-v<phiên bản>-windows-x64.zip` từ [Releases](https://github.com/matsuokajuri/klio/releases), giải nén rồi chạy `klio.exe`. Không cần cài đặt. Klio chạy trên Windows 10 và 11 bản 64 bit.
 
-Phiên bản 0.1.0 chỉ có tiếng Trung giản thể. Các ngôn ngữ khác sẽ có từ những phiên bản sau; trong lúc chờ, bạn có thể [tự biên dịch Klio](../../CONTRIBUTING.md#编译和运行) (hướng dẫn bằng tiếng Trung).
-
-Chương trình không có chữ ký số, nên lần đầu chạy, Windows có thể hiện thông báo SmartScreen “Windows đã bảo vệ PC của bạn” (Windows protected your PC). Hãy chắc chắn rằng tệp được tải từ trang ở trên, rồi chọn “Thông tin thêm” (More info) > “Vẫn chạy” (Run anyway). Nếu Kiểm soát Ứng dụng Thông minh (Smart App Control) của Windows 11 đang bật, tính năng này có thể chặn hẳn các chương trình không có chữ ký; khi đó chỉ còn cách tự biên dịch Klio.
+Chương trình không có chữ ký số, nên lần đầu chạy, Windows có thể hiện thông báo SmartScreen “Windows đã bảo vệ PC của bạn” (Windows protected your PC). Hãy chắc chắn rằng tệp được tải từ trang ở trên, rồi chọn “Thông tin thêm” (More info) > “Vẫn chạy” (Run anyway). Nếu Kiểm soát Ứng dụng Thông minh (Smart App Control) của Windows 11 đang bật, tính năng này có thể chặn hẳn các chương trình không có chữ ký; khi đó chỉ còn cách [tự biên dịch Klio](../../CONTRIBUTING.md#编译和运行) (hướng dẫn bằng tiếng Trung).
 
 Để kiểm tra tệp tải về có nguyên vẹn không, hãy tính mã SHA-256 của tệp rồi so với tệp `.sha256` trên cùng trang đó:
 
 ```powershell
-Get-FileHash klio-v0.1.0-windows-x64.zip
+Get-FileHash klio-v0.2.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Cách dùng

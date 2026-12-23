@@ -40,14 +40,12 @@ Klio 目前還是原型。它只讀取事件記錄檔和藍畫面傾印檔，不
 
 到 [Releases](https://github.com/matsuokajuri/klio/releases) 下載 `klio-v<版本>-windows-x64.zip`，解壓縮後執行 `klio.exe` 即可，不需要安裝。支援 64 位元的 Windows 10 和 11。
 
-0.1.0 版只有簡體中文，其他語言從之後的版本開始提供。在那之前，你可以[自己編譯 Klio](../../CONTRIBUTING.md#编译和运行)（說明文件為簡體中文）。
-
-這個程式沒有程式碼簽章，第一次執行時，Windows 可能會跳出 SmartScreen 訊息「Windows 已保護您的電腦」。請先確認檔案是從上面的頁面下載的，再選擇「其他資訊」>「仍要執行」。如果 Windows 11 開啟了「智慧型應用程式控制」（Smart App Control），它可能會直接封鎖沒有簽章的程式，這時只能自己編譯 Klio。
+這個程式沒有程式碼簽章，第一次執行時，Windows 可能會跳出 SmartScreen 訊息「Windows 已保護您的電腦」。請先確認檔案是從上面的頁面下載的，再選擇「其他資訊」>「仍要執行」。如果 Windows 11 開啟了「智慧型應用程式控制」（Smart App Control），它可能會直接封鎖沒有簽章的程式，這時只能[自己編譯 Klio](../../CONTRIBUTING.md#编译和运行)（說明文件為簡體中文）。
 
 想確認下載的檔案是否完整，可以算出它的 SHA-256，再和同一頁面上的 `.sha256` 檔案比對：
 
 ```powershell
-Get-FileHash klio-v0.1.0-windows-x64.zip
+Get-FileHash klio-v0.2.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>使用方式

@@ -40,14 +40,12 @@ Klio is still a prototype. It only reads event logs and blue screen dumps. It ne
 
 Get `klio-v<version>-windows-x64.zip` from [Releases](https://github.com/matsuokajuri/klio/releases), unpack it and run `klio.exe`. There is nothing to install. It runs on 64-bit Windows 10 and 11.
 
-Version 0.1.0 is in Simplified Chinese only. The other languages come with the versions after it; until then you can [build Klio yourself](../../CONTRIBUTING.md#编译和运行) (the guide is in Chinese).
-
-The program is not code-signed, so Windows may show a SmartScreen message, “Windows protected your PC”, the first time you run it. Make sure the file came from the page above, then choose “More info” > “Run anyway”. If Smart App Control is on in Windows 11, it may block unsigned programs altogether, and building Klio yourself is the only way.
+The program is not code-signed, so Windows may show a SmartScreen message, “Windows protected your PC”, the first time you run it. Make sure the file came from the page above, then choose “More info” > “Run anyway”. If Smart App Control is on in Windows 11, it may block unsigned programs altogether, and [building Klio yourself](../../CONTRIBUTING.md#编译和运行) is the only way (the guide is in Chinese).
 
 To check that the download is complete, compute its SHA-256 and compare it with the `.sha256` file on the same page:
 
 ```powershell
-Get-FileHash klio-v0.1.0-windows-x64.zip
+Get-FileHash klio-v0.2.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>How to use it

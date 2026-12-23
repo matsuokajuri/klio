@@ -40,14 +40,12 @@ Klio ist noch ein Prototyp. Es liest nur Ereignisprotokolle und Bluescreen-Speic
 
 Laden Sie `klio-v<Version>-windows-x64.zip` von der Seite [Releases](https://github.com/matsuokajuri/klio/releases) herunter, entpacken Sie die Datei und starten Sie `klio.exe`. Eine Installation ist nicht nötig. Klio läuft auf 64-Bit-Versionen von Windows 10 und 11.
 
-Version 0.1.0 gibt es nur auf vereinfachtem Chinesisch. Die anderen Sprachen kommen mit den Versionen danach. Bis dahin können Sie [Klio selbst kompilieren](../../CONTRIBUTING.md#编译和运行) (die Anleitung ist auf Chinesisch).
-
-Das Programm ist nicht signiert. Beim ersten Start zeigt Windows deshalb vielleicht die SmartScreen-Meldung „Der Computer wurde durch Windows geschützt“. Vergewissern Sie sich, dass die Datei von der oben genannten Seite stammt, und wählen Sie dann „Weitere Informationen“ > „Trotzdem ausführen“. Ist in Windows 11 die „Intelligente App-Steuerung“ (Smart App Control) eingeschaltet, blockiert sie Programme ohne Signatur möglicherweise ganz. Dann bleibt nur, Klio selbst zu kompilieren.
+Das Programm ist nicht signiert. Beim ersten Start zeigt Windows deshalb vielleicht die SmartScreen-Meldung „Der Computer wurde durch Windows geschützt“. Vergewissern Sie sich, dass die Datei von der oben genannten Seite stammt, und wählen Sie dann „Weitere Informationen“ > „Trotzdem ausführen“. Ist in Windows 11 die „Intelligente App-Steuerung“ (Smart App Control) eingeschaltet, blockiert sie Programme ohne Signatur möglicherweise ganz. Dann bleibt nur, [Klio selbst zu kompilieren](../../CONTRIBUTING.md#编译和运行) (die Anleitung ist auf Chinesisch).
 
 Ob der Download vollständig ist, können Sie mit dem SHA-256-Wert prüfen. Berechnen Sie ihn und vergleichen Sie ihn mit der `.sha256`-Datei auf derselben Seite:
 
 ```powershell
-Get-FileHash klio-v0.1.0-windows-x64.zip
+Get-FileHash klio-v0.2.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Bedienung

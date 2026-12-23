@@ -40,14 +40,12 @@ Klio는 아직 프로토타입입니다. 이벤트 로그와 블루 스크린 �
 
 [Releases](https://github.com/matsuokajuri/klio/releases)에서 `klio-v<버전>-windows-x64.zip` 파일을 받아 압축을 풀고 `klio.exe`를 실행하세요. 설치할 필요가 없습니다. 64비트 Windows 10과 11에서 실행됩니다.
 
-0.1.0 버전은 중국어 간체만 지원합니다. 다른 언어는 그다음 버전부터 제공됩니다. 그전까지는 [Klio를 직접 빌드](../../CONTRIBUTING.md#编译和运行)하면 됩니다(안내는 중국어로 되어 있습니다).
-
-이 프로그램에는 코드 서명이 없어서 처음 실행할 때 SmartScreen의 “Windows의 PC 보호” 메시지가 나타날 수 있습니다. 위 페이지에서 받은 파일이 맞는지 확인한 후 “추가 정보” > “실행”을 선택하세요. Windows 11에서 스마트 앱 컨트롤(Smart App Control)이 켜져 있으면 서명되지 않은 프로그램이 아예 차단될 수 있으며, 이때는 Klio를 직접 빌드하는 방법밖에 없습니다.
+이 프로그램에는 코드 서명이 없어서 처음 실행할 때 SmartScreen의 “Windows의 PC 보호” 메시지가 나타날 수 있습니다. 위 페이지에서 받은 파일이 맞는지 확인한 후 “추가 정보” > “실행”을 선택하세요. Windows 11에서 스마트 앱 컨트롤(Smart App Control)이 켜져 있으면 서명되지 않은 프로그램이 아예 차단될 수 있으며, 이때는 [Klio를 직접 빌드](../../CONTRIBUTING.md#编译和运行)하는 방법밖에 없습니다(안내는 중국어로 되어 있습니다).
 
 파일을 온전히 받았는지 확인하려면 SHA-256 값을 계산하여 같은 페이지에 있는 `.sha256` 파일과 비교하세요.
 
 ```powershell
-Get-FileHash klio-v0.1.0-windows-x64.zip
+Get-FileHash klio-v0.2.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>사용 방법

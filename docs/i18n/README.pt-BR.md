@@ -40,14 +40,12 @@ O Klio ainda é um protótipo. Ele só lê logs de eventos e despejos de tela az
 
 Baixe `klio-v<versão>-windows-x64.zip` em [Releases](https://github.com/matsuokajuri/klio/releases), descompacte e execute `klio.exe`. Não é preciso instalar nada. Funciona no Windows 10 e 11 de 64 bits.
 
-A versão 0.1.0 está só em chinês simplificado. Os outros idiomas chegam com as próximas versões. Até lá, você pode [compilar o Klio por conta própria](../../CONTRIBUTING.md#编译和运行) (o guia está em chinês).
-
-O programa não tem assinatura digital, então o Windows pode mostrar um aviso do SmartScreen, “O Windows protegeu seu computador” (“Windows protected your PC”), na primeira vez que você o executar. Confira se o arquivo veio da página acima e escolha “Mais informações” > “Executar assim mesmo”. Se o “Controle Inteligente de Aplicativos” (Smart App Control) estiver ativado no Windows 11, ele pode bloquear totalmente os programas sem assinatura. Nesse caso, só resta compilar o Klio por conta própria.
+O programa não tem assinatura digital, então o Windows pode mostrar um aviso do SmartScreen, “O Windows protegeu seu computador” (“Windows protected your PC”), na primeira vez que você o executar. Confira se o arquivo veio da página acima e escolha “Mais informações” > “Executar assim mesmo”. Se o “Controle Inteligente de Aplicativos” (Smart App Control) estiver ativado no Windows 11, ele pode bloquear totalmente os programas sem assinatura. Nesse caso, só resta [compilar o Klio por conta própria](../../CONTRIBUTING.md#编译和运行) (o guia está em chinês).
 
 Para conferir se o download está completo, calcule o SHA-256 dele e compare com o do arquivo `.sha256` na mesma página:
 
 ```powershell
-Get-FileHash klio-v0.1.0-windows-x64.zip
+Get-FileHash klio-v0.2.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Como usar

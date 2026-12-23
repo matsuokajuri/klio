@@ -40,14 +40,12 @@ Klio henüz bir prototip. Yalnızca olay günlüklerini ve mavi ekran dökümler
 
 `klio-v<sürüm>-windows-x64.zip` dosyasını [Releases](https://github.com/matsuokajuri/klio/releases) sayfasından indirin, arşivi açın ve `klio.exe` dosyasını çalıştırın. Kurulum gerekmez. Klio, 64 bit Windows 10 ve 11'de çalışır.
 
-0.1.0 sürümü yalnızca Basitleştirilmiş Çincedir. Diğer diller sonraki sürümlerle gelecek; o zamana kadar [Klio'yu kendiniz derleyebilirsiniz](../../CONTRIBUTING.md#编译和运行) (kılavuz Çincedir).
-
-Programın kod imzası yok. Bu yüzden ilk çalıştırmada Windows, “Windows kişisel bilgisayarınızı korudu” (Windows protected your PC) başlıklı bir SmartScreen uyarısı gösterebilir. Dosyayı yukarıdaki sayfadan indirdiğinizden emin olun, ardından “Ek bilgi” (More info) > “Yine de çalıştır” (Run anyway) seçeneğine tıklayın. Windows 11'de “Akıllı Uygulama Denetimi” (Smart App Control) açıksa imzasız programları tümüyle engelleyebilir; bu durumda tek yol Klio'yu kendiniz derlemektir.
+Programın kod imzası yok. Bu yüzden ilk çalıştırmada Windows, “Windows kişisel bilgisayarınızı korudu” (Windows protected your PC) başlıklı bir SmartScreen uyarısı gösterebilir. Dosyayı yukarıdaki sayfadan indirdiğinizden emin olun, ardından “Ek bilgi” (More info) > “Yine de çalıştır” (Run anyway) seçeneğine tıklayın. Windows 11'de “Akıllı Uygulama Denetimi” (Smart App Control) açıksa imzasız programları tümüyle engelleyebilir; bu durumda tek yol [Klio'yu kendiniz derlemektir](../../CONTRIBUTING.md#编译和运行) (kılavuz Çincedir).
 
 Dosyanın eksiksiz indiğinden emin olmak için SHA-256 değerini hesaplayıp aynı sayfadaki `.sha256` dosyasıyla karşılaştırın:
 
 ```powershell
-Get-FileHash klio-v0.1.0-windows-x64.zip
+Get-FileHash klio-v0.2.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Nasıl kullanılır

@@ -28,6 +28,7 @@ Mavi ekranlar, ani kapanmalar ve program çökmeleri tek bir zaman çizelgesinde
 ## Neler yapar
 
 - **Neyin ne zaman olduğunu gösterir**: altı tür sorun aynı zaman çizelgesinde yer alır; bir mavi ekranın öncesinde ve sonrasında başka neler olduğunu bir bakışta görürsünüz.
+- **Öncesinde neyin değiştiğini gösterir**: Yüklenen güncellemeler, sürücüler ve programlar da zaman çizelgesinde yer alır; bir sorunun açıklamasında, önceki üç günde nelerin yüklendiği listelenir. Klio yalnızca neyin önce geldiğini söyler, nedenin o olduğunu değil.
 - **Nedenini açıklar**: her sorunda ne olduğu, olası nedenler, günlükteki kanıtlar ve sonraki adımlar yazar. Günlük bir şeyi kanıtlamıyorsa Klio sonuca varmaz.
 - **Mavi ekran dökümlerini inceler**: ilgili döküm dosyasını bulur, şüpheli sürücüyü gösterir ve bundan ne kadar emin olduğunu söyler.
 - **Neyi göz ardı edebileceğinizi söyler**: birçok “hata” zararsızdır. Klio, tanıdığı hatalar için bunların göz ardı edilip edilemeyeceğini belirtir.
@@ -58,6 +59,7 @@ Pencere, yukarıdan aşağıya bir sorunun izini sürerken attığınız adımla
    - Animasyonlar Windows'taki “Animasyon efektleri” ayarına uyar (Ayarlar > Erişilebilirlik > Görsel efektler). Dilerseniz yalnızca Klio için, Klio'nun kendi ayarlarından da kapatabilirsiniz.
    - Bir sorunu açmak için işaretine, yalnızca o türü görmek için satırın adına tıklayın.
    - Taralı alanlar, günlüğün uzanmadığı zamanlardır; bu, o sırada sorun yaşanmadığı anlamına gelmez. Kırmızı çubuk, bilgisayarın durması ile yeniden açılması arasındaki süredir.
+   - En alttaki satır sistem değişiklikleridir: yüklenen güncellemeler, sürücüler ve programlar ile kaldırılan programlar. Hepsini solda listelemek için satırın adına tıklayın. MSI paketi kullanmayan programlar genellikle günlükte iz bırakmaz, bu yüzden liste eksik olabilir.
 3. **Soldaki liste** “Sorunlar” veya “Tüm kayıtlar” görünümünü gösterir. İkisinde de aynı öğe seçili kalır; aralarında gidip gelerek karşılaştırabilirsiniz.
 4. **Okuma bölmesi** ne olduğunu, olası nedenleri ve kanıtları açıklar; altında önceki ve sonraki özgün kayıtlar yer alır. Özgün sistem iletisini olduğu yerde okumak için bir kayda tıklayın.
 
@@ -100,6 +102,7 @@ Size gönderilen bir `.dmp` dosyasını da açabilirsiniz. Klio yalnızca 64 bit
 | `get_overview` | Şu anki saat, günlüklerin ne kadar geriye gittiği, her türden sorun sayısı, en sık görülen ve en yeni sorunlar |
 | `list_incidents` | Türe, metne ve zamana göre sorunlar |
 | `get_incident` | Bir sorunun tam açıklaması: nedenler, öneriler, kanıtlar, döküm analizi ve özgün sistem iletisi |
+| `list_changes` | Yüklenen güncellemeler, sürücüler ve programlar ile kaldırılan programlar |
 | `search_records` | Aramayla eşleşen özgün kayıtlar |
 | `get_record` | Bir kaydın özgün metni ile önceki ve sonraki kayıtlar |
 
@@ -130,7 +133,7 @@ Tanılar, döküm analizi, kopyalanan raporlar ve MCP çıktısı hep aynı dild
 
 ## Bilinen sınırlamalar
 
-- Klio bu bilgisayarda yalnızca Sistem ve Uygulama günlüklerini okur. Güvenlik günlüğü yönetici hakları gerektirdiği için okunmaz.
+- Klio bu bilgisayarda Sistem ve Uygulama günlüklerini okur. Daha küçük iki günlükten (`Setup` ve `Kernel-PnP/Configuration`) yalnızca yüklenen güncellemeleri ve sürücüleri alır. Güvenlik günlüğü yönetici hakları gerektirdiği için okunmaz.
 - Arama, olaya eklenen parametrelerde yapılır; sistemin açıklama metninde yapılmaz.
 - Sürücünün üreticisi, bu bilgisayardaki aynı adlı dosyadan alınır. Bu yüzden başka bir bilgisayarın dökümünü incelerken üretici bilgisi bulunmayabilir.
 - Sistem iletileri Windows'un görüntüleme dilindedir. Başka bir bilgisayardan gelen bir dosyayı açtığınızda, ilgili program bu bilgisayarda yüklü değilse açıklamalar eksik olabilir.

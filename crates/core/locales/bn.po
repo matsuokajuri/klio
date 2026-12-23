@@ -66,6 +66,18 @@ msgid "M' 月'"
 msgstr "MMM"
 
 #: app/src/data.rs
+msgid "系统改动"
+msgstr "সিস্টেমের পরিবর্তন"
+
+#: app/src/data.rs
+msgid "第一次出现前三天的变化"
+msgstr "প্রথমবার দেখা দেওয়ার আগের তিন দিনের পরিবর্তন"
+
+#: app/src/data.rs
+msgid "出事前三天的变化"
+msgstr "এর আগের তিন দিনের পরিবর্তন"
+
+#: app/src/data.rs
 msgid "时间"
 msgstr "সময়"
 
@@ -90,8 +102,12 @@ msgid "转储分析"
 msgstr "ডাম্প বিশ্লেষণ"
 
 #: app/src/data.rs
-msgid "出事前三天的变化（只是时间上接近）"
-msgstr "এর আগের তিন দিনের পরিবর্তন (শুধু সময়ের দিক থেকে কাছাকাছি)"
+msgid "日志里最早一次是 {time}。"
+msgstr "লগে সবচেয়ে আগেরটি {time}-এর।"
+
+#: app/src/data.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "এগুলো শুধু সময়ের দিক থেকে কাছাকাছি। তার মানে এই নয় যে এগুলোই কারণ।"
 
 #: app/src/data.rs
 msgid "系统原文"
@@ -250,6 +266,14 @@ msgid "点一下只看这一类"
 msgstr "শুধু এই বিভাগটি দেখতে ক্লিক করুন"
 
 #: app/src/view/lanes.rs
+msgid "点一下恢复显示全部记录"
+msgstr "আবার সব রেকর্ড দেখাতে ক্লিক করুন"
+
+#: app/src/view/lanes.rs
+msgid "点一下列出装过和卸载过什么"
+msgstr "কী কী ইনস্টল ও আনইনস্টল হয়েছে দেখতে ক্লিক করুন"
+
+#: app/src/view/lanes.rs
 msgid "拖选或滚轮可放大"
 msgstr "বড় করতে টানুন বা স্ক্রল করুন"
 
@@ -264,6 +288,14 @@ msgstr "এই ফাইলে {log} লগ নেই, তাই কোনো �
 #: app/src/view/lanes.rs
 msgid "{log}日志最早只到 {since}，更早的情况查不到。"
 msgstr "{log} লগের সবচেয়ে পুরোনো রেকর্ড {since}-এর। তার আগের কিছু দেখা যায় না।"
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有记下装过什么的日志。"
+msgstr "এই ফাইলে এমন কোনো লগ নেই যেখানে ইনস্টলেশন লেখা থাকে।"
+
+#: app/src/view/lanes.rs
+msgid "安装记录最早只到 {since}，更早的查不全。"
+msgstr "ইনস্টলেশনের রেকর্ড {since} থেকে পুরো আছে। তার আগের তথ্য অসম্পূর্ণ।"
 
 #: app/src/view/lanes.rs
 msgid "{kind} {total} 次"
@@ -388,14 +420,6 @@ msgid "发生了什么"
 msgstr "কী ঘটেছে"
 
 #: app/src/view/reader.rs
-msgid "出事前三天的变化"
-msgstr "এর আগের তিন দিনের পরিবর্তন"
-
-#: app/src/view/reader.rs
-msgid "只是时间上接近，不代表就是原因。"
-msgstr "এগুলো শুধু সময়ের দিক থেকে কাছাকাছি। তার মানে এই নয় যে এগুলোই কারণ।"
-
-#: app/src/view/reader.rs
 msgid "同样的问题"
 msgstr "একই সমস্যা"
 
@@ -416,12 +440,12 @@ msgid "看诊断"
 msgstr "ডায়াগনোসিস দেখুন"
 
 #: app/src/view/reader.rs
-msgid "通常可以忽略"
-msgstr "সাধারণত উপেক্ষা করা যায়"
-
-#: app/src/view/reader.rs
 msgid "这条记录的意思"
 msgstr "এই রেকর্ডের মানে"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "সাধারণত উপেক্ষা করা যায়"
 
 #: app/src/view/reader.rs
 msgid "这 {span}里没有任何记录"
@@ -974,6 +998,46 @@ msgstr ".NET প্রোগ্রামে এমন এক্সেপশন �
 #: core/src/codes.rs
 msgid "C++ 程序有未处理的异常"
 msgstr "C++ প্রোগ্রামে এমন এক্সেপশন যা সামলানো হয়নি"
+
+#: core/src/diagnose/change.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "Windows আপডেট ইনস্টল হয়েছে: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "新增了驱动：{name}"
+msgstr "নতুন ড্রাইভার যোগ হয়েছে: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了设备驱动：{name}"
+msgstr "ডিভাইস ড্রাইভার ইনস্টল হয়েছে: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "显卡"
+msgstr "গ্রাফিক্স কার্ড"
+
+#: core/src/diagnose/change.rs
+msgid "声音设备"
+msgstr "সাউন্ড ডিভাইস"
+
+#: core/src/diagnose/change.rs
+msgid "网卡"
+msgstr "নেটওয়ার্ক অ্যাডাপ্টার"
+
+#: core/src/diagnose/change.rs
+msgid "存储控制器"
+msgstr "স্টোরেজ কন্ট্রোলার"
+
+#: core/src/diagnose/change.rs
+msgid "蓝牙"
+msgstr "ব্লুটুথ"
+
+#: core/src/diagnose/change.rs
+msgid "卸载了软件：{name}"
+msgstr "সফটওয়্যার আনইনস্টল হয়েছে: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了软件：{name}"
+msgstr "সফটওয়্যার ইনস্টল হয়েছে: {name}"
 
 #: core/src/diagnose/hardware.rs
 msgid "{count} 条"
@@ -1856,22 +1920,6 @@ msgstr "মনে করে দেখুন ব্লু স্ক্রিন�
 msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
 msgstr "সংশ্লিষ্ট ড্রাইভার আপডেট করুন বা আগের সংস্করণে ফিরুন; বারবার ব্লু স্ক্রিন হলে মেমরি ও হার্ড ড্রাইভ পরীক্ষা করুন"
 
-#: core/src/diagnose/stop.rs
-msgid "装上了 Windows 更新：{name}"
-msgstr "Windows আপডেট ইনস্টল হয়েছে: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "新增了驱动：{name}"
-msgstr "নতুন ড্রাইভার যোগ হয়েছে: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了设备驱动：{name}"
-msgstr "ডিভাইস ড্রাইভার ইনস্টল হয়েছে: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了软件：{name}"
-msgstr "সফটওয়্যার ইনস্টল হয়েছে: {name}"
-
 #: core/src/diagnose/update.rs
 msgid "失败次数"
 msgstr "ব্যর্থ চেষ্টা"
@@ -2269,6 +2317,16 @@ msgstr "সিস্টেম"
 #: core/src/model.rs
 msgid "应用程序"
 msgstr "অ্যাপ্লিকেশন"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "安装"
+msgstr "ইনস্টলেশন"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "设备配置"
+msgstr "ডিভাইস কনফিগারেশন"
 
 #: core/src/model.rs
 msgid "严重"

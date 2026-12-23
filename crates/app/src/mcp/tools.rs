@@ -2,7 +2,7 @@
 
 use jiff::civil::{Date, DateTime};
 use jiff::{SignedDuration, Timestamp, tz::TimeZone};
-use klio_core::{Channel, Event, Incident, Kind, Level, Source, evt, lang, remark};
+use klio_core::{Change, Channel, Event, Incident, Kind, Level, Origin, Source, evt, lang, remark};
 use serde_json::{Value, json};
 
 use super::Outcome;
@@ -103,14 +103,37 @@ pub fn list() -> Vec<Value> {
             "get_incident",
             "Explain one problem",
             "Everything about one problem: what happened, possible causes, what to do, the \
-             evidence, what was installed in the three days before a stop, the original event \
-             messages, and for kernel errors the analysis of the crash dump.",
+             evidence, when it first appeared, which updates, drivers and programs were installed \
+             in the three days before that, the original event messages, and for kernel errors the \
+             analysis of the crash dump. Installed shortly before does not mean it was the cause.",
             id("The id from list_incidents or get_overview, such as System/12345"),
+        ),
+        tool(
+            "list_changes",
+            "List what was installed or removed",
+            "Windows updates and drivers installed, and programs installed or removed, newest \
+             first. Useful for what changed before a problem began. Programs that do not use an \
+             MSI package usually leave no record. Times before knownSince are incomplete.",
+            json!({
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "Only changes mentioning this text, such as a program or a KB number"
+                    },
+                    "from": when("Earliest time"),
+                    "to": when("Latest time"),
+                    "limit": limit,
+                    "offset": offset
+                },
+                "additionalProperties": false
+            }),
         ),
         tool(
             "search_records",
             "Search raw log records",
-            "Searches the raw records of the System and Application logs, newest first. Many \
+            "Searches the raw records of the System and Application logs, newest first, together \
+             with the records of installed updates and drivers from two smaller logs. Many \
              records marked as errors are harmless; where Klio knows, it says so in remark.",
             json!({
                 "type": "object",
@@ -164,6 +187,7 @@ pub fn call(name: &str, arguments: &Value, data: &Loaded, tz: &TimeZone) -> Outc
         "get_overview" => Ok(query.overview()),
         "list_incidents" => query.incidents(arguments),
         "get_incident" => query.incident(arguments),
+        "list_changes" => query.changes(arguments),
         "search_records" => query.records(arguments),
         "get_record" => query.record(arguments),
         _ => Err(tf!("没有名为 {name} 的工具", name)),
@@ -300,7 +324,9 @@ impl Query<'_> {
         if !brief.is_empty() {
             out["data"] = json!(brief);
         }
-        if let Some(remark) = remark(&self.data.events, event) {
+        if let Some(change) = self.data.change(source_of(event)) {
+            out["change"] = json!(change.text);
+        } else if let Some(remark) = remark(&self.data.events, event) {
             out["remark"] = json!({ "canBeIgnored": remark.ignorable, "text": remark.text });
         }
         out
@@ -337,6 +363,8 @@ impl Query<'_> {
             .data
             .oldest
             .iter()
+            // 本机的安装日志只取了一小部分，条数和起点都不能代表整个日志。
+            .filter(|(c, _)| self.data.origin != Origin::Local || !Channel::INSTALLS.contains(c))
             .map(|(channel, oldest)| {
                 let count = self.data.events.iter().filter(|e| e.channel == *channel);
                 json!({
@@ -373,6 +401,24 @@ impl Query<'_> {
         page(arguments, "incidents", found, |i| self.brief(i))
     }
 
+    fn change(&self, change: &Change) -> Value {
+        json!({
+            "id": id_of(change.source),
+            "time": self.clock(change.time),
+            "change": change.text,
+        })
+    }
+
+    fn changes(&self, arguments: &Value) -> Outcome {
+        let needle = text(arguments, "query")?.unwrap_or_default().to_lowercase();
+        let (from, to) = self.range(arguments)?;
+        let found = self.data.changes.iter();
+        let found = found.filter(|c| (from..=to).contains(&c.time) && c.matches(&needle));
+        let mut out = page(arguments, "changes", found, |c| self.change(c))?;
+        out["knownSince"] = json!(self.data.changes_since().map(|time| self.clock(time)));
+        Ok(out)
+    }
+
     fn records(&self, arguments: &Value) -> Outcome {
         let worst = choice(arguments, "level", &Level::ALL, level_key)?;
         let log = choice(arguments, "log", &Channel::LOCAL, Channel::name)?;
@@ -395,8 +441,9 @@ impl Query<'_> {
 
     fn source(&self, arguments: &Value) -> Result<Source, String> {
         let asked = text(arguments, "id")?.ok_or(t!("缺少 id"))?;
-        let parsed = asked.split_once('/').and_then(|(log, record)| {
-            let known = Channel::LOCAL.into_iter();
+        // 日志名里自己也可能有斜杠。
+        let parsed = asked.rsplit_once('/').and_then(|(log, record)| {
+            let known = Channel::LOCAL.into_iter().chain(Channel::INSTALLS);
             let mut known = known.filter(|c| c.name().eq_ignore_ascii_case(log));
             Some(Source {
                 channel: known.next()?,
@@ -442,11 +489,15 @@ impl Query<'_> {
         out["possibleCauses"] = json!(incident.causes);
         out["whatToDo"] = json!(incident.advice);
         out["evidence"] = json!(facts(&incident.facts));
+        if let Some(first) = incident.first {
+            out["firstAppeared"] = json!(self.clock(first));
+        }
         if !incident.changes.is_empty() {
-            let changes = incident.changes.iter();
-            out["changesInTheThreeDaysBefore"] = changes
-                .map(|(time, text)| json!({ "time": self.clock(*time), "change": text }))
-                .collect();
+            let name = match incident.first {
+                Some(_) => "changesInTheThreeDaysBeforeItFirstAppeared",
+                None => "changesInTheThreeDaysBefore",
+            };
+            out[name] = incident.changes.iter().map(|c| self.change(c)).collect();
         }
         if let Some(window) = incident.dump {
             let dump = match autopsy::examine(window) {
@@ -526,7 +577,7 @@ fn page<T>(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::data::tests::{at, crash, event, file};
+    use crate::data::tests::{at, crash, event, file, install};
 
     fn sample() -> Loaded {
         let mut events = vec![
@@ -620,6 +671,55 @@ mod tests {
         assert!(found.get("crashDump").is_none());
         let error = ask("get_incident", json!({ "id": "Application/100" })).unwrap_err();
         assert!(error.contains("get_record"));
+    }
+
+    #[test]
+    fn changes_are_listed_and_tied_to_the_first_appearance() {
+        let device = Event {
+            channel: Channel::DEVICES,
+            ..event(
+                at("2026-12-18T10:00:00Z"),
+                9,
+                "Microsoft-Windows-Kernel-PnP",
+                400,
+                &["PCI", "oem7.inf", "{4d36e968-}", "", "3.1", "Maker"],
+            )
+        };
+        let data = Loaded::build(
+            file(),
+            vec![
+                event(at("2026-12-01T00:00:00Z"), 1, "Noise", 7, &[]),
+                install(at("2026-12-17T10:00:00Z"), 2, "Tool"),
+                device,
+                crash(at("2026-12-19T10:00:00Z"), 3, "a.exe"),
+                install(at("2026-12-20T10:00:00Z"), 4, "Later"),
+                crash(at("2026-12-22T10:00:00Z"), 5, "a.exe"),
+            ],
+            vec![],
+            &TimeZone::UTC,
+        );
+        let ask = |name, arguments| call(name, &arguments, &data, &TimeZone::UTC).unwrap();
+        let all = ask("list_changes", json!({}));
+        let device = "Microsoft-Windows-Kernel-PnP/Configuration/9";
+        assert_eq!(
+            ids(&all["changes"]),
+            ["Application/4", device, "Application/2"]
+        );
+        let some = json!({ "query": "TOOL", "to": "2026-12-18" });
+        assert_eq!(
+            ids(&ask("list_changes", some)["changes"]),
+            ["Application/2"]
+        );
+
+        let found = ask("get_incident", json!({ "id": "Application/5" }));
+        assert_eq!(found["firstAppeared"], "2026-12-19T10:00:00+00:00");
+        let before = &found["changesInTheThreeDaysBeforeItFirstAppeared"];
+        assert_eq!(ids(before), [device, "Application/2"]);
+        let record = ask("get_record", json!({ "id": device }));
+        assert_eq!(
+            record["change"],
+            "安装了设备驱动：Maker oem7.inf 3.1（显卡）"
+        );
     }
 
     #[test]

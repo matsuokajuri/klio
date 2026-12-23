@@ -1,7 +1,7 @@
 //! 用取自真实日志的字段顺序构造事件，检查诊断规则。
 
 use jiff::{Timestamp, tz::TimeZone};
-use klio_core::{Channel, Event, Incident, Kind, Level, by_day, diagnose, remark};
+use klio_core::{Channel, Event, Incident, Kind, Level, by_day, changes, diagnose, remark};
 
 fn event(time: &str, record: u64, provider: &str, id: u32, data: &[&str]) -> Event {
     Event {
@@ -360,7 +360,7 @@ fn changes_before_a_stop_leave_out_what_cannot_matter() {
     ]);
     let found = run(events);
     let stop = found.iter().find(|i| i.kind == Kind::Stop).unwrap();
-    let texts: Vec<_> = stop.changes.iter().map(|(_, text)| text.as_str()).collect();
+    let texts: Vec<_> = stop.changes.iter().map(|c| c.text.as_str()).collect();
     assert_eq!(
         texts,
         [
@@ -371,6 +371,268 @@ fn changes_before_a_stop_leave_out_what_cannot_matter() {
     );
     let failed = found.iter().find(|i| i.kind == Kind::Update).unwrap();
     assert_eq!((&*failed.title, &*failed.note), ("Broken", "安装失败"));
+}
+
+fn texts(events: Vec<Event>) -> Vec<(String, String)> {
+    let mut events = events;
+    events.sort_by_key(|e| std::cmp::Reverse(e.time));
+    let found = changes(&events).into_iter();
+    found
+        .map(|c| (c.time.strftime("%m-%d %H:%M").to_string(), c.text))
+        .collect()
+}
+
+fn shown(found: &[(String, String)]) -> Vec<(&str, &str)> {
+    found.iter().map(|(a, b)| (&**a, &**b)).collect()
+}
+
+/// 配置设备的记录。`package` 是驱动包的名字，带着架构和校验值。
+fn device(time: &str, record: u64, inf: &str, class: &str, version: &str, package: &str) -> Event {
+    let inbox = if inf.starts_with("oem") {
+        "false"
+    } else {
+        "true"
+    };
+    let class = format!("{{{class}-e325-11ce-bfc1-08002be10318}}");
+    let data = [
+        r"PCI\VEN_1",
+        inf,
+        &class,
+        "06/04/2026",
+        version,
+        "Maker",
+        inbox,
+        "S",
+        "0",
+        "PCI",
+        "",
+        "true",
+        "0x0",
+        "PCI",
+        package,
+    ];
+    Event {
+        channel: Channel::DEVICES,
+        ..event(time, record, "Microsoft-Windows-Kernel-PnP", 400, &data)
+    }
+}
+
+#[test]
+fn a_driver_counts_when_it_first_appears() {
+    let (net, screen, extra) = ("4d36e972", "4d36e968", "e2f84ce7");
+    let found = texts(vec![
+        // 日志一开始就有，之后每次连接都重新配置：不是新装的。
+        device(
+            "2026-10-01T00:00:00Z",
+            1,
+            "oem1.inf",
+            net,
+            "0.14",
+            "vpn_x.inf_amd64_1",
+        ),
+        device(
+            "2026-10-09T00:00:00Z",
+            2,
+            "oem1.inf",
+            net,
+            "0.14",
+            "vpn_x.inf_amd64_1",
+        ),
+        device(
+            "2026-10-20T00:00:00Z",
+            3,
+            "oem1.inf",
+            net,
+            "0.14",
+            "vpn_x.inf_amd64_1",
+        ),
+        // Windows 自带的，以及跟着显卡驱动一起来的扩展。
+        device(
+            "2026-10-10T00:00:00Z",
+            4,
+            "usb.inf",
+            "36fc9e60",
+            "10.0",
+            "usb.inf_amd64_2",
+        ),
+        device(
+            "2026-10-11T00:00:00Z",
+            5,
+            "oem3.inf",
+            extra,
+            "3.0",
+            "nv_ext.inf_amd64_3",
+        ),
+        device(
+            "2026-10-11T00:00:00Z",
+            6,
+            "oem2.inf",
+            screen,
+            "3.0",
+            "nv_dispi.inf_amd64_4",
+        ),
+        device(
+            "2026-10-15T00:00:00Z",
+            7,
+            "oem2.inf",
+            screen,
+            "3.0",
+            "nv_dispi.inf_amd64_4",
+        ),
+        // 同一个驱动换了版本。
+        device(
+            "2026-10-18T00:00:00Z",
+            8,
+            "oem4.inf",
+            screen,
+            "3.1",
+            "nv_dispi.inf_amd64_5",
+        ),
+        // 旧一些的系统不写驱动包的名字。
+        device("2026-10-19T00:00:00Z", 9, "oem5.inf", "4d36e96c", "1.0", ""),
+    ]);
+    assert_eq!(
+        shown(&found),
+        [
+            (
+                "10-19 00:00",
+                "安装了设备驱动：Maker oem5.inf 1.0（声音设备）"
+            ),
+            (
+                "10-18 00:00",
+                "安装了设备驱动：Maker nv_dispi.inf 3.1（显卡）"
+            ),
+            (
+                "10-11 00:00",
+                "安装了设备驱动：Maker nv_dispi.inf 3.0（显卡）"
+            ),
+        ]
+    );
+}
+
+#[test]
+fn one_update_in_two_logs_is_one_change() {
+    let setup = |time, record, name, state: &str| Event {
+        channel: Channel::SETUP,
+        ..event(
+            time,
+            record,
+            "Microsoft-Windows-Servicing",
+            2,
+            &[name, state, "Installed", "0x0", "UpdateAgentLCU"],
+        )
+    };
+    let tool = "Removal Tool x64 - v5.1 (KB890830)";
+    let found = texts(vec![
+        // 5000 和 5080 是还没装上的中间状态。
+        setup("2026-12-11T10:00:00Z", 1, "KB5143579", "5080"),
+        setup("2026-12-12T08:57:00Z", 2, "KB5143579", "5112"),
+        event(
+            "2026-12-12T17:05:00Z",
+            3,
+            UPDATES,
+            19,
+            &["2026-12 Patch (KB5143579)"],
+        ),
+        setup("2026-12-12T08:58:00Z", 4, "Some-Feature-Package", "5112"),
+        // 同一个编号每个月都会再来一次。
+        event("2026-11-11T00:00:00Z", 5, UPDATES, 19, &[tool]),
+        event("2026-12-09T00:00:00Z", 6, UPDATES, 19, &[tool]),
+    ]);
+    let again = format!("装上了 Windows 更新：{tool}");
+    assert_eq!(
+        shown(&found),
+        [
+            (
+                "12-12 08:57",
+                "装上了 Windows 更新：2026-12 Patch (KB5143579)"
+            ),
+            ("12-09 00:00", &again),
+            ("11-11 00:00", &again),
+        ]
+    );
+}
+
+#[test]
+fn upgrading_a_program_is_not_a_removal() {
+    let package = |time, record, id, name: &str, version: &str, status: &str| {
+        event(
+            time,
+            record,
+            "MsiInstaller",
+            id,
+            &[name, version, "1033", status, "Maker"],
+        )
+    };
+    let found = texts(vec![
+        package(
+            "2026-12-01T10:00:00Z",
+            1,
+            1034,
+            "Tool 1.2 (x64)",
+            "1.2",
+            "0",
+        ),
+        package(
+            "2026-12-01T10:01:00Z",
+            2,
+            1033,
+            "Tool 1.3 (x64)",
+            "1.3",
+            "3010",
+        ),
+        package("2026-12-02T10:00:00Z", 3, 1034, "Other", "(NULL)", "0"),
+        package("2026-12-03T10:00:00Z", 4, 1033, "Broken", "1.0", "1603"),
+    ]);
+    assert_eq!(
+        shown(&found),
+        [
+            ("12-02 10:00", "卸载了软件：Other"),
+            ("12-01 10:01", "安装了软件：Tool 1.3 (x64) 1.3"),
+        ]
+    );
+}
+
+#[test]
+fn a_problem_is_traced_back_to_where_it_began() {
+    let app = |time, record| crash(time, record, "Demo.exe", "Demo.exe", "c0000005");
+    let driver =
+        |time, record, name| event(time, record, SERVICES, 7045, &[name, r"\SystemRoot\x.sys"]);
+    let events = |start: &str| {
+        vec![
+            event(start, 1, "plain", 1, &[]),
+            driver("2026-12-18T10:00:00Z", 2, "Before"),
+            app("2026-12-20T10:00:00Z", 3),
+            driver("2026-12-21T10:00:00Z", 4, "Between"),
+            app("2026-12-22T10:00:00Z", 5),
+            // 坏块和装了什么没有关系。
+            event(
+                "2026-12-20T11:00:00Z",
+                6,
+                "disk",
+                7,
+                &[r"\Device\Harddisk0\DR0"],
+            ),
+        ]
+    };
+    let found = run(events("2026-12-01T00:00:00Z"));
+    let crashes: Vec<_> = found.iter().filter(|i| i.kind == Kind::Crash).collect();
+    let began = "2026-12-20T10:00:00Z".parse::<Timestamp>().unwrap();
+    assert_eq!([crashes[0].first, crashes[1].first], [Some(began), None]);
+    for crash in crashes {
+        let texts: Vec<_> = crash.changes.iter().map(|c| c.text.as_str()).collect();
+        assert_eq!(texts, ["新增了驱动：Before"]);
+    }
+    let disk = found.iter().find(|i| i.kind == Kind::Hardware).unwrap();
+    assert!(disk.changes.is_empty());
+
+    // 日志从两天前才开始，之前有没有出过问题无从知道。
+    let found = run(events("2026-12-18T09:00:00Z"));
+    assert!(
+        found
+            .iter()
+            .all(|i| i.first.is_none() && i.changes.is_empty())
+    );
 }
 
 #[test]

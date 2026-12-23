@@ -66,6 +66,18 @@ msgid "M' 月'"
 msgstr "MMM"
 
 #: app/src/data.rs
+msgid "系统改动"
+msgstr "Изменения в системе"
+
+#: app/src/data.rs
+msgid "第一次出现前三天的变化"
+msgstr "Изменения за три дня до первого появления"
+
+#: app/src/data.rs
+msgid "出事前三天的变化"
+msgstr "Изменения за три дня до этого"
+
+#: app/src/data.rs
 msgid "时间"
 msgstr "Время"
 
@@ -90,8 +102,12 @@ msgid "转储分析"
 msgstr "Анализ дампа"
 
 #: app/src/data.rs
-msgid "出事前三天的变化（只是时间上接近）"
-msgstr "Изменения за три дня до этого (просто близко по времени)"
+msgid "日志里最早一次是 {time}。"
+msgstr "Самый ранний случай в журнале: {time}."
+
+#: app/src/data.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "Они просто близки по времени. Это не значит, что причина в них."
 
 #: app/src/data.rs
 msgid "系统原文"
@@ -250,6 +266,14 @@ msgid "点一下只看这一类"
 msgstr "Нажмите, чтобы показать только эту категорию"
 
 #: app/src/view/lanes.rs
+msgid "点一下恢复显示全部记录"
+msgstr "Нажмите, чтобы снова показать все записи"
+
+#: app/src/view/lanes.rs
+msgid "点一下列出装过和卸载过什么"
+msgstr "Нажмите, чтобы увидеть, что устанавливали и удаляли"
+
+#: app/src/view/lanes.rs
 msgid "拖选或滚轮可放大"
 msgstr "Масштаб: выделение или колесо"
 
@@ -264,6 +288,14 @@ msgstr "В этом файле нет журнала «{log}», поэтому �
 #: app/src/view/lanes.rs
 msgid "{log}日志最早只到 {since}，更早的情况查不到。"
 msgstr "Самая ранняя запись в журнале «{log}»: {since}. Что было до этого, узнать нельзя."
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有记下装过什么的日志。"
+msgstr "В этом файле нет журнала, где отмечаются установки."
+
+#: app/src/view/lanes.rs
+msgid "安装记录最早只到 {since}，更早的查不全。"
+msgstr "Записи об установке есть только с {since}. Более ранние сведения неполные."
 
 #: app/src/view/lanes.rs
 msgid "{kind} {total} 次"
@@ -388,14 +420,6 @@ msgid "发生了什么"
 msgstr "Что произошло"
 
 #: app/src/view/reader.rs
-msgid "出事前三天的变化"
-msgstr "Изменения за три дня до этого"
-
-#: app/src/view/reader.rs
-msgid "只是时间上接近，不代表就是原因。"
-msgstr "Они просто близки по времени. Это не значит, что причина в них."
-
-#: app/src/view/reader.rs
 msgid "同样的问题"
 msgstr "Та же проблема"
 
@@ -416,12 +440,12 @@ msgid "看诊断"
 msgstr "Открыть диагноз"
 
 #: app/src/view/reader.rs
-msgid "通常可以忽略"
-msgstr "Обычно можно не обращать внимания"
-
-#: app/src/view/reader.rs
 msgid "这条记录的意思"
 msgstr "Что означает эта запись"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "Обычно можно не обращать внимания"
 
 #: app/src/view/reader.rs
 msgid "这 {span}里没有任何记录"
@@ -974,6 +998,46 @@ msgstr "необработанное исключение в программе 
 #: core/src/codes.rs
 msgid "C++ 程序有未处理的异常"
 msgstr "необработанное исключение в программе на C++"
+
+#: core/src/diagnose/change.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "Установлено обновление Windows: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "新增了驱动：{name}"
+msgstr "Добавлен новый драйвер: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了设备驱动：{name}"
+msgstr "Установлен драйвер устройства: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "显卡"
+msgstr "видеокарта"
+
+#: core/src/diagnose/change.rs
+msgid "声音设备"
+msgstr "звуковое устройство"
+
+#: core/src/diagnose/change.rs
+msgid "网卡"
+msgstr "сетевой адаптер"
+
+#: core/src/diagnose/change.rs
+msgid "存储控制器"
+msgstr "контроллер накопителей"
+
+#: core/src/diagnose/change.rs
+msgid "蓝牙"
+msgstr "Bluetooth"
+
+#: core/src/diagnose/change.rs
+msgid "卸载了软件：{name}"
+msgstr "Удалена программа: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了软件：{name}"
+msgstr "Установлена программа: {name}"
 
 #: core/src/diagnose/hardware.rs
 msgid "{count} 条"
@@ -1856,22 +1920,6 @@ msgstr "Вспомните, не устанавливали ли вы незад
 msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
 msgstr "Обновите соответствующий драйвер или верните его прежнюю версию; если синие экраны повторяются, проверьте память и диск"
 
-#: core/src/diagnose/stop.rs
-msgid "装上了 Windows 更新：{name}"
-msgstr "Установлено обновление Windows: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "新增了驱动：{name}"
-msgstr "Добавлен новый драйвер: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了设备驱动：{name}"
-msgstr "Установлен драйвер устройства: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了软件：{name}"
-msgstr "Установлена программа: {name}"
-
 #: core/src/diagnose/update.rs
 msgid "失败次数"
 msgstr "Не удалось установить"
@@ -2269,6 +2317,16 @@ msgstr "Система"
 #: core/src/model.rs
 msgid "应用程序"
 msgstr "Приложение"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "安装"
+msgstr "Установка"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "设备配置"
+msgstr "Настройка устройств"
 
 #: core/src/model.rs
 msgid "严重"

@@ -23,7 +23,7 @@ pub(super) fn find(events: &[Event]) -> Vec<Incident> {
 pub(super) struct Title {
     pub name: String,
     /// 同一个更新的不同版本共用，用来判断后来有没有装上。
-    key: String,
+    pub key: String,
     /// 会改动系统本身，不是商店应用，也不是病毒库。
     pub system: bool,
     store: bool,

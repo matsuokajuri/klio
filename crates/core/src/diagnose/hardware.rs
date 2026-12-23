@@ -8,10 +8,14 @@ pub(super) fn find(events: &[Event]) -> Vec<Incident> {
     let found = events
         .iter()
         .filter_map(|event| {
-            disk(event)
+            let incident = disk(event)
                 .or_else(|| device(event))
                 .or_else(|| live_dump(event))
-                .or_else(|| memory(event))
+                .or_else(|| memory(event))?;
+            Some(Incident {
+                traced: driven(event),
+                ..incident
+            })
         })
         .collect();
     let mut found = merge_bursts(found, mins(10));
@@ -23,6 +27,22 @@ pub(super) fn find(events: &[Event]) -> Vec<Incident> {
         }
     }
     found
+}
+
+/// 可能是驱动引起的，值得看看之前装过什么。坏块、内存出错和装了什么没有关系。
+fn driven(event: &Event) -> bool {
+    [
+        "display",
+        "nvlddmkm",
+        "microsoft-windows-ndis",
+        "bthusb",
+        "storahci",
+        "stornvme",
+        "iastora",
+        "iastorvd",
+        "windows error reporting",
+    ]
+    .contains(&&*event.provider.to_ascii_lowercase())
 }
 
 /// 一条规则的固定文字：对象、标题、发生了什么、原因、建议。

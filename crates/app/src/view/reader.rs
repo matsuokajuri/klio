@@ -10,7 +10,7 @@ use klio_core::{Event, Incident, Kind, Level, Source, lang, remark, span};
 use super::flow::{Flow as _, line, mirrored, prose, rtl};
 use super::{icon, kind_icon, level_icon, pressable, short_provider, text_button, tile};
 use crate::app::{Current, Klio, Mode};
-use crate::data::{Nearby, Range, channel_of, source_of};
+use crate::data::{Nearby, Range, changes_title, channel_of, source_of};
 use crate::motion::{MOVE, SWAP, ease};
 use crate::theme::{self, Palette};
 
@@ -223,7 +223,8 @@ impl Klio {
         if incident.changes.is_empty() {
             return None;
         }
-        let rows = incident.changes.iter().map(|(time, text)| {
+        let clock = |time| self.clock(time, "%-m-%d %H:%M");
+        let rows = incident.changes.iter().map(|change| {
             div()
                 .row()
                 .gap(px(12.))
@@ -232,12 +233,17 @@ impl Klio {
                         .w(px(84.))
                         .flex_none()
                         .text_color(p.text_subtle)
-                        .child(self.clock(*time, "%-m-%d %H:%M")),
+                        .child(clock(change.time)),
                 )
-                .child(prose(text.clone()).flex_1().min_w_0())
+                .child(prose(change.text.clone()).flex_1().min_w_0())
+        });
+        let first = incident.first.map(|time| {
+            let first = tf!("日志里最早一次是 {time}。", time = clock(time));
+            prose(first).text_size(theme::FS_BODY)
         });
         Some(
-            section(t!("出事前三天的变化"), p)
+            section(changes_title(incident), p)
+                .children(first)
                 .child(
                     div()
                         .flex()
@@ -374,7 +380,17 @@ impl Klio {
             );
         }
         let all = self.data.as_ref().map_or(&[][..], |d| &d.events);
-        if let Some(remark) = remark(all, event) {
+        let change = self.data.as_ref().and_then(|d| d.change(source_of(event)));
+        if let Some(change) = change {
+            out.push(
+                section(t!("这条记录的意思"), &p)
+                    .w_full()
+                    .max_w(theme::PROSE_W)
+                    .at_start()
+                    .child(prose(change.text.clone()))
+                    .into_any_element(),
+            );
+        } else if let Some(remark) = remark(all, event) {
             let title = if remark.ignorable {
                 t!("通常可以忽略")
             } else {

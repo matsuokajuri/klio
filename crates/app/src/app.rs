@@ -22,7 +22,7 @@ use klio_core::{Channel, Event, Group, Incident, Kind, Level, Origin, Source, by
 
 use crate::autopsy::{self, Examined, OpenedDump};
 use crate::crash;
-use crate::data::{self, Loaded, Nearby, Range, Rank, View, source_of};
+use crate::data::{self, Lane, Loaded, Matched, Nearby, Range, Rank, View, source_of};
 use crate::motion::{MOVE, Motion, Thumb};
 use crate::settings::Settings;
 use crate::theme;
@@ -100,6 +100,8 @@ pub struct Klio {
     last_preset: Range,
     pub view: View,
     pub kind: Option<Kind>,
+    /// 记录列表里只留说明了改动的记录。
+    pub only_changes: bool,
     pub levels: [bool; 4],
 
     /// None 表示首次载入还没完成。
@@ -107,10 +109,12 @@ pub struct Klio {
     pub loading: Option<Origin>,
     /// 需要告诉用户的错误，显示在列表上方。
     pub notice: Option<String>,
-    /// 符合搜索词的问题，不限时间；`incidents` 的下标，从新到旧。
-    pub matched: Arc<Vec<usize>>,
+    /// 符合搜索词的问题和改动，不限时间。
+    pub matched: Arc<Matched>,
     /// 所选时间内每类问题的次数。
     pub counts: [usize; Kind::COUNT],
+    /// 所选时间内有多少次改动。
+    pub altered: usize,
     pub ranking: Vec<Rank>,
     pub rows: Vec<Row>,
     pub row_sizes: Rc<Vec<Size<Pixels>>>,
@@ -212,12 +216,14 @@ impl Klio {
             last_preset: range,
             view: View::new(now, now),
             kind: None,
+            only_changes: false,
             levels: [true; 4],
             data: None,
             loading: None,
             notice: None,
             matched: Arc::default(),
             counts: [0; Kind::COUNT],
+            altered: 0,
             ranking: Vec::new(),
             rows: Vec::new(),
             row_sizes: Rc::default(),
@@ -416,6 +422,7 @@ impl Klio {
             };
             (self.preset, self.last_preset) = (Some(range), range);
             self.kind = None;
+            self.only_changes = false;
             self.levels = [true; 4];
             self.picked = None;
             self.raws.clear();
@@ -527,7 +534,15 @@ impl Klio {
                 }
             }
         }
-        self.matched = Arc::new(matched);
+        let changes: Vec<usize> = (0..data.changes.len())
+            .filter(|&n| data.changes[n].matches(&needle))
+            .collect();
+        let altered = changes.iter().map(|&n| data.changes[n].time);
+        self.altered = altered.filter(|&time| view.contains(time)).count();
+        self.matched = Arc::new(Matched {
+            incidents: matched,
+            changes,
+        });
         self.ranking = data::ranking(&data.incidents, &picked);
 
         let height = |rows: &[Size<Pixels>]| rows.iter().fold(px(0.), |sum, r| sum + r.height);
@@ -553,7 +568,7 @@ impl Klio {
         }
 
         // 七万多条逐条比对要几十毫秒，放到后台，不挡住输入。
-        let levels = self.levels;
+        let (levels, only_changes) = (self.levels, self.only_changes);
         self.filter_task = cx.spawn(async move |this, cx| {
             let listed = cx
                 .background_spawn(async move {
@@ -562,7 +577,11 @@ impl Klio {
                     let rows = (first..last.max(first))
                         .filter(|&n| {
                             let event = &data.events[n];
-                            levels[event.level as usize] && event.matches(&needle)
+                            let change = data.change(source_of(event));
+                            levels[event.level as usize]
+                                && (change.is_some() || !only_changes)
+                                && (event.matches(&needle)
+                                    || change.is_some_and(|c| c.matches(&needle)))
                         })
                         .map(|n| n as u32)
                         .collect();
@@ -655,8 +674,9 @@ impl Klio {
             self.mode = Mode::Issues;
             self.turn_page(cx);
         }
-        if self.kind.is_some_and(|k| k != kind) {
-            self.kind = None;
+        let hidden = self.kind.is_some_and(|k| k != kind);
+        if hidden || self.only_changes {
+            (self.kind, self.only_changes) = (self.kind.filter(|_| !hidden), false);
             self.refilter(cx);
         }
         self.pick(source, cx);
@@ -733,6 +753,10 @@ impl Klio {
 
     pub fn set_mode(&mut self, mode: Mode, cx: &mut Context<Self>) {
         self.close_settings(cx);
+        // 点“全部记录”就是要看全部。
+        if std::mem::take(&mut self.only_changes) {
+            self.refilter(cx);
+        }
         if self.mode == mode {
             return;
         }
@@ -791,9 +815,51 @@ impl Klio {
         // 从记录列表点过来是想看这一类，不该因为它之前选中过就变成取消。
         let off = self.mode == Mode::Issues && self.kind == Some(kind);
         self.kind = (!off).then_some(kind);
+        self.only_changes = false;
         self.mode = Mode::Issues;
         self.issues_scroll.scroll_to_item(0, ScrollStrategy::Top);
         self.refilter(cx);
+    }
+
+    /// 点时间轴的行首：只看这一行，再点一次恢复。
+    pub fn toggle_lane(&mut self, lane: Lane, cx: &mut Context<Self>) {
+        let Lane::Kind(kind) = lane else {
+            self.only_changes = !self.only_changes;
+            if self.only_changes {
+                self.kind = None;
+                self.levels = [true; 4];
+                self.mode = Mode::Records;
+            }
+            self.records_scroll.scroll_to_item(0, ScrollStrategy::Top);
+            self.refilter(cx);
+            return;
+        };
+        self.toggle_kind(kind, cx);
+    }
+
+    /// 只看的是哪一行。
+    pub fn only(&self) -> Option<Lane> {
+        let changes = self.only_changes.then_some(Lane::Changes);
+        changes.or(self.kind.map(Lane::Kind))
+    }
+
+    /// 点了时间轴上的一个标记。
+    pub fn pick_mark(&mut self, lane: Lane, index: usize, cx: &mut Context<Self>) {
+        if let Lane::Kind(_) = lane {
+            self.pick_incident(index, cx);
+            return;
+        }
+        let change = self.data.as_ref().and_then(|d| d.changes.get(index));
+        let Some(source) = change.map(|c| c.source) else {
+            return;
+        };
+        self.pick(Some(source), cx);
+        if self.mode == Mode::Records
+            && let Some(position) = self.record_position(source)
+        {
+            self.records_scroll
+                .scroll_to_item(position, ScrollStrategy::Nearest);
+        }
     }
 
     pub fn toggle_level(&mut self, level: Level, cx: &mut Context<Self>) {
@@ -826,6 +892,7 @@ impl Klio {
             self.glide(MOVE, false, cx);
         }
         self.mode = Mode::Records;
+        self.only_changes = false;
         self.levels = [true; 4];
         self.clear_search(window, cx);
         self.pick(Some(source), cx);
@@ -880,8 +947,8 @@ impl Klio {
             self.refilter(cx);
         } else if self.picked.is_some() || self.opened_dump.is_some() {
             self.pick(None, cx);
-        } else if self.kind.is_some() {
-            self.kind = None;
+        } else if self.only().is_some() {
+            (self.kind, self.only_changes) = (None, false);
             self.refilter(cx);
         } else if self.preset.is_none() {
             self.leave_zoom(cx);

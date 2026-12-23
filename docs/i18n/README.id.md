@@ -28,6 +28,7 @@ Layar biru, komputer yang mati mendadak, dan program yang crash dalam satu linim
 ## Apa yang bisa dilakukan Klio
 
 - **Menunjukkan apa yang terjadi dan kapan**: enam jenis masalah tampil di satu linimasa, jadi Anda langsung melihat apa lagi yang bermasalah di sekitar waktu layar biru.
+- **Menunjukkan apa yang berubah sebelumnya**: pembaruan, driver, dan program yang diinstal juga ada di linimasa, dan penjelasan suatu masalah mencantumkan apa saja yang diinstal dalam tiga hari sebelumnya. Klio hanya mengatakan mana yang lebih dulu, bukan bahwa itulah penyebabnya.
 - **Menjelaskan penyebabnya**: setiap masalah disertai penjelasan tentang apa yang terjadi, kemungkinan penyebab, bukti dalam log, dan langkah berikutnya. Jika log tidak membuktikan apa-apa, Klio tidak menarik kesimpulan.
 - **Menganalisis dump layar biru**: Klio mencari file dump yang sesuai, menunjukkan driver yang dicurigai, dan menyebutkan seberapa yakin dugaannya.
 - **Memberi tahu apa yang bisa diabaikan**: banyak “kesalahan” sebenarnya tidak berbahaya. Untuk yang dikenalinya, Klio menjelaskan apakah boleh diabaikan.
@@ -58,6 +59,7 @@ Dari atas ke bawah, susunan jendela mengikuti urutan melacak sebuah masalah:
    - Animasi mengikuti sakelar “Efek animasi” (Animation effects) di Windows (Pengaturan > Aksesibilitas > Efek visual). Anda juga bisa mematikannya khusus untuk Klio lewat pengaturan Klio.
    - Klik sebuah tanda untuk membuka masalah itu, atau klik nama baris untuk melihat jenis masalah itu saja.
    - Area berarsir adalah waktu yang tidak terjangkau log, bukan berarti saat itu tidak ada masalah. Batang merah adalah jeda antara komputer berhenti dan dinyalakan lagi.
+   - Baris paling bawah adalah perubahan sistem: pembaruan, driver, dan program yang diinstal, serta program yang dihapus. Klik namanya untuk melihat semuanya di sebelah kiri. Program yang tidak memakai paket MSI biasanya tidak meninggalkan catatan di log, jadi daftarnya mungkin tidak lengkap.
 3. **Daftar di sebelah kiri** menampilkan “Masalah” atau “Semua entri”. Keduanya memakai pilihan yang sama, jadi Anda bisa bolak-balik untuk membandingkan.
 4. **Panel baca** menjelaskan apa yang terjadi, kemungkinan penyebab, dan buktinya, diikuti entri asli sebelum dan sesudahnya. Klik sebuah entri untuk langsung membaca pesan asli dari sistem di tempat itu juga.
 
@@ -100,6 +102,7 @@ Anda juga bisa membuka file `.dmp` kiriman orang lain. Klio hanya menganalisis d
 | `get_overview` | Waktu saat ini, sejauh mana log tersedia, jumlah masalah per jenis, serta masalah yang paling sering dan yang terbaru |
 | `list_incidents` | Daftar masalah menurut jenis, teks, dan waktu |
 | `get_incident` | Penjelasan lengkap satu masalah: penyebab, saran, bukti, analisis dump, dan pesan asli dari sistem |
+| `list_changes` | Pembaruan, driver, dan program yang diinstal, serta program yang dihapus |
 | `search_records` | Entri asli yang cocok dengan pencarian |
 | `get_record` | Teks asli satu entri, beserta entri sebelum dan sesudahnya |
 
@@ -130,7 +133,7 @@ Teks aslinya berbahasa Tionghoa Sederhana. Bahasa lain, termasuk halaman ini, di
 
 ## Batasan yang diketahui
 
-- Di PC ini, Klio hanya membaca log Sistem dan Aplikasi. Log Keamanan memerlukan hak administrator dan tidak dibaca.
+- Di PC ini, Klio membaca log Sistem dan Aplikasi. Dari dua log yang lebih kecil, `Setup` dan `Kernel-PnP/Configuration`, Klio hanya mengambil pembaruan dan driver yang diinstal. Log Keamanan memerlukan hak administrator dan tidak dibaca.
 - Pencarian mencakup parameter yang disertakan pada peristiwa, bukan teks keterangan dari sistem.
 - Nama pembuat driver diambil dari file bernama sama di PC ini, jadi bisa saja kosong saat Anda menganalisis dump dari komputer lain.
 - Pesan asli dari sistem memakai bahasa tampilan Windows. Saat Anda membuka file dari komputer lain, keterangannya bisa tidak ada jika program terkait tidak terinstal di PC ini.

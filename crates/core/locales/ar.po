@@ -66,6 +66,18 @@ msgid "M' 月'"
 msgstr "MMM"
 
 #: app/src/data.rs
+msgid "系统改动"
+msgstr "تغييرات النظام"
+
+#: app/src/data.rs
+msgid "第一次出现前三天的变化"
+msgstr "التغييرات في الأيام الثلاثة السابقة لأول ظهور"
+
+#: app/src/data.rs
+msgid "出事前三天的变化"
+msgstr "التغييرات في الأيام الثلاثة السابقة"
+
+#: app/src/data.rs
 msgid "时间"
 msgstr "الوقت"
 
@@ -90,8 +102,12 @@ msgid "转储分析"
 msgstr "تحليل ملف التفريغ"
 
 #: app/src/data.rs
-msgid "出事前三天的变化（只是时间上接近）"
-msgstr "التغييرات في الأيام الثلاثة السابقة (قريبة في الوقت لا أكثر)"
+msgid "日志里最早一次是 {time}。"
+msgstr "أقدم مرة في السجل كانت في {time}."
+
+#: app/src/data.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "إنها قريبة في الوقت فقط، وهذا لا يعني أنها السبب."
 
 #: app/src/data.rs
 msgid "系统原文"
@@ -250,6 +266,14 @@ msgid "点一下只看这一类"
 msgstr "انقر لعرض هذه الفئة فقط"
 
 #: app/src/view/lanes.rs
+msgid "点一下恢复显示全部记录"
+msgstr "انقر لعرض كل الأحداث من جديد"
+
+#: app/src/view/lanes.rs
+msgid "点一下列出装过和卸载过什么"
+msgstr "انقر لعرض ما تم تثبيته وإزالته"
+
+#: app/src/view/lanes.rs
 msgid "拖选或滚轮可放大"
 msgstr "اسحب أو مرّر للتكبير"
 
@@ -264,6 +288,14 @@ msgstr "لا يحتوي هذا الملف على سجل {log}، لذا لا يم
 #: app/src/view/lanes.rs
 msgid "{log}日志最早只到 {since}，更早的情况查不到。"
 msgstr "أقدم ما في سجل {log} يعود إلى {since}. لا يمكن الاطلاع على ما قبل ذلك."
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有记下装过什么的日志。"
+msgstr "لا يحتوي هذا الملف على سجل يدوّن ما تم تثبيته."
+
+#: app/src/view/lanes.rs
+msgid "安装记录最早只到 {since}，更早的查不全。"
+msgstr "سجلات التثبيت مكتملة منذ {since} فقط. ما قبل ذلك غير مكتمل."
 
 #: app/src/view/lanes.rs
 msgid "{kind} {total} 次"
@@ -388,14 +420,6 @@ msgid "发生了什么"
 msgstr "ماذا حدث"
 
 #: app/src/view/reader.rs
-msgid "出事前三天的变化"
-msgstr "التغييرات في الأيام الثلاثة السابقة"
-
-#: app/src/view/reader.rs
-msgid "只是时间上接近，不代表就是原因。"
-msgstr "إنها قريبة في الوقت فقط، وهذا لا يعني أنها السبب."
-
-#: app/src/view/reader.rs
 msgid "同样的问题"
 msgstr "المشكلة نفسها"
 
@@ -416,12 +440,12 @@ msgid "看诊断"
 msgstr "عرض التشخيص"
 
 #: app/src/view/reader.rs
-msgid "通常可以忽略"
-msgstr "يمكن تجاهله عادةً"
-
-#: app/src/view/reader.rs
 msgid "这条记录的意思"
 msgstr "معنى هذا الحدث"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "يمكن تجاهله عادةً"
 
 #: app/src/view/reader.rs
 msgid "这 {span}里没有任何记录"
@@ -974,6 +998,46 @@ msgstr "استثناء غير معالَج في برنامج .NET"
 #: core/src/codes.rs
 msgid "C++ 程序有未处理的异常"
 msgstr "استثناء غير معالَج في برنامج C++"
+
+#: core/src/diagnose/change.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "تم تثبيت تحديث Windows: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "新增了驱动：{name}"
+msgstr "أُضيف برنامج تشغيل جديد: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了设备驱动：{name}"
+msgstr "تم تثبيت برنامج تشغيل جهاز: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "显卡"
+msgstr "بطاقة الرسومات"
+
+#: core/src/diagnose/change.rs
+msgid "声音设备"
+msgstr "جهاز الصوت"
+
+#: core/src/diagnose/change.rs
+msgid "网卡"
+msgstr "محول الشبكة"
+
+#: core/src/diagnose/change.rs
+msgid "存储控制器"
+msgstr "وحدة تحكم التخزين"
+
+#: core/src/diagnose/change.rs
+msgid "蓝牙"
+msgstr "Bluetooth"
+
+#: core/src/diagnose/change.rs
+msgid "卸载了软件：{name}"
+msgstr "تمت إزالة برنامج: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了软件：{name}"
+msgstr "تم تثبيت برنامج: {name}"
 
 #: core/src/diagnose/hardware.rs
 msgid "{count} 条"
@@ -1856,22 +1920,6 @@ msgstr "تذكّر: هل ثُبّت برنامج تشغيل أو برنامج أ
 msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
 msgstr "حدّث برنامج التشغيل المعني أو أعده إلى إصدار سابق؛ وإذا تكررت الشاشات الزرقاء، فافحص الذاكرة والقرص الصلب"
 
-#: core/src/diagnose/stop.rs
-msgid "装上了 Windows 更新：{name}"
-msgstr "تم تثبيت تحديث Windows: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "新增了驱动：{name}"
-msgstr "أُضيف برنامج تشغيل جديد: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了设备驱动：{name}"
-msgstr "تم تثبيت برنامج تشغيل جهاز: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了软件：{name}"
-msgstr "تم تثبيت برنامج: {name}"
-
 #: core/src/diagnose/update.rs
 msgid "失败次数"
 msgstr "المحاولات الفاشلة"
@@ -2269,6 +2317,16 @@ msgstr "النظام"
 #: core/src/model.rs
 msgid "应用程序"
 msgstr "التطبيق"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "安装"
+msgstr "التثبيت"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "设备配置"
+msgstr "تكوين الأجهزة"
 
 #: core/src/model.rs
 msgid "严重"

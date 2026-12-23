@@ -11,6 +11,7 @@ use windows::Win32::Foundation::HWND;
 use windows::Win32::Graphics::Dwm::{DWMWA_USE_IMMERSIVE_DARK_MODE, DwmSetWindowAttribute};
 use windows::core::BOOL;
 
+use crate::data::Lane;
 use crate::settings::{Look, Settings};
 
 pub const TOP_BAR_H: Pixels = px(48.);
@@ -214,6 +215,14 @@ impl Palette {
 
     pub fn kind(&self, kind: Kind) -> Hsla {
         self.kinds[kind as usize]
+    }
+
+    pub fn lane(&self, lane: Lane) -> Hsla {
+        match lane {
+            Lane::Kind(kind) => self.kind(kind),
+            // 改动本身不是问题，用中性色。
+            Lane::Changes => self.text_subtle,
+        }
     }
 
     pub fn level(&self, level: Level) -> Hsla {

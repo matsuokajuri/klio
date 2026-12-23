@@ -20,7 +20,7 @@ use jiff::Timestamp;
 use klio_core::{Kind, Level, Origin, lang};
 
 use crate::app::*;
-use crate::data::Range;
+use crate::data::{Lane, Range};
 use crate::motion::{QUICK, Thumb, ease};
 use crate::theme::{self, Palette};
 
@@ -46,6 +46,13 @@ pub fn kind_icon(kind: Kind) -> &'static str {
         Kind::Service => "cog",
         Kind::Hardware => "hard-drive",
         Kind::Update => "package",
+    }
+}
+
+fn lane_icon(lane: Lane) -> &'static str {
+    match lane {
+        Lane::Kind(kind) => kind_icon(kind),
+        Lane::Changes => "puzzle",
     }
 }
 

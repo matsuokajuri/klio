@@ -1,16 +1,16 @@
-//! 时间轴：五类问题各占一行，共用一条横轴，同一时刻出了哪些事一眼可见。
+//! 时间轴：每类问题各占一行，最下面一行是装过和卸载过什么。共用一条横轴，先后关系一眼可见。
 
 use gpui::{
     AnyElement, Bounds, Context, CursorStyle, DispatchPhase, FontWeight, MouseButton,
     MouseMoveEvent, MouseUpEvent, Pixels, Point, ScrollDelta, ScrollEvent, Window, canvas,
     deferred, div, fill, pattern_slash, point, prelude::*, px, size,
 };
-use klio_core::{Kind, lang};
+use klio_core::lang;
 
 use super::flow::{Flow as _, hint, line, prose};
-use super::{icon, kind_icon, pressable, text_button};
+use super::{icon, lane_icon, pressable, text_button};
 use crate::app::{Drag, Klio};
-use crate::data::{self, Mark, View, channel_of};
+use crate::data::{self, Lane, Mark, View, channel_of};
 use crate::motion::{MOVE, QUICK, fade_in};
 use crate::theme::{self, Palette};
 
@@ -21,6 +21,11 @@ const MARK_GAP: f32 = 6.;
 const REACH: f32 = 14.;
 const TIP_W: f32 = 260.;
 
+/// 全部泳道一共多高。
+fn lanes_h() -> Pixels {
+    theme::LANE_H * Lane::COUNT as f32
+}
+
 /// 时间轴的宽度。
 pub fn chart_width(window: &Window) -> Pixels {
     window.viewport_size().width - theme::lane_label_w() - theme::GUTTER * 2.
@@ -28,24 +33,24 @@ pub fn chart_width(window: &Window) -> Pixels {
 
 impl Klio {
     /// 把时间轴内的位置换成泳道。
-    fn lane_at(&self, y: Pixels) -> Option<Kind> {
+    fn lane_at(&self, y: Pixels) -> Option<Lane> {
         (y >= px(0.))
-            .then(|| Kind::ALL.get((y / theme::LANE_H) as usize).copied())
+            .then(|| Lane::all().nth((y / theme::LANE_H) as usize))
             .flatten()
     }
 
     /// 离这个位置最近的标记。
-    fn mark_at(&self, at: Point<Pixels>) -> Option<(Kind, Mark)> {
-        let kind = self.lane_at(at.y)?;
+    fn mark_at(&self, at: Point<Pixels>) -> Option<(Lane, Mark)> {
+        let lane = self.lane_at(at.y)?;
         let (x, width) = (f32::from(at.x), f32::from(self.chart.get().size.width));
-        let incidents = &self.data.as_ref()?.incidents;
+        let data = self.data.as_ref()?;
         let seen = self.motion.seen;
-        let marks = data::marks(incidents, &self.matched, kind, seen, width, MARK_GAP);
+        let marks = data::marks(data, &self.matched, lane, seen, width, MARK_GAP);
         let away = |mark: &Mark| (mark.x - x).abs();
         let nearest = marks
             .into_iter()
             .min_by(|a, b| away(a).total_cmp(&away(b)))?;
-        (away(&nearest) <= REACH).then_some((kind, nearest))
+        (away(&nearest) <= REACH).then_some((lane, nearest))
     }
 
     fn fraction_at(&self, x: Pixels) -> f32 {
@@ -75,8 +80,8 @@ impl Klio {
         };
         cx.notify();
         if (drag.now - drag.start.x).abs() < px(4.) {
-            if let Some((_, mark)) = self.mark_at(drag.start) {
-                self.pick_incident(mark.members[0], cx);
+            if let Some((lane, mark)) = self.mark_at(drag.start) {
+                self.pick_mark(lane, mark.members[0], cx);
             }
             return;
         }
@@ -140,7 +145,7 @@ impl Klio {
                     .w(theme::lane_label_w())
                     .flex_none()
                     .pe(px(8.))
-                    .children(Kind::ALL.map(|kind| self.lane_label(kind, cx)))
+                    .children(Lane::all().map(|lane| self.lane_label(lane, cx)))
                     .child(self.zoom_hint(cx)),
             )
             .child(
@@ -149,7 +154,7 @@ impl Klio {
                     .relative()
                     .flex_1()
                     .min_w_0()
-                    .h(theme::LANE_H * Kind::ALL.len() as f32 + theme::AXIS_H)
+                    .h(lanes_h() + theme::AXIS_H)
                     .text_size(theme::FS_CAPTION)
                     .text_color(p.text_subtle)
                     .cursor(CursorStyle::Crosshair)
@@ -183,12 +188,15 @@ impl Klio {
     }
 
     /// 行首兼作图例和筛选按钮。
-    fn lane_label(&self, kind: Kind, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+    fn lane_label(&self, lane: Lane, cx: &mut Context<Self>) -> impl IntoElement + use<> {
         let p = Palette::get(cx);
-        let total = self.counts[kind as usize];
-        let on = self.kind == Some(kind);
+        let total = match lane {
+            Lane::Kind(kind) => self.counts[kind as usize],
+            Lane::Changes => self.altered,
+        };
+        let on = self.only() == Some(lane);
         let quiet = total == 0;
-        pressable(kind.label(), p)
+        pressable(lane.label(), p)
             .h(theme::LANE_H)
             .w_full()
             .px(px(6.))
@@ -200,25 +208,26 @@ impl Klio {
             .when(on, |d| {
                 d.bg(p.wash_strong).font_weight(FontWeight::SEMIBOLD)
             })
-            .child(icon(kind_icon(kind), 14., p.kind(kind)))
+            .child(icon(lane_icon(lane), 14., p.lane(lane)))
             .child(
                 div()
                     .flex_1()
                     .min_w_0()
                     .truncate()
-                    .child(line(kind.label())),
+                    .child(line(lane.label())),
             )
             .child(lang::count(total))
             .tooltip(move |window, cx| {
-                let text = if on {
-                    t!("点一下恢复显示全部类别")
-                } else {
-                    t!("点一下只看这一类")
+                let text = match lane {
+                    Lane::Kind(_) if on => t!("点一下恢复显示全部类别"),
+                    Lane::Kind(_) => t!("点一下只看这一类"),
+                    Lane::Changes if on => t!("点一下恢复显示全部记录"),
+                    Lane::Changes => t!("点一下列出装过和卸载过什么"),
                 };
                 // 名称太长时行首显示不全，在这里补上。
-                hint(format!("{}\n{text}", kind.label())).build(window, cx)
+                hint(format!("{}\n{text}", lane.label())).build(window, cx)
             })
-            .on_click(cx.listener(move |this, _, _, cx| this.toggle_kind(kind, cx)))
+            .on_click(cx.listener(move |this, _, _, cx| this.toggle_lane(lane, cx)))
     }
 
     fn zoom_hint(&self, cx: &mut Context<Self>) -> AnyElement {
@@ -248,6 +257,7 @@ impl Klio {
         let (data, matched) = (self.data.clone(), self.matched.clone());
         let (drag, hover) = (self.drag, self.hover);
         let picked = self.picked.and_then(|s| self.linked.get(&s).copied());
+        let changed = self.picked.filter(|_| picked.is_none());
         let motion = &self.motion;
         let dims = motion.dims.map(|d| d.get());
         let (intro, pick) = (motion.intro.get(), motion.pick.get());
@@ -271,7 +281,7 @@ impl Klio {
                 });
                 let Some(data) = data else { return };
                 let (left, width) = (bounds.left(), bounds.size.width);
-                let lanes_h = theme::LANE_H * Kind::ALL.len() as f32;
+                let lanes_h = lanes_h();
                 let x = |time| left + width * view.fraction(time).clamp(0., 1.);
                 let hairline =
                     |x: Pixels| Bounds::new(point(x, bounds.top()), size(px(1.), lanes_h));
@@ -288,11 +298,19 @@ impl Klio {
                     window.paint_quad(fill(line, p.line.opacity(alpha)));
                 }
                 let mut line = None;
-                for (row, kind) in Kind::ALL.into_iter().enumerate() {
-                    let top = bounds.top() + theme::LANE_H * row as f32;
+                // 选中的改动，以及选中的问题之前的那些改动。
+                let changed = changed.and_then(|s| data.changed.get(&s).copied());
+                let before = picked.map_or(&[][..], |n| &data.incidents[n].changes);
+                let before = before.iter().map(|c| c.source).collect::<Vec<_>>();
+                for lane in Lane::all() {
+                    let top = bounds.top() + theme::LANE_H * lane.row() as f32;
                     let middle = top + theme::LANE_H / 2.;
                     // 日志够不到的时段画上斜纹，免得被当成“没有出过问题”。
-                    let start = data.coverage(kind).map_or(bounds.right(), x);
+                    let start = match lane {
+                        Lane::Kind(kind) => data.coverage(kind),
+                        Lane::Changes => data.changes_since(),
+                    };
+                    let start = start.map_or(bounds.right(), x);
                     if start - left > px(1.) {
                         let blank = Bounds::new(
                             point(left, top + px(1.)),
@@ -306,11 +324,12 @@ impl Klio {
                     );
                     window.paint_quad(fill(floor, p.line));
 
-                    let color = p.kind(kind).opacity(dims[kind as usize]);
+                    let color = p.lane(lane).opacity(dims[lane.row()]);
                     // 停机期间画成横条，一直连到重新开机。
-                    for &n in matched.iter() {
+                    for &n in &matched.incidents {
                         let incident = &data.incidents[n];
-                        let Some(until) = incident.until.filter(|_| incident.kind == kind) else {
+                        let mine = Lane::Kind(incident.kind) == lane;
+                        let Some(until) = incident.until.filter(|_| mine) else {
                             continue;
                         };
                         if incident.time < view.to && until > view.from {
@@ -322,9 +341,18 @@ impl Klio {
                             window.paint_quad(fill(bar, color.opacity(0.35)));
                         }
                     }
-                    let (incidents, w) = (&data.incidents, f32::from(width));
-                    for mark in data::marks(incidents, &matched, kind, view, w, MARK_GAP) {
-                        let on = picked.is_some_and(|n| mark.members.contains(&n));
+                    let w = f32::from(width);
+                    for mark in data::marks(&data, &matched, lane, view, w, MARK_GAP) {
+                        let (on, near) = match lane {
+                            Lane::Kind(_) => (picked, false),
+                            Lane::Changes => {
+                                let mut sources = mark.members.iter();
+                                let near = |&n: &usize| before.contains(&data.changes[n].source);
+                                (changed, sources.any(near))
+                            }
+                        };
+                        let on = on.is_some_and(|n| mark.members.contains(&n));
+                        let color = if near { p.text } else { color };
                         let center = snap(left + px(mark.x));
                         let mut height = (8. + 2. * mark.members.len() as f32).min(18.);
                         let mut thick = MARK_W;
@@ -436,7 +464,7 @@ impl Klio {
             let boxed = div()
                 .absolute()
                 // 放在时间轴下方，不挡住其他几行。
-                .top(theme::LANE_H * Kind::ALL.len() as f32 + px(4.))
+                .top(lanes_h() + px(4.))
                 .left(left)
                 .w(px(TIP_W))
                 .p(px(10.))
@@ -456,23 +484,47 @@ impl Klio {
     fn tip(&self, at: Point<Pixels>, p: Palette) -> Option<gpui::Div> {
         const SHOWN: usize = 6;
         let data = self.data.as_ref()?;
-        let Some((kind, mark)) = self.mark_at(at) else {
-            let kind = self.lane_at(at.y)?;
-            let log = channel_of(kind).label();
-            let text = match data.coverage(kind) {
-                None => tf!("这个文件里没有{log}日志，无法判断有没有出过问题。", log),
-                Some(start) if self.motion.seen.at(self.fraction_at(at.x)) < start => tf!(
-                    "{log}日志最早只到 {since}，更早的情况查不到。",
-                    log,
-                    since = self.clock(start, "%Y-%m-%d %H:%M")
-                ),
-                Some(_) => return None,
+        let Some((lane, mark)) = self.mark_at(at) else {
+            let time = self.motion.seen.at(self.fraction_at(at.x));
+            let since = |start| self.clock(start, "%Y-%m-%d %H:%M");
+            let text = match self.lane_at(at.y)? {
+                Lane::Kind(kind) => {
+                    let log = channel_of(kind).label();
+                    match data.coverage(kind) {
+                        None => tf!("这个文件里没有{log}日志，无法判断有没有出过问题。", log),
+                        Some(start) if time < start => tf!(
+                            "{log}日志最早只到 {since}，更早的情况查不到。",
+                            log,
+                            since = since(start)
+                        ),
+                        Some(_) => return None,
+                    }
+                }
+                Lane::Changes => match data.changes_since() {
+                    None => t!("这个文件里没有记下装过什么的日志。").into(),
+                    Some(start) if time < start => tf!(
+                        "安装记录最早只到 {since}，更早的查不全。",
+                        since = since(start)
+                    ),
+                    Some(_) => return None,
+                },
             };
             return Some(prose(text).text_color(p.text_muted));
         };
         let total = mark.members.len();
         let lines = mark.members.iter().take(SHOWN).map(|&n| {
-            let incident = &data.incidents[n];
+            let (time, text) = match lane {
+                Lane::Kind(_) => {
+                    let incident = &data.incidents[n];
+                    let title = line(incident.title.clone());
+                    (incident.time, div().truncate().child(title))
+                }
+                // 名称和版本都在后半段，截断了就看不出是什么。
+                Lane::Changes => {
+                    let change = &data.changes[n];
+                    (change.time, prose(change.text.clone()))
+                }
+            };
             div()
                 .row()
                 .gap(px(8.))
@@ -480,15 +532,9 @@ impl Klio {
                     div()
                         .flex_none()
                         .text_color(p.text_subtle)
-                        .child(self.clock(incident.time, "%-m-%d %H:%M")),
+                        .child(self.clock(time, "%-m-%d %H:%M")),
                 )
-                .child(
-                    div()
-                        .flex_1()
-                        .min_w_0()
-                        .truncate()
-                        .child(line(incident.title.clone())),
-                )
+                .child(text.flex_1().min_w_0())
         });
         Some(
             div()
@@ -501,8 +547,8 @@ impl Klio {
                         .items_center()
                         .gap(px(6.))
                         .font_weight(FontWeight::SEMIBOLD)
-                        .child(icon(kind_icon(kind), 13., p.kind(kind)))
-                        .child(line(tf!("{kind} {total} 次", kind = kind.label(), total))),
+                        .child(icon(lane_icon(lane), 13., p.lane(lane)))
+                        .child(line(tf!("{kind} {total} 次", kind = lane.label(), total))),
                 )
                 .children(lines)
                 .when(total > SHOWN, |d| {

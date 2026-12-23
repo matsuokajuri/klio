@@ -28,6 +28,7 @@ Niebieskie ekrany, nagłe wyłączenia i awarie programów na jednej osi czasu, 
 ## Co potrafi
 
 - **Pokazuje, co i kiedy się stało**: sześć rodzajów problemów ma wspólną oś czasu, więc od razu widać, co jeszcze poszło nie tak przed niebieskim ekranem i po nim.
+- **Pokazuje, co zmieniło się wcześniej**: zainstalowane aktualizacje, sterowniki i programy też są na osi czasu, a opis problemu wymienia, co zainstalowano w ciągu trzech dni przed nim. Klio mówi tylko, co było pierwsze, a nie że to przyczyna.
 - **Wyjaśnia dlaczego**: przy każdym problemie znajdziesz opis tego, co się stało, możliwe przyczyny, ślady w dzienniku i wskazówki, co możesz zrobić. Jeśli dziennik niczego nie dowodzi, Klio nie wyciąga wniosków.
 - **Analizuje zrzuty pamięci**: znajduje plik zrzutu z danego niebieskiego ekranu, wskazuje podejrzany sterownik i mówi, na ile jest to pewne.
 - **Mówi, co można zignorować**: wiele „błędów” jest nieszkodliwych. Jeśli Klio zna dany błąd, mówi, czy można go zignorować.
@@ -58,6 +59,7 @@ Układ okna od góry do dołu odpowiada kolejnym krokom szukania przyczyny probl
    - Animacje zależą od przełącznika „Efekty animacji” w systemie Windows (Ustawienia > Ułatwienia dostępu > Efekty wizualne). Możesz je też wyłączyć tylko w Klio, w ustawieniach programu.
    - Kliknij znacznik, aby otworzyć dany problem, lub nazwę wiersza, aby zobaczyć tylko tę kategorię.
    - Zakreskowane obszary to okresy, których dziennik nie obejmuje. Nie oznacza to, że nic złego się wtedy nie działo. Czerwony pasek to czas od zatrzymania komputera do ponownego włączenia.
+   - Najniższy wiersz to zmiany w systemie: zainstalowane aktualizacje, sterowniki i programy oraz odinstalowane programy. Kliknij jego nazwę, aby wyświetlić wszystkie po lewej. Programy bez pakietu MSI zwykle nie zostawiają śladu w dzienniku, więc lista może być niepełna.
 3. **Lista po lewej** pokazuje „Problemy” albo wszystkie „Zdarzenia”. Zaznaczenie jest wspólne, więc możesz przełączać się między nimi i porównywać.
 4. **Panel szczegółów** wyjaśnia, co się stało, podaje możliwe przyczyny i ślady w dzienniku, a niżej pokazuje oryginalne zdarzenia przed i po. Kliknij zdarzenie, aby w tym samym miejscu przeczytać komunikat systemu.
 
@@ -100,6 +102,7 @@ Możesz też otworzyć plik `.dmp`, który ktoś Ci przysłał. Klio analizuje t
 | `get_overview` | Bieżący czas, jak daleko sięgają dzienniki, liczbę problemów każdego rodzaju oraz problemy najczęstsze i najnowsze |
 | `list_incidents` | Problemy według rodzaju, tekstu i czasu |
 | `get_incident` | Pełne wyjaśnienie jednego problemu: przyczyny, wskazówki, ślady, analizę zrzutu pamięci i komunikat systemu |
+| `list_changes` | Zainstalowane aktualizacje, sterowniki i programy oraz odinstalowane programy |
 | `search_records` | Oryginalne zdarzenia pasujące do wyszukiwania |
 | `get_record` | Oryginalny tekst jednego zdarzenia oraz zdarzenia przed nim i po nim |
 
@@ -130,7 +133,7 @@ Oryginał powstał w uproszczonym chińskim. Pozostałe wersje językowe, w tym 
 
 ## Znane ograniczenia
 
-- Na tym komputerze Klio odczytuje tylko dzienniki System i Aplikacja. Dziennik Zabezpieczenia wymaga uprawnień administratora i nie jest odczytywany.
+- Na tym komputerze Klio odczytuje dzienniki System i Aplikacja. Z dwóch mniejszych dzienników, `Setup` i `Kernel-PnP/Configuration`, bierze tylko zainstalowane aktualizacje i sterowniki. Dziennik Zabezpieczenia wymaga uprawnień administratora i nie jest odczytywany.
 - Wyszukiwanie obejmuje parametry dołączone do zdarzenia, a nie tekst opisu z systemu.
 - Producent sterownika jest odczytywany z pliku o tej samej nazwie na tym komputerze, więc może go brakować, gdy analizujesz zrzut pamięci z innego komputera.
 - Komunikaty systemu są w języku wyświetlania systemu Windows. Gdy otworzysz plik z innego komputera, może brakować opisów, jeśli dany program nie jest zainstalowany na tym komputerze.

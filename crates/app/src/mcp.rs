@@ -24,7 +24,7 @@ const LEGACY: [&str; 4] = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05
 
 const INSTRUCTIONS: &str = "Klio explains the Windows event logs of this computer: blue screens, \
 sudden power loss, program crashes and hangs, failing services, disk and hardware errors, and \
-updates that did not install. The tools only read; they change nothing. Start with get_overview. \
+updates that did not install. It also knows which updates, drivers and programs were installed and when. The tools only read; they change nothing. Start with get_overview. \
 Explanations are written in the language chosen in the settings of Klio; event messages are in \
 the display language of Windows. \
 Times are local with their UTC offset. A cause marked as possible is a guess, not a finding. \

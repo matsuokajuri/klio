@@ -28,6 +28,7 @@ Telas azuis, desligamentos repentinos e falhas de programas em uma única linha 
 ## O que ele faz
 
 - **Mostra o que aconteceu e quando**: seis tipos de problemas ficam na mesma linha do tempo, e você vê na hora o que mais deu errado perto de uma tela azul.
+- **Mostra o que mudou antes**: as atualizações, os drivers e os programas instalados também aparecem na linha do tempo, e a explicação de um problema lista o que foi instalado nos três dias anteriores. O Klio só diz o que veio primeiro, não que essa seja a causa.
 - **Explica por quê**: para cada problema, ele diz o que aconteceu, as causas possíveis, os indícios no log e o que fazer em seguida. Quando o log não comprova algo, o Klio não tira conclusões.
 - **Analisa despejos de tela azul**: encontra o arquivo de despejo correspondente, aponta o driver suspeito e diz qual é o grau de certeza.
 - **Diz o que você pode ignorar**: muitos “erros” são inofensivos. Quando o Klio conhece um deles, diz se você pode ignorá-lo.
@@ -58,6 +59,7 @@ De cima para baixo, a janela segue os passos de quem investiga um problema:
    - As animações seguem a opção “Efeitos de animação” do Windows (Configurações > Acessibilidade > Efeitos visuais). Você também pode desativá-las só no Klio, nas configurações dele.
    - Clique em uma marca para abrir o problema ou no nome de uma linha para ver só aquele tipo.
    - As áreas hachuradas são períodos que o log não cobre. Elas não significam que nada deu errado. Uma barra vermelha é o tempo entre a parada e a próxima inicialização.
+   - A última linha são as mudanças no sistema: atualizações, drivers e programas instalados, e programas removidos. Clique no nome dela para listar todas à esquerda. Programas que não usam um pacote MSI geralmente não deixam nada no log, então a lista pode não estar completa.
 3. A **lista à esquerda** mostra “Problemas” ou “Registros”. As duas compartilham a mesma seleção, então você pode alternar entre elas para comparar.
 4. O **painel de leitura** explica o que aconteceu, as causas possíveis e os indícios. Logo abaixo ficam os registros originais anteriores e posteriores. Clique em um deles para ler ali mesmo a mensagem original do sistema.
 
@@ -100,6 +102,7 @@ Você também pode abrir um arquivo `.dmp` que alguém enviou. O Klio só analis
 | `get_overview` | A hora atual, até onde vão os logs, o número de problemas de cada tipo e os problemas mais frequentes e mais recentes |
 | `list_incidents` | Problemas por tipo, texto e data |
 | `get_incident` | A explicação completa de um problema: causas, recomendações, indícios, análise do despejo e mensagem original do sistema |
+| `list_changes` | Atualizações, drivers e programas instalados, e programas removidos |
 | `search_records` | Os registros originais que correspondem a uma pesquisa |
 | `get_record` | O texto original de um registro e os registros anteriores e posteriores |
 
@@ -130,7 +133,7 @@ O original está em chinês simplificado. Os outros idiomas, inclusive esta pág
 
 ## Limitações conhecidas
 
-- Neste computador, o Klio só lê os logs Sistema e Aplicativo. O log Segurança exige direitos de administrador e não é lido.
+- Neste computador, o Klio lê os logs Sistema e Aplicativo. De dois logs menores, `Setup` e `Kernel-PnP/Configuration`, ele pega só as atualizações e os drivers instalados. O log Segurança exige direitos de administrador e não é lido.
 - A pesquisa abrange os parâmetros de cada evento, não o texto descritivo do sistema.
 - O fabricante de um driver é obtido do arquivo de mesmo nome neste computador, então pode faltar quando você analisa um despejo de outro computador.
 - As mensagens originais do sistema aparecem no idioma de exibição do Windows. Ao abrir um arquivo de outro computador, a descrição pode faltar se o programa em questão não estiver instalado neste.

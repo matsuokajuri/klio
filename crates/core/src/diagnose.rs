@@ -8,6 +8,7 @@ use jiff::{SignedDuration, Timestamp, civil::Date, tz::TimeZone};
 
 use crate::model::{Channel, Event, contains};
 
+mod change;
 mod hardware;
 mod program;
 mod remark;
@@ -15,6 +16,7 @@ mod service;
 mod stop;
 mod update;
 
+pub use change::{Change, changes, installs};
 pub use remark::{Remark, remark};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -82,8 +84,13 @@ pub struct Incident {
     pub causes: Vec<String>,
     pub advice: Vec<String>,
     pub facts: Vec<(&'static str, String)>,
-    /// 出事前几天装过的更新、驱动和软件，从新到旧。只是时间上接近，不等于原因。
-    pub changes: Vec<(Timestamp, String)>,
+    /// 同样的问题在日志里第一次出现的时刻。None 表示就是这一次，或者说不准。
+    pub first: Option<Timestamp>,
+    /// 之前三天装过的更新、驱动和软件，从新到旧。只是时间上接近，不等于原因。
+    /// 异常关机从这一次往前看，其他问题从第一次出现时往前看。
+    pub changes: Vec<Change>,
+    /// 值得去看第一次出现之前装过什么。
+    traced: bool,
     /// 去哪段时间里找转储文件。None 表示不会有转储。
     pub dump: Option<DumpWindow>,
     /// 依据的原始记录，最重要的在前。
@@ -104,7 +111,9 @@ impl Incident {
             causes: Vec::new(),
             advice: Vec::new(),
             facts: Vec::new(),
+            first: None,
             changes: Vec::new(),
+            traced: matches!(kind, Kind::Crash | Kind::Hang | Kind::Service),
             dump: None,
             sources: vec![source(event)],
         }
@@ -122,13 +131,37 @@ impl Incident {
 
 /// 找出全部问题，从新到旧。`events` 须按时间从新到旧排列。
 pub fn diagnose(events: &[Event], tz: &TimeZone) -> Vec<Incident> {
-    let mut found = stop::find(events, tz);
+    let changes = changes(events);
+    let mut found = stop::find(events, &changes, tz);
     found.extend(program::find(events));
     found.extend(service::find(events));
     found.extend(hardware::find(events));
     found.extend(update::find(events));
     found.sort_by_key(|i| std::cmp::Reverse(i.time));
+    trace(&mut found, events, &changes);
     found
+}
+
+/// 找出每个问题第一次出现的时刻，以及那之前装过什么。
+fn trace(found: &mut [Incident], events: &[Event], changes: &[Change]) {
+    let key = |i: &Incident| (i.kind, i.subject.to_lowercase());
+    let mut first: HashMap<(Kind, String), Timestamp> = HashMap::new();
+    for incident in found.iter().rev().filter(|i| i.traced) {
+        first.entry(key(incident)).or_insert(incident.time);
+    }
+    let mut oldest: HashMap<Channel, Timestamp> = HashMap::new();
+    for event in events.iter().rev() {
+        oldest.entry(event.channel).or_insert(event.time);
+    }
+    for incident in found.iter_mut().filter(|i| i.traced) {
+        let time = first[&key(incident)];
+        let start = oldest[&incident.sources[0].channel];
+        // 日志刚开始不久就有的问题，更早的已经被覆盖，不能说是第一次。
+        if time.duration_since(start) >= change::RECENT {
+            incident.first = Some(time).filter(|&t| t != incident.time);
+            incident.changes = change::before(changes, time);
+        }
+    }
 }
 
 fn source(event: &Event) -> Source {

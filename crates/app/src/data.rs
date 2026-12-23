@@ -1,10 +1,12 @@
 //! 载入日志，并按界面上的条件计算要显示的内容。这里没有界面代码，方便测试。
 
-use std::collections::{BTreeSet, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 use jiff::{SignedDuration, Timestamp, ToSpan as _, civil::Date, tz::TimeZone};
 use klio_core::dump::{Dump, Verdict};
-use klio_core::{Channel, Event, Incident, Kind, Origin, Source, between, diagnose, evt, lang};
+use klio_core::{
+    Change, Channel, Event, Incident, Kind, Origin, Source, between, changes, diagnose, evt, lang,
+};
 
 pub fn source_of(event: &Event) -> Source {
     Source {
@@ -18,6 +20,10 @@ pub struct Loaded {
     /// 从新到旧。
     pub events: Vec<Event>,
     pub incidents: Vec<Incident>,
+    /// 装过和卸载过什么，从新到旧。
+    pub changes: Vec<Change>,
+    /// 说明了某次改动的记录，值是 `changes` 的下标。
+    pub changed: HashMap<Source, usize>,
     /// 每个日志最早的一条记录，决定了能往回看多远。
     pub oldest: Vec<(Channel, Timestamp)>,
     pub errors: Vec<String>,
@@ -28,6 +34,7 @@ pub struct Loaded {
 impl Loaded {
     pub fn read(origin: Origin, tz: &TimeZone) -> Self {
         let (mut events, mut errors) = (Vec::new(), Vec::new());
+        let mut reach = Vec::new();
         // 读到一半出错时，已读到的部分仍然有用。
         match &origin {
             Origin::File(path) => {
@@ -36,16 +43,23 @@ impl Loaded {
                 }
             }
             Origin::Local => {
-                let results = std::thread::scope(|scope| {
-                    let workers = Channel::LOCAL.map(|channel| {
-                        scope.spawn(move || {
-                            let mut read = Vec::new();
-                            let result = evt::read_channel(channel, |batch| read.extend(batch));
-                            (channel, read, result)
-                        })
+                let read = |channel| {
+                    let mut read = Vec::new();
+                    let result = evt::read_channel(channel, |batch| read.extend(batch));
+                    (channel, read, result)
+                };
+                let (results, installs) = std::thread::scope(|scope| {
+                    let workers = Channel::LOCAL.map(|c| scope.spawn(move || read(c)));
+                    // 安装记录只是锦上添花，读不了时照样能诊断，不必打扰。
+                    let extra = Channel::INSTALLS.map(|c| {
+                        scope.spawn(move || (c, read(c).1, evt::oldest(c).ok().flatten()))
                     });
-                    workers.map(|w| w.join())
+                    (workers.map(|w| w.join()), extra.map(|w| w.join()))
                 });
+                for (channel, read, oldest) in installs.into_iter().flatten() {
+                    events.extend(read);
+                    reach.extend(oldest.map(|time| (channel, time)));
+                }
                 for result in results {
                     let Ok((channel, read, result)) = result else {
                         errors.push(t!("读取线程意外退出").to_owned());
@@ -61,7 +75,19 @@ impl Loaded {
                 }
             }
         }
-        Self::build(origin, events, errors, tz)
+        let mut loaded = Self::build(origin, events, errors, tz);
+        loaded.reach_back(&reach);
+        loaded
+    }
+
+    /// 有的日志只取了其中几种记录，它实际能查到的比取出来的更早。
+    fn reach_back(&mut self, known: &[(Channel, Timestamp)]) {
+        for &(channel, time) in known {
+            match self.oldest.iter_mut().find(|(c, _)| *c == channel) {
+                Some((_, oldest)) => *oldest = time.min(*oldest),
+                None => self.oldest.push((channel, time)),
+            }
+        }
     }
 
     pub fn build(
@@ -79,10 +105,14 @@ impl Loaded {
             }
         }
         let incidents = diagnose(&events, tz);
+        let changes = changes(&events);
+        let changed = changes.iter().enumerate().map(|(n, c)| (c.source, n));
         Self {
             origin,
             events,
             incidents,
+            changed: changed.collect(),
+            changes,
             oldest,
             errors,
             fresh: HashSet::new(),
@@ -105,10 +135,10 @@ impl Loaded {
         let sources = fresh.iter().map(source_of).collect();
         let events = fresh.into_iter().chain(self.events.iter().cloned());
         let (origin, errors) = (self.origin.clone(), self.errors.clone());
-        Some(Self {
-            fresh: sources,
-            ..Self::build(origin, events.collect(), errors, tz)
-        })
+        let mut loaded = Self::build(origin, events.collect(), errors, tz);
+        loaded.reach_back(&self.oldest);
+        loaded.fresh = sources;
+        Some(loaded)
     }
 
     /// 时间轴的右端：本机是现在，文件是其中最新的一条。
@@ -119,15 +149,40 @@ impl Loaded {
         }
     }
 
+    /// 时间轴的左端。安装记录可能留了好几年，本机不为它们把时间轴拉长：那时出过什么问题已经查不到了。
     pub fn start(&self) -> Timestamp {
-        self.events.last().map_or_else(|| self.end(), |e| e.time)
+        let whole = |c: &Channel| self.origin != Origin::Local || !Channel::INSTALLS.contains(c);
+        let logs = self.oldest.iter().filter(|(c, _)| whole(c));
+        let oldest = logs.map(|(_, time)| *time).min();
+        oldest.unwrap_or_else(|| self.end())
     }
 
     /// 这类问题最早能查到什么时候。None 表示根本没有对应的日志。
     pub fn coverage(&self, kind: Kind) -> Option<Timestamp> {
-        let channel = channel_of(kind);
-        let found = self.oldest.iter().find(|(c, _)| *c == channel);
-        found.map(|(_, time)| *time)
+        self.reaches(&[channel_of(kind)])
+    }
+
+    /// 从什么时候起装过什么都查得到。None 表示没有任何日志会写这些。
+    pub fn changes_since(&self) -> Option<Timestamp> {
+        // 软件、驱动、更新各有各的去处，后两样还可能写在两个地方。
+        [
+            &[Channel::APPLICATION][..],
+            &[Channel::DEVICES, Channel::SYSTEM],
+            &[Channel::SETUP, Channel::SYSTEM],
+        ]
+        .into_iter()
+        .filter_map(|logs| self.reaches(logs))
+        .max()
+    }
+
+    fn reaches(&self, logs: &[Channel]) -> Option<Timestamp> {
+        let found = self.oldest.iter().filter(|(c, _)| logs.contains(c));
+        found.map(|(_, time)| *time).min()
+    }
+
+    /// 这条记录说明的改动。
+    pub fn change(&self, source: Source) -> Option<&Change> {
+        self.changes.get(*self.changed.get(&source)?)
     }
 }
 
@@ -371,44 +426,93 @@ pub fn ticks(view: View, max: usize, tz: &TimeZone) -> Vec<(Timestamp, String)> 
     out
 }
 
+/// 时间轴上的一行。
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Lane {
+    Kind(Kind),
+    /// 装过和卸载过什么。
+    Changes,
+}
+
+impl Lane {
+    pub const COUNT: usize = Kind::COUNT + 1;
+
+    pub fn all() -> impl Iterator<Item = Self> {
+        let kinds = Kind::ALL.into_iter().map(Self::Kind);
+        kinds.chain([Self::Changes])
+    }
+
+    /// 从上往下数第几行。
+    pub fn row(self) -> usize {
+        match self {
+            Self::Kind(kind) => kind as usize,
+            Self::Changes => Kind::COUNT,
+        }
+    }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Kind(kind) => kind.label(),
+            Self::Changes => t!("系统改动"),
+        }
+    }
+}
+
+/// 符合搜索词的内容，不限时间。都是下标，从新到旧。
+#[derive(Default)]
+pub struct Matched {
+    pub incidents: Vec<usize>,
+    pub changes: Vec<usize>,
+}
+
 /// 泳道上的一个标记：离得太近、分不开的几次合成一个。
 #[derive(Clone, Debug, PartialEq)]
 pub struct Mark {
     /// 离时间轴左端多远，单位是像素。
     pub x: f32,
-    /// `incidents` 的下标，从新到旧。
+    /// `incidents` 或 `changes` 的下标，从新到旧。
     pub members: Vec<usize>,
 }
 
-/// 把 `picked`（从新到旧）中属于 `kind` 的问题画在 `width` 宽的时间轴上，
-/// 相隔不到 `gap` 的合成一个标记。结果从左到右。
+/// 把 `matched` 中属于这一行的画在 `width` 宽的时间轴上，相隔不到 `gap` 的合成一个标记。
+/// 结果从左到右。
 ///
 /// 看不见的也参与合并，标记的位置又只取决于其中最早的一次，所以平移和缩放时不会来回跳。
 pub fn marks(
-    incidents: &[Incident],
-    picked: &[usize],
-    kind: Kind,
+    data: &Loaded,
+    matched: &Matched,
+    lane: Lane,
     view: View,
     width: f32,
     gap: f32,
 ) -> Vec<Mark> {
     let mut out: Vec<Mark> = Vec::new();
-    for &n in picked.iter().rev() {
-        let incident = &incidents[n];
-        if incident.kind != kind {
-            continue;
+    let mut add = |n: usize, time: Timestamp| {
+        let x = view.fraction(time) * width;
+        if out.last().is_none_or(|last| x - last.x >= gap) {
+            let members = Vec::new();
+            out.push(Mark { x, members });
         }
-        let x = view.fraction(incident.time) * width;
-        match out.last_mut() {
-            Some(last) if x - last.x < gap => last.members.push(n),
-            _ => out.push(Mark {
-                x,
-                members: vec![n],
-            }),
+        if let Some(mark) = out.last_mut().filter(|_| view.contains(time)) {
+            mark.members.push(n);
+        }
+    };
+    match lane {
+        Lane::Kind(kind) => {
+            for &n in matched.incidents.iter().rev() {
+                let incident = &data.incidents[n];
+                if incident.kind == kind {
+                    add(n, incident.time);
+                }
+            }
+        }
+        Lane::Changes => {
+            for &n in matched.changes.iter().rev() {
+                add(n, data.changes[n].time);
+            }
         }
     }
     for mark in &mut out {
-        mark.members.retain(|&n| view.contains(incidents[n].time));
         mark.members.reverse();
         mark.x = mark.x.clamp(0., width);
     }
@@ -531,6 +635,14 @@ pub fn nearby(
     out
 }
 
+/// 列出改动时的标题：是从这一次往前看，还是从第一次出现时往前看。
+pub fn changes_title(incident: &Incident) -> &'static str {
+    match incident.first {
+        Some(_) => t!("第一次出现前三天的变化"),
+        None => t!("出事前三天的变化"),
+    }
+}
+
 /// 可以直接发给别人求助的一段文字。
 pub fn report(
     incident: &Incident,
@@ -569,11 +681,15 @@ pub fn report(
         out.push_str(&verdict_text(verdict));
     }
     if !incident.changes.is_empty() {
-        out.push_str(&head(t!("出事前三天的变化（只是时间上接近）")));
-        out.extend(incident.changes.iter().map(|(time, text)| {
-            let time = time.to_zoned(tz.clone());
-            format!("- {} {text}\n", lang::clock(&time, "%-m-%d %H:%M"))
-        }));
+        let clock = |time: Timestamp| lang::clock(&time.to_zoned(tz.clone()), "%-m-%d %H:%M");
+        out.push_str(&head(changes_title(incident)));
+        if let Some(first) = incident.first {
+            let first = tf!("日志里最早一次是 {time}。", time = clock(first));
+            out.push_str(&format!("{first}\n"));
+        }
+        let changes = incident.changes.iter();
+        out.extend(changes.map(|c| format!("- {} {}\n", clock(c.time), c.text)));
+        out.push_str(&format!("{}\n", t!("只是时间上接近，不代表就是原因。")));
     }
     if let Some(message) = message.filter(|m| !m.is_empty()) {
         out.push_str(&head(t!("系统原文")));
@@ -633,6 +749,12 @@ pub mod tests {
             app, "1.0", "0", "bad.dll", "1.0", "0", "c0000005", "0", "0", "0", "C:\\app",
         ];
         event(time, record, "Application Error", 1000, &data)
+    }
+
+    /// 装上了一个软件。
+    pub fn install(time: Timestamp, record: u64, name: &str) -> Event {
+        let data = [name, "1.0", "1033", "0", "Maker"];
+        event(time, record, "MsiInstaller", 1033, &data)
     }
 
     pub fn file() -> Origin {
@@ -734,9 +856,12 @@ pub mod tests {
             crash(mins(2), 2, "a.exe"),
             crash(mins(90), 3, "b.exe"),
         ]);
-        let picked: Vec<usize> = (0..3).collect();
+        let matched = Matched {
+            incidents: (0..3).collect(),
+            changes: Vec::new(),
+        };
         let view = View::new(start, mins(100));
-        let marks = |kind, view| marks(&data.incidents, &picked, kind, view, 100., 6.);
+        let marks = |kind, view| marks(&data, &matched, Lane::Kind(kind), view, 100., 6.);
         let shape: Vec<_> = marks(Kind::Crash, view)
             .into_iter()
             .map(|m| (m.x.round(), m.members))
@@ -747,6 +872,80 @@ pub mod tests {
         let cut = View::new(start + SignedDuration::from_secs(90), mins(100));
         assert_eq!(marks(Kind::Crash, cut)[0].members, [1]);
         assert_eq!(marks(Kind::Crash, cut)[0].x, 0.);
+    }
+
+    #[test]
+    fn changes_have_a_lane_of_their_own() {
+        let start = at("2026-12-01T00:00:00Z");
+        let hours = |n| start + SignedDuration::from_hours(n);
+        let data = load(vec![
+            install(hours(10), 1, "Old"),
+            install(hours(90), 2, "New"),
+            crash(hours(99), 3, "a.exe"),
+            crash(hours(100), 4, "a.exe"),
+        ]);
+        let matched = Matched {
+            incidents: vec![0, 1],
+            changes: vec![0, 1],
+        };
+        let view = View::new(start, hours(100));
+        let shape = |lane| -> Vec<_> {
+            let marks = marks(&data, &matched, lane, view, 100., 6.);
+            marks
+                .into_iter()
+                .map(|m| (m.x.round(), m.members))
+                .collect()
+        };
+        assert_eq!(shape(Lane::Changes), [(10., vec![1]), (90., vec![0])]);
+        assert_eq!(shape(Lane::Kind(Kind::Crash)), [(99., vec![0, 1])]);
+        assert_eq!(
+            data.change(data.changes[0].source).unwrap().text,
+            "安装了软件：New 1.0"
+        );
+        let rows: Vec<_> = Lane::all().map(Lane::row).collect();
+        assert_eq!(rows, (0..Lane::COUNT).collect::<Vec<_>>());
+
+        let text = report(&data.incidents[0], None, None, &TimeZone::UTC);
+        for part in [
+            "第一次出现前三天的变化：\n日志里最早一次是 12-05 03:00。\n",
+            "- 12-04 18:00 安装了软件：New 1.0\n",
+        ] {
+            assert!(text.contains(part), "缺少 {part}：\n{text}");
+        }
+        assert!(!text.contains("Old"));
+    }
+
+    #[test]
+    fn an_old_installation_log_does_not_stretch_the_axis() {
+        let (long_ago, month, now) = (
+            at("2023-01-01T00:00:00Z"),
+            at("2026-12-01T00:00:00Z"),
+            at("2026-12-22T00:00:00Z"),
+        );
+        let setup = |time, record| Event {
+            channel: Channel::SETUP,
+            ..event(
+                time,
+                record,
+                "Microsoft-Windows-Servicing",
+                2,
+                &["KB1", "5112"],
+            )
+        };
+        let events = vec![
+            setup(at("2025-05-05T00:00:00Z"), 1),
+            crash(month, 2, "a.exe"),
+            crash(now, 3, "a.exe"),
+        ];
+        let mut data = Loaded::build(Origin::Local, events.clone(), vec![], &TimeZone::UTC);
+        data.reach_back(&[(Channel::SETUP, long_ago)]);
+        assert_eq!(data.start(), month);
+        // 每样都查得到，才算查得全。
+        assert_eq!(data.changes_since(), Some(month));
+        // 并入新记录后，仍然记得日志实际从什么时候开始。
+        let more = data.extended(vec![setup(now, 4)], &TimeZone::UTC).unwrap();
+        assert!(more.oldest.contains(&(Channel::SETUP, long_ago)));
+        assert_eq!(load(events).start(), at("2025-05-05T00:00:00Z"));
     }
 
     #[test]

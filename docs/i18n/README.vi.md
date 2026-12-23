@@ -28,6 +28,7 @@ Màn hình xanh, tắt máy đột ngột và chương trình bị sập cùng n
 ## Klio làm được gì
 
 - **Cho thấy việc gì xảy ra khi nào**: sáu loại vấn đề nằm trên cùng một dòng thời gian, nên bạn thấy ngay quanh lúc màn hình xanh còn có gì trục trặc.
+- **Cho biết trước đó đã thay đổi gì**: các bản cập nhật, driver và phần mềm đã cài cũng nằm trên dòng thời gian, và phần giải thích của mỗi vấn đề liệt kê những gì đã cài trong ba ngày trước đó. Klio chỉ nói cái nào xảy ra trước, không nói đó là nguyên nhân.
 - **Giải thích nguyên nhân**: với mỗi vấn đề, Klio cho biết điều gì đã xảy ra, nguyên nhân có thể, căn cứ trong nhật ký và việc nên làm tiếp theo. Điều gì nhật ký không chứng minh được thì Klio không kết luận.
 - **Phân tích dump màn hình xanh**: tìm đúng tệp dump, chỉ ra driver đáng ngờ và nói rõ mức độ chắc chắn.
 - **Cho biết điều gì có thể bỏ qua**: nhiều “lỗi” thực ra vô hại. Với những lỗi Klio nhận ra, Klio nói rõ bạn có thể bỏ qua hay không.
@@ -58,6 +59,7 @@ Từ trên xuống dưới, cửa sổ đi theo đúng trình tự tìm nguyên 
    - Hiệu ứng chuyển động đi theo công tắc “Hiệu ứng hoạt hình” (Animation effects) của Windows (Cài đặt > Trợ năng > Hiệu ứng trực quan). Bạn cũng có thể chỉ tắt riêng cho Klio trong phần cài đặt của Klio.
    - Bấm vào một dấu để mở vấn đề đó, hoặc bấm vào tên đầu hàng để chỉ xem loại đó.
    - Vùng gạch chéo là khoảng thời gian mà nhật ký không còn lưu, không có nghĩa là lúc đó không có vấn đề. Thanh màu đỏ là khoảng từ lúc máy dừng đến lúc máy được bật lại.
+   - Hàng dưới cùng là thay đổi hệ thống: các bản cập nhật, driver và phần mềm đã cài, cùng phần mềm đã gỡ. Bấm vào tên hàng để liệt kê tất cả ở bên trái. Phần mềm không dùng gói MSI thường không để lại gì trong nhật ký, nên danh sách có thể chưa đủ.
 3. **Danh sách bên trái** hiển thị “Vấn đề” hoặc “Tất cả bản ghi”. Hai danh sách dùng chung một mục đang chọn, nên bạn có thể chuyển qua lại để đối chiếu.
 4. **Khung đọc** giải thích điều gì đã xảy ra, nguyên nhân có thể và căn cứ, bên dưới là các bản ghi gốc trước và sau đó. Bấm vào một bản ghi để đọc nguyên văn từ hệ thống ngay tại chỗ.
 
@@ -100,6 +102,7 @@ Bạn cũng có thể mở trực tiếp tệp `.dmp` do người khác gửi. K
 | `get_overview` | Thời gian hiện tại, nhật ký có từ khi nào, số vấn đề của từng loại, các vấn đề xảy ra nhiều nhất và mới nhất |
 | `list_incidents` | Các vấn đề theo loại, nội dung chữ và thời gian |
 | `get_incident` | Lời giải thích đầy đủ cho một vấn đề: nguyên nhân, lời khuyên, căn cứ, phân tích tệp dump và nguyên văn từ hệ thống |
+| `list_changes` | Các bản cập nhật, driver và phần mềm đã cài, cùng phần mềm đã gỡ |
 | `search_records` | Các bản ghi gốc khớp với từ khóa tìm kiếm |
 | `get_record` | Nguyên văn của một bản ghi, cùng các bản ghi trước và sau nó |
 
@@ -130,7 +133,7 @@ Bản gốc là tiếng Trung giản thể. Các ngôn ngữ khác, kể cả tr
 
 ## Những hạn chế đã biết
 
-- Trên máy này, Klio chỉ đọc nhật ký Hệ thống và Ứng dụng. Nhật ký Bảo mật cần quyền quản trị nên Klio không đọc.
+- Trên máy này, Klio đọc nhật ký Hệ thống và Ứng dụng. Từ hai nhật ký nhỏ hơn là `Setup` và `Kernel-PnP/Configuration`, Klio chỉ lấy các bản cập nhật và driver đã cài. Nhật ký Bảo mật cần quyền quản trị nên Klio không đọc.
 - Tìm kiếm áp dụng cho các tham số đi kèm sự kiện, không bao gồm phần mô tả của hệ thống.
 - Tên hãng làm driver được lấy từ tệp cùng tên trên máy này, nên có thể không có khi bạn phân tích dump của máy khác.
 - Nguyên văn từ hệ thống dùng ngôn ngữ hiển thị của Windows. Khi mở tệp từ máy khác, phần mô tả có thể bị thiếu nếu máy này không cài chương trình tương ứng.

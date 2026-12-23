@@ -12,10 +12,10 @@ use gpui::{
     ScrollStrategy, Window, fill, point, prelude::*, px, size,
 };
 use jiff::{SignedDuration, Timestamp};
-use klio_core::{Kind, Source};
+use klio_core::Source;
 
 use crate::app::{Klio, Row};
-use crate::data::{self, Nearby, View, source_of};
+use crate::data::{self, Lane, Nearby, View, source_of};
 use crate::theme::Palette;
 use crate::view::chart_width;
 
@@ -144,8 +144,8 @@ pub struct Motion {
     /// 拖选框剩下的不透明度。
     pub frame: f32,
     pub ticks: Vec<Tick>,
-    /// 每类标记的不透明度，只看某一类时其余变淡。
-    pub dims: [Eased; Kind::COUNT],
+    /// 每行标记的不透明度，只看某一行时其余变淡。
+    pub dims: [Eased; Lane::COUNT],
     /// 选中之后过了多少，用于标记变大、列表的选中条伸长。
     pub pick: Eased,
     /// 选中线从哪里移过来。None 表示原地出现。
@@ -170,7 +170,7 @@ impl Motion {
             glide: None,
             frame: 0.,
             ticks: Vec::new(),
-            dims: [Eased::at(1.); Kind::COUNT],
+            dims: [Eased::at(1.); Lane::COUNT],
             pick: Eased::at(1.),
             line_from: None,
             intro: Eased::at(1.),
@@ -234,8 +234,11 @@ impl Klio {
     }
 
     fn picked_time(&self) -> Option<Timestamp> {
-        let index = *self.linked.get(&self.picked?)?;
-        self.incident(index).map(|i| i.time)
+        let source = self.picked?;
+        match self.linked.get(&source) {
+            Some(&index) => self.incident(index).map(|i| i.time),
+            None => self.data.as_ref()?.change(source).map(|c| c.time),
+        }
     }
 
     /// 在改变 `picked` 之前调用，记下选中线现在的位置。
@@ -344,7 +347,7 @@ impl Klio {
             }
             None => Vec::new(),
         };
-        let only = self.kind;
+        let only = self.only();
         let m = &mut self.motion;
         let passed = now.saturating_duration_since(m.now);
         m.now = now;
@@ -372,9 +375,9 @@ impl Klio {
         }
 
         moving |= fade_ticks(&mut m.ticks, wanted, passed, still);
-        for kind in Kind::ALL {
-            let dim = &mut m.dims[kind as usize];
-            let on = only.is_none_or(|k| k == kind);
+        for lane in Lane::all() {
+            let dim = &mut m.dims[lane.row()];
+            let on = only.is_none_or(|o| o == lane);
             dim.go(if on { 1. } else { 0.25 }, quick, now);
             moving |= dim.step(now);
         }

@@ -19,7 +19,7 @@ use windows::Win32::System::Threading::{
 };
 use windows::core::{HSTRING, PCWSTR};
 
-use crate::diagnose::Source;
+use crate::diagnose::{Source, installs};
 use crate::model::{Channel, Event, Level, Origin};
 
 /// 一次向系统要多少条。太小则往返多，太大则第一屏要等。
@@ -45,12 +45,39 @@ fn query(path: &HSTRING, filter: PCWSTR, flags: u32) -> windows::core::Result<Ha
     unsafe { EvtQuery(None, path, filter, flags) }.map(Handle)
 }
 
+/// 本机的这个日志里只要哪些记录。
+fn wanted(channel: Channel) -> HSTRING {
+    HSTRING::from(match channel {
+        Channel::SETUP => "*[System[(EventID=2)]]",
+        Channel::DEVICES => "*[System[(EventID=400)]]",
+        _ => "*",
+    })
+}
+
+/// 去掉 [`wanted`] 挑不出来的：Windows 自带的驱动、还没装完的更新。
+fn sift(mut batch: Vec<Event>) -> Vec<Event> {
+    batch.retain(|e| !Channel::INSTALLS.contains(&e.channel) || installs(e));
+    batch
+}
+
 /// 从新到旧读取本机的一个日志，每凑满一批就交给 `sink`。
-pub fn read_channel(channel: Channel, sink: impl FnMut(Vec<Event>)) -> Result<()> {
+pub fn read_channel(channel: Channel, mut sink: impl FnMut(Vec<Event>)) -> Result<()> {
     let path = HSTRING::from(channel.name());
+    let filter = wanted(channel);
     let flags = EvtQueryChannelPath.0 | EvtQueryReverseDirection.0;
-    let results = query(&path, PCWSTR::null(), flags).context(t!("无法打开"))?;
-    drain(&results, sink)
+    let results = query(&path, PCWSTR(filter.as_ptr()), flags).context(t!("无法打开"))?;
+    drain(&results, |batch| sink(sift(batch)))
+}
+
+/// 本机的这个日志里最早一条记录的时刻，不管 [`read_channel`] 会不会给出它。
+pub fn oldest(channel: Channel) -> Result<Option<Timestamp>> {
+    let path = HSTRING::from(channel.name());
+    let results = query(&path, PCWSTR::null(), EvtQueryChannelPath.0).context(t!("无法打开"))?;
+    let first = next(&results, 1)?;
+    let Some(first) = first.first() else {
+        return Ok(None);
+    };
+    Ok(Some(Reader::new()?.event(first)?.time))
 }
 
 /// 读取导出的 `.evtx` 文件，顺序同上。
@@ -178,26 +205,36 @@ impl Drop for Watch {
 pub fn watch(sink: impl Fn(Vec<Event>) + Send + 'static) -> Result<Watch> {
     let stop = Arc::new(Signal::new()?);
     let mut feeds = Vec::new();
-    for channel in Channel::LOCAL {
+    for channel in Channel::LOCAL.into_iter().chain(Channel::INSTALLS) {
         let ready = Signal::new()?;
-        let path = HSTRING::from(channel.name());
+        let (path, filter) = (HSTRING::from(channel.name()), wanted(channel));
         // SAFETY: 字符串在调用期间有效；ready 与订阅存放在一起，比订阅活得更久。
         let feed = unsafe {
             EvtSubscribe(
                 None,
                 Some(ready.0),
                 &path,
-                PCWSTR::null(),
+                &filter,
                 None,
                 None,
                 None,
                 EvtSubscribeToFutureEvents.0,
             )
         };
+        // 安装记录只是锦上添花，订阅不了也不影响其余的。
+        if feed.is_err() && Channel::INSTALLS.contains(&channel) {
+            continue;
+        }
         let feed = feed.with_context(|| tf!("无法订阅{log}日志", log = channel.label()))?;
         feeds.push((Handle(feed), ready));
     }
     let halt = stop.clone();
+    let sink = move |batch| {
+        let batch = sift(batch);
+        if !batch.is_empty() {
+            sink(batch);
+        }
+    };
     let worker = std::thread::Builder::new()
         .name("event-watch".into())
         .spawn(move || {

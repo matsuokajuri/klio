@@ -3,17 +3,16 @@
 use jiff::{SignedDuration, Timestamp, tz::TimeZone};
 
 use super::{
-    DumpWindow, Incident, KERNEL_GENERAL, Kind, SERVICES, Source, between, mins, source, span,
-    update,
+    Change, DumpWindow, Incident, KERNEL_GENERAL, Kind, Source, between, change, mins, source, span,
 };
-use crate::model::Event;
+use crate::model::{Channel, Event};
 use crate::{codes, lang};
 
 const KERNEL_POWER: &str = "Microsoft-Windows-Kernel-Power";
 const BUGCHECK: &str = "Microsoft-Windows-WER-SystemErrorReporting";
 
 /// 一次异常关机会留下好几条记录（41、6008、蓝屏时还有 1001），合并成一件事。
-pub(super) fn find(events: &[Event], tz: &TimeZone) -> Vec<Incident> {
+pub(super) fn find(events: &[Event], changes: &[Change], tz: &TimeZone) -> Vec<Incident> {
     let mut out: Vec<Incident> = Vec::new();
     // 41 的信息最全，先处理；后几类只在没有被合并过时才单独成立。
     for pass in 0..4 {
@@ -26,14 +25,14 @@ pub(super) fn find(events: &[Event], tz: &TimeZone) -> Vec<Incident> {
             };
             let known = out.iter().any(|i| i.sources.contains(&source(event)));
             if hit && !known {
-                out.push(stop(events, event, tz));
+                out.push(stop(events, changes, event, tz));
             }
         }
     }
     out
 }
 
-fn stop(events: &[Event], event: &Event, tz: &TimeZone) -> Incident {
+fn stop(events: &[Event], changes: &[Change], event: &Event, tz: &TimeZone) -> Incident {
     let near = between(events, event.time - mins(10), event.time + mins(10));
     // 反复蓝屏时，几分钟内会有好几组同样的记录，各取离得最近的那条。
     let find = |provider: &str, id: u32| {
@@ -52,7 +51,9 @@ fn stop(events: &[Event], event: &Event, tz: &TimeZone) -> Incident {
         .map_or(event.time, |e| e.time);
     // 开机前的最后一条日志，就是系统最后还在运行的证据。6008 自带的时间来自定时心跳，会偏早。
     let cutoff = boot - SignedDuration::from_secs(2);
-    let last = events.get(events.partition_point(|e| e.time >= cutoff));
+    // 安装日志不算：更新有一部分是在开机途中装的，那时的记录说明不了停机前的事。
+    let mut before = events[events.partition_point(|e| e.time >= cutoff)..].iter();
+    let last = before.find(|e| !Channel::INSTALLS.contains(&e.channel));
 
     let mut facts = Vec::new();
     let clock = |t: Timestamp| lang::clock(&t.to_zoned(tz.clone()), "%-m-%d %H:%M:%S");
@@ -85,7 +86,7 @@ fn stop(events: &[Event], event: &Event, tz: &TimeZone) -> Incident {
     let base = Incident {
         time,
         until: last.map(|_| boot),
-        changes: changes(events, time),
+        changes: change::before(changes, time),
         // 停机前的最后一条日志不会晚于蓝屏，重新开机不会早于它。时钟可能差一点，两头放宽。
         dump: Some(DumpWindow {
             from: last.map_or(event.time - mins(30), |l| l.time - mins(2)),
@@ -210,57 +211,4 @@ fn blue_screen(code: u64, dump: Option<&Event>, failed: bool, base: Incident) ->
         dump: base.dump.filter(|_| !failed),
         ..base
     }
-}
-
-/// 停机前三天内装过的东西，从新到旧。
-fn changes(events: &[Event], stopped: Timestamp) -> Vec<(Timestamp, String)> {
-    const SHOWN: usize = 8;
-    let recent = between(events, stopped - SignedDuration::from_hours(72), stopped);
-    let before = &events[events.partition_point(|e| e.time >= stopped)..];
-    // 有些软件每次运行都重新注册一遍自己的驱动，那不是新装的。
-    let old_driver = |event: &Event| {
-        event.is(SERVICES, 7045)
-            && before
-                .iter()
-                .any(|e| e.time < event.time && e.is(SERVICES, 7045) && e.arg(0) == event.arg(0))
-    };
-    let mut out: Vec<(Timestamp, String)> = Vec::new();
-    for event in recent {
-        let Some(text) = change(event).filter(|_| !old_driver(event)) else {
-            continue;
-        };
-        if out.iter().all(|(_, known)| *known != text) {
-            out.push((event.time, text));
-        }
-        if out.len() == SHOWN {
-            break;
-        }
-    }
-    out
-}
-
-fn change(event: &Event) -> Option<String> {
-    if let Some(title) = update::installed(event) {
-        // 商店应用和每天几次的病毒库更新碰不到内核，列出来只会淹没有用的。
-        return title
-            .system
-            .then(|| tf!("装上了 Windows 更新：{name}", name = title.name));
-    }
-    if event.is(SERVICES, 7045) {
-        // 路径以 .sys 结尾的是驱动；服务类型的文字随系统语言变化，不能用。
-        let path = event.arg(1)?.trim_matches('"').to_ascii_lowercase();
-        return path
-            .ends_with(".sys")
-            .then(|| event.arg(0).map(|name| tf!("新增了驱动：{name}", name)))?;
-    }
-    if event.is("Microsoft-Windows-UserPnp", 20001) {
-        let name = event.arg(9).or_else(|| event.arg(0))?;
-        return Some(tf!("安装了设备驱动：{name}", name));
-    }
-    if event.is("MsiInstaller", 1033) && event.arg(3) == Some("0") {
-        let version = event.arg(1).unwrap_or_default();
-        let name = format!("{} {version}", event.arg(0)?);
-        return Some(tf!("安装了软件：{name}", name));
-    }
-    None
 }

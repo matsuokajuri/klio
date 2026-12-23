@@ -66,6 +66,18 @@ msgid "M' 月'"
 msgstr "MMM"
 
 #: app/src/data.rs
+msgid "系统改动"
+msgstr "System changes"
+
+#: app/src/data.rs
+msgid "第一次出现前三天的变化"
+msgstr "Changes in the three days before it first appeared"
+
+#: app/src/data.rs
+msgid "出事前三天的变化"
+msgstr "Changes in the three days before"
+
+#: app/src/data.rs
 msgid "时间"
 msgstr "Time"
 
@@ -90,8 +102,12 @@ msgid "转储分析"
 msgstr "Crash dump analysis"
 
 #: app/src/data.rs
-msgid "出事前三天的变化（只是时间上接近）"
-msgstr "Changes in the three days before (close in time, nothing more)"
+msgid "日志里最早一次是 {time}。"
+msgstr "The earliest one in the log was at {time}."
+
+#: app/src/data.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "They are only close in time. That does not make them the cause."
 
 #: app/src/data.rs
 msgid "系统原文"
@@ -250,6 +266,14 @@ msgid "点一下只看这一类"
 msgstr "Click to show only this category"
 
 #: app/src/view/lanes.rs
+msgid "点一下恢复显示全部记录"
+msgstr "Click to show all records again"
+
+#: app/src/view/lanes.rs
+msgid "点一下列出装过和卸载过什么"
+msgstr "Click to list what was installed and removed"
+
+#: app/src/view/lanes.rs
 msgid "拖选或滚轮可放大"
 msgstr "Drag or scroll to zoom in"
 
@@ -264,6 +288,14 @@ msgstr "This file has no {log} log, so there is no telling whether anything went
 #: app/src/view/lanes.rs
 msgid "{log}日志最早只到 {since}，更早的情况查不到。"
 msgstr "The {log} log only goes back to {since}. Nothing earlier can be looked up."
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有记下装过什么的日志。"
+msgstr "This file has no log that notes what was installed."
+
+#: app/src/view/lanes.rs
+msgid "安装记录最早只到 {since}，更早的查不全。"
+msgstr "Installation records only go back to {since}. Anything earlier is incomplete."
 
 #: app/src/view/lanes.rs
 msgid "{kind} {total} 次"
@@ -388,14 +420,6 @@ msgid "发生了什么"
 msgstr "What happened"
 
 #: app/src/view/reader.rs
-msgid "出事前三天的变化"
-msgstr "Changes in the three days before"
-
-#: app/src/view/reader.rs
-msgid "只是时间上接近，不代表就是原因。"
-msgstr "They are only close in time. That does not make them the cause."
-
-#: app/src/view/reader.rs
 msgid "同样的问题"
 msgstr "Same problem"
 
@@ -416,12 +440,12 @@ msgid "看诊断"
 msgstr "See diagnosis"
 
 #: app/src/view/reader.rs
-msgid "通常可以忽略"
-msgstr "Usually safe to ignore"
-
-#: app/src/view/reader.rs
 msgid "这条记录的意思"
 msgstr "What this record means"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "Usually safe to ignore"
 
 #: app/src/view/reader.rs
 msgid "这 {span}里没有任何记录"
@@ -974,6 +998,46 @@ msgstr "unhandled exception in a .NET program"
 #: core/src/codes.rs
 msgid "C++ 程序有未处理的异常"
 msgstr "unhandled exception in a C++ program"
+
+#: core/src/diagnose/change.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "Windows update installed: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "新增了驱动：{name}"
+msgstr "New driver added: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了设备驱动：{name}"
+msgstr "Device driver installed: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "显卡"
+msgstr "graphics card"
+
+#: core/src/diagnose/change.rs
+msgid "声音设备"
+msgstr "sound device"
+
+#: core/src/diagnose/change.rs
+msgid "网卡"
+msgstr "network adapter"
+
+#: core/src/diagnose/change.rs
+msgid "存储控制器"
+msgstr "storage controller"
+
+#: core/src/diagnose/change.rs
+msgid "蓝牙"
+msgstr "Bluetooth"
+
+#: core/src/diagnose/change.rs
+msgid "卸载了软件：{name}"
+msgstr "Software removed: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了软件：{name}"
+msgstr "Software installed: {name}"
 
 #: core/src/diagnose/hardware.rs
 msgid "{count} 条"
@@ -1856,22 +1920,6 @@ msgstr "Think back: was a driver, program or piece of hardware installed shortly
 msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
 msgstr "Update or roll back the related driver; if blue screens keep happening, check the memory and the drive"
 
-#: core/src/diagnose/stop.rs
-msgid "装上了 Windows 更新：{name}"
-msgstr "Windows update installed: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "新增了驱动：{name}"
-msgstr "New driver added: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了设备驱动：{name}"
-msgstr "Device driver installed: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了软件：{name}"
-msgstr "Software installed: {name}"
-
 #: core/src/diagnose/update.rs
 msgid "失败次数"
 msgstr "Failed attempts"
@@ -2269,6 +2317,16 @@ msgstr "System"
 #: core/src/model.rs
 msgid "应用程序"
 msgstr "Application"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "安装"
+msgstr "Setup"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "设备配置"
+msgstr "Device configuration"
 
 #: core/src/model.rs
 msgid "严重"

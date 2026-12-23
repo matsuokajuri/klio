@@ -66,6 +66,18 @@ msgid "M' 月'"
 msgstr "MMM"
 
 #: app/src/data.rs
+msgid "系统改动"
+msgstr "Thay đổi hệ thống"
+
+#: app/src/data.rs
+msgid "第一次出现前三天的变化"
+msgstr "Thay đổi trong ba ngày trước lần đầu xuất hiện"
+
+#: app/src/data.rs
+msgid "出事前三天的变化"
+msgstr "Thay đổi trong ba ngày trước đó"
+
+#: app/src/data.rs
 msgid "时间"
 msgstr "Thời gian"
 
@@ -90,8 +102,12 @@ msgid "转储分析"
 msgstr "Phân tích tệp dump"
 
 #: app/src/data.rs
-msgid "出事前三天的变化（只是时间上接近）"
-msgstr "Thay đổi trong ba ngày trước đó (chỉ gần nhau về thời gian)"
+msgid "日志里最早一次是 {time}。"
+msgstr "Lần sớm nhất trong nhật ký là {time}."
+
+#: app/src/data.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "Chúng chỉ gần nhau về thời gian, chưa chắc đã là nguyên nhân."
 
 #: app/src/data.rs
 msgid "系统原文"
@@ -250,6 +266,14 @@ msgid "点一下只看这一类"
 msgstr "Bấm để chỉ xem loại này"
 
 #: app/src/view/lanes.rs
+msgid "点一下恢复显示全部记录"
+msgstr "Bấm để hiện lại tất cả bản ghi"
+
+#: app/src/view/lanes.rs
+msgid "点一下列出装过和卸载过什么"
+msgstr "Bấm để liệt kê những gì đã cài và gỡ"
+
+#: app/src/view/lanes.rs
 msgid "拖选或滚轮可放大"
 msgstr "Kéo chọn hoặc cuộn chuột để phóng to"
 
@@ -264,6 +288,14 @@ msgstr "Tệp này không có nhật ký {log} nên không thể biết đã t�
 #: app/src/view/lanes.rs
 msgid "{log}日志最早只到 {since}，更早的情况查不到。"
 msgstr "Nhật ký {log} chỉ có từ {since}. Không thể tra cứu những gì xảy ra trước đó."
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有记下装过什么的日志。"
+msgstr "Tệp này không có nhật ký nào ghi lại những gì đã cài."
+
+#: app/src/view/lanes.rs
+msgid "安装记录最早只到 {since}，更早的查不全。"
+msgstr "Bản ghi cài đặt chỉ đầy đủ từ {since}. Trước đó thì không đầy đủ."
 
 #: app/src/view/lanes.rs
 msgid "{kind} {total} 次"
@@ -388,14 +420,6 @@ msgid "发生了什么"
 msgstr "Điều gì đã xảy ra"
 
 #: app/src/view/reader.rs
-msgid "出事前三天的变化"
-msgstr "Thay đổi trong ba ngày trước đó"
-
-#: app/src/view/reader.rs
-msgid "只是时间上接近，不代表就是原因。"
-msgstr "Chúng chỉ gần nhau về thời gian, chưa chắc đã là nguyên nhân."
-
-#: app/src/view/reader.rs
 msgid "同样的问题"
 msgstr "Cùng vấn đề này"
 
@@ -416,12 +440,12 @@ msgid "看诊断"
 msgstr "Xem chẩn đoán"
 
 #: app/src/view/reader.rs
-msgid "通常可以忽略"
-msgstr "Thường có thể bỏ qua"
-
-#: app/src/view/reader.rs
 msgid "这条记录的意思"
 msgstr "Ý nghĩa của bản ghi này"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "Thường có thể bỏ qua"
 
 #: app/src/view/reader.rs
 msgid "这 {span}里没有任何记录"
@@ -974,6 +998,46 @@ msgstr "ngoại lệ chưa được xử lý trong chương trình .NET"
 #: core/src/codes.rs
 msgid "C++ 程序有未处理的异常"
 msgstr "ngoại lệ chưa được xử lý trong chương trình C++"
+
+#: core/src/diagnose/change.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "Đã cài bản cập nhật Windows: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "新增了驱动：{name}"
+msgstr "Đã thêm driver mới: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了设备驱动：{name}"
+msgstr "Đã cài driver thiết bị: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "显卡"
+msgstr "card đồ họa"
+
+#: core/src/diagnose/change.rs
+msgid "声音设备"
+msgstr "thiết bị âm thanh"
+
+#: core/src/diagnose/change.rs
+msgid "网卡"
+msgstr "card mạng"
+
+#: core/src/diagnose/change.rs
+msgid "存储控制器"
+msgstr "bộ điều khiển lưu trữ"
+
+#: core/src/diagnose/change.rs
+msgid "蓝牙"
+msgstr "Bluetooth"
+
+#: core/src/diagnose/change.rs
+msgid "卸载了软件：{name}"
+msgstr "Đã gỡ phần mềm: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了软件：{name}"
+msgstr "Đã cài phần mềm: {name}"
 
 #: core/src/diagnose/hardware.rs
 msgid "{count} 条"
@@ -1856,22 +1920,6 @@ msgstr "Nhớ lại xem trước khi bị màn hình xanh có mới cài driver,
 msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
 msgstr "Cập nhật driver liên quan hoặc quay lại bản cũ; nếu màn hình xanh lặp lại, hãy kiểm tra RAM và ổ đĩa"
 
-#: core/src/diagnose/stop.rs
-msgid "装上了 Windows 更新：{name}"
-msgstr "Đã cài bản cập nhật Windows: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "新增了驱动：{name}"
-msgstr "Đã thêm driver mới: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了设备驱动：{name}"
-msgstr "Đã cài driver thiết bị: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了软件：{name}"
-msgstr "Đã cài phần mềm: {name}"
-
 #: core/src/diagnose/update.rs
 msgid "失败次数"
 msgstr "Số lần thất bại"
@@ -2269,6 +2317,16 @@ msgstr "Hệ thống"
 #: core/src/model.rs
 msgid "应用程序"
 msgstr "Ứng dụng"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "安装"
+msgstr "Cài đặt"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "设备配置"
+msgstr "Cấu hình thiết bị"
 
 #: core/src/model.rs
 msgid "严重"

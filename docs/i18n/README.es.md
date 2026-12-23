@@ -28,6 +28,7 @@ Pantallas azules, apagados repentinos y fallos de programas en una sola línea d
 ## Qué hace
 
 - **Muestra qué pasó y cuándo**: seis tipos de problemas comparten una línea de tiempo, así que ves de un vistazo qué más falló alrededor de una pantalla azul.
+- **Muestra qué cambió antes**: las actualizaciones, los controladores y los programas instalados también aparecen en la línea de tiempo, y la explicación de cada problema indica qué se instaló en los tres días anteriores. Klio solo dice qué ocurrió primero, no que esa sea la causa.
 - **Explica por qué**: de cada problema te dice qué pasó, las posibles causas, los indicios que hay en el registro y qué hacer a continuación. Si el registro no demuestra algo, Klio no saca conclusiones.
 - **Analiza los volcados de pantalla azul**: encuentra el archivo de volcado correspondiente, señala el controlador sospechoso e indica el grado de certeza.
 - **Te dice qué puedes ignorar**: muchos “errores” son inofensivos. Si Klio conoce uno, te dice si puedes ignorarlo.
@@ -58,6 +59,7 @@ De arriba abajo, la ventana sigue los pasos con los que se investiga un problema
    - Las animaciones dependen de la opción “Efectos de animación” de Windows (Configuración > Accesibilidad > Efectos visuales). También puedes desactivarlas solo en Klio, desde su configuración.
    - Haz clic en una marca para abrir ese problema, o en el nombre de una fila para ver solo ese tipo.
    - Las zonas rayadas son períodos que el registro no cubre. Eso no quiere decir que no fallara nada. Una barra roja es el tiempo entre la parada y el siguiente encendido.
+   - La última fila son los cambios del sistema: actualizaciones, controladores y programas instalados, y programas desinstalados. Haz clic en su nombre para verlos todos a la izquierda. Los programas que no usan un paquete MSI no suelen dejar rastro en el registro, así que la lista puede no estar completa.
 3. La **lista de la izquierda** muestra “Problemas” o “Entradas”. Las dos comparten la misma selección, así que puedes ir de una a otra para comparar.
 4. El **panel de lectura** explica qué pasó, las posibles causas y los indicios. Debajo están las entradas originales anteriores y posteriores. Haz clic en una para leer ahí mismo el mensaje original del sistema.
 
@@ -100,6 +102,7 @@ También puedes abrir un archivo `.dmp` que te haya enviado otra persona. Klio s
 | `get_overview` | La hora actual, hasta dónde llegan los registros, el número de problemas de cada tipo y los problemas más frecuentes y más recientes |
 | `list_incidents` | Problemas por tipo, texto y fecha |
 | `get_incident` | La explicación completa de un problema: causas, consejos, indicios, análisis del volcado y mensaje original del sistema |
+| `list_changes` | Actualizaciones, controladores y programas instalados, y programas desinstalados |
 | `search_records` | Las entradas originales que coinciden con una búsqueda |
 | `get_record` | El texto original de una entrada y las entradas anteriores y posteriores |
 
@@ -130,7 +133,7 @@ El original está en chino simplificado. Los demás idiomas, incluida esta pági
 
 ## Limitaciones conocidas
 
-- En este equipo, Klio solo lee los registros Sistema y Aplicación. El registro Seguridad requiere permisos de administrador y no se lee.
+- En este equipo, Klio lee los registros Sistema y Aplicación. De otros dos más pequeños, `Setup` y `Kernel-PnP/Configuration`, toma solo las actualizaciones y los controladores instalados. El registro Seguridad requiere permisos de administrador y no se lee.
 - La búsqueda abarca los parámetros de cada evento, no el texto descriptivo del sistema.
 - El fabricante de un controlador se obtiene del archivo del mismo nombre en este equipo, así que puede faltar cuando analizas un volcado de otro equipo.
 - Los mensajes originales del sistema aparecen en el idioma para mostrar de Windows. Al abrir un archivo de otro equipo, puede faltar la descripción si el programa correspondiente no está instalado en este.

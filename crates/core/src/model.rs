@@ -13,11 +13,18 @@ impl Channel {
     pub const APPLICATION: Self = Self("Application");
     /// 查看本机时读取的日志。
     pub const LOCAL: [Self; 2] = [Self::SYSTEM, Self::APPLICATION];
+    /// Windows 更新的安装过程。
+    pub const SETUP: Self = Self("Setup");
+    /// 给设备配置驱动的过程。
+    pub const DEVICES: Self = Self("Microsoft-Windows-Kernel-PnP/Configuration");
+    /// 这两个日志写得少，比系统日志留得久。查看本机时只取其中的安装记录。
+    pub const INSTALLS: [Self; 2] = [Self::SETUP, Self::DEVICES];
 
     /// 同名的只存一份，存下后不再释放：日志名种类很少，换来的是到处可以直接复制。
     pub fn named(name: &str) -> Self {
         static KNOWN: Mutex<BTreeSet<&'static str>> = Mutex::new(BTreeSet::new());
-        if let Some(known) = Self::LOCAL.into_iter().find(|c| c.0 == name) {
+        let mut fixed = Self::LOCAL.into_iter().chain(Self::INSTALLS);
+        if let Some(known) = fixed.find(|c| c.0 == name) {
             return known;
         }
         let mut known = KNOWN.lock().unwrap_or_else(|e| e.into_inner());
@@ -38,6 +45,8 @@ impl Channel {
         match self {
             Self::SYSTEM => t!("系统"),
             Self::APPLICATION => t!("应用程序"),
+            Self::SETUP => tc!("日志", "安装"),
+            Self::DEVICES => tc!("日志", "设备配置"),
             Self(name) => name,
         }
     }

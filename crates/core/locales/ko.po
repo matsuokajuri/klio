@@ -66,6 +66,18 @@ msgid "M' 月'"
 msgstr "M'월'"
 
 #: app/src/data.rs
+msgid "系统改动"
+msgstr "시스템 변경"
+
+#: app/src/data.rs
+msgid "第一次出现前三天的变化"
+msgstr "처음 발생하기 전 3일간의 변경 사항"
+
+#: app/src/data.rs
+msgid "出事前三天的变化"
+msgstr "발생 전 3일간의 변경 사항"
+
+#: app/src/data.rs
 msgid "时间"
 msgstr "시간"
 
@@ -90,8 +102,12 @@ msgid "转储分析"
 msgstr "덤프 분석"
 
 #: app/src/data.rs
-msgid "出事前三天的变化（只是时间上接近）"
-msgstr "발생 전 3일간의 변경 사항(시간상 가까울 뿐임)"
+msgid "日志里最早一次是 {time}。"
+msgstr "로그에 남은 첫 발생은 {time}입니다."
+
+#: app/src/data.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "시간상 가까울 뿐이며, 원인이라는 뜻은 아닙니다."
 
 #: app/src/data.rs
 msgid "系统原文"
@@ -250,6 +266,14 @@ msgid "点一下只看这一类"
 msgstr "클릭하면 이 범주만 표시합니다"
 
 #: app/src/view/lanes.rs
+msgid "点一下恢复显示全部记录"
+msgstr "클릭하면 모든 기록을 다시 표시합니다"
+
+#: app/src/view/lanes.rs
+msgid "点一下列出装过和卸载过什么"
+msgstr "클릭하면 설치하고 제거한 항목을 나열합니다"
+
+#: app/src/view/lanes.rs
 msgid "拖选或滚轮可放大"
 msgstr "드래그하거나 휠을 돌려 확대"
 
@@ -264,6 +288,14 @@ msgstr "이 파일에는 {log} 로그가 없어 문제가 있었는지 판단할
 #: app/src/view/lanes.rs
 msgid "{log}日志最早只到 {since}，更早的情况查不到。"
 msgstr "{log} 로그는 {since}부터만 남아 있습니다. 그 이전의 일은 확인할 수 없습니다."
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有记下装过什么的日志。"
+msgstr "이 파일에는 설치 내역을 기록하는 로그가 없습니다."
+
+#: app/src/view/lanes.rs
+msgid "安装记录最早只到 {since}，更早的查不全。"
+msgstr "설치 기록은 {since}부터만 온전히 남아 있습니다. 그 이전은 일부만 확인할 수 있습니다."
 
 #: app/src/view/lanes.rs
 msgid "{kind} {total} 次"
@@ -388,14 +420,6 @@ msgid "发生了什么"
 msgstr "발생한 일"
 
 #: app/src/view/reader.rs
-msgid "出事前三天的变化"
-msgstr "발생 전 3일간의 변경 사항"
-
-#: app/src/view/reader.rs
-msgid "只是时间上接近，不代表就是原因。"
-msgstr "시간상 가까울 뿐이며, 원인이라는 뜻은 아닙니다."
-
-#: app/src/view/reader.rs
 msgid "同样的问题"
 msgstr "같은 문제"
 
@@ -416,12 +440,12 @@ msgid "看诊断"
 msgstr "진단 보기"
 
 #: app/src/view/reader.rs
-msgid "通常可以忽略"
-msgstr "보통 무시해도 됩니다"
-
-#: app/src/view/reader.rs
 msgid "这条记录的意思"
 msgstr "이 기록의 의미"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "보통 무시해도 됩니다"
 
 #: app/src/view/reader.rs
 msgid "这 {span}里没有任何记录"
@@ -974,6 +998,46 @@ msgstr ".NET 프로그램의 처리되지 않은 예외"
 #: core/src/codes.rs
 msgid "C++ 程序有未处理的异常"
 msgstr "C++ 프로그램의 처리되지 않은 예외"
+
+#: core/src/diagnose/change.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "Windows 업데이트 설치됨: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "新增了驱动：{name}"
+msgstr "새 드라이버 추가됨: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了设备驱动：{name}"
+msgstr "장치 드라이버 설치됨: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "显卡"
+msgstr "그래픽 카드"
+
+#: core/src/diagnose/change.rs
+msgid "声音设备"
+msgstr "사운드 장치"
+
+#: core/src/diagnose/change.rs
+msgid "网卡"
+msgstr "네트워크 어댑터"
+
+#: core/src/diagnose/change.rs
+msgid "存储控制器"
+msgstr "저장소 컨트롤러"
+
+#: core/src/diagnose/change.rs
+msgid "蓝牙"
+msgstr "Bluetooth"
+
+#: core/src/diagnose/change.rs
+msgid "卸载了软件：{name}"
+msgstr "소프트웨어 제거됨: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了软件：{name}"
+msgstr "소프트웨어 설치됨: {name}"
 
 #: core/src/diagnose/hardware.rs
 msgid "{count} 条"
@@ -1856,22 +1920,6 @@ msgstr "블루 스크린이 발생하기 전에 드라이버, 소프트웨어 �
 msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
 msgstr "관련 드라이버를 업데이트하거나 이전 버전으로 되돌리세요. 블루 스크린이 반복되면 메모리와 드라이브를 점검하세요"
 
-#: core/src/diagnose/stop.rs
-msgid "装上了 Windows 更新：{name}"
-msgstr "Windows 업데이트 설치됨: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "新增了驱动：{name}"
-msgstr "새 드라이버 추가됨: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了设备驱动：{name}"
-msgstr "장치 드라이버 설치됨: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了软件：{name}"
-msgstr "소프트웨어 설치됨: {name}"
-
 #: core/src/diagnose/update.rs
 msgid "失败次数"
 msgstr "실패 횟수"
@@ -2269,6 +2317,16 @@ msgstr "시스템"
 #: core/src/model.rs
 msgid "应用程序"
 msgstr "응용 프로그램"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "安装"
+msgstr "설치"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "设备配置"
+msgstr "장치 구성"
 
 #: core/src/model.rs
 msgid "严重"

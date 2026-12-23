@@ -66,6 +66,18 @@ msgid "M' 月'"
 msgstr "M'月'"
 
 #: app/src/data.rs
+msgid "系统改动"
+msgstr "システムの変更"
+
+#: app/src/data.rs
+msgid "第一次出现前三天的变化"
+msgstr "最初の発生前 3 日間の変更"
+
+#: app/src/data.rs
+msgid "出事前三天的变化"
+msgstr "発生前 3 日間の変更"
+
+#: app/src/data.rs
 msgid "时间"
 msgstr "日時"
 
@@ -90,8 +102,12 @@ msgid "转储分析"
 msgstr "ダンプの分析"
 
 #: app/src/data.rs
-msgid "出事前三天的变化（只是时间上接近）"
-msgstr "発生前 3 日間の変更（時期が近いだけです）"
+msgid "日志里最早一次是 {time}。"
+msgstr "ログに残っている最初の発生は {time} です。"
+
+#: app/src/data.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "時期が近いだけで、原因とは限りません。"
 
 #: app/src/data.rs
 msgid "系统原文"
@@ -250,6 +266,14 @@ msgid "点一下只看这一类"
 msgstr "クリックするとこの種類だけを表示します"
 
 #: app/src/view/lanes.rs
+msgid "点一下恢复显示全部记录"
+msgstr "クリックするとすべての記録を再び表示します"
+
+#: app/src/view/lanes.rs
+msgid "点一下列出装过和卸载过什么"
+msgstr "クリックするとインストールとアンインストールの一覧を表示します"
+
+#: app/src/view/lanes.rs
 msgid "拖选或滚轮可放大"
 msgstr "ドラッグまたはホイールで拡大"
 
@@ -264,6 +288,14 @@ msgstr "このファイルには{log} ログがないため、問題があった
 #: app/src/view/lanes.rs
 msgid "{log}日志最早只到 {since}，更早的情况查不到。"
 msgstr "{log} ログに残っているのは {since} 以降だけです。それより前のことは調べられません。"
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有记下装过什么的日志。"
+msgstr "このファイルには、インストールを記録するログがありません。"
+
+#: app/src/view/lanes.rs
+msgid "安装记录最早只到 {since}，更早的查不全。"
+msgstr "インストールの記録がそろっているのは {since} 以降だけです。それより前は一部しかわかりません。"
 
 #: app/src/view/lanes.rs
 msgid "{kind} {total} 次"
@@ -388,14 +420,6 @@ msgid "发生了什么"
 msgstr "何が起きたか"
 
 #: app/src/view/reader.rs
-msgid "出事前三天的变化"
-msgstr "発生前 3 日間の変更"
-
-#: app/src/view/reader.rs
-msgid "只是时间上接近，不代表就是原因。"
-msgstr "時期が近いだけで、原因とは限りません。"
-
-#: app/src/view/reader.rs
 msgid "同样的问题"
 msgstr "同じ問題"
 
@@ -416,12 +440,12 @@ msgid "看诊断"
 msgstr "診断を見る"
 
 #: app/src/view/reader.rs
-msgid "通常可以忽略"
-msgstr "通常は無視してかまいません"
-
-#: app/src/view/reader.rs
 msgid "这条记录的意思"
 msgstr "この記録の意味"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "通常は無視してかまいません"
 
 #: app/src/view/reader.rs
 msgid "这 {span}里没有任何记录"
@@ -974,6 +998,46 @@ msgstr ".NET プログラムの未処理の例外"
 #: core/src/codes.rs
 msgid "C++ 程序有未处理的异常"
 msgstr "C++ プログラムの未処理の例外"
+
+#: core/src/diagnose/change.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "Windows 更新プログラムのインストール：{name}"
+
+#: core/src/diagnose/change.rs
+msgid "新增了驱动：{name}"
+msgstr "新しいドライバーの追加：{name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了设备驱动：{name}"
+msgstr "デバイス ドライバーのインストール：{name}"
+
+#: core/src/diagnose/change.rs
+msgid "显卡"
+msgstr "グラフィックス"
+
+#: core/src/diagnose/change.rs
+msgid "声音设备"
+msgstr "サウンド デバイス"
+
+#: core/src/diagnose/change.rs
+msgid "网卡"
+msgstr "ネットワーク アダプター"
+
+#: core/src/diagnose/change.rs
+msgid "存储控制器"
+msgstr "記憶域コントローラー"
+
+#: core/src/diagnose/change.rs
+msgid "蓝牙"
+msgstr "Bluetooth"
+
+#: core/src/diagnose/change.rs
+msgid "卸载了软件：{name}"
+msgstr "ソフトウェアのアンインストール：{name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了软件：{name}"
+msgstr "ソフトウェアのインストール：{name}"
 
 #: core/src/diagnose/hardware.rs
 msgid "{count} 条"
@@ -1856,22 +1920,6 @@ msgstr "ブルースクリーンの前に、ドライバー、ソフトウェア
 msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
 msgstr "関連するドライバーを更新するか、前のバージョンに戻してください。ブルースクリーンが繰り返される場合は、メモリとドライブを確認してください"
 
-#: core/src/diagnose/stop.rs
-msgid "装上了 Windows 更新：{name}"
-msgstr "Windows 更新プログラムのインストール：{name}"
-
-#: core/src/diagnose/stop.rs
-msgid "新增了驱动：{name}"
-msgstr "新しいドライバーの追加：{name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了设备驱动：{name}"
-msgstr "デバイス ドライバーのインストール：{name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了软件：{name}"
-msgstr "ソフトウェアのインストール：{name}"
-
 #: core/src/diagnose/update.rs
 msgid "失败次数"
 msgstr "失敗回数"
@@ -2269,6 +2317,16 @@ msgstr "システム"
 #: core/src/model.rs
 msgid "应用程序"
 msgstr "Application"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "安装"
+msgstr "セットアップ"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "设备配置"
+msgstr "デバイス構成"
 
 #: core/src/model.rs
 msgid "严重"

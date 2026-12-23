@@ -28,6 +28,7 @@ Blue screens, sudden power loss and program crashes on one timeline, with a plai
 ## What it does
 
 - **Shows what happened when**: six kinds of problems share one timeline, so you can see at a glance what else went wrong around a blue screen.
+- **Shows what changed before**: installed updates, drivers and programs are on the timeline too, and the explanation of a problem lists what was installed in the three days before it began. Klio only says what came first, not that it was the cause.
 - **Explains why**: every problem comes with what happened, possible causes, the evidence in the log and what to do next. Where the log proves nothing, Klio does not draw a conclusion.
 - **Analyzes blue screen dumps**: it finds the matching dump file, points out the suspicious driver and says how sure it is.
 - **Tells you what to ignore**: many “errors” are harmless. For the ones it knows, Klio says whether you can ignore them.
@@ -58,6 +59,7 @@ From top to bottom, the window follows the steps of tracking down a problem:
    - Animations follow “Animation effects” in Windows (Settings > Accessibility > Visual effects). You can also turn them off just for Klio in its settings.
    - Click a mark to open that problem, or the name of a row to see only that kind.
    - Hatched areas are times the log does not reach. They do not mean that nothing went wrong. A red bar is the time between the stop and the next start.
+   - The bottom row is system changes: updates, drivers and programs that were installed, and programs that were removed. Click its name to list them all on the left. Programs that do not use an MSI package usually leave nothing in the log, so the list may not be complete.
 3. The **list on the left** shows either “Problems” or “All records”. Both share the same selection, so you can switch back and forth to compare.
 4. The **reading pane** explains what happened, the possible causes and the evidence, followed by the original records before and after. Click a record to read the system's own message in place.
 
@@ -100,6 +102,7 @@ You can also open a `.dmp` file that someone sent you. Klio only analyzes 64-bit
 | `get_overview` | The current time, how far back the logs go, the number of problems of each kind, and the most frequent and latest problems |
 | `list_incidents` | Problems by kind, text and time |
 | `get_incident` | The full explanation of one problem: causes, advice, evidence, dump analysis and the system's own message |
+| `list_changes` | Updates, drivers and programs that were installed, and programs that were removed |
 | `search_records` | Original records that match a search |
 | `get_record` | The original text of one record, and the records before and after it |
 
@@ -130,7 +133,7 @@ The original is Simplified Chinese. The other languages, including this page, we
 
 ## Known limits
 
-- On this PC, Klio only reads the System and Application logs. The Security log needs administrator rights and is not read.
+- On this PC, Klio reads the System and Application logs. From two smaller logs, `Setup` and `Kernel-PnP/Configuration`, it takes only the installed updates and drivers. The Security log needs administrator rights and is not read.
 - Search covers the parameters attached to an event, not the description text from the system.
 - The maker of a driver is taken from the file of the same name on this PC, so it may be missing when you analyze a dump from another computer.
 - System messages are in the display language of Windows. When you open a file from another computer, descriptions may be missing if the program in question is not installed on this PC.

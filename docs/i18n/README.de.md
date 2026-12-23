@@ -28,6 +28,7 @@ Bluescreens, plötzliche Abschaltungen und Programmabstürze auf einer Zeitachse
 ## Was Klio kann
 
 - **Zeigt, was wann passiert ist**: Sechs Arten von Problemen liegen auf einer gemeinsamen Zeitachse. So sehen Sie auf einen Blick, was rund um einen Bluescreen noch schiefgegangen ist.
+- **Zeigt, was sich vorher geändert hat**: Installierte Updates, Treiber und Programme stehen ebenfalls auf der Zeitachse, und die Erklärung eines Problems nennt, was in den drei Tagen davor installiert wurde. Klio sagt nur, was zuerst kam, nicht, dass es die Ursache war.
 - **Erklärt die Gründe**: Zu jedem Problem erfahren Sie, was passiert ist, welche Ursachen möglich sind, welche Belege im Protokoll stehen und was Sie als Nächstes tun können. Was das Protokoll nicht belegt, behauptet Klio auch nicht.
 - **Analysiert Bluescreen-Speicherabbilder**: Klio findet das passende Speicherabbild, nennt den verdächtigen Treiber und sagt, wie sicher das ist.
 - **Sagt, was Sie ignorieren können**: Viele „Fehler“ sind harmlos. Bei denen, die Klio kennt, steht dabei, ob Sie sie ignorieren können.
@@ -58,6 +59,7 @@ Das Fenster ist von oben nach unten so aufgebaut, wie man einem Problem nachgeht
    - Animationen richten sich nach dem Schalter „Animationseffekte“ in Windows (Einstellungen > Barrierefreiheit > Visuelle Effekte). Sie können sie in den Einstellungen von Klio auch nur für Klio ausschalten.
    - Ein Klick auf eine Markierung öffnet das Problem. Ein Klick auf den Namen einer Zeile zeigt nur diese Art von Problemen.
    - Schraffiert sind Zeiten, die das Protokoll nicht abdeckt. Das heißt nicht, dass dort nichts schiefgegangen ist. Ein roter Balken steht für die Zeit vom Ausfall bis zum nächsten Start.
+   - Die unterste Zeile zeigt Systemänderungen: installierte Updates, Treiber und Programme sowie entfernte Programme. Ein Klick auf ihren Namen listet links alle auf. Programme ohne MSI-Paket hinterlassen meist nichts im Protokoll, die Liste ist also nicht unbedingt vollständig.
 3. Die **Liste links** zeigt entweder „Probleme“ oder „Alle Einträge“. Die Auswahl gilt für beide, Sie können also zum Vergleichen hin und her wechseln.
 4. Der **Lesebereich** erklärt, was passiert ist, und nennt mögliche Ursachen und Belege. Darunter stehen die Originaleinträge davor und danach. Klicken Sie auf einen Eintrag, um die Originalmeldung des Systems gleich an dieser Stelle zu lesen.
 
@@ -100,6 +102,7 @@ Sie können auch eine `.dmp`-Datei öffnen, die Ihnen jemand geschickt hat. Klio
 | `get_overview` | Die aktuelle Zeit, wie weit die Protokolle zurückreichen, die Anzahl der Probleme jeder Art sowie die häufigsten und die neuesten Probleme |
 | `list_incidents` | Probleme nach Art, Text und Zeit |
 | `get_incident` | Die vollständige Erklärung eines Problems: Ursachen, Empfehlungen, Belege, Analyse des Speicherabbilds und Originalmeldung des Systems |
+| `list_changes` | Installierte Updates, Treiber und Programme sowie entfernte Programme |
 | `search_records` | Originaleinträge, die zu einer Suche passen |
 | `get_record` | Den Originaltext eines Eintrags sowie die Einträge davor und danach |
 
@@ -130,7 +133,7 @@ Das Original ist auf vereinfachtem Chinesisch. Die anderen Sprachen und auch die
 
 ## Bekannte Einschränkungen
 
-- Auf diesem PC liest Klio nur die Protokolle „System“ und „Anwendung“. Das Protokoll „Sicherheit“ erfordert Administratorrechte und wird nicht gelesen.
+- Auf diesem PC liest Klio die Protokolle „System“ und „Anwendung“. Aus zwei kleineren Protokollen, `Setup` und `Kernel-PnP/Configuration`, übernimmt es nur die installierten Updates und Treiber. Das Protokoll „Sicherheit“ erfordert Administratorrechte und wird nicht gelesen.
 - Die Suche erfasst die Parameter eines Ereignisses, nicht den Beschreibungstext des Systems.
 - Den Hersteller eines Treibers entnimmt Klio der gleichnamigen Datei auf diesem PC. Bei Speicherabbildern von einem anderen Computer kann er deshalb fehlen.
 - Die Originalmeldungen des Systems erscheinen in der Anzeigesprache von Windows. Bei Dateien von einem anderen Computer kann die Beschreibung fehlen, wenn das zugehörige Programm auf diesem PC nicht installiert ist.

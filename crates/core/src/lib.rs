@@ -10,6 +10,7 @@ pub mod evt;
 pub mod model;
 
 pub use diagnose::{
-    Day, DumpWindow, Group, Incident, Kind, Remark, Source, between, by_day, diagnose, remark, span,
+    Change, Day, DumpWindow, Group, Incident, Kind, Remark, Source, between, by_day, changes,
+    diagnose, remark, span,
 };
 pub use model::{Channel, Event, Level, Origin};

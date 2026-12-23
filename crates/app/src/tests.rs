@@ -11,8 +11,8 @@ use klio_core::{Event, Kind, Origin};
 
 use crate::app::{Current, Klio, Mode, Row};
 use crate::autopsy::Examined;
-use crate::data::tests::{at, crash, event, file};
-use crate::data::{Loaded, Range, source_of};
+use crate::data::tests::{at, crash, event, file, install as installed};
+use crate::data::{Lane, Loaded, Range, source_of};
 use crate::settings::Look;
 use crate::theme;
 
@@ -88,11 +88,20 @@ fn picked(klio: &Klio) -> Option<u64> {
 
 /// 时间轴上某类问题那一行、某个时刻所在的位置。
 fn spot(view: &Entity<Klio>, kind: Kind, time: Timestamp, cx: &VisualTestContext) -> Point<Pixels> {
+    lane_spot(view, Lane::Kind(kind), time, cx)
+}
+
+fn lane_spot(
+    view: &Entity<Klio>,
+    lane: Lane,
+    time: Timestamp,
+    cx: &VisualTestContext,
+) -> Point<Pixels> {
     view.read_with(cx, |klio, _| {
         let chart = klio.chart.get();
         point(
             chart.left() + chart.size.width * klio.view.fraction(time),
-            chart.top() + theme::LANE_H * (kind as usize as f32 + 0.5),
+            chart.top() + theme::LANE_H * (lane.row() as f32 + 0.5),
         )
     })
 }
@@ -224,6 +233,77 @@ fn clicking_a_mark_opens_that_incident(cx: &mut TestAppContext) {
     let hang = spot(&view, Kind::Hang, time, &cx);
     cx.simulate_click(hang, Modifiers::none());
     view.read_with(&cx, |klio, _| assert_eq!(picked(klio), Some(1004)));
+}
+
+#[gpui::test]
+fn changes_can_be_looked_up_from_the_chart(cx: &mut TestAppContext) {
+    let (view, mut cx) = start(cx);
+    let mut events = sample();
+    events.push(installed(hours(30), 3001, "First Tool"));
+    events.push(installed(hours(70), 3002, "Second Tool"));
+    install(&view, load(events), &mut cx);
+    view.read_with(&cx, |klio, _| {
+        assert_eq!((klio.altered, klio.only()), (2, None));
+        assert_eq!(titles(klio).len(), 4, "改动不是问题");
+    });
+    // 点标记：打开那条记录，不离开问题列表。
+    let at = lane_spot(&view, Lane::Changes, hours(30), &cx);
+    cx.simulate_click(at, Modifiers::none());
+    cx.run_until_parked();
+    view.read_with(&cx, |klio, _| {
+        assert_eq!((klio.mode, picked(klio)), (Mode::Issues, Some(3001)));
+        assert!(matches!(klio.current(), Some(Current::Record(e)) if e.record == 3001));
+    });
+    // 点行首：记录列表里只留改动，之前隐藏了“信息”级别也照样列出来。
+    let toggle = |cx: &mut VisualTestContext| {
+        cx.update(|_, cx| view.update(cx, |klio, cx| klio.toggle_lane(Lane::Changes, cx)));
+        cx.run_until_parked();
+    };
+    let rows = |cx: &VisualTestContext| {
+        view.read_with(cx, |klio, _| klio.listed.as_ref().unwrap().rows.len())
+    };
+    cx.update(|_, cx| {
+        view.update(cx, |klio, cx| {
+            klio.toggle_kind(Kind::Crash, cx);
+            klio.toggle_level(klio_core::Level::Error, cx);
+        })
+    });
+    toggle(&mut cx);
+    view.read_with(&cx, |klio, _| {
+        assert_eq!((klio.mode, klio.kind), (Mode::Records, None));
+        assert_eq!(klio.only(), Some(Lane::Changes));
+    });
+    assert_eq!(rows(&cx), 2);
+    cx.simulate_keystrokes("ctrl-f");
+    cx.simulate_input("second");
+    cx.run_until_parked();
+    assert_eq!(rows(&cx), 1);
+    view.read_with(&cx, |klio, _| assert_eq!(klio.altered, 1));
+    // Esc 依次取消搜索、选中和筛选。
+    cx.simulate_keystrokes("escape escape escape");
+    cx.run_until_parked();
+    assert_eq!(rows(&cx), 107);
+    // “全部记录”就是全部。
+    toggle(&mut cx);
+    assert_eq!(rows(&cx), 2);
+    cx.simulate_keystrokes("ctrl-2");
+    cx.run_until_parked();
+    assert_eq!(rows(&cx), 107);
+    // 点问题的标记也会离开。
+    toggle(&mut cx);
+    let crash = spot(
+        &view,
+        Kind::Crash,
+        hours(10) + SignedDuration::from_mins(5),
+        &cx,
+    );
+    cx.simulate_click(crash, Modifiers::none());
+    cx.run_until_parked();
+    view.read_with(&cx, |klio, _| {
+        assert_eq!((klio.mode, picked(klio)), (Mode::Issues, Some(1001)));
+        assert_eq!(klio.only(), None);
+    });
+    settle(&mut cx);
 }
 
 #[gpui::test]

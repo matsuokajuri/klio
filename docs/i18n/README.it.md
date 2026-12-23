@@ -28,6 +28,7 @@ Schermate blu, spegnimenti improvvisi e crash dei programmi su un’unica linea 
 ## Cosa fa
 
 - **Mostra cosa è successo e quando**: sei tipi di problemi condividono la stessa linea temporale, così vedi a colpo d’occhio che cos’altro è andato storto prima e dopo una schermata blu.
+- **Mostra che cosa è cambiato prima**: anche gli aggiornamenti, i driver e i programmi installati compaiono sulla linea temporale, e la spiegazione di un problema elenca ciò che è stato installato nei tre giorni precedenti. Klio dice solo che cosa è venuto prima, non che sia la causa.
 - **Spiega perché**: per ogni problema trovi cosa è successo, le possibili cause, gli indizi nel registro e cosa puoi fare. Quando il registro non dimostra nulla, Klio non trae conclusioni.
 - **Analizza i dump delle schermate blu**: trova il file di dump corrispondente, indica il driver sospetto e dice quanto ne è sicuro.
 - **Dice cosa puoi ignorare**: molti “errori” sono innocui. Per quelli che conosce, Klio ti dice se puoi ignorarli.
@@ -58,6 +59,7 @@ Dall’alto in basso, la finestra segue i passi con cui si cerca un problema:
    - Le animazioni seguono l’opzione “Effetti animazione” di Windows (Impostazioni > Accessibilità > Effetti visivi). Puoi anche disattivarle solo per Klio, nelle sue impostazioni.
    - Fai clic su un segno per aprire quel problema, o sul nome di una riga per vedere solo quella categoria.
    - Le zone a strisce oblique sono periodi che il registro non copre. Non significano che sia andato tutto bene. Una barra rossa indica il tempo tra l’arresto e la riaccensione.
+   - L’ultima riga mostra le modifiche al sistema: aggiornamenti, driver e programmi installati, e programmi disinstallati. Fai clic sul nome per elencarle tutte a sinistra. I programmi che non usano un pacchetto MSI di solito non lasciano tracce nel registro, quindi l’elenco può non essere completo.
 3. L’**elenco a sinistra** mostra i “Problemi” oppure tutti gli “Eventi”. La selezione è la stessa in entrambi, quindi puoi passare dall’uno all’altro per confrontare.
 4. Il **riquadro di lettura** spiega cosa è successo, le possibili cause e gli indizi, e sotto riporta gli eventi originali prima e dopo. Fai clic su un evento per leggere lì stesso il messaggio del sistema.
 
@@ -100,6 +102,7 @@ Puoi anche aprire un file `.dmp` che ti ha mandato qualcuno. Klio analizza solo 
 | `get_overview` | L’ora attuale, fin dove arrivano i registri, il numero di problemi di ogni tipo e i problemi più frequenti e più recenti |
 | `list_incidents` | I problemi per tipo, testo e data |
 | `get_incident` | La spiegazione completa di un problema: cause, consigli, indizi, analisi del dump e messaggio del sistema |
+| `list_changes` | Aggiornamenti, driver e programmi installati, e programmi disinstallati |
 | `search_records` | Gli eventi originali che corrispondono a una ricerca |
 | `get_record` | Il testo originale di un evento e gli eventi prima e dopo |
 
@@ -130,7 +133,7 @@ L’originale è in cinese semplificato. Le altre lingue, compresa questa pagina
 
 ## Limiti noti
 
-- Su questo PC, Klio legge solo i registri Sistema e Applicazione. Il registro Sicurezza richiede i diritti di amministratore e non viene letto.
+- Su questo PC, Klio legge i registri Sistema e Applicazione. Da due registri più piccoli, `Setup` e `Kernel-PnP/Configuration`, prende solo gli aggiornamenti e i driver installati. Il registro Sicurezza richiede i diritti di amministratore e non viene letto.
 - La ricerca riguarda i parametri allegati a un evento, non il testo della descrizione fornita dal sistema.
 - Il produttore di un driver viene ricavato dal file con lo stesso nome su questo PC, quindi può mancare quando analizzi il dump di un altro computer.
 - I messaggi del sistema sono nella lingua di visualizzazione di Windows. Quando apri un file di un altro computer, qualche descrizione può mancare se il programma in questione non è installato su questo PC.

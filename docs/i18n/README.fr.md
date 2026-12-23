@@ -28,6 +28,7 @@
 ## Ce que fait Klio
 
 - **Montrer ce qui s’est passé, et quand** : six types de problèmes partagent la même chronologie. Vous voyez d’un coup d’œil ce qui a mal tourné juste avant et juste après un écran bleu.
+- **Montrer ce qui a changé avant** : les mises à jour, pilotes et logiciels installés figurent aussi sur la chronologie, et l’explication d’un problème indique ce qui a été installé dans les trois jours précédents. Klio dit seulement ce qui est arrivé en premier, pas que c’est la cause.
 - **Expliquer pourquoi** : pour chaque problème, Klio indique ce qui s’est passé, les causes possibles, les indices dans le journal et ce que vous pouvez faire. Quand le journal ne prouve rien, Klio ne tire pas de conclusion.
 - **Analyser les vidages d’écran bleu** : Klio retrouve le fichier de vidage mémoire correspondant, désigne le pilote suspect et dit à quel point il en est sûr.
 - **Dire ce que vous pouvez ignorer** : beaucoup d’« erreurs » sont sans conséquence. Pour celles qu’il connaît, Klio précise si vous pouvez les ignorer.
@@ -58,6 +59,7 @@ De haut en bas, la fenêtre suit les étapes de la recherche d’un problème :
    - Les animations suivent le réglage « Effets d’animation » de Windows (Paramètres > Accessibilité > Effets visuels). Vous pouvez aussi les désactiver uniquement pour Klio, dans ses paramètres.
    - Cliquez sur un repère pour ouvrir le problème, ou sur le nom d’une ligne pour ne voir que cette catégorie.
    - Les zones hachurées sont des périodes que le journal ne couvre pas. Elles ne veulent pas dire que tout allait bien. Une barre rouge correspond au temps écoulé entre l’arrêt et la remise en marche.
+   - La dernière ligne montre les changements du système : mises à jour, pilotes et logiciels installés, et logiciels désinstallés. Cliquez sur son nom pour tous les lister à gauche. Les logiciels sans paquet MSI ne laissent en général rien dans le journal, la liste peut donc être incomplète.
 3. La **liste de gauche** affiche soit les « Problèmes », soit tous les « Événements ». La sélection est commune aux deux : vous pouvez passer de l’une à l’autre pour comparer.
 4. Le **volet de lecture** explique ce qui s’est passé, les causes possibles et les indices, puis affiche les événements d’origine avant et après. Cliquez sur un événement pour lire sur place le message du système.
 
@@ -100,6 +102,7 @@ Vous pouvez aussi ouvrir un fichier `.dmp` que quelqu’un vous a envoyé. Klio 
 | `get_overview` | L’heure actuelle, la date jusqu’à laquelle remontent les journaux, le nombre de problèmes de chaque type, et les problèmes les plus fréquents et les plus récents |
 | `list_incidents` | Les problèmes, par type, par texte et par date |
 | `get_incident` | L’explication complète d’un problème : causes, conseils, indices, analyse du vidage et message du système |
+| `list_changes` | Les mises à jour, pilotes et logiciels installés, et les logiciels désinstallés |
 | `search_records` | Les événements d’origine qui correspondent à une recherche |
 | `get_record` | Le texte d’origine d’un événement, ainsi que les événements avant et après |
 
@@ -130,7 +133,7 @@ La version originale est en chinois simplifié. Les autres langues, y compris ce
 
 ## Limites connues
 
-- Sur ce PC, Klio ne lit que les journaux Système et Application. Le journal Sécurité exige des droits d’administrateur et n’est pas lu.
+- Sur ce PC, Klio lit les journaux Système et Application. Dans deux journaux plus petits, `Setup` et `Kernel-PnP/Configuration`, il ne prend que les mises à jour et les pilotes installés. Le journal Sécurité exige des droits d’administrateur et n’est pas lu.
 - La recherche porte sur les paramètres joints à un événement, pas sur la description fournie par le système.
 - L’éditeur d’un pilote est lu dans le fichier du même nom sur ce PC. Il peut donc manquer quand vous analysez le vidage d’un autre ordinateur.
 - Les messages du système sont dans la langue d’affichage de Windows. Quand vous ouvrez un fichier venant d’un autre ordinateur, des descriptions peuvent manquer si le programme concerné n’est pas installé sur ce PC.

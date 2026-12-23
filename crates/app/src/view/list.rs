@@ -359,11 +359,14 @@ impl Klio {
             );
         let time = self.clock(event.time, "%-m-%d %H:%M:%S");
         let on = self.picked == Some(source);
+        // 说得清是装了什么的，就不必看一串参数。
+        let change = self.data.as_ref().and_then(|d| d.change(source));
+        let note = change.map_or_else(|| event.brief(), |c| c.text.clone());
         row(position, on.then(|| self.motion.pick.get()), p)
             .h(theme::RECORD_H)
             .children(self.glow(source, cx).map(|alpha| glow(alpha, p)))
             .child(icon(level_icon(event.level), 15., p.level(event.level)))
-            .child(two_lines(title, time, event.brief(), p))
+            .child(two_lines(title, time, note, p))
             .on_click(cx.listener(move |this, _, window, cx| {
                 window.focus(&this.focus, cx);
                 this.pick(Some(source), cx);

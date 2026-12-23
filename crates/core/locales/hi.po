@@ -66,6 +66,18 @@ msgid "M' 月'"
 msgstr "MMM"
 
 #: app/src/data.rs
+msgid "系统改动"
+msgstr "सिस्टम में बदलाव"
+
+#: app/src/data.rs
+msgid "第一次出现前三天的变化"
+msgstr "पहली बार होने से पहले के तीन दिनों में हुए बदलाव"
+
+#: app/src/data.rs
+msgid "出事前三天的变化"
+msgstr "इससे पहले के तीन दिनों में हुए बदलाव"
+
+#: app/src/data.rs
 msgid "时间"
 msgstr "समय"
 
@@ -90,8 +102,12 @@ msgid "转储分析"
 msgstr "डंप का विश्लेषण"
 
 #: app/src/data.rs
-msgid "出事前三天的变化（只是时间上接近）"
-msgstr "इससे पहले के तीन दिनों में हुए बदलाव (सिर्फ़ समय में करीब)"
+msgid "日志里最早一次是 {time}。"
+msgstr "लॉग में यह सबसे पहले {time} पर दिखा।"
+
+#: app/src/data.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "ये सिर्फ़ समय में करीब हैं। इसका मतलब यह नहीं कि यही कारण हैं।"
 
 #: app/src/data.rs
 msgid "系统原文"
@@ -250,6 +266,14 @@ msgid "点一下只看这一类"
 msgstr "सिर्फ़ यह श्रेणी देखने के लिए क्लिक करें"
 
 #: app/src/view/lanes.rs
+msgid "点一下恢复显示全部记录"
+msgstr "सभी रिकॉर्ड फिर से दिखाने के लिए क्लिक करें"
+
+#: app/src/view/lanes.rs
+msgid "点一下列出装过和卸载过什么"
+msgstr "क्या इंस्टॉल हुआ और क्या हटाया गया, यह देखने के लिए क्लिक करें"
+
+#: app/src/view/lanes.rs
 msgid "拖选或滚轮可放大"
 msgstr "ज़ूम इन करने के लिए खींचें या स्क्रॉल करें"
 
@@ -264,6 +288,14 @@ msgstr "इस फ़ाइल में {log} लॉग नहीं है, �
 #: app/src/view/lanes.rs
 msgid "{log}日志最早只到 {since}，更早的情况查不到。"
 msgstr "{log} लॉग में सबसे पुराना रिकॉर्ड {since} का है। उससे पहले का कुछ नहीं देखा जा सकता।"
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有记下装过什么的日志。"
+msgstr "इस फ़ाइल में ऐसा कोई लॉग नहीं है जो इंस्टॉलेशन दर्ज करता हो।"
+
+#: app/src/view/lanes.rs
+msgid "安装记录最早只到 {since}，更早的查不全。"
+msgstr "इंस्टॉलेशन के रिकॉर्ड {since} से ही पूरे हैं। उससे पहले की जानकारी अधूरी है।"
 
 #: app/src/view/lanes.rs
 msgid "{kind} {total} 次"
@@ -388,14 +420,6 @@ msgid "发生了什么"
 msgstr "क्या हुआ"
 
 #: app/src/view/reader.rs
-msgid "出事前三天的变化"
-msgstr "इससे पहले के तीन दिनों में हुए बदलाव"
-
-#: app/src/view/reader.rs
-msgid "只是时间上接近，不代表就是原因。"
-msgstr "ये सिर्फ़ समय में करीब हैं। इसका मतलब यह नहीं कि यही कारण हैं।"
-
-#: app/src/view/reader.rs
 msgid "同样的问题"
 msgstr "यही समस्या"
 
@@ -416,12 +440,12 @@ msgid "看诊断"
 msgstr "निदान देखें"
 
 #: app/src/view/reader.rs
-msgid "通常可以忽略"
-msgstr "आम तौर पर अनदेखा कर सकते हैं"
-
-#: app/src/view/reader.rs
 msgid "这条记录的意思"
 msgstr "इस रिकॉर्ड का मतलब"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "आम तौर पर अनदेखा कर सकते हैं"
 
 #: app/src/view/reader.rs
 msgid "这 {span}里没有任何记录"
@@ -974,6 +998,46 @@ msgstr ".NET प्रोग्राम में ऐसा एक्सेप�
 #: core/src/codes.rs
 msgid "C++ 程序有未处理的异常"
 msgstr "C++ प्रोग्राम में ऐसा एक्सेप्शन जिसे सँभाला नहीं गया"
+
+#: core/src/diagnose/change.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "Windows अपडेट इंस्टॉल हुआ: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "新增了驱动：{name}"
+msgstr "नया ड्राइवर जुड़ा: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了设备驱动：{name}"
+msgstr "डिवाइस ड्राइवर इंस्टॉल हुआ: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "显卡"
+msgstr "ग्राफ़िक्स कार्ड"
+
+#: core/src/diagnose/change.rs
+msgid "声音设备"
+msgstr "साउंड डिवाइस"
+
+#: core/src/diagnose/change.rs
+msgid "网卡"
+msgstr "नेटवर्क अडैप्टर"
+
+#: core/src/diagnose/change.rs
+msgid "存储控制器"
+msgstr "स्टोरेज कंट्रोलर"
+
+#: core/src/diagnose/change.rs
+msgid "蓝牙"
+msgstr "ब्लूटूथ"
+
+#: core/src/diagnose/change.rs
+msgid "卸载了软件：{name}"
+msgstr "सॉफ़्टवेयर हटाया गया: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了软件：{name}"
+msgstr "सॉफ़्टवेयर इंस्टॉल हुआ: {name}"
 
 #: core/src/diagnose/hardware.rs
 msgid "{count} 条"
@@ -1856,22 +1920,6 @@ msgstr "याद करें कि ब्लू स्क्रीन से 
 msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
 msgstr "संबंधित ड्राइवर अपडेट करें या पिछले संस्करण पर लौटें; बार-बार ब्लू स्क्रीन आए, तो मेमोरी और हार्ड ड्राइव जाँचें"
 
-#: core/src/diagnose/stop.rs
-msgid "装上了 Windows 更新：{name}"
-msgstr "Windows अपडेट इंस्टॉल हुआ: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "新增了驱动：{name}"
-msgstr "नया ड्राइवर जुड़ा: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了设备驱动：{name}"
-msgstr "डिवाइस ड्राइवर इंस्टॉल हुआ: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了软件：{name}"
-msgstr "सॉफ़्टवेयर इंस्टॉल हुआ: {name}"
-
 #: core/src/diagnose/update.rs
 msgid "失败次数"
 msgstr "विफल कोशिशें"
@@ -2269,6 +2317,16 @@ msgstr "सिस्टम"
 #: core/src/model.rs
 msgid "应用程序"
 msgstr "एप्लिकेशन"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "安装"
+msgstr "इंस्टॉलेशन"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "设备配置"
+msgstr "डिवाइस कॉन्फ़िगरेशन"
 
 #: core/src/model.rs
 msgid "严重"

@@ -66,6 +66,18 @@ msgid "M' 月'"
 msgstr "MMM"
 
 #: app/src/data.rs
+msgid "系统改动"
+msgstr "Зміни в системі"
+
+#: app/src/data.rs
+msgid "第一次出现前三天的变化"
+msgstr "Зміни за три дні до першої появи"
+
+#: app/src/data.rs
+msgid "出事前三天的变化"
+msgstr "Зміни за три дні до цього"
+
+#: app/src/data.rs
 msgid "时间"
 msgstr "Час"
 
@@ -90,8 +102,12 @@ msgid "转储分析"
 msgstr "Аналіз дампа"
 
 #: app/src/data.rs
-msgid "出事前三天的变化（只是时间上接近）"
-msgstr "Зміни за три дні до цього (просто близько за часом)"
+msgid "日志里最早一次是 {time}。"
+msgstr "Найраніший випадок у журналі: {time}."
+
+#: app/src/data.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "Вони просто близькі за часом. Це не означає, що причина в них."
 
 #: app/src/data.rs
 msgid "系统原文"
@@ -250,6 +266,14 @@ msgid "点一下只看这一类"
 msgstr "Натисніть, щоб показати лише цю категорію"
 
 #: app/src/view/lanes.rs
+msgid "点一下恢复显示全部记录"
+msgstr "Натисніть, щоб знову показати всі записи"
+
+#: app/src/view/lanes.rs
+msgid "点一下列出装过和卸载过什么"
+msgstr "Натисніть, щоб побачити, що інсталювали й видаляли"
+
+#: app/src/view/lanes.rs
 msgid "拖选或滚轮可放大"
 msgstr "Масштаб: виділення або коліщатко"
 
@@ -264,6 +288,14 @@ msgstr "У цьому файлі немає журналу «{log}», тому �
 #: app/src/view/lanes.rs
 msgid "{log}日志最早只到 {since}，更早的情况查不到。"
 msgstr "Найдавніший запис у журналі «{log}»: {since}. Що було до того, дізнатися не можна."
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有记下装过什么的日志。"
+msgstr "У цьому файлі немає журналу, де відзначають інсталяції."
+
+#: app/src/view/lanes.rs
+msgid "安装记录最早只到 {since}，更早的查不全。"
+msgstr "Записи про інсталяцію є лише з {since}. Раніші відомості неповні."
 
 #: app/src/view/lanes.rs
 msgid "{kind} {total} 次"
@@ -388,14 +420,6 @@ msgid "发生了什么"
 msgstr "Що сталося"
 
 #: app/src/view/reader.rs
-msgid "出事前三天的变化"
-msgstr "Зміни за три дні до цього"
-
-#: app/src/view/reader.rs
-msgid "只是时间上接近，不代表就是原因。"
-msgstr "Вони просто близькі за часом. Це не означає, що причина в них."
-
-#: app/src/view/reader.rs
 msgid "同样的问题"
 msgstr "Та сама проблема"
 
@@ -416,12 +440,12 @@ msgid "看诊断"
 msgstr "Відкрити діагноз"
 
 #: app/src/view/reader.rs
-msgid "通常可以忽略"
-msgstr "Зазвичай можна не зважати"
-
-#: app/src/view/reader.rs
 msgid "这条记录的意思"
 msgstr "Що означає цей запис"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "Зазвичай можна не зважати"
 
 #: app/src/view/reader.rs
 msgid "这 {span}里没有任何记录"
@@ -974,6 +998,46 @@ msgstr "необроблений виняток у програмі .NET"
 #: core/src/codes.rs
 msgid "C++ 程序有未处理的异常"
 msgstr "необроблений виняток у програмі на C++"
+
+#: core/src/diagnose/change.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "Інстальовано оновлення Windows: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "新增了驱动：{name}"
+msgstr "Додано новий драйвер: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了设备驱动：{name}"
+msgstr "Інстальовано драйвер пристрою: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "显卡"
+msgstr "відеокарта"
+
+#: core/src/diagnose/change.rs
+msgid "声音设备"
+msgstr "звуковий пристрій"
+
+#: core/src/diagnose/change.rs
+msgid "网卡"
+msgstr "мережний адаптер"
+
+#: core/src/diagnose/change.rs
+msgid "存储控制器"
+msgstr "контролер накопичувачів"
+
+#: core/src/diagnose/change.rs
+msgid "蓝牙"
+msgstr "Bluetooth"
+
+#: core/src/diagnose/change.rs
+msgid "卸载了软件：{name}"
+msgstr "Видалено програму: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了软件：{name}"
+msgstr "Інстальовано програму: {name}"
 
 #: core/src/diagnose/hardware.rs
 msgid "{count} 条"
@@ -1856,22 +1920,6 @@ msgstr "Пригадайте, чи не інсталювали ви незадо
 msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
 msgstr "Оновіть відповідний драйвер або поверніть його попередню версію; якщо сині екрани повторюються, перевірте пам'ять і диск"
 
-#: core/src/diagnose/stop.rs
-msgid "装上了 Windows 更新：{name}"
-msgstr "Інстальовано оновлення Windows: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "新增了驱动：{name}"
-msgstr "Додано новий драйвер: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了设备驱动：{name}"
-msgstr "Інстальовано драйвер пристрою: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了软件：{name}"
-msgstr "Інстальовано програму: {name}"
-
 #: core/src/diagnose/update.rs
 msgid "失败次数"
 msgstr "Не вдалося інсталювати"
@@ -2269,6 +2317,16 @@ msgstr "Система"
 #: core/src/model.rs
 msgid "应用程序"
 msgstr "Застосунок"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "安装"
+msgstr "Інсталяція"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "设备配置"
+msgstr "Налаштування пристроїв"
 
 #: core/src/model.rs
 msgid "严重"

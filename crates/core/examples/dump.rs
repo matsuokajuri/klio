@@ -3,12 +3,13 @@
 use std::collections::{BTreeMap, HashSet};
 use std::time::Instant;
 
-use jiff::tz::TimeZone;
-use klio_core::{Channel, Kind, Level, Origin, Source, diagnose, evt, remark};
+use jiff::{Timestamp, tz::TimeZone};
+use klio_core::{Change, Channel, Kind, Level, Origin, Source, changes, diagnose, evt, remark};
 
 fn main() -> anyhow::Result<()> {
     let start = Instant::now();
-    let workers = Channel::LOCAL.map(|channel| {
+    let channels = Channel::LOCAL.into_iter().chain(Channel::INSTALLS);
+    let workers = channels.map(|channel| {
         std::thread::spawn(move || {
             let (mut all, mut first) = (Vec::new(), None);
             let result = evt::read_channel(channel, |batch| {
@@ -19,7 +20,7 @@ fn main() -> anyhow::Result<()> {
         })
     });
     let mut events = Vec::new();
-    for worker in workers {
+    for worker in workers.collect::<Vec<_>>() {
         let (channel, result, first, total, all) = worker.join().expect("读取线程崩溃");
         result?;
         println!(
@@ -44,6 +45,13 @@ fn main() -> anyhow::Result<()> {
         evt::read_raw(&Origin::Local, source)?;
     }
     println!("读取 20 条原文 {:?}", timer.elapsed());
+    let minute = |time: Timestamp| time.to_zoned(tz.clone()).strftime("%m-%d %H:%M");
+    let timer = Instant::now();
+    let found = changes(&events);
+    println!("改动 {:?}，共 {} 次", timer.elapsed(), found.len());
+    for Change { time, text, .. } in &found {
+        println!("  {} {text}", minute(*time));
+    }
     for i in &incidents {
         let time = i.time.to_zoned(tz.clone()).strftime("%m-%d %H:%M:%S");
         println!(
@@ -53,9 +61,11 @@ fn main() -> anyhow::Result<()> {
             i.note,
             i.facts
         );
-        for (time, text) in &i.changes {
-            let time = time.to_zoned(tz.clone()).strftime("%m-%d %H:%M");
-            println!("    此前 {time} {text}");
+        if let Some(first) = i.first {
+            println!("    第一次 {}", minute(first));
+        }
+        for Change { time, text, .. } in &i.changes {
+            println!("    此前 {} {text}", minute(*time));
         }
     }
 

@@ -66,6 +66,18 @@ msgid "M' 月'"
 msgstr "MMM"
 
 #: app/src/data.rs
+msgid "系统改动"
+msgstr "การเปลี่ยนแปลงของระบบ"
+
+#: app/src/data.rs
+msgid "第一次出现前三天的变化"
+msgstr "สิ่งที่เปลี่ยนไปในสามวันก่อนเกิดครั้งแรก"
+
+#: app/src/data.rs
+msgid "出事前三天的变化"
+msgstr "สิ่งที่เปลี่ยนไปในสามวันก่อนหน้า"
+
+#: app/src/data.rs
 msgid "时间"
 msgstr "เวลา"
 
@@ -90,8 +102,12 @@ msgid "转储分析"
 msgstr "ผลวิเคราะห์ดัมพ์"
 
 #: app/src/data.rs
-msgid "出事前三天的变化（只是时间上接近）"
-msgstr "สิ่งที่เปลี่ยนไปในสามวันก่อนหน้า (แค่เวลาใกล้กันเท่านั้น)"
+msgid "日志里最早一次是 {time}。"
+msgstr "ครั้งแรกสุดที่มีในบันทึกคือ {time}"
+
+#: app/src/data.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "แค่เกิดในเวลาใกล้กัน ไม่ได้แปลว่าเป็นสาเหตุ"
 
 #: app/src/data.rs
 msgid "系统原文"
@@ -250,6 +266,14 @@ msgid "点一下只看这一类"
 msgstr "คลิกเพื่อดูเฉพาะหมวดนี้"
 
 #: app/src/view/lanes.rs
+msgid "点一下恢复显示全部记录"
+msgstr "คลิกเพื่อกลับไปแสดงรายการทั้งหมด"
+
+#: app/src/view/lanes.rs
+msgid "点一下列出装过和卸载过什么"
+msgstr "คลิกเพื่อดูว่าติดตั้งและถอนการติดตั้งอะไรไปบ้าง"
+
+#: app/src/view/lanes.rs
 msgid "拖选或滚轮可放大"
 msgstr "ลากเลือกหรือหมุนล้อเมาส์เพื่อซูมเข้า"
 
@@ -264,6 +288,14 @@ msgstr "ไฟล์นี้ไม่มีบันทึก {log} จึง�
 #: app/src/view/lanes.rs
 msgid "{log}日志最早只到 {since}，更早的情况查不到。"
 msgstr "บันทึก {log} มีย้อนหลังถึงแค่ {since} ก่อนหน้านั้นดูไม่ได้แล้ว"
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有记下装过什么的日志。"
+msgstr "ไฟล์นี้ไม่มีบันทึกที่จดว่าติดตั้งอะไรไปบ้าง"
+
+#: app/src/view/lanes.rs
+msgid "安装记录最早只到 {since}，更早的查不全。"
+msgstr "ประวัติการติดตั้งมีครบย้อนหลังถึงแค่ {since} ก่อนหน้านั้นมีไม่ครบ"
 
 #: app/src/view/lanes.rs
 msgid "{kind} {total} 次"
@@ -388,14 +420,6 @@ msgid "发生了什么"
 msgstr "เกิดอะไรขึ้น"
 
 #: app/src/view/reader.rs
-msgid "出事前三天的变化"
-msgstr "สิ่งที่เปลี่ยนไปในสามวันก่อนหน้า"
-
-#: app/src/view/reader.rs
-msgid "只是时间上接近，不代表就是原因。"
-msgstr "แค่เกิดในเวลาใกล้กัน ไม่ได้แปลว่าเป็นสาเหตุ"
-
-#: app/src/view/reader.rs
 msgid "同样的问题"
 msgstr "ปัญหาเดียวกัน"
 
@@ -416,12 +440,12 @@ msgid "看诊断"
 msgstr "ดูผลวินิจฉัย"
 
 #: app/src/view/reader.rs
-msgid "通常可以忽略"
-msgstr "ปกติไม่ต้องสนใจก็ได้"
-
-#: app/src/view/reader.rs
 msgid "这条记录的意思"
 msgstr "รายการนี้หมายความว่าอะไร"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "ปกติไม่ต้องสนใจก็ได้"
 
 #: app/src/view/reader.rs
 msgid "这 {span}里没有任何记录"
@@ -974,6 +998,46 @@ msgstr "มีข้อยกเว้นที่ไม่ได้รับก
 #: core/src/codes.rs
 msgid "C++ 程序有未处理的异常"
 msgstr "มีข้อยกเว้นที่ไม่ได้รับการจัดการในโปรแกรม C++"
+
+#: core/src/diagnose/change.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "ติดตั้งการอัปเดต Windows แล้ว: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "新增了驱动：{name}"
+msgstr "เพิ่มไดรเวอร์ใหม่: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了设备驱动：{name}"
+msgstr "ติดตั้งไดรเวอร์อุปกรณ์แล้ว: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "显卡"
+msgstr "การ์ดจอ"
+
+#: core/src/diagnose/change.rs
+msgid "声音设备"
+msgstr "อุปกรณ์เสียง"
+
+#: core/src/diagnose/change.rs
+msgid "网卡"
+msgstr "การ์ดเครือข่าย"
+
+#: core/src/diagnose/change.rs
+msgid "存储控制器"
+msgstr "ตัวควบคุมที่เก็บข้อมูล"
+
+#: core/src/diagnose/change.rs
+msgid "蓝牙"
+msgstr "บลูทูธ"
+
+#: core/src/diagnose/change.rs
+msgid "卸载了软件：{name}"
+msgstr "ถอนการติดตั้งซอฟต์แวร์แล้ว: {name}"
+
+#: core/src/diagnose/change.rs
+msgid "安装了软件：{name}"
+msgstr "ติดตั้งซอฟต์แวร์แล้ว: {name}"
 
 #: core/src/diagnose/hardware.rs
 msgid "{count} 条"
@@ -1856,22 +1920,6 @@ msgstr "นึกดูว่าก่อนเกิดจอฟ้าเพิ
 msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
 msgstr "อัปเดตหรือย้อนเวอร์ชันไดรเวอร์ที่เกี่ยวข้อง ถ้าเกิดจอฟ้าซ้ำบ่อย ๆ ให้ตรวจ RAM และไดรฟ์"
 
-#: core/src/diagnose/stop.rs
-msgid "装上了 Windows 更新：{name}"
-msgstr "ติดตั้งการอัปเดต Windows แล้ว: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "新增了驱动：{name}"
-msgstr "เพิ่มไดรเวอร์ใหม่: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了设备驱动：{name}"
-msgstr "ติดตั้งไดรเวอร์อุปกรณ์แล้ว: {name}"
-
-#: core/src/diagnose/stop.rs
-msgid "安装了软件：{name}"
-msgstr "ติดตั้งซอฟต์แวร์แล้ว: {name}"
-
 #: core/src/diagnose/update.rs
 msgid "失败次数"
 msgstr "จำนวนครั้งที่ล้มเหลว"
@@ -2269,6 +2317,16 @@ msgstr "ระบบ"
 #: core/src/model.rs
 msgid "应用程序"
 msgstr "แอปพลิเคชัน"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "安装"
+msgstr "การติดตั้ง"
+
+#: core/src/model.rs
+msgctxt "日志"
+msgid "设备配置"
+msgstr "การกำหนดค่าอุปกรณ์"
 
 #: core/src/model.rs
 msgid "严重"

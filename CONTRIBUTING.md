@@ -65,7 +65,12 @@ $env:KLIO_UPDATE_LOCALES = 1; cargo test -p klio-core --test locales every_langu
 
 译文缺了、占位符对不上或说法个数不对，`cargo test` 都会指出来。
 
-要加一种语言，在 `lang.rs` 的 `ALL` 里加一行，建一个同名的 `.po` 空文件，再运行上面的命令。
+README 的译文在 `docs/i18n/`，结构和 `README.md` 一一对应。改了 README 的内容，各个译文也要跟着改。外文版共用 `docs/images/en/` 里的英文界面截图。
+
+要加一种语言：
+
+1. 在 `lang.rs` 的 `ALL` 里加一行，建一个同名的 `.po` 空文件，再运行上面的命令，然后填好译文。
+2. 照 `docs/i18n/README.en.md` 译一份 README，把它加到每份 README 开头的语言列表里。
 
 ## 发布
 

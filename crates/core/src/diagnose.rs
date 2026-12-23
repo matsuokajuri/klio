@@ -40,12 +40,12 @@ impl Kind {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Stop => "蓝屏与异常关机",
-            Self::Crash => "程序崩溃",
-            Self::Hang => "程序无响应",
-            Self::Service => "服务故障",
-            Self::Hardware => "磁盘与硬件",
-            Self::Update => "更新与安装",
+            Self::Stop => t!("蓝屏与异常关机"),
+            Self::Crash => t!("程序崩溃"),
+            Self::Hang => t!("程序无响应"),
+            Self::Service => t!("服务故障"),
+            Self::Hardware => t!("磁盘与硬件"),
+            Self::Update => t!("更新与安装"),
         }
     }
 }
@@ -113,6 +113,7 @@ impl Incident {
     /// `needle` 必须已转为小写。
     pub fn matches(&self, needle: &str) -> bool {
         contains(&self.title, needle)
+            || contains(&self.subject, needle)
             || contains(&self.note, needle)
             || contains(self.kind.label(), needle)
             || self.facts.iter().any(|(_, v)| contains(v, needle))
@@ -238,9 +239,9 @@ pub fn span(duration: SignedDuration) -> String {
     let secs = duration.as_secs().max(0);
     let (d, h, m, s) = (secs / 86400, secs / 3600 % 24, secs / 60 % 60, secs % 60);
     match (d, h, m) {
-        (0, 0, 0) => format!("{s} 秒"),
-        (0, 0, _) => format!("{m} 分 {s} 秒"),
-        (0, _, _) => format!("{h} 小时 {m} 分"),
-        _ => format!("{d} 天 {h} 小时"),
+        (0, 0, 0) => tf!("{s} 秒", s),
+        (0, 0, _) => tf!("{m} 分 {s} 秒", m, s),
+        (0, _, _) => tf!("{h} 小时 {m} 分", h, m),
+        _ => tf!("{d} 天 {h} 小时", d, h),
     }
 }

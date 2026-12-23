@@ -3,9 +3,10 @@
 use gpui::{AnyElement, Context, Div, FontWeight, SharedString, Stateful, div, prelude::*, px};
 use gpui_component::scroll::ScrollableElement as _;
 use jiff::Timestamp;
-use klio_core::{Channel, Origin};
+use klio_core::{Channel, Origin, lang};
 
-use super::{icon, segment, segmented, text_button};
+use super::flow::{Flow as _, hint, line, prose};
+use super::{icon, pressable, segment, segmented, text_button};
 use crate::app::{Klio, SettingsPage};
 use crate::data::Range;
 use crate::mcp;
@@ -36,7 +37,7 @@ fn group(title: &'static str, rows: Vec<AnyElement>, p: &Palette) -> Div {
                 .text_size(theme::FS_BODY)
                 .font_weight(FontWeight::SEMIBOLD)
                 .text_color(p.text_muted)
-                .child(title),
+                .child(line(title)),
         )
         .child(
             div()
@@ -53,31 +54,30 @@ fn group(title: &'static str, rows: Vec<AnyElement>, p: &Palette) -> Div {
 /// 左边是名称和说明，右边是控件。
 fn row(
     label: impl Into<SharedString>,
-    hint: impl Into<SharedString>,
+    about: impl Into<SharedString>,
     control: impl IntoElement,
     p: &Palette,
 ) -> AnyElement {
     div()
-        .flex()
+        .row()
         .items_center()
         .gap(px(24.))
         .child(
             div()
                 .flex_1()
                 .min_w_0()
-                .child(label.into())
-                .child(note(hint, p)),
+                .child(prose(label))
+                .child(note(about, p)),
         )
         .child(control)
         .into_any_element()
 }
 
 fn note(text: impl Into<SharedString>, p: &Palette) -> Div {
-    div()
+    prose(text)
         .text_size(theme::FS_CAPTION)
         .line_height(px(18.))
         .text_color(p.text_muted)
-        .child(text.into())
 }
 
 /// 等宽字的一块，给用户看清要复制的是什么。
@@ -88,6 +88,7 @@ fn code(text: &str, p: &Palette) -> Div {
         .rounded(theme::R_CONTROL)
         .bg(p.inset)
         .font(theme::mono())
+        .text_left()
         .text_size(theme::FS_CAPTION)
         .line_height(px(18.))
         .children(text.lines().map(|line| div().child(line.to_owned())))
@@ -116,7 +117,7 @@ impl Klio {
     /// 打开设置时顶栏只剩返回，免得改动看不见的东西。
     pub(super) fn settings_title(&self, cx: &Context<Self>) -> Stateful<Div> {
         let p = Palette::get(cx);
-        text_button("settings-back", "arrow-left", "返回", p)
+        text_button("settings-back", "arrow-left", t!("返回"), p)
             .on_click(cx.listener(|this, _, _, cx| this.close_settings(cx)))
     }
 
@@ -134,7 +135,7 @@ impl Klio {
         let on = all.iter().position(|(value, _)| *value == now);
         let parts = all.into_iter().enumerate().map(|(n, (value, label))| {
             segment(("option", slot * 10 + n), value == now, p)
-                .child(label)
+                .child(line(label))
                 .on_click(cx.listener(move |this, _, window, cx| {
                     this.change_settings(|s| set(s, value), window, cx)
                 }))
@@ -158,7 +159,7 @@ impl Klio {
                     .font(theme::display())
                     .text_size(theme::FS_TITLE)
                     .font_weight(FontWeight::SEMIBOLD)
-                    .child("设置"),
+                    .child(line(t!("设置"))),
             )
             .child(self.general_settings(page, cx))
             .child(self.agent_settings(page, cx))
@@ -178,7 +179,7 @@ impl Klio {
                         .track_scroll(&page.scroll)
                         .child(
                             div()
-                                .flex()
+                                .row()
                                 .justify_center()
                                 .px(px(24.))
                                 .pt(px(12.))
@@ -194,38 +195,72 @@ impl Klio {
         let p = Palette::get(cx);
         let now = Settings::get(cx);
         let looks = Look::ALL.map(|look| (look, look.label()));
-        let motions = [(true, "跟随系统"), (false, "关闭")];
+        let motions = [(true, t!("跟随系统")), (false, t!("关闭"))];
         let ranges = Range::ALL.map(|range| (range, range.label()));
         let rows = vec![
+            self.languages(cx),
             row(
-                "深浅色",
-                "跟着 Windows 变，或固定为一种",
+                t!("深浅色"),
+                t!("跟着 Windows 变，或固定为一种"),
                 self.options(0, page, looks, now.look, |s, v| s.look = v, cx),
                 &p,
             ),
             row(
-                "动画",
-                "跟随系统时，由 Windows 的“动画效果”开关决定",
+                t!("动画"),
+                t!("跟随系统时，由 Windows 的“动画效果”开关决定"),
                 self.options(1, page, motions, now.motion, |s, v| s.motion = v, cx),
                 &p,
             ),
             row(
-                "打开时先看",
-                "下次打开本机日志时的时间范围。打开文件时总是先看全部",
+                t!("打开时先看"),
+                t!("下次打开本机日志时的时间范围。打开文件时总是先看全部"),
                 self.options(2, page, ranges, now.range, |s, v| s.range = v, cx),
                 &p,
             ),
         ];
-        group("界面", rows, &p)
+        group(t!("界面"), rows, &p)
+    }
+
+    /// 每种语言都用它自己写的名字，看不懂现在的界面也能找到。
+    fn languages(&self, cx: &Context<Self>) -> AnyElement {
+        let p = Palette::get(cx);
+        let now = Settings::get(cx).language.as_deref();
+        let system = (None, t!("跟随系统"));
+        let all = lang::ALL.iter().map(|l| (Some(l.tag), l.name));
+        let chips = std::iter::once(system).chain(all).map(|(tag, name)| {
+            let on = tag == now;
+            pressable(("language", tag.map_or(0, |t| t.as_ptr() as usize)), p)
+                .h(px(28.))
+                .px(px(10.))
+                .border_color(if on { p.accent } else { p.line })
+                .text_size(theme::FS_CAPTION)
+                .text_color(if on { p.text } else { p.text_muted })
+                .when(on, |d| d.bg(p.accent_wash))
+                .child(line(name))
+                .on_click(cx.listener(move |this, _, window, cx| {
+                    let tag = tag.map(str::to_owned);
+                    this.change_settings(|s| s.language = tag, window, cx)
+                }))
+        });
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(10.))
+            .child(prose(t!("语言")).child(note(
+                t!("跟随系统时，用 Windows 的显示语言。系统写下的原文不受这里影响"),
+                &p,
+            )))
+            .child(div().row().flex_wrap().gap(px(6.)).children(chips))
+            .into_any_element()
     }
 
     fn agent_settings(&self, page: &SettingsPage, cx: &Context<Self>) -> Div {
         let p = Palette::get(cx);
         let on = Settings::get(cx).agent;
-        let choices = [(true, "允许"), (false, "不允许")];
+        let choices = [(true, t!("允许")), (false, t!("不允许"))];
         let mut rows = vec![row(
-            "让 Agent 读取诊断和日志",
-            "只读，通过 MCP 协议。日志内容会交给那个程序，它若使用云端模型，内容也会发到云端",
+            t!("让 Agent 读取诊断和日志"),
+            t!("只读，通过 MCP 协议。日志内容会交给那个程序，它若使用云端模型，内容也会发到云端"),
             self.options(3, page, choices, on, |s, v| s.agent = v, cx),
             &p,
         )];
@@ -237,24 +272,24 @@ impl Klio {
                     .flex_col()
                     .gap(px(10.))
                     .child(note(
-                        "把下面的配置加进支持 MCP 的程序，由它在需要时启动 Klio。挪动 klio.exe 之后要重新配置",
+                        t!("把下面的配置加进支持 MCP 的程序，由它在需要时启动 Klio。挪动 klio.exe 之后要重新配置"),
                         &p,
                     ))
                     .child(code(&config, &p))
                     .child(
                         div()
-                            .flex()
+                            .row()
                             .flex_wrap()
                             .gap(px(6.))
                             .child(
-                                self.copy_button("agent-config", "复制配置", p).on_click(
+                                self.copy_button("agent-config", t!("复制配置"), p).on_click(
                                     cx.listener(move |this, _, _, cx| {
                                         this.copy("agent-config", config.clone(), cx)
                                     }),
                                 ),
                             )
                             .child(
-                                self.copy_button("agent-command", "复制 Claude Code 的添加命令", p)
+                                self.copy_button("agent-command", t!("复制 Claude Code 的添加命令"), p)
                                     .on_click(cx.listener(move |this, _, _, cx| {
                                         this.copy("agent-command", command.clone(), cx)
                                     })),
@@ -273,31 +308,30 @@ impl Klio {
         let mut small = Vec::new();
         for (channel, capacity) in &page.capacity {
             let text = match capacity {
-                Err(err) => format!("读不到容量：{err}"),
+                Err(err) => tf!("读不到容量：{err}", err),
                 Ok(capacity) => {
                     if capacity.limit < ROOMY {
                         small.push(enlarge(*channel));
                     }
                     // 文件大小按块增长，写满时可能比上限略多或略少。
                     let full = capacity.used + MB >= capacity.limit;
-                    let mut text = format!(
-                        "上限 {} MB，{}",
-                        capacity.limit.div_ceil(MB),
-                        if full {
-                            "已写满，每来一条新的就丢掉最早的".to_owned()
-                        } else {
-                            format!("用了 {} MB", capacity.used.div_ceil(MB))
-                        }
-                    );
+                    let limit = capacity.limit.div_ceil(MB);
+                    let mut text = if full {
+                        tf!("上限 {limit} MB，已写满，每来一条新的就丢掉最早的。", limit)
+                    } else {
+                        let used = capacity.used.div_ceil(MB);
+                        tf!("上限 {limit} MB，用了 {used} MB。", limit, used)
+                    };
                     if let Some(oldest) = self.oldest(*channel) {
                         let days = Timestamp::now().duration_since(oldest).as_hours() / 24;
                         let since = self.clock(oldest, "%Y-%m-%d");
-                        text.push_str(&format!("。现在最早到 {since}，{days} 天前"));
+                        text.push('\n');
+                        text.push_str(&tf!("现在最早到 {since}，{days} 天前。", since, days));
                     }
                     text
                 }
             };
-            let name = format!("{}日志", channel.label());
+            let name = tf!("{log}日志", log = channel.label());
             rows.push(row(name, text, div(), &p));
         }
         if !small.is_empty() {
@@ -309,16 +343,16 @@ impl Klio {
                     .flex_col()
                     .gap(px(10.))
                     .child(note(
-                        format!(
-                            "想查到更久以前，可以把上限调到 {} MB：用管理员身份打开终端，运行下面的命令。Klio 不会替你改系统设置",
-                            ROOMY / MB
+                        tf!(
+                            "想查到更久以前，可以把上限调到 {limit} MB：用管理员身份打开终端，运行下面的命令。Klio 不会替你改系统设置",
+                            limit = ROOMY / MB
                         ),
                         &p,
                     ))
                     .child(shown)
                     .child(
-                        div().flex().child(
-                            self.copy_button("enlarge", "复制命令", p)
+                        div().row().child(
+                            self.copy_button("enlarge", t!("复制命令"), p)
                                 .on_click(cx.listener(move |this, _, _, cx| {
                                     this.copy("enlarge", text.clone(), cx)
                                 })),
@@ -327,7 +361,7 @@ impl Klio {
                     .into_any_element(),
             );
         }
-        group("日志能留多久", rows, &p)
+        group(t!("日志能留多久"), rows, &p)
     }
 
     fn oldest(&self, channel: Channel) -> Option<Timestamp> {
@@ -338,26 +372,24 @@ impl Klio {
 
     fn about(&self, cx: &Context<Self>) -> Div {
         let p = Palette::get(cx);
-        let home = text_button("home", "external-link", "项目主页", p)
+        let home = text_button("home", "external-link", t!("项目主页"), p)
             .on_click(cx.listener(|_, _, _, cx| cx.open_url(HOME)));
         let line = row(
             format!("Klio {}", env!("CARGO_PKG_VERSION")),
-            "只读取日志，不修改任何记录，也不联网。MIT 许可证",
+            t!("只读取日志，不修改任何记录，也不联网。MIT 许可证"),
             home,
             &p,
         );
-        group("关于", vec![line], &p)
+        group(t!("关于"), vec![line], &p)
     }
 
     /// 顶栏右侧的齿轮。
     pub(super) fn settings_button(&self, cx: &Context<Self>) -> Stateful<Div> {
         let p = Palette::get(cx);
-        super::pressable("settings", p)
+        pressable("settings", p)
             .size(px(32.))
             .child(icon("settings", 16., p.text_muted))
-            .tooltip(|window, cx| {
-                gpui_component::tooltip::Tooltip::new("设置（Ctrl+,）").build(window, cx)
-            })
+            .tooltip(|window, cx| hint(t!("设置（Ctrl+,）")).build(window, cx))
             .on_click(cx.listener(|this, _, _, cx| this.open_settings(cx)))
     }
 }

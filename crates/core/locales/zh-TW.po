@@ -1,0 +1,2258 @@
+
+
+#: app/src/app.rs
+msgid "搜索程序、来源、事件 ID、错误代码"
+msgstr "搜尋程式、來源、事件識別碼、錯誤碼"
+
+#: app/src/app.rs
+msgctxt "分句"
+msgid "；"
+msgstr "；"
+
+#: app/src/app.rs
+msgid "不能自动刷新，要按 F5 更新：{err}"
+msgstr "無法自動重新整理，請按 F5 更新：{err}"
+
+#: app/src/app.rs
+msgid "打开事件日志或蓝屏转储"
+msgstr "開啟事件記錄檔或藍畫面傾印檔"
+
+#: app/src/app.rs
+msgid "事件日志和蓝屏转储"
+msgstr "事件記錄檔和藍畫面傾印檔"
+
+#: app/src/data.rs
+msgid "读取线程意外退出"
+msgstr "讀取執行緒意外結束"
+
+#: app/src/data.rs
+msgid "{log}日志"
+msgstr "{log}記錄檔"
+
+#: app/src/data.rs
+msgid "24 小时"
+msgstr "24 小時"
+
+#: app/src/data.rs
+msgid "7 天"
+msgstr "7 天"
+
+#: app/src/data.rs
+msgid "30 天"
+msgstr "30 天"
+
+#: app/src/data.rs
+msgid "全部"
+msgstr "全部"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "M-dd"
+msgstr "M/d"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "yyyy' 年'"
+msgstr "yyyy' 年'"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "M' 月'"
+msgstr "M' 月'"
+
+#: app/src/data.rs
+msgid "时间"
+msgstr "時間"
+
+#: app/src/data.rs
+msgid "{title}："
+msgstr "{title}："
+
+#: app/src/data.rs
+msgid "可能的原因"
+msgstr "可能的原因"
+
+#: app/src/data.rs
+msgid "可以这样做"
+msgstr "可以這樣做"
+
+#: app/src/data.rs
+msgid "日志里的依据"
+msgstr "記錄檔中的依據"
+
+#: app/src/data.rs
+msgid "转储分析"
+msgstr "傾印檔分析"
+
+#: app/src/data.rs
+msgid "出事前三天的变化（只是时间上接近）"
+msgstr "問題發生前三天的變動（只是時間上接近）"
+
+#: app/src/data.rs
+msgid "系统原文"
+msgstr "系統原始訊息"
+
+#: app/src/data.rs
+msgid "蓝屏转储"
+msgstr "藍畫面傾印檔"
+
+#: app/src/mcp/tools.rs
+msgid "没有名为 {name} 的工具"
+msgstr "沒有名為 {name} 的工具"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 应该是字符串，收到的是 {other}"
+msgstr "{name} 應該是字串，收到的是 {other}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 应该是不小于 0 的整数，收到的是 {value}"
+msgstr "{name} 應該是不小於 0 的整數，收到的是 {value}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 只能是 {options}"
+msgstr "{name} 只能是 {options}"
+
+#: app/src/mcp/tools.rs
+msgid "（后面还有，已省略）"
+msgstr "（後面還有，已省略）"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 不是能识别的时间：{asked}"
+msgstr "{name} 不是可辨識的時間：{asked}"
+
+#: app/src/mcp/tools.rs
+msgid "from 比 to 还晚"
+msgstr "from 比 to 還晚"
+
+#: app/src/mcp/tools.rs
+msgid "缺少 id"
+msgstr "缺少 id"
+
+#: app/src/mcp/tools.rs
+msgid "id 应该像 System/12345，收到的是 {asked}"
+msgstr "id 應該像 System/12345，收到的是 {asked}"
+
+#: app/src/mcp/tools.rs
+msgid "（读取失败：{err}）"
+msgstr "（讀取失敗：{err}）"
+
+#: app/src/mcp/tools.rs
+msgid "{id} 不属于任何问题；用 get_record 看这条记录本身"
+msgstr "{id} 不屬於任何問題；請用 get_record 查看這筆記錄本身"
+
+#: app/src/mcp/tools.rs
+msgid "{label}：{value}"
+msgstr "{label}：{value}"
+
+#: app/src/mcp/tools.rs
+msgid "转储只有管理员能读。用户可以在 Klio 里打开这个问题，点“以管理员身份读取”。"
+msgstr "只有系統管理員才能讀取傾印檔。使用者可以在 Klio 中開啟這個問題，然後按一下「以系統管理員身分讀取」。"
+
+#: app/src/mcp/tools.rs
+msgid "没有找到这次的转储文件"
+msgstr "找不到這一次的傾印檔"
+
+#: app/src/mcp/tools.rs
+msgid "没有 {id}，可能已经被系统覆盖"
+msgstr "沒有 {id}，可能已經被系統覆寫"
+
+#: app/src/mcp.rs
+msgid "用户在 Klio 的设置里关掉了 Agent 读取。请用户自己决定是否打开。"
+msgstr "使用者已在 Klio 的設定中關閉 AI 代理程式的讀取權限。是否要開啟，請讓使用者自己決定。"
+
+#: app/src/settings.rs
+msgid "跟随系统"
+msgstr "跟隨系統"
+
+#: app/src/settings.rs
+msgid "浅色"
+msgstr "淺色"
+
+#: app/src/settings.rs
+msgid "深色"
+msgstr "深色"
+
+#: app/src/settings.rs
+msgid "找不到存放设置的文件夹"
+msgstr "找不到存放設定的資料夾"
+
+#: app/src/settings.rs
+msgid "设置没能存下来：{err}"
+msgstr "無法儲存設定：{err}"
+
+#: app/src/view/autopsy.rs
+msgid "文件"
+msgstr "檔案"
+
+#: app/src/view/autopsy.rs
+msgid "转储里的依据"
+msgstr "傾印檔中的依據"
+
+#: app/src/view/autopsy.rs
+msgid "正在找这次的转储文件…"
+msgstr "正在尋找這一次的傾印檔…"
+
+#: app/src/view/autopsy.rs
+msgid "请在系统弹出的窗口里确认…"
+msgstr "請在系統跳出的視窗中確認…"
+
+#: app/src/view/autopsy.rs
+msgid "没有找到这次的转储文件，可能已经被清理，或者当时没有写成。"
+msgstr "找不到這一次的傾印檔，可能已經被清理，或是當時沒有寫入成功。"
+
+#: app/src/view/autopsy.rs
+msgid "存放转储的文件夹只有管理员能看。Klio 可以临时用管理员身份读出这一份，只读，不改动任何东西。"
+msgstr "存放傾印檔的資料夾只有系統管理員能查看。Klio 可以暫時以系統管理員身分讀取這一份，只會讀取，不會更動任何東西。"
+
+#: app/src/view/autopsy.rs
+msgid "没能分析转储：{err}。"
+msgstr "無法分析傾印檔：{err}。"
+
+#: app/src/view/autopsy.rs
+msgid "以管理员身份读取"
+msgstr "以系統管理員身分讀取"
+
+#: app/src/view/autopsy.rs
+msgid "复制分析"
+msgstr "複製分析"
+
+#: app/src/view/autopsy.rs
+msgid "蓝屏转储 · {time}"
+msgstr "藍畫面傾印檔 · {time}"
+
+#: app/src/view/autopsy.rs
+msgid "看出了什么"
+msgstr "分析結果"
+
+#: app/src/view/autopsy.rs
+msgid "没能打开"
+msgstr "無法開啟"
+
+#: app/src/view/autopsy.rs
+msgid "{err}。"
+msgstr "{err}。"
+
+#: app/src/view/autopsy.rs
+msgid "正在读取…"
+msgstr "正在讀取…"
+
+#: app/src/view/lanes.rs
+msgid "点一下恢复显示全部类别"
+msgstr "按一下即可恢復顯示所有類別"
+
+#: app/src/view/lanes.rs
+msgid "点一下只看这一类"
+msgstr "按一下只看這個類別"
+
+#: app/src/view/lanes.rs
+msgid "拖选或滚轮可放大"
+msgstr "拖曳或滾動即可放大"
+
+#: app/src/view/lanes.rs
+msgid "退出放大"
+msgstr "結束放大"
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有{log}日志，无法判断有没有出过问题。"
+msgstr "這個檔案中沒有{log}記錄檔，無法判斷是否出過問題。"
+
+#: app/src/view/lanes.rs
+msgid "{log}日志最早只到 {since}，更早的情况查不到。"
+msgstr "{log}記錄檔最早只到 {since}，更早的情況查不到。"
+
+#: app/src/view/lanes.rs
+msgid "{kind} {total} 次"
+msgstr "{kind} {total} 次"
+
+#: app/src/view/lanes.rs
+msgid "另有 {rest} 次，放大可逐个查看"
+msgstr "另有 {rest} 次，放大後可逐一查看"
+
+#: app/src/view/list.rs
+msgid "问题"
+msgstr "問題"
+
+#: app/src/view/list.rs
+msgid "全部记录"
+msgstr "所有記錄"
+
+#: app/src/view/list.rs
+msgid "隐藏“{level}”级别的记录"
+msgstr "隱藏「{level}」層級的記錄"
+
+#: app/src/view/list.rs
+msgid "显示“{level}”级别的记录"
+msgstr "顯示「{level}」層級的記錄"
+
+#: app/src/view/list.rs
+msgid "没有符合条件的问题"
+msgstr "沒有符合條件的問題"
+
+#: app/src/view/list.rs
+msgid "按 Esc 取消搜索和筛选"
+msgstr "按 Esc 取消搜尋和篩選"
+
+#: app/src/view/list.rs
+msgid "这段时间没有发现问题"
+msgstr "這段時間沒有發現問題"
+
+#: app/src/view/list.rs
+msgid "可以在右上角选择更长的时间"
+msgstr "可以在上方選擇更長的時間範圍"
+
+#: app/src/view/list.rs
+msgid "{total} 次"
+msgstr "{total} 次"
+
+#: app/src/view/list.rs
+msgctxt "日期"
+msgid "M' 月 'd' 日 'ddd"
+msgstr "M' 月 'd' 日 'ddd"
+
+#: app/src/view/list.rs
+msgctxt "日期"
+msgid "yyyy' 年 'M' 月 'd' 日 'ddd"
+msgstr "yyyy' 年 'M' 月 'd' 日 'ddd"
+
+#: app/src/view/list.rs
+msgid "今天"
+msgstr "今天"
+
+#: app/src/view/list.rs
+msgid "昨天"
+msgstr "昨天"
+
+#: app/src/view/list.rs
+msgid "没有符合条件的记录"
+msgstr "沒有符合條件的記錄"
+
+#: app/src/view/list.rs
+msgid "换个搜索词，或放宽级别和时间"
+msgstr "換個搜尋字詞，或放寬層級和時間範圍"
+
+#: app/src/view/mod.rs
+msgid "点一下打开别的文件（Ctrl+O）"
+msgstr "按一下以開啟其他檔案（Ctrl+O）"
+
+#: app/src/view/mod.rs
+msgid "打开导出的 .evtx 日志或 .dmp 蓝屏转储（Ctrl+O），也可以直接拖进来"
+msgstr "開啟匯出的 .evtx 記錄檔或 .dmp 藍畫面傾印檔（Ctrl+O），也可以直接拖曳進來"
+
+#: app/src/view/mod.rs
+msgid "本机"
+msgstr "本機"
+
+#: app/src/view/mod.rs
+msgid "这台电脑的日志，有新记录时自动更新"
+msgstr "這台電腦的記錄檔，有新記錄時會自動更新"
+
+#: app/src/view/mod.rs
+msgid "打开文件"
+msgstr "開啟檔案"
+
+#: app/src/view/mod.rs
+msgid "还没有打开日志"
+msgstr "尚未開啟記錄檔"
+
+#: app/src/view/mod.rs
+msgid "按 Ctrl+O 打开文件，或点左上角的“本机”"
+msgstr "按 Ctrl+O 開啟檔案，或按一下上方的「本機」"
+
+#: app/src/view/mod.rs
+msgid "正在读取日志…"
+msgstr "正在讀取記錄檔…"
+
+#: app/src/view/mod.rs
+msgid "通常不到一秒"
+msgstr "通常不到一秒"
+
+#: app/src/view/reader.rs
+msgid "已复制"
+msgstr "已複製"
+
+#: app/src/view/reader.rs
+msgid "复制诊断"
+msgstr "複製診斷"
+
+#: app/src/view/reader.rs
+msgid "发生了什么"
+msgstr "發生了什麼事"
+
+#: app/src/view/reader.rs
+msgid "出事前三天的变化"
+msgstr "問題發生前三天的變動"
+
+#: app/src/view/reader.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "只是時間上接近，不代表就是原因。"
+
+#: app/src/view/reader.rs
+msgid "同样的问题"
+msgstr "同樣的問題"
+
+#: app/src/view/reader.rs
+msgid "{period}一共出现 {count} 次"
+msgstr "{period}共出現 {count} 次"
+
+#: app/src/view/reader.rs
+msgid "另有 {rest} 次"
+msgstr "另有 {rest} 次"
+
+#: app/src/view/reader.rs
+msgid "{level} · 事件 ID {id} · {time} · {log}日志第 {record} 条"
+msgstr "{level} · 事件識別碼 {id} · {time} · {log}記錄檔第 {record} 筆"
+
+#: app/src/view/reader.rs
+msgid "看诊断"
+msgstr "查看診斷"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "通常可以忽略"
+
+#: app/src/view/reader.rs
+msgid "这条记录的意思"
+msgstr "這筆記錄的意思"
+
+#: app/src/view/reader.rs
+msgid "这 {span}里没有任何记录"
+msgstr "這 {span}內沒有任何記錄"
+
+#: app/src/view/reader.rs
+msgid "更早还有 {count} 条"
+msgstr "更早還有 {count} 筆"
+
+#: app/src/view/reader.rs
+msgid "之后还有 {count} 条"
+msgstr "之後還有 {count} 筆"
+
+#: app/src/view/reader.rs
+msgid "中间还有 {count} 条"
+msgstr "中間還有 {count} 筆"
+
+#: app/src/view/reader.rs
+msgid "前后记录"
+msgstr "前後的記錄"
+
+#: app/src/view/reader.rs
+msgid "写下这条记录的程序没有提供说明文字，可能没有安装在这台电脑上。可以复制 XML 查看全部字段。"
+msgstr "寫下這筆記錄的程式沒有提供說明文字，可能沒有安裝在這台電腦上。可以複製 XML 來查看所有欄位。"
+
+#: app/src/view/reader.rs
+msgid "复制原文"
+msgstr "複製原始訊息"
+
+#: app/src/view/reader.rs
+msgid "复制 XML"
+msgstr "複製 XML"
+
+#: app/src/view/reader.rs
+msgid "在全部记录中定位"
+msgstr "在所有記錄中顯示"
+
+#: app/src/view/reader.rs
+msgid "全部日志里"
+msgstr "所有記錄檔中"
+
+#: app/src/view/reader.rs
+msgid "最近 24 小时里"
+msgstr "最近 24 小時內"
+
+#: app/src/view/reader.rs
+msgid "最近 7 天里"
+msgstr "最近 7 天內"
+
+#: app/src/view/reader.rs
+msgid "最近 30 天里"
+msgstr "最近 30 天內"
+
+#: app/src/view/reader.rs
+msgid "{from} 到 {to} 之间"
+msgstr "{from} 到 {to} 之間"
+
+#: app/src/view/reader.rs
+msgid "{period}没有发现问题"
+msgstr "{period}沒有發現問題"
+
+#: app/src/view/reader.rs
+msgid "{period}没有{kind}"
+msgstr "{period}沒有{kind}"
+
+#: app/src/view/reader.rs
+msgid "{period}有 {total} 个问题"
+msgstr "{period}有 {total} 個問題"
+
+#: app/src/view/reader.rs
+msgid "{period}有 {total} 次{kind}"
+msgstr "{period}有 {total} 次{kind}"
+
+#: app/src/view/reader.rs
+msgid "这里没有{log}日志，所以看不到{hidden}。"
+msgstr "這裡沒有{log}記錄檔，所以看不到{hidden}。"
+
+#: app/src/view/reader.rs
+msgid "出现最多"
+msgstr "出現最多"
+
+#: app/src/view/reader.rs
+msgid "各出现一次"
+msgstr "各出現一次"
+
+#: app/src/view/reader.rs
+msgid "{count} 次"
+msgstr "{count} 次"
+
+#: app/src/view/reader.rs
+msgid "最近 {time}"
+msgstr "最近一次 {time}"
+
+#: app/src/view/reader.rs
+msgid "另有 {rest} 个出现较少，见左侧列表"
+msgstr "另有 {rest} 個較少出現，請見旁邊的清單"
+
+#: app/src/view/settings.rs
+msgid "返回"
+msgstr "返回"
+
+#: app/src/view/settings.rs
+msgid "设置"
+msgstr "設定"
+
+#: app/src/view/settings.rs
+msgid "关闭"
+msgstr "關閉"
+
+#: app/src/view/settings.rs
+msgid "深浅色"
+msgstr "外觀"
+
+#: app/src/view/settings.rs
+msgid "跟着 Windows 变，或固定为一种"
+msgstr "跟著 Windows 變更，或固定使用其中一種"
+
+#: app/src/view/settings.rs
+msgid "动画"
+msgstr "動畫"
+
+#: app/src/view/settings.rs
+msgid "跟随系统时，由 Windows 的“动画效果”开关决定"
+msgstr "跟隨系統時，由 Windows 的「動畫效果」開關決定"
+
+#: app/src/view/settings.rs
+msgid "打开时先看"
+msgstr "開啟時先顯示"
+
+#: app/src/view/settings.rs
+msgid "下次打开本机日志时的时间范围。打开文件时总是先看全部"
+msgstr "下次開啟本機記錄檔時的時間範圍。開啟檔案時一律先顯示全部"
+
+#: app/src/view/settings.rs
+msgid "界面"
+msgstr "介面"
+
+#: app/src/view/settings.rs
+msgid "语言"
+msgstr "語言"
+
+#: app/src/view/settings.rs
+msgid "跟随系统时，用 Windows 的显示语言。系统写下的原文不受这里影响"
+msgstr "跟隨系統時，使用 Windows 的顯示語言。系統寫下的原始訊息不受影響"
+
+#: app/src/view/settings.rs
+msgid "允许"
+msgstr "允許"
+
+#: app/src/view/settings.rs
+msgid "不允许"
+msgstr "不允許"
+
+#: app/src/view/settings.rs
+msgid "让 Agent 读取诊断和日志"
+msgstr "讓 AI 代理程式讀取診斷和記錄檔"
+
+#: app/src/view/settings.rs
+msgid "只读，通过 MCP 协议。日志内容会交给那个程序，它若使用云端模型，内容也会发到云端"
+msgstr "唯讀，透過 MCP 通訊協定。記錄檔內容會交給該程式；如果它使用雲端模型，內容也會傳送到雲端"
+
+#: app/src/view/settings.rs
+msgid "把下面的配置加进支持 MCP 的程序，由它在需要时启动 Klio。挪动 klio.exe 之后要重新配置"
+msgstr "將下方的設定加入支援 MCP 的程式，它就會在需要時啟動 Klio。移動 klio.exe 之後需要重新設定"
+
+#: app/src/view/settings.rs
+msgid "复制配置"
+msgstr "複製設定"
+
+#: app/src/view/settings.rs
+msgid "复制 Claude Code 的添加命令"
+msgstr "複製 Claude Code 的新增命令"
+
+#: app/src/view/settings.rs
+msgid "读不到容量：{err}"
+msgstr "無法讀取容量：{err}"
+
+#: app/src/view/settings.rs
+msgid "上限 {limit} MB，已写满，每来一条新的就丢掉最早的。"
+msgstr "上限 {limit} MB，已經寫滿，每新增一筆就會捨棄最舊的一筆。"
+
+#: app/src/view/settings.rs
+msgid "上限 {limit} MB，用了 {used} MB。"
+msgstr "上限 {limit} MB，已使用 {used} MB。"
+
+#: app/src/view/settings.rs
+msgid "现在最早到 {since}，{days} 天前。"
+msgstr "目前最早到 {since}，{days} 天前。"
+
+#: app/src/view/settings.rs
+msgid "想查到更久以前，可以把上限调到 {limit} MB：用管理员身份打开终端，运行下面的命令。Klio 不会替你改系统设置"
+msgstr "想查到更久以前，可以把上限調到 {limit} MB：以系統管理員身分開啟終端機，執行下方的命令。Klio 不會替你變更系統設定"
+
+#: app/src/view/settings.rs
+msgid "复制命令"
+msgstr "複製命令"
+
+#: app/src/view/settings.rs
+msgid "日志能留多久"
+msgstr "記錄檔能保留多久"
+
+#: app/src/view/settings.rs
+msgid "项目主页"
+msgstr "專案首頁"
+
+#: app/src/view/settings.rs
+msgid "只读取日志，不修改任何记录，也不联网。MIT 许可证"
+msgstr "只讀取記錄檔，不修改任何記錄，也不會連上網路。MIT 授權條款"
+
+#: app/src/view/settings.rs
+msgid "关于"
+msgstr "關於"
+
+#: app/src/view/settings.rs
+msgid "设置（Ctrl+,）"
+msgstr "設定（Ctrl+,）"
+
+#: core/src/codes.rs
+msgid "驱动程序问题"
+msgstr "驅動程式問題"
+
+#: core/src/codes.rs
+msgid "驱动程序或内存问题"
+msgstr "驅動程式或記憶體問題"
+
+#: core/src/codes.rs
+msgid "显卡或显卡驱动问题"
+msgstr "顯示卡或顯示卡驅動程式問題"
+
+#: core/src/codes.rs
+msgid "硬盘、数据线或存储驱动问题"
+msgstr "硬碟、傳輸線或儲存裝置驅動程式問題"
+
+#: core/src/codes.rs
+msgid "内存问题，也可能是驱动写坏了内存"
+msgstr "記憶體問題，也可能是驅動程式寫壞了記憶體"
+
+#: core/src/codes.rs
+msgid "内存或主板问题"
+msgstr "記憶體或主機板問題"
+
+#: core/src/codes.rs
+msgid "注册表损坏或硬盘读取出错"
+msgstr "登錄檔損毀或硬碟讀取錯誤"
+
+#: core/src/codes.rs
+msgid "主板 BIOS 或硬件不兼容"
+msgstr "主機板 BIOS 或硬體不相容"
+
+#: core/src/codes.rs
+msgid "注册表或启动配置损坏"
+msgstr "登錄檔或開機設定損毀"
+
+#: core/src/codes.rs
+msgid "系统盘或存储驱动问题"
+msgstr "系統磁碟或儲存裝置驅動程式問題"
+
+#: core/src/codes.rs
+msgid "内存、超频不稳定，或驱动程序问题"
+msgstr "記憶體或超頻不穩定，或是驅動程式問題"
+
+#: core/src/codes.rs
+msgid "硬件故障"
+msgstr "硬體故障"
+
+#: core/src/codes.rs
+msgid "处理器、内存或供电问题"
+msgstr "處理器、記憶體或供電問題"
+
+#: core/src/codes.rs
+msgid "驱动程序在睡眠、唤醒或关机时出错"
+msgstr "驅動程式在睡眠、喚醒或關機時發生錯誤"
+
+#: core/src/codes.rs
+msgid "电源管理或睡眠出错"
+msgstr "電源管理或睡眠發生錯誤"
+
+#: core/src/codes.rs
+msgid "主板 BIOS 问题"
+msgstr "主機板 BIOS 問題"
+
+#: core/src/codes.rs
+msgid "“驱动程序验证程序”查出某个驱动有错"
+msgstr "「驅動程式驗證器」查出某個驅動程式有錯誤"
+
+#: core/src/codes.rs
+msgid "驱动程序问题，常见于网卡驱动"
+msgstr "驅動程式問題，常見於網路卡驅動程式"
+
+#: core/src/codes.rs
+msgid "有人用键盘或工具手动触发"
+msgstr "有人用鍵盤或工具手動觸發"
+
+#: core/src/codes.rs
+msgid "系统盘的文件系统损坏或硬盘问题"
+msgstr "系統磁碟的檔案系統損毀，或硬碟問題"
+
+#: core/src/codes.rs
+msgid "关键系统进程意外退出，常见于系统文件损坏或硬盘问题"
+msgstr "重要的系統處理程序意外結束，常見於系統檔案損毀或硬碟問題"
+
+#: core/src/codes.rs
+msgid "关键系统进程意外退出，常见于硬盘掉线"
+msgstr "重要的系統處理程序意外結束，常見於硬碟斷線"
+
+#: core/src/codes.rs
+msgid "USB 设备或它的驱动问题"
+msgstr "USB 裝置或其驅動程式問題"
+
+#: core/src/codes.rs
+msgid "处理器的某个核心没有响应，超频时更常见"
+msgstr "處理器的某個核心沒有回應，超頻時較常見"
+
+#: core/src/codes.rs
+msgid "显卡或显卡驱动没有响应"
+msgstr "顯示卡或顯示卡驅動程式沒有回應"
+
+#: core/src/codes.rs
+msgid "硬件错误报告机制出错"
+msgstr "硬體錯誤回報機制發生錯誤"
+
+#: core/src/codes.rs
+msgid "处理器、内存或主板报告了硬件错误"
+msgstr "處理器、記憶體或主機板回報了硬體錯誤"
+
+#: core/src/codes.rs
+msgid "内存硬件问题"
+msgstr "記憶體硬體問題"
+
+#: core/src/codes.rs
+msgid "驱动程序占用处理器过久"
+msgstr "驅動程式佔用處理器過久"
+
+#: core/src/codes.rs
+msgid "睡眠或唤醒时系统组件没有响应"
+msgstr "睡眠或喚醒時系統元件沒有回應"
+
+#: core/src/codes.rs
+msgid "硬盘或内存问题"
+msgstr "硬碟或記憶體問題"
+
+#: core/src/codes.rs
+msgid "整个系统长时间没有响应，多见于虚拟机"
+msgstr "整個系統長時間沒有回應，多見於虛擬機器"
+
+#: core/src/codes.rs
+msgid "杀毒、代理等网络过滤软件的驱动问题"
+msgstr "防毒、Proxy 等網路過濾軟體的驅動程式問題"
+
+#: core/src/codes.rs
+msgid "某个设备的驱动没有响应"
+msgstr "某個裝置的驅動程式沒有回應"
+
+#: core/src/codes.rs
+msgid "先重启电脑再检查更新；仍然失败就运行 Windows 更新疑难解答"
+msgstr "先重新啟動電腦再檢查更新；如果仍然失敗，請執行 Windows Update 疑難排解員"
+
+#: core/src/codes.rs
+msgid "用管理员终端依次运行 DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow，再重试"
+msgstr "在以系統管理員身分開啟的終端機中，依序執行 DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow，然後再試一次"
+
+#: core/src/codes.rs
+msgid "安装时系统正在关机"
+msgstr "安裝時系統正在關機"
+
+#: core/src/codes.rs
+msgid "下次会自动重试"
+msgstr "下次會自動重試"
+
+#: core/src/codes.rs
+msgid "这个更新已经不适用，多半是装上了更新的版本"
+msgstr "這個更新已不適用，多半是因為已經安裝了更新的版本"
+
+#: core/src/codes.rs
+msgid "不用处理"
+msgstr "不需要處理"
+
+#: core/src/codes.rs
+msgid "更新要重启后才算完成"
+msgstr "更新要重新啟動後才算完成"
+
+#: core/src/codes.rs
+msgid "重启电脑"
+msgstr "重新啟動電腦"
+
+#: core/src/codes.rs
+msgid "应用当时正在运行，没法替换它的文件"
+msgstr "應用程式當時正在執行，無法取代它的檔案"
+
+#: core/src/codes.rs
+msgid "完全退出这个应用（包括托盘里的），再到 Microsoft Store 里更新"
+msgstr "完全結束這個應用程式（包括系統匣中的），再到 Microsoft Store 更新"
+
+#: core/src/codes.rs
+msgid "已经装了更新的版本"
+msgstr "已經安裝了更新的版本"
+
+#: core/src/codes.rs
+msgid "它依赖的组件有冲突或缺失"
+msgstr "它所需的元件有衝突或遺失"
+
+#: core/src/codes.rs
+msgid "到 Microsoft Store 里重试；仍然失败就重装这个应用"
+msgstr "到 Microsoft Store 重試；如果仍然失敗，請重新安裝這個應用程式"
+
+#: core/src/codes.rs
+msgid "应用安装失败"
+msgstr "應用程式安裝失敗"
+
+#: core/src/codes.rs
+msgid "找不到更新需要的文件"
+msgstr "找不到更新所需的檔案"
+
+#: core/src/codes.rs
+msgid "没有权限写入需要更新的文件"
+msgstr "沒有權限寫入需要更新的檔案"
+
+#: core/src/codes.rs
+msgid "暂时关闭第三方杀毒软件后重试"
+msgstr "暫時關閉第三方防毒軟體後再試一次"
+
+#: core/src/codes.rs
+msgid "需要更新的文件正被其他程序占用"
+msgstr "需要更新的檔案正由其他程式使用"
+
+#: core/src/codes.rs
+msgid "磁盘空间不足"
+msgstr "磁碟空間不足"
+
+#: core/src/codes.rs
+msgid "清理系统盘后重试"
+msgstr "清理系統磁碟後再試一次"
+
+#: core/src/codes.rs
+msgid "更新自带的安装程序执行失败"
+msgstr "更新內附的安裝程式執行失敗"
+
+#: core/src/codes.rs
+msgid "系统的组件存储已损坏"
+msgstr "系統的元件存放區已損毀"
+
+#: core/src/codes.rs
+msgid "找不到修复系统组件所需的源文件"
+msgstr "找不到修復系統元件所需的來源檔案"
+
+#: core/src/codes.rs
+msgid "安装超时"
+msgstr "安裝逾時"
+
+#: core/src/codes.rs
+msgid "另一个安装正在进行，或者有更新等着重启"
+msgstr "另一項安裝正在進行，或是有更新正在等待重新啟動"
+
+#: core/src/codes.rs
+msgid "重启电脑后重试"
+msgstr "重新啟動電腦後再試一次"
+
+#: core/src/codes.rs
+msgid "这一批更新全部失败"
+msgstr "這一批更新全部失敗"
+
+#: core/src/codes.rs
+msgid "更新没有下载完整"
+msgstr "更新沒有下載完整"
+
+#: core/src/codes.rs
+msgid "检查网络后重试"
+msgstr "檢查網路後再試一次"
+
+#: core/src/codes.rs
+msgid "连不上更新服务器"
+msgstr "無法連線到更新伺服器"
+
+#: core/src/codes.rs
+msgid "检查网络和代理设置后重试"
+msgstr "檢查網路和 Proxy 設定後再試一次"
+
+#: core/src/codes.rs
+msgid "访问了无效的内存地址"
+msgstr "存取了無效的記憶體位址"
+
+#: core/src/codes.rs
+msgid "读取文件时出错，文件所在的磁盘或网络盘可能有问题"
+msgstr "讀取檔案時發生錯誤，檔案所在的磁碟或網路磁碟機可能有問題"
+
+#: core/src/codes.rs
+msgid "执行了处理器不支持的指令"
+msgstr "執行了處理器不支援的指令"
+
+#: core/src/codes.rs
+msgid "整数除以零"
+msgstr "整數除以零"
+
+#: core/src/codes.rs
+msgid "栈空间耗尽，多半是无限递归"
+msgstr "堆疊空間耗盡，多半是無限遞迴"
+
+#: core/src/codes.rs
+msgid "缺少程序需要的 DLL"
+msgstr "缺少程式所需的 DLL"
+
+#: core/src/codes.rs
+msgid "DLL 初始化失败"
+msgstr "DLL 初始化失敗"
+
+#: core/src/codes.rs
+msgid "堆内存已损坏"
+msgstr "堆積記憶體已損毀"
+
+#: core/src/codes.rs
+msgid "程序检测到自身状态异常，主动终止"
+msgstr "程式偵測到自身狀態異常，主動終止"
+
+#: core/src/codes.rs
+msgid "应用内部出现未处理的错误"
+msgstr "應用程式內部出現未處理的錯誤"
+
+#: core/src/codes.rs
+msgid "程序检测到严重错误，主动终止"
+msgstr "程式偵測到嚴重錯誤，主動終止"
+
+#: core/src/codes.rs
+msgid "程序主动异常终止"
+msgstr "程式主動異常終止"
+
+#: core/src/codes.rs
+msgid "触发断点，通常是程序内部检查没有通过"
+msgstr "觸發中斷點，通常是程式內部檢查沒有通過"
+
+#: core/src/codes.rs
+msgid ".NET 程序有未处理的异常"
+msgstr ".NET 程式有未處理的例外狀況"
+
+#: core/src/codes.rs
+msgid "C++ 程序有未处理的异常"
+msgstr "C++ 程式有未處理的例外狀況"
+
+#: core/src/diagnose/hardware.rs
+msgid "{count} 条"
+msgstr "{count} 筆"
+
+#: core/src/diagnose/hardware.rs
+msgid "连续记录"
+msgstr "連續記錄"
+
+#: core/src/diagnose/hardware.rs
+msgid "来源"
+msgstr "來源"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘坏块"
+msgstr "磁碟壞軌"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘有坏块"
+msgstr "磁碟有壞軌"
+
+#: core/src/diagnose/hardware.rs
+msgid "读写磁盘时遇到了坏块，这部分数据可能读不出来。"
+msgstr "讀寫磁碟時遇到壞軌，這部分的資料可能讀不出來。"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘老化或损坏"
+msgstr "硬碟老化或損壞"
+
+#: core/src/diagnose/hardware.rs
+msgid "尽快备份重要数据，再检查硬盘健康状态"
+msgstr "盡快備份重要資料，再檢查硬碟的健康狀態"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘预警"
+msgstr "硬碟預警"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘预告自己快要坏了"
+msgstr "硬碟預告自己快要故障"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘的自我检测认为它即将损坏，随时可能丢失数据。"
+msgstr "硬碟的自我檢測認為它即將損壞，隨時可能遺失資料。"
+
+#: core/src/diagnose/hardware.rs
+msgid "现在就备份数据，然后更换这块硬盘"
+msgstr "現在就備份資料，然後更換這顆硬碟"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器"
+msgstr "磁碟控制器"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器出错"
+msgstr "磁碟控制器發生錯誤"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器报告了错误。"
+msgstr "磁碟控制器回報了錯誤。"
+
+#: core/src/diagnose/hardware.rs
+msgid "数据线、接口或硬盘有问题"
+msgstr "傳輸線、連接埠或硬碟有問題"
+
+#: core/src/diagnose/hardware.rs
+msgid "重新插好或更换数据线；仍然出现就先备份数据"
+msgstr "重新插好或更換傳輸線；如果仍然發生，請先備份資料"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘读写"
+msgstr "磁碟讀寫"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘读写出现异常"
+msgstr "磁碟讀寫出現異常"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘的一次读写没有顺利完成，系统进行了重试。"
+msgstr "磁碟有一次讀寫沒有順利完成，系統已重試。"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘、数据线或 USB 连接不稳定"
+msgstr "硬碟、傳輸線或 USB 連線不穩定"
+
+#: core/src/diagnose/hardware.rs
+msgid "确认是哪块硬盘；如果不是移动硬盘，先备份再检查健康状态"
+msgstr "確認是哪一顆硬碟；如果不是外接硬碟，請先備份再檢查健康狀態"
+
+#: core/src/diagnose/hardware.rs
+msgid "存储重置"
+msgstr "儲存裝置重設"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘没有及时响应"
+msgstr "硬碟沒有及時回應"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘长时间没有响应，系统重置了它的连接。这会让电脑短暂卡住。"
+msgstr "硬碟長時間沒有回應，系統重設了它的連線。這會讓電腦短暫停頓。"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘固件、存储驱动、数据线或节能设置有问题"
+msgstr "硬碟韌體、儲存裝置驅動程式、傳輸線或省電設定有問題"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新硬盘固件和主板驱动；反复出现时先备份数据"
+msgstr "更新硬碟韌體和主機板驅動程式；如果反覆發生，請先備份資料"
+
+#: core/src/diagnose/hardware.rs
+msgid "文件系统"
+msgstr "檔案系統"
+
+#: core/src/diagnose/hardware.rs
+msgid "文件系统有损坏"
+msgstr "檔案系統有損毀"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 发现磁盘上的文件系统结构有损坏。"
+msgstr "Windows 發現磁碟上的檔案系統結構有損毀。"
+
+#: core/src/diagnose/hardware.rs
+msgid "异常断电，或硬盘出现故障"
+msgstr "異常斷電，或硬碟故障"
+
+#: core/src/diagnose/hardware.rs
+msgid "先备份，再对该磁盘运行错误检查"
+msgstr "先備份，再對該磁碟執行錯誤檢查"
+
+#: core/src/diagnose/hardware.rs
+msgid "写入丢失"
+msgstr "寫入遺失"
+
+#: core/src/diagnose/hardware.rs
+msgid "有数据没能写进磁盘"
+msgstr "有資料沒能寫入磁碟"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 没能把缓存里的数据写进磁盘，那部分内容已经丢失。"
+msgstr "Windows 無法將快取中的資料寫入磁碟，那部分內容已經遺失。"
+
+#: core/src/diagnose/hardware.rs
+msgid "移动硬盘或 U 盘没有安全弹出就拔掉，或者连接中断"
+msgstr "外接硬碟或隨身碟沒有安全移除就拔掉，或是連線中斷"
+
+#: core/src/diagnose/hardware.rs
+msgid "检查当时正在写的文件；如果是固定硬盘，尽快备份并检查健康状态"
+msgstr "檢查當時正在寫入的檔案；如果是內接硬碟，請盡快備份並檢查健康狀態"
+
+#: core/src/diagnose/hardware.rs
+msgid "还原点"
+msgstr "還原點"
+
+#: core/src/diagnose/hardware.rs
+msgid "还原点被系统删除"
+msgstr "還原點被系統刪除"
+
+#: core/src/diagnose/hardware.rs
+msgid "系统没法继续保留卷影副本，已把它们删掉。这个盘之前的还原点和“以前的版本”不能再用。"
+msgstr "系統無法繼續保留陰影複製，已將它們刪除。這個磁碟機先前的還原點和「以前的版本」都無法再使用。"
+
+#: core/src/diagnose/hardware.rs
+msgid "留给还原点的空间不够，或当时磁盘太忙"
+msgstr "留給還原點的空間不足，或當時磁碟太忙碌"
+
+#: core/src/diagnose/hardware.rs
+msgid "需要还原点的话，在“系统保护”里调大它能用的空间"
+msgstr "如果需要還原點，請在「系統保護」中調高它可使用的空間"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘 {number}"
+msgstr "磁碟 {number}"
+
+#: core/src/diagnose/hardware.rs
+msgid "在“磁盘管理”里能看到这个编号对应哪块硬盘"
+msgstr "在「磁碟管理」中可以看到這個編號對應哪一顆硬碟"
+
+#: core/src/diagnose/hardware.rs
+msgid "设备"
+msgstr "裝置"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器 APIC ID {id}"
+msgstr "處理器 APIC ID {id}"
+
+#: core/src/diagnose/hardware.rs
+msgid "已纠正的硬件错误"
+msgstr "已修正的硬體錯誤"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬件错误（已自动纠正）"
+msgstr "硬體錯誤（已自動修正）"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器、内存或 PCIe 设备报告了一个错误，硬件已自动纠正。"
+msgstr "處理器、記憶體或 PCIe 裝置回報了一個錯誤，硬體已自動修正。"
+
+#: core/src/diagnose/hardware.rs
+msgid "超频、供电或某个设备接触不良"
+msgstr "超頻、供電或某個裝置接觸不良"
+
+#: core/src/diagnose/hardware.rs
+msgid "偶尔出现可以忽略；大量出现时先取消超频，再更新主板 BIOS"
+msgstr "偶爾出現可以忽略；如果大量出現，請先取消超頻，再更新主機板 BIOS"
+
+#: core/src/diagnose/hardware.rs
+msgid "严重硬件错误"
+msgstr "嚴重硬體錯誤"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器、内存或 PCIe 设备报告了无法纠正的错误。"
+msgstr "處理器、記憶體或 PCIe 裝置回報了無法修正的錯誤。"
+
+#: core/src/diagnose/hardware.rs
+msgid "超频不稳定、温度过高，或硬件有故障"
+msgstr "超頻不穩定、溫度過高，或硬體故障"
+
+#: core/src/diagnose/hardware.rs
+msgid "先取消超频并检查温度；仍然出现就逐一排查内存和处理器"
+msgstr "先取消超頻並檢查溫度；如果仍然發生，請逐一檢查記憶體和處理器"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动"
+msgstr "顯示卡驅動程式"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动停止响应"
+msgstr "顯示卡驅動程式停止回應"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动一度没有响应，系统已将它恢复。当时屏幕可能黑了一下。"
+msgstr "顯示卡驅動程式一度沒有回應，系統已將它恢復。當時螢幕可能黑了一下。"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动有缺陷、超频或显卡过热"
+msgstr "顯示卡驅動程式有缺陷、超頻或顯示卡過熱"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频"
+msgstr "更新顯示卡驅動程式，取消顯示卡超頻"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动报告错误"
+msgstr "顯示卡驅動程式回報錯誤"
+
+#: core/src/diagnose/hardware.rs
+msgid "NVIDIA 显卡驱动记下了一个错误。当时画面可能卡住、花屏或闪黑。"
+msgstr "NVIDIA 顯示卡驅動程式記下了一個錯誤。當時畫面可能停住、破圖或短暫變黑。"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动有缺陷、超频不稳定或显卡过热"
+msgstr "顯示卡驅動程式有缺陷、超頻不穩定或顯示卡過熱"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频；只在某个游戏里出现时先更新那个游戏"
+msgstr "更新顯示卡驅動程式，取消顯示卡超頻；如果只在某個遊戲中發生，請先更新那個遊戲"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡重置"
+msgstr "網路卡重設"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡被重置"
+msgstr "網路卡被重設"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡没有正常工作，系统把它重置了。网络会短暂中断。"
+msgstr "網路卡沒有正常運作，系統已將它重設。網路會短暫中斷。"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡驱动有缺陷，或网卡节能设置有问题"
+msgstr "網路卡驅動程式有缺陷，或網路卡的省電設定有問題"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新网卡驱动；反复出现时，在设备管理器里关掉它的节能选项"
+msgstr "更新網路卡驅動程式；如果反覆發生，請在裝置管理員中關閉它的省電選項"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器"
+msgstr "藍牙介面卡"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器停止工作"
+msgstr "藍牙介面卡停止運作"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器出错，系统停用了它。蓝牙设备会全部断开。"
+msgstr "藍牙介面卡發生錯誤，系統已將它停用。藍牙裝置會全部中斷連線。"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙驱动有缺陷，或适配器接触不良"
+msgstr "藍牙驅動程式有缺陷，或介面卡接觸不良"
+
+#: core/src/diagnose/hardware.rs
+msgid "重启电脑；反复出现时更新蓝牙驱动，USB 适配器换一个接口"
+msgstr "重新啟動電腦；如果反覆發生，請更新藍牙驅動程式，USB 介面卡則換一個連接埠"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存检测"
+msgstr "記憶體檢測"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存检测发现错误"
+msgstr "記憶體檢測發現錯誤"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 内存诊断查出内存有硬件错误。这会造成蓝屏、程序崩溃和文件损坏。"
+msgstr "Windows 記憶體診斷查出記憶體有硬體錯誤。這會造成藍畫面、程式當機和檔案損毀。"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存条损坏、没插好，或内存超频不稳定"
+msgstr "記憶體模組損壞、沒插好，或記憶體超頻不穩定"
+
+#: core/src/diagnose/hardware.rs
+msgid "先恢复内存默认频率并重新插好；再测仍有错误，就逐条测试并更换坏的那条"
+msgstr "先將記憶體恢復為預設頻率並重新插好；如果再次檢測仍有錯誤，請逐條測試並更換有問題的那一條"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡一度停止响应"
+msgstr "顯示卡一度停止回應"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡没有及时完成工作，系统重置了它，没有蓝屏。当时画面可能卡住或闪黑。"
+msgstr "顯示卡沒有及時完成工作，系統已將它重設，沒有出現藍畫面。當時畫面可能停住或短暫變黑。"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频；只在某个程序里出现时先更新那个程序"
+msgstr "更新顯示卡驅動程式，取消顯示卡超頻；如果只在某個程式中發生，請先更新那個程式"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器"
+msgstr "USB 控制器"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器出错"
+msgstr "USB 控制器發生錯誤"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器或某个 USB 设备出错，系统把它恢复了，没有蓝屏。"
+msgstr "USB 控制器或某個 USB 裝置發生錯誤，系統已將它恢復，沒有出現藍畫面。"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 设备、线材或主板芯片组驱动有问题"
+msgstr "USB 裝置、線材或主機板晶片組驅動程式有問題"
+
+#: core/src/diagnose/hardware.rs
+msgid "回想当时插拔或使用了哪个 USB 设备，换一个接口再试"
+msgstr "回想當時插拔或使用了哪個 USB 裝置，換一個連接埠再試"
+
+#: core/src/diagnose/hardware.rs
+msgid "内核错误"
+msgstr "核心錯誤"
+
+#: core/src/diagnose/hardware.rs
+msgid "系统内核出过一次错"
+msgstr "系統核心發生過一次錯誤"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 内核或某个驱动出错，系统自己恢复了，没有蓝屏。"
+msgstr "Windows 核心或某個驅動程式發生錯誤，系統已自行恢復，沒有出現藍畫面。"
+
+#: core/src/diagnose/hardware.rs
+msgid "驱动程序有缺陷"
+msgstr "驅動程式有缺陷"
+
+#: core/src/diagnose/hardware.rs
+msgid "偶尔一次可以忽略；反复出现时更新主板、显卡和网卡驱动"
+msgstr "偶爾一次可以忽略；如果反覆發生，請更新主機板、顯示卡和網路卡驅動程式"
+
+#: core/src/diagnose/hardware.rs
+msgid "错误代码"
+msgstr "錯誤碼"
+
+#: core/src/diagnose/hardware.rs
+msgid "写错误报告的时刻，出错会更早一点"
+msgstr "寫入錯誤報告的時間，實際出錯會更早一點"
+
+#: core/src/diagnose/hardware.rs
+msgctxt "小数点"
+msgid "."
+msgstr "."
+
+#: core/src/diagnose/hardware.rs
+msgid "内存不足"
+msgstr "記憶體不足"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存不够用了"
+msgstr "記憶體不夠用了"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存和虚拟内存几乎用尽。这时程序会变得很慢，也可能崩溃。"
+msgstr "記憶體和虛擬記憶體幾乎用盡。這時程式會變得很慢，也可能當機。"
+
+#: core/src/diagnose/hardware.rs
+msgid "某个程序占用过多内存，或者内存在慢慢泄漏"
+msgstr "某個程式佔用過多記憶體，或是記憶體正在慢慢流失"
+
+#: core/src/diagnose/hardware.rs
+msgid "关掉占用最多的程序；经常出现时让系统自动管理虚拟内存，或加装内存"
+msgstr "關閉佔用最多的程式；如果經常發生，請讓系統自動管理虛擬記憶體，或加裝記憶體"
+
+#: core/src/diagnose/hardware.rs
+msgid "占用最多"
+msgstr "佔用最多"
+
+#: core/src/diagnose/program.rs
+msgid ".NET 异常"
+msgstr ".NET 例外狀況"
+
+#: core/src/diagnose/program.rs
+msgid ".NET 未处理异常"
+msgstr "未處理的 .NET 例外狀況"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 因未处理的 .NET 异常而退出。"
+msgstr "{app} 因未處理的 .NET 例外狀況而結束。"
+
+#: core/src/diagnose/program.rs
+msgid "程序自身的缺陷，或它依赖的文件、配置有问题"
+msgstr "程式本身有缺陷，或它所需的檔案、設定有問題"
+
+#: core/src/diagnose/program.rs
+msgid "更新程序；如果是你自己开发的，原始记录里有调用栈"
+msgstr "更新程式；如果是你自己開發的，原始記錄中有呼叫堆疊"
+
+#: core/src/diagnose/program.rs
+msgid "异常代码"
+msgstr "例外狀況代碼"
+
+#: core/src/diagnose/program.rs
+msgid "出错模块"
+msgstr "發生錯誤的模組"
+
+#: core/src/diagnose/program.rs
+msgid "程序版本"
+msgstr "程式版本"
+
+#: core/src/diagnose/program.rs
+msgid "程序路径"
+msgstr "程式路徑"
+
+#: core/src/diagnose/program.rs
+msgid "模块路径"
+msgstr "模組路徑"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 意外退出，原因是{reason}。"
+msgstr "{app} 意外結束，原因是{reason}。"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 意外退出。"
+msgstr "{app} 意外結束。"
+
+#: core/src/diagnose/program.rs
+msgid "出错模块 {module}"
+msgstr "發生錯誤的模組 {module}"
+
+#: core/src/diagnose/program.rs
+msgid "日志没有记下崩溃发生在哪个模块"
+msgstr "記錄檔沒有記下當機發生在哪個模組"
+
+#: core/src/diagnose/program.rs
+msgid "更新或重装这个程序"
+msgstr "更新或重新安裝這個程式"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在程序自己的代码里，多半是程序缺陷"
+msgstr "當機發生在程式自己的程式碼中，多半是程式缺陷"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在显卡驱动 {module} 里"
+msgstr "當機發生在顯示卡驅動程式 {module} 中"
+
+#: core/src/diagnose/program.rs
+msgid "更新显卡驱动；如果最近刚更新过，试试回退到上一版"
+msgstr "更新顯示卡驅動程式；如果最近才更新過，可以試著回復到上一版"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在公共系统组件 {module} 里，但通常是程序自身或它的插件用错了，不代表 Windows 坏了"
+msgstr "當機發生在共用的系統元件 {module} 中，但通常是程式本身或它的外掛程式使用不當，不代表 Windows 壞了"
+
+#: core/src/diagnose/program.rs
+msgid "更新这个程序，并停用它的插件再试"
+msgstr "更新這個程式，並停用它的外掛程式再試"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在 {module} 里，它可能是程序的组件，也可能是注入进来的其他软件"
+msgstr "當機發生在 {module} 中，它可能是程式的元件，也可能是注入進來的其他軟體"
+
+#: core/src/diagnose/program.rs
+msgid "更新程序和这个模块所属的软件"
+msgstr "更新程式和這個模組所屬的軟體"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 的窗口停止响应，随后被关闭。"
+msgstr "{app} 的視窗停止回應，隨後被關閉。"
+
+#: core/src/diagnose/program.rs
+msgid "停止响应后被关闭"
+msgstr "停止回應後被關閉"
+
+#: core/src/diagnose/program.rs
+msgid "程序正在等待磁盘、网络或其他程序"
+msgstr "程式正在等待磁碟、網路或其他程式"
+
+#: core/src/diagnose/program.rs
+msgid "程序内部死锁或计算量过大"
+msgstr "程式內部發生死結，或計算量過大"
+
+#: core/src/diagnose/program.rs
+msgid "偶尔一次可以忽略；反复出现时更新程序，并看看当时磁盘是否繁忙"
+msgstr "偶爾一次可以忽略；如果反覆發生，請更新程式，並看看當時磁碟是否忙碌"
+
+#: core/src/diagnose/remark.rs
+msgid "写下它的时候系统正在关机，别的组件已经停了，所以才报错。重新开机后就没事。"
+msgstr "寫下這筆記錄時系統正在關機，其他元件已經停止，所以才會回報錯誤。重新開機後就沒事了。"
+
+#: core/src/diagnose/remark.rs
+msgid "网卡的接口被移除时留下的说明，原文里也写了它不一定是错误。睡眠唤醒、开关 VPN 或虚拟网卡时都会出现。"
+msgstr "網路卡的介面被移除時留下的說明，原始訊息中也寫了它不一定是錯誤。從睡眠喚醒、開關 VPN 或虛擬網路卡時都會出現。"
+
+#: core/src/diagnose/remark.rs
+msgid "后台组件想用一个没有权限的功能，被系统拒绝。微软说明这是设计如此，不影响使用。"
+msgstr "背景元件想使用一項沒有權限的功能，被系統拒絕。Microsoft 說明這是設計上的行為，不影響使用。"
+
+#: core/src/diagnose/remark.rs
+msgid "某个后台组件没有按时启动。偶尔出现不影响使用，系统需要时会再试。"
+msgstr "某個背景元件沒有準時啟動。偶爾出現不影響使用，系統需要時會再試。"
+
+#: core/src/diagnose/remark.rs
+msgid "错误 {code}：{meaning}。{advice}。"
+msgstr "錯誤 {code}：{meaning}。{advice}。"
+
+#: core/src/diagnose/remark.rs
+msgid "一个性能分析工具想附加到 .NET 程序上，没有成功。程序本身照常运行。"
+msgstr "某個效能分析工具想附加到 .NET 程式，但沒有成功。程式本身照常執行。"
+
+#: core/src/diagnose/remark.rs
+msgid "某个软件的性能计数器没法读取，只影响性能监视，不影响使用。"
+msgstr "某個軟體的效能計數器無法讀取，只影響效能監視，不影響使用。"
+
+#: core/src/diagnose/remark.rs
+msgid "蓝牙适配器有一次回应不符合预期，驱动已经跳过它。蓝牙设备没有断开的话不用管。"
+msgstr "藍牙介面卡有一次回應不符合預期，驅動程式已略過。如果藍牙裝置沒有中斷連線，就不用處理。"
+
+#: core/src/diagnose/remark.rs
+msgid "快速启动没有成功，这次改成了普通开机，只是慢一点，不影响使用。"
+msgstr "快速啟動沒有成功，這次改用一般方式開機，只是慢一點，不影響使用。"
+
+#: core/src/diagnose/remark.rs
+msgid "某个设备的驱动在开机时没有马上加载好，通常随后会自动重试。设备能用就不用管。"
+msgstr "某個裝置的驅動程式在開機時沒有立即載入，通常隨後會自動重試。裝置能用就不用處理。"
+
+#: core/src/diagnose/remark.rs
+msgid "有驱动没有在开机时加载。其中 dam 在台式机上常年如此；其他名字多半来自已经不用的软件。"
+msgstr "有驅動程式沒有在開機時載入。其中 dam 在桌上型電腦上一向如此；其他名稱多半來自已經不用的軟體。"
+
+#: core/src/diagnose/remark.rs
+msgid "安装程序想先关掉一个正在运行的程序，没有成功。最多是装完要重启一次。"
+msgstr "安裝程式想先關閉一個正在執行的程式，但沒有成功。頂多是安裝完要重新啟動一次。"
+
+#: core/src/diagnose/remark.rs
+msgid "这个程序"
+msgstr "這個程式"
+
+#: core/src/diagnose/remark.rs
+msgid "{file} 需要的运行库没有找到。如果它打不开，安装对应的 Microsoft Visual C++ 运行库；能正常打开就不用管。"
+msgstr "找不到 {file} 所需的執行階段程式庫。如果它無法開啟，請安裝對應的 Microsoft Visual C++ 執行階段程式庫；能正常開啟就不用處理。"
+
+#: core/src/diagnose/remark.rs
+msgid "{file} 自带的清单文件写得不合规范。它能正常打开就不用管，打不开就重装。"
+msgstr "{file} 內附的資訊清單檔案寫得不合規範。它能正常開啟就不用處理，無法開啟就重新安裝。"
+
+#: core/src/diagnose/remark.rs
+msgid "Windows 搜索的索引没法接着用，服务会自动重启并重建索引。这段时间里搜索可能找不全。"
+msgstr "Windows 搜尋的索引無法繼續使用，服務會自動重新啟動並重建索引。這段時間搜尋結果可能不完整。"
+
+#: core/src/diagnose/remark.rs
+msgid "系统没能为蓝屏转储做好准备，以后蓝屏可能不会留下转储文件。检查虚拟内存是否被关掉。"
+msgstr "系統沒能為藍畫面傾印做好準備，之後發生藍畫面時可能不會留下傾印檔。請檢查虛擬記憶體是否被關閉。"
+
+#: core/src/diagnose/remark.rs
+msgid "某个程序"
+msgstr "某個程式"
+
+#: core/src/diagnose/remark.rs
+msgid "Windows 发现 {app} 的内存占用涨得比较快，记下来做统计。不代表它一定有问题；如果它一直越用越多，可以重启它。"
+msgstr "Windows 發現 {app} 的記憶體用量增加得比較快，因此記下來做統計。這不代表它一定有問題；如果用量一直增加，可以重新啟動它。"
+
+#: core/src/diagnose/remark.rs
+msgid "Microsoft Store 的一次安装或更新没有完成，这是给微软的统计，会自动重试。"
+msgstr "Microsoft Store 的一次安裝或更新沒有完成。這是給 Microsoft 的統計資料，會自動重試。"
+
+#: core/src/diagnose/remark.rs
+msgid "{app} 自带的错误上报组件留下的记录，不是 Windows 发现的故障。"
+msgstr "{app} 內附的錯誤回報元件留下的記錄，不是 Windows 發現的故障。"
+
+#: core/src/diagnose/service.rs
+msgid "服务所属的软件有缺陷，或它依赖的组件不可用"
+msgstr "服務所屬的軟體有缺陷，或它所需的元件無法使用"
+
+#: core/src/diagnose/service.rs
+msgid "如果相关软件工作正常，可以忽略；否则更新或重装那个软件"
+msgstr "如果相關軟體運作正常，可以忽略；否則請更新或重新安裝那個軟體"
+
+#: core/src/diagnose/service.rs
+msgid "本次开机累计"
+msgstr "本次開機累計"
+
+#: core/src/diagnose/service.rs
+msgid "意外终止"
+msgstr "意外終止"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”意外终止。"
+msgstr "服務「{name}」意外終止。"
+
+#: core/src/diagnose/service.rs
+msgid "启动失败"
+msgstr "啟動失敗"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”没能启动。"
+msgstr "服務「{name}」無法啟動。"
+
+#: core/src/diagnose/service.rs
+msgid "出错停止"
+msgstr "因錯誤停止"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”出错后停止。"
+msgstr "服務「{name}」發生錯誤後停止。"
+
+#: core/src/diagnose/service.rs
+msgid "它依赖的服务“{needs}”没有启动成功"
+msgstr "它依賴的服務「{needs}」沒有啟動成功"
+
+#: core/src/diagnose/service.rs
+msgid "先解决它依赖的那个服务，这一个通常会跟着恢复"
+msgstr "先解決它依賴的那個服務，這一個通常會跟著恢復"
+
+#: core/src/diagnose/service.rs
+msgid "依赖的服务"
+msgstr "依賴的服務"
+
+#: core/src/diagnose/service.rs
+msgid "等待了"
+msgstr "等待時間"
+
+#: core/src/diagnose/service.rs
+msgid "当时磁盘或处理器很忙，或者服务自己卡住了"
+msgstr "當時磁碟或處理器很忙碌，或是服務自己卡住了"
+
+#: core/src/diagnose/service.rs
+msgid "刚开机时偶尔一次可以忽略；反复出现时更新它所属的软件"
+msgstr "剛開機時偶爾一次可以忽略；如果反覆發生，請更新它所屬的軟體"
+
+#: core/src/diagnose/service.rs
+msgid "没有响应"
+msgstr "沒有回應"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”迟迟没有响应。"
+msgstr "服務「{name}」遲遲沒有回應。"
+
+#: core/src/diagnose/service.rs
+msgid "服务自定义代码"
+msgstr "服務自訂代碼"
+
+#: core/src/diagnose/service.rs
+msgid "登录账户"
+msgstr "登入帳戶"
+
+#: core/src/diagnose/service.rs
+msgid "账户的密码改过，或者账户被停用、没有登录权限"
+msgstr "帳戶的密碼變更過，或是帳戶已停用、沒有登入權限"
+
+#: core/src/diagnose/service.rs
+msgid "在“服务”管理工具里打开它的属性，重新填写登录账户的密码"
+msgstr "在「服務」管理工具中開啟它的「內容」，重新輸入登入帳戶的密碼"
+
+#: core/src/diagnose/service.rs
+msgid "登录失败"
+msgstr "登入失敗"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”没能用指定的账户登录。"
+msgstr "服務「{name}」無法以指定的帳戶登入。"
+
+#: core/src/diagnose/service.rs
+msgid "出错的步骤"
+msgstr "出錯的步驟"
+
+#: core/src/diagnose/service.rs
+msgid "错误"
+msgstr "錯誤"
+
+#: core/src/diagnose/service.rs
+msgid "卷影复制"
+msgstr "磁碟區陰影複製"
+
+#: core/src/diagnose/service.rs
+msgid "卷影复制出错"
+msgstr "磁碟區陰影複製發生錯誤"
+
+#: core/src/diagnose/service.rs
+msgid "还原点或备份可能没做成"
+msgstr "還原點或備份可能沒有建立成功"
+
+#: core/src/diagnose/service.rs
+msgid "负责生成还原点和备份快照的服务出错了，当时的备份可能没有完成。"
+msgstr "負責建立還原點和備份快照的服務發生錯誤，當時的備份可能沒有完成。"
+
+#: core/src/diagnose/service.rs
+msgid "磁盘空间不足，或者两个备份软件同时在运行"
+msgstr "磁碟空間不足，或有兩個備份軟體同時執行"
+
+#: core/src/diagnose/service.rs
+msgid "备份软件的组件损坏或没有卸载干净"
+msgstr "備份軟體的元件損毀，或沒有解除安裝乾淨"
+
+#: core/src/diagnose/service.rs
+msgid "打开备份软件，确认最近一次备份是否成功；没有就手动再做一次"
+msgstr "開啟備份軟體，確認最近一次備份是否成功；如果沒有，請手動再做一次"
+
+#: core/src/diagnose/stop.rs
+msgid "最后一条日志"
+msgstr "最後一筆記錄"
+
+#: core/src/diagnose/stop.rs
+msgid "重新开机"
+msgstr "重新開機"
+
+#: core/src/diagnose/stop.rs
+msgid "中断时长"
+msgstr "中斷時間"
+
+#: core/src/diagnose/stop.rs
+msgid "异常关机"
+msgstr "異常關機"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑没有正常关机"
+msgstr "電腦沒有正常關機"
+
+#: core/src/diagnose/stop.rs
+msgid "中断 {span}"
+msgstr "中斷 {span}"
+
+#: core/src/diagnose/stop.rs
+msgid "过热关机"
+msgstr "過熱關機"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑因过热关机"
+msgstr "電腦因過熱而關機"
+
+#: core/src/diagnose/stop.rs
+msgid "温度达到了主板设定的上限，Windows 为了保护硬件把电脑关掉了。"
+msgstr "溫度達到主機板設定的上限，Windows 為了保護硬體而將電腦關機。"
+
+#: core/src/diagnose/stop.rs
+msgid "散热器积灰、风扇不转或硅脂老化"
+msgstr "散熱器積灰塵、風扇不轉或散熱膏老化"
+
+#: core/src/diagnose/stop.rs
+msgid "通风不好，或长时间高负载"
+msgstr "通風不良，或長時間高負載"
+
+#: core/src/diagnose/stop.rs
+msgid "先清灰并确认风扇在转，再看看高负载时的温度"
+msgstr "先清理灰塵並確認風扇有在轉，再看看高負載時的溫度"
+
+#: core/src/diagnose/stop.rs
+msgid "长按电源键强制关机"
+msgstr "長按電源按鈕強制關機"
+
+#: core/src/diagnose/stop.rs
+msgid "强制关机"
+msgstr "強制關機"
+
+#: core/src/diagnose/stop.rs
+msgid "日志记录到电源键被长按，电脑因此被强制关闭。"
+msgstr "記錄檔顯示電源按鈕被長按，電腦因此被強制關機。"
+
+#: core/src/diagnose/stop.rs
+msgid "通常是系统卡死后手动强制关机"
+msgstr "通常是系統完全沒有反應後手動強制關機"
+
+#: core/src/diagnose/stop.rs
+msgid "如果经常卡死，留意卡死前在运行什么程序"
+msgstr "如果經常這樣，請留意系統沒有反應之前正在執行哪些程式"
+
+#: core/src/diagnose/stop.rs
+msgid "关机过程没有完成"
+msgstr "關機過程沒有完成"
+
+#: core/src/diagnose/stop.rs
+msgid "系统收到了关机或重启请求，但没有走完关机流程就停止了。"
+msgstr "系統收到了關機或重新啟動的要求，但還沒走完關機流程就停止了。"
+
+#: core/src/diagnose/stop.rs
+msgid "某个驱动或程序卡住了关机过程"
+msgstr "某個驅動程式或程式卡住了關機過程"
+
+#: core/src/diagnose/stop.rs
+msgid "关机时被切断了电源"
+msgstr "關機時電源被切斷"
+
+#: core/src/diagnose/stop.rs
+msgid "如果反复出现，先更新主板、显卡和网卡驱动"
+msgstr "如果反覆發生，請先更新主機板、顯示卡和網路卡驅動程式"
+
+#: core/src/diagnose/stop.rs
+msgid "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。停止后过了 {span}才重新开机，不是自动重启。日志只能证明没有正常关机，看不出具体原因。"
+msgstr "系統突然停止，之前沒有任何關機記錄，也沒有留下藍畫面代碼。停止後過了 {span}才重新開機，不是自動重新啟動。記錄檔只能證明沒有正常關機，看不出具體原因。"
+
+#: core/src/diagnose/stop.rs
+msgid "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。日志只能证明没有正常关机，看不出具体原因。"
+msgstr "系統突然停止，之前沒有任何關機記錄，也沒有留下藍畫面代碼。記錄檔只能證明沒有正常關機，看不出具體原因。"
+
+#: core/src/diagnose/stop.rs
+msgid "停电、关掉插排或拔了电源"
+msgstr "停電、關掉延長線開關或拔掉電源線"
+
+#: core/src/diagnose/stop.rs
+msgid "长按电源键或按了重启键"
+msgstr "長按電源按鈕，或按了重新啟動按鈕"
+
+#: core/src/diagnose/stop.rs
+msgid "系统彻底卡死，来不及写日志"
+msgstr "系統完全沒有反應，來不及寫入記錄檔"
+
+#: core/src/diagnose/stop.rs
+msgid "电源或主板供电不稳"
+msgstr "電源供應器或主機板供電不穩"
+
+#: core/src/diagnose/stop.rs
+msgid "先回想当时有没有断电或手动断开电源"
+msgstr "先回想當時是否停電，或有人手動切斷電源"
+
+#: core/src/diagnose/stop.rs
+msgid "如果没有，且总在高负载时发生，再检查电源和温度"
+msgstr "如果沒有，而且總是在高負載時發生，再檢查電源供應器和溫度"
+
+#: core/src/diagnose/stop.rs
+msgid "蓝屏代码"
+msgstr "藍畫面代碼"
+
+#: core/src/diagnose/stop.rs
+msgid "转储文件"
+msgstr "傾印檔"
+
+#: core/src/diagnose/stop.rs
+msgid "写入时出错，没有留下"
+msgstr "寫入時發生錯誤，沒有留下"
+
+#: core/src/diagnose/stop.rs
+msgid "蓝屏 {hex}"
+msgstr "藍畫面 {hex}"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑蓝屏"
+msgstr "電腦出現藍畫面"
+
+#: core/src/diagnose/stop.rs
+msgid "Windows 遇到无法恢复的错误，蓝屏后重新启动。"
+msgstr "Windows 遇到無法復原的錯誤，出現藍畫面後重新啟動。"
+
+#: core/src/diagnose/stop.rs
+msgid "这个代码常见于：{cause}"
+msgstr "這個代碼常見於：{cause}"
+
+#: core/src/diagnose/stop.rs
+msgid "回想蓝屏前是否新装了驱动、软件或硬件"
+msgstr "回想藍畫面之前是否新安裝了驅動程式、軟體或硬體"
+
+#: core/src/diagnose/stop.rs
+msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
+msgstr "更新或回復相關的驅動程式；如果反覆出現藍畫面，請檢查記憶體和硬碟"
+
+#: core/src/diagnose/stop.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "安裝了 Windows 更新：{name}"
+
+#: core/src/diagnose/stop.rs
+msgid "新增了驱动：{name}"
+msgstr "新增了驅動程式：{name}"
+
+#: core/src/diagnose/stop.rs
+msgid "安装了设备驱动：{name}"
+msgstr "安裝了裝置驅動程式：{name}"
+
+#: core/src/diagnose/stop.rs
+msgid "安装了软件：{name}"
+msgstr "安裝了軟體：{name}"
+
+#: core/src/diagnose/update.rs
+msgid "失败次数"
+msgstr "失敗次數"
+
+#: core/src/diagnose/update.rs
+msgid "系统的说明"
+msgstr "系統的說明"
+
+#: core/src/diagnose/update.rs
+msgid "来自"
+msgstr "來自"
+
+#: core/src/diagnose/update.rs
+msgid "安装途中出错，日志只留下了代码"
+msgstr "安裝途中發生錯誤，記錄檔只留下了代碼"
+
+#: core/src/diagnose/update.rs
+msgid "重启电脑后再检查更新；仍然失败就用错误代码搜索"
+msgstr "重新啟動電腦後再檢查更新；如果仍然失敗，請用錯誤碼搜尋"
+
+#: core/src/diagnose/update.rs
+msgid "更新没装上"
+msgstr "更新沒有安裝成功"
+
+#: core/src/diagnose/update.rs
+msgid "应用“{name}”的更新没有装上，之后也没有成功的记录。"
+msgstr "應用程式「{name}」的更新沒有安裝成功，之後也沒有成功的記錄。"
+
+#: core/src/diagnose/update.rs
+msgid "“{name}”没有装上，之后也没有成功的记录。"
+msgstr "「{name}」沒有安裝成功，之後也沒有成功的記錄。"
+
+#: core/src/diagnose/update.rs
+msgid "版本"
+msgstr "版本"
+
+#: core/src/diagnose/update.rs
+msgid "发布者"
+msgstr "發行者"
+
+#: core/src/diagnose/update.rs
+msgid "安装失败"
+msgstr "安裝失敗"
+
+#: core/src/diagnose/update.rs
+msgid "安装“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "安裝「{name}」時失敗，安裝程式已經復原所做的變更。"
+
+#: core/src/diagnose/update.rs
+msgid "卸载失败"
+msgstr "解除安裝失敗"
+
+#: core/src/diagnose/update.rs
+msgid "卸载“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "解除安裝「{name}」時失敗，安裝程式已經復原所做的變更。"
+
+#: core/src/diagnose/update.rs
+msgid "修改失败"
+msgstr "變更失敗"
+
+#: core/src/diagnose/update.rs
+msgid "修改“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "變更「{name}」時失敗，安裝程式已經復原所做的變更。"
+
+#: core/src/diagnose/update.rs
+msgid "打补丁失败"
+msgstr "修補失敗"
+
+#: core/src/diagnose/update.rs
+msgid "给“{name}”打补丁时失败，安装程序已经撤销了改动。"
+msgstr "修補「{name}」時失敗，安裝程式已經復原所做的變更。"
+
+#: core/src/diagnose/update.rs
+msgid "另一个安装正在进行"
+msgstr "另一項安裝正在進行"
+
+#: core/src/diagnose/update.rs
+msgid "系统策略不允许安装"
+msgstr "系統原則不允許安裝"
+
+#: core/src/diagnose/update.rs
+msgid "已经装了这个软件的另一个版本"
+msgstr "已經安裝了這個軟體的另一個版本"
+
+#: core/src/diagnose/update.rs
+msgid "安装程序执行到一半出错，常见于旧版本没卸干净或权限不足"
+msgstr "安裝程式執行到一半發生錯誤，常見於舊版本沒有解除安裝乾淨或權限不足"
+
+#: core/src/diagnose/update.rs
+msgid "重启后以管理员身份再装一次；仍然失败就先卸载旧版本"
+msgstr "重新啟動後以系統管理員身分再安裝一次；如果仍然失敗，請先解除安裝舊版本"
+
+#: core/src/diagnose.rs
+msgid "蓝屏与异常关机"
+msgstr "藍畫面與異常關機"
+
+#: core/src/diagnose.rs
+msgid "程序崩溃"
+msgstr "程式當機"
+
+#: core/src/diagnose.rs
+msgid "程序无响应"
+msgstr "程式沒有回應"
+
+#: core/src/diagnose.rs
+msgid "服务故障"
+msgstr "服務故障"
+
+#: core/src/diagnose.rs
+msgid "磁盘与硬件"
+msgstr "磁碟與硬體"
+
+#: core/src/diagnose.rs
+msgid "更新与安装"
+msgstr "更新與安裝"
+
+#: core/src/diagnose.rs
+msgid "{s} 秒"
+msgstr "{s} 秒"
+
+#: core/src/diagnose.rs
+msgid "{m} 分 {s} 秒"
+msgstr "{m} 分 {s} 秒"
+
+#: core/src/diagnose.rs
+msgid "{h} 小时 {m} 分"
+msgstr "{h} 小時 {m} 分"
+
+#: core/src/diagnose.rs
+msgid "{d} 天 {h} 小时"
+msgstr "{d} 天 {h} 小時"
+
+#: core/src/dump/admin.rs
+msgid "没能启动读取程序"
+msgstr "無法啟動讀取程式"
+
+#: core/src/dump/admin.rs
+msgid "没有得到许可"
+msgstr "沒有取得許可"
+
+#: core/src/dump/admin.rs
+msgid "无法建立管道"
+msgstr "無法建立管道"
+
+#: core/src/dump/admin.rs
+msgid "读取程序没有回应"
+msgstr "讀取程式沒有回應"
+
+#: core/src/dump/admin.rs
+msgid "读取中断"
+msgstr "讀取中斷"
+
+#: core/src/dump/admin.rs
+msgid "收到的内容太大"
+msgstr "收到的內容太大"
+
+#: core/src/dump/admin.rs
+msgid "参数不对"
+msgstr "參數不正確"
+
+#: core/src/dump/admin.rs
+msgid "管道名不对"
+msgstr "管道名稱不正確"
+
+#: core/src/dump/admin.rs
+msgid "管理员也没有权限读取转储文件夹"
+msgstr "系統管理員也沒有權限讀取傾印檔資料夾"
+
+#: core/src/dump/verdict.rs
+msgid "这个代码由处理器或主板直接报告，当时在运行哪个驱动没有参考价值。"
+msgstr "這個代碼由處理器或主機板直接回報，當時在執行哪個驅動程式沒有參考價值。"
+
+#: core/src/dump/verdict.rs
+msgid "先取消处理器和内存超频，检查温度和供电"
+msgstr "先取消處理器和記憶體超頻，檢查溫度和供電"
+
+#: core/src/dump/verdict.rs
+msgid "仍然出现就逐条测试内存，并更新主板 BIOS"
+msgstr "如果仍然發生，請逐條測試記憶體，並更新主機板 BIOS"
+
+#: core/src/dump/verdict.rs
+msgid "硬件报告了错误，不是某个驱动的问题"
+msgstr "硬體回報了錯誤，不是某個驅動程式的問題"
+
+#: core/src/dump/verdict.rs
+msgid "更新“{product}”；如果最近刚更新过，退回上一版"
+msgstr "更新「{product}」；如果最近才更新過，請回復到上一版"
+
+#: core/src/dump/verdict.rs
+msgid "查清 {name} 属于哪个软件或设备，更新或卸载它"
+msgstr "查清楚 {name} 屬於哪個軟體或裝置，然後更新或解除安裝"
+
+#: core/src/dump/verdict.rs
+msgid "出错的指令就在 {name} 里。"
+msgstr "出錯的指令就在 {name} 中。"
+
+#: core/src/dump/verdict.rs
+msgid "很可能是 {driver} 引起的"
+msgstr "很可能是 {driver} 造成的"
+
+#: core/src/dump/verdict.rs
+msgid "系统记下的出错驱动是 {name}。"
+msgstr "系統記下的出錯驅動程式是 {name}。"
+
+#: core/src/dump/verdict.rs
+msgid "很可能和 {driver} 有关"
+msgstr "很可能與 {driver} 有關"
+
+#: core/src/dump/verdict.rs
+msgid "出错的线程上有 {name} 的痕迹，但出错的指令不在它里面，它也可能只是碰巧经过。"
+msgstr "出錯的執行緒上有 {name} 的痕跡，但出錯的指令不在其中，它也可能只是剛好經過。"
+
+#: core/src/dump/verdict.rs
+msgid "只有一次时先观察；几次蓝屏都指向它，才能认定"
+msgstr "如果只發生一次，請先觀察；幾次藍畫面都指向它，才能確定"
+
+#: core/src/dump/verdict.rs
+msgid "可能和 {driver} 有关，还不能确定"
+msgstr "可能與 {driver} 有關，還不能確定"
+
+#: core/src/dump/verdict.rs
+msgid "这是完整或内核转储，Klio 只读取了其中的代码和参数，没有分析驱动。"
+msgstr "這是完整或核心傾印檔，Klio 只讀取了其中的代碼和參數，沒有分析驅動程式。"
+
+#: core/src/dump/verdict.rs
+msgid "C:\\Windows\\Minidump 里通常有同一次蓝屏的小型转储，打开那一份"
+msgstr "C:\\Windows\\Minidump 中通常有同一次藍畫面的小型傾印檔，請開啟那一份"
+
+#: core/src/dump/verdict.rs
+msgid "只看得到蓝屏代码"
+msgstr "只看得到藍畫面代碼"
+
+#: core/src/dump/verdict.rs
+msgid "转储里没有驱动列表，可能没有写完整。"
+msgstr "傾印檔中沒有驅動程式清單，可能沒有寫入完整。"
+
+#: core/src/dump/verdict.rs
+msgid "出错的线程上只有 Windows 自己的组件。多半是别的驱动或内存先写坏了数据，系统后来才发现。"
+msgstr "出錯的執行緒上只有 Windows 自己的元件。多半是其他驅動程式或記憶體先寫壞了資料，系統後來才發現。"
+
+#: core/src/dump/verdict.rs
+msgid "运行 Windows 内存诊断；反复蓝屏时对比几次的代码是否相同"
+msgstr "執行 Windows 記憶體診斷；如果反覆出現藍畫面，請比較幾次的代碼是否相同"
+
+#: core/src/dump/verdict.rs
+msgid "看不出是哪个驱动"
+msgstr "看不出是哪個驅動程式"
+
+#: core/src/dump/verdict.rs
+msgid "这个代码表示内存里的数据已经被写坏，发现问题的地方不一定就是写坏它的地方。"
+msgstr "這個代碼表示記憶體中的資料已經被寫壞，發現問題的地方不一定就是寫壞它的地方。"
+
+#: core/src/dump/verdict.rs
+msgid "参数"
+msgstr "參數"
+
+#: core/src/dump/verdict.rs
+msgid "出错位置"
+msgstr "出錯位置"
+
+#: core/src/dump/verdict.rs
+msgid "蓝屏前运行了"
+msgstr "藍畫面前運作時間"
+
+#: core/src/dump/verdict.rs
+msgid "系统版本"
+msgstr "系統版本"
+
+#: core/src/dump/verdict.rs
+msgid "已加载驱动"
+msgstr "已載入的驅動程式"
+
+#: core/src/dump/verdict.rs
+msgid "{count} 个"
+msgstr "{count} 個"
+
+#: core/src/dump/verdict.rs
+msgid "{driver}，现在的版本 {version}"
+msgstr "{driver}，目前的版本 {version}"
+
+#: core/src/dump/verdict.rs
+msgid "可疑的驱动"
+msgstr "可疑的驅動程式"
+
+#: core/src/dump/verdict.rs
+msgid "某个设备太久没有完成睡眠、唤醒或关机的请求。"
+msgstr "某個裝置太久沒有完成睡眠、喚醒或關機的要求。"
+
+#: core/src/dump/verdict.rs
+msgid "处理器报告了机器检查错误，常见于处理器、内存或供电。"
+msgstr "處理器回報了機器檢查錯誤，常見於處理器、記憶體或供電問題。"
+
+#: core/src/dump/verdict.rs
+msgid "PCIe 设备报告了无法纠正的错误，常见于显卡、固态硬盘或它们的插槽。"
+msgstr "PCIe 裝置回報了無法修正的錯誤，常見於顯示卡、固態硬碟或它們的插槽。"
+
+#: core/src/dump/verdict.rs
+msgid "某个驱动的一次后台处理超过了时限。"
+msgstr "某個驅動程式的一次背景處理超過了時間限制。"
+
+#: core/src/dump/verdict.rs
+msgid "系统长时间忙于驱动的后台处理，抽不出身。"
+msgstr "系統長時間忙於驅動程式的背景處理，無法抽身。"
+
+#: core/src/dump/verdict.rs
+msgid "读取硬盘时遇到坏块。"
+msgstr "讀取硬碟時遇到壞軌。"
+
+#: core/src/dump/verdict.rs
+msgid "读取时硬盘掉线了，检查连接和供电。"
+msgstr "讀取時硬碟斷線了，請檢查連接和供電。"
+
+#: core/src/dump/verdict.rs
+msgid "读取硬盘时出错，常见于数据线或接口接触不良。"
+msgstr "讀取硬碟時發生錯誤，常見於傳輸線或連接埠接觸不良。"
+
+#: core/src/dump.rs
+msgid "这是 32 位系统的转储，Klio 只能分析 64 位的"
+msgstr "這是 32 位元系統的傾印檔，Klio 只能分析 64 位元的"
+
+#: core/src/dump.rs
+msgid "这是某个程序崩溃时的转储，不是蓝屏转储，Klio 不分析它"
+msgstr "這是某個程式當機時的傾印檔，不是藍畫面傾印檔，Klio 不分析它"
+
+#: core/src/dump.rs
+msgid "它不是蓝屏转储，或者已经损坏"
+msgstr "它不是藍畫面傾印檔，或者已經損毀"
+
+#: core/src/dump.rs
+msgid "转储文件不完整"
+msgstr "傾印檔不完整"
+
+#: core/src/dump.rs
+msgid "没有权限读取 {path}"
+msgstr "沒有權限讀取 {path}"
+
+#: core/src/dump.rs
+msgid "找不到 {path}"
+msgstr "找不到 {path}"
+
+#: core/src/dump.rs
+msgid "无法读取 {path}：{err}"
+msgstr "無法讀取 {path}：{err}"
+
+#: core/src/evt.rs
+msgid "无法打开"
+msgstr "無法開啟"
+
+#: core/src/evt.rs
+msgid "无法打开 {path}：{err}"
+msgstr "無法開啟 {path}：{err}"
+
+#: core/src/evt.rs
+msgid "找不到这个文件"
+msgstr "找不到這個檔案"
+
+#: core/src/evt.rs
+msgid "它不是有效的事件日志，或者已经损坏"
+msgstr "它不是有效的事件記錄檔，或者已經損毀"
+
+#: core/src/evt.rs
+msgid "读取事件失败"
+msgstr "讀取事件失敗"
+
+#: core/src/evt.rs
+msgid "无法订阅{log}日志"
+msgstr "無法訂閱{log}記錄檔"
+
+#: core/src/evt.rs
+msgid "系统字段不完整"
+msgstr "系統欄位不完整"
+
+#: core/src/evt.rs
+msgid "找不到这条记录，可能已被系统清除"
+msgstr "找不到這筆記錄，可能已被系統清除"
+
+#: core/src/lang.rs
+msgctxt "列举"
+msgid "、"
+msgstr "、"
+
+#: core/src/lang.rs
+msgid "{name}（{note}）"
+msgstr "{name}（{note}）"
+
+#: core/src/lang.rs
+msgctxt "千位分隔"
+msgid ","
+msgstr ","
+
+#: core/src/model.rs
+msgid "系统"
+msgstr "系統"
+
+#: core/src/model.rs
+msgid "应用程序"
+msgstr "應用程式"
+
+#: core/src/model.rs
+msgid "严重"
+msgstr "重大"
+
+#: core/src/model.rs
+msgid "警告"
+msgstr "警告"
+
+#: core/src/model.rs
+msgid "信息"
+msgstr "資訊"

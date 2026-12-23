@@ -1,5 +1,8 @@
 //! Klio 的核心：读取 Windows 事件日志，找出其中的问题。不依赖任何界面库。
 
+#[macro_use]
+pub mod lang;
+
 pub mod codes;
 pub mod diagnose;
 pub mod dump;

@@ -1,0 +1,2258 @@
+
+
+#: app/src/app.rs
+msgid "搜索程序、来源、事件 ID、错误代码"
+msgstr "プログラム、ソース、イベント ID、エラー コードを検索"
+
+#: app/src/app.rs
+msgctxt "分句"
+msgid "；"
+msgstr " / "
+
+#: app/src/app.rs
+msgid "不能自动刷新，要按 F5 更新：{err}"
+msgstr "自動更新できません。F5 キーで更新してください：{err}"
+
+#: app/src/app.rs
+msgid "打开事件日志或蓝屏转储"
+msgstr "イベント ログまたはブルースクリーンのダンプを開く"
+
+#: app/src/app.rs
+msgid "事件日志和蓝屏转储"
+msgstr "イベント ログとブルースクリーンのダンプ"
+
+#: app/src/data.rs
+msgid "读取线程意外退出"
+msgstr "読み取りスレッドが予期せず終了しました"
+
+#: app/src/data.rs
+msgid "{log}日志"
+msgstr "{log} ログ"
+
+#: app/src/data.rs
+msgid "24 小时"
+msgstr "24 時間"
+
+#: app/src/data.rs
+msgid "7 天"
+msgstr "7 日"
+
+#: app/src/data.rs
+msgid "30 天"
+msgstr "30 日"
+
+#: app/src/data.rs
+msgid "全部"
+msgstr "すべて"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "M-dd"
+msgstr "M/d"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "yyyy' 年'"
+msgstr "yyyy'年'"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "M' 月'"
+msgstr "M'月'"
+
+#: app/src/data.rs
+msgid "时间"
+msgstr "日時"
+
+#: app/src/data.rs
+msgid "{title}："
+msgstr "{title}："
+
+#: app/src/data.rs
+msgid "可能的原因"
+msgstr "考えられる原因"
+
+#: app/src/data.rs
+msgid "可以这样做"
+msgstr "対処方法"
+
+#: app/src/data.rs
+msgid "日志里的依据"
+msgstr "ログに残る根拠"
+
+#: app/src/data.rs
+msgid "转储分析"
+msgstr "ダンプの分析"
+
+#: app/src/data.rs
+msgid "出事前三天的变化（只是时间上接近）"
+msgstr "発生前 3 日間の変更（時期が近いだけです）"
+
+#: app/src/data.rs
+msgid "系统原文"
+msgstr "システムの元のメッセージ"
+
+#: app/src/data.rs
+msgid "蓝屏转储"
+msgstr "ブルースクリーンのダンプ"
+
+#: app/src/mcp/tools.rs
+msgid "没有名为 {name} 的工具"
+msgstr "{name} という名前のツールはありません"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 应该是字符串，收到的是 {other}"
+msgstr "{name} には文字列を指定してください。受け取った値：{other}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 应该是不小于 0 的整数，收到的是 {value}"
+msgstr "{name} には 0 以上の整数を指定してください。受け取った値：{value}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 只能是 {options}"
+msgstr "{name} に指定できるのは次のいずれかです：{options}"
+
+#: app/src/mcp/tools.rs
+msgid "（后面还有，已省略）"
+msgstr "（以降は省略）"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 不是能识别的时间：{asked}"
+msgstr "{name} の日時を認識できません：{asked}"
+
+#: app/src/mcp/tools.rs
+msgid "from 比 to 还晚"
+msgstr "from が to より後になっています"
+
+#: app/src/mcp/tools.rs
+msgid "缺少 id"
+msgstr "id がありません"
+
+#: app/src/mcp/tools.rs
+msgid "id 应该像 System/12345，收到的是 {asked}"
+msgstr "id は System/12345 のような形式で指定してください。受け取った値：{asked}"
+
+#: app/src/mcp/tools.rs
+msgid "（读取失败：{err}）"
+msgstr "（読み取り失敗：{err}）"
+
+#: app/src/mcp/tools.rs
+msgid "{id} 不属于任何问题；用 get_record 看这条记录本身"
+msgstr "{id} はどの問題にも含まれていません。この記録自体を見るには get_record を使ってください"
+
+#: app/src/mcp/tools.rs
+msgid "{label}：{value}"
+msgstr "{label}：{value}"
+
+#: app/src/mcp/tools.rs
+msgid "转储只有管理员能读。用户可以在 Klio 里打开这个问题，点“以管理员身份读取”。"
+msgstr "ダンプを読み取れるのは管理者だけです。ユーザーは Klio でこの問題を開き、「管理者として読み取る」をクリックできます。"
+
+#: app/src/mcp/tools.rs
+msgid "没有找到这次的转储文件"
+msgstr "今回のダンプ ファイルは見つかりませんでした"
+
+#: app/src/mcp/tools.rs
+msgid "没有 {id}，可能已经被系统覆盖"
+msgstr "{id} はありません。システムによって上書きされた可能性があります"
+
+#: app/src/mcp.rs
+msgid "用户在 Klio 的设置里关掉了 Agent 读取。请用户自己决定是否打开。"
+msgstr "ユーザーが Klio の設定で AI エージェントによる読み取りをオフにしています。オンにするかどうかは、ユーザー自身の判断に任せてください。"
+
+#: app/src/settings.rs
+msgid "跟随系统"
+msgstr "システムに従う"
+
+#: app/src/settings.rs
+msgid "浅色"
+msgstr "ライト"
+
+#: app/src/settings.rs
+msgid "深色"
+msgstr "ダーク"
+
+#: app/src/settings.rs
+msgid "找不到存放设置的文件夹"
+msgstr "設定を保存するフォルダーが見つかりません"
+
+#: app/src/settings.rs
+msgid "设置没能存下来：{err}"
+msgstr "設定を保存できませんでした：{err}"
+
+#: app/src/view/autopsy.rs
+msgid "文件"
+msgstr "ファイル"
+
+#: app/src/view/autopsy.rs
+msgid "转储里的依据"
+msgstr "ダンプに残る根拠"
+
+#: app/src/view/autopsy.rs
+msgid "正在找这次的转储文件…"
+msgstr "今回のダンプ ファイルを探しています…"
+
+#: app/src/view/autopsy.rs
+msgid "请在系统弹出的窗口里确认…"
+msgstr "Windows が表示したウィンドウで確認してください…"
+
+#: app/src/view/autopsy.rs
+msgid "没有找到这次的转储文件，可能已经被清理，或者当时没有写成。"
+msgstr "今回のダンプ ファイルは見つかりませんでした。すでに削除されたか、発生時に書き込まれなかった可能性があります。"
+
+#: app/src/view/autopsy.rs
+msgid "存放转储的文件夹只有管理员能看。Klio 可以临时用管理员身份读出这一份，只读，不改动任何东西。"
+msgstr "ダンプが保存されているフォルダーは管理者しか見ることができません。Klio は一時的に管理者の権限でこのダンプだけを読み取ることができます。読み取るだけで、何も変更しません。"
+
+#: app/src/view/autopsy.rs
+msgid "没能分析转储：{err}。"
+msgstr "ダンプを分析できませんでした：{err}。"
+
+#: app/src/view/autopsy.rs
+msgid "以管理员身份读取"
+msgstr "管理者として読み取る"
+
+#: app/src/view/autopsy.rs
+msgid "复制分析"
+msgstr "分析をコピー"
+
+#: app/src/view/autopsy.rs
+msgid "蓝屏转储 · {time}"
+msgstr "ブルースクリーンのダンプ · {time}"
+
+#: app/src/view/autopsy.rs
+msgid "看出了什么"
+msgstr "分析結果"
+
+#: app/src/view/autopsy.rs
+msgid "没能打开"
+msgstr "開けませんでした"
+
+#: app/src/view/autopsy.rs
+msgid "{err}。"
+msgstr "{err}。"
+
+#: app/src/view/autopsy.rs
+msgid "正在读取…"
+msgstr "読み取っています…"
+
+#: app/src/view/lanes.rs
+msgid "点一下恢复显示全部类别"
+msgstr "クリックするとすべての種類を再び表示します"
+
+#: app/src/view/lanes.rs
+msgid "点一下只看这一类"
+msgstr "クリックするとこの種類だけを表示します"
+
+#: app/src/view/lanes.rs
+msgid "拖选或滚轮可放大"
+msgstr "ドラッグまたはホイールで拡大"
+
+#: app/src/view/lanes.rs
+msgid "退出放大"
+msgstr "拡大を解除"
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有{log}日志，无法判断有没有出过问题。"
+msgstr "このファイルには{log} ログがないため、問題があったかどうかは判断できません。"
+
+#: app/src/view/lanes.rs
+msgid "{log}日志最早只到 {since}，更早的情况查不到。"
+msgstr "{log} ログに残っているのは {since} 以降だけです。それより前のことは調べられません。"
+
+#: app/src/view/lanes.rs
+msgid "{kind} {total} 次"
+msgstr "{kind}：{total} 件"
+
+#: app/src/view/lanes.rs
+msgid "另有 {rest} 次，放大可逐个查看"
+msgstr "ほか {rest} 件。拡大すると 1 件ずつ確認できます"
+
+#: app/src/view/list.rs
+msgid "问题"
+msgstr "問題"
+
+#: app/src/view/list.rs
+msgid "全部记录"
+msgstr "すべての記録"
+
+#: app/src/view/list.rs
+msgid "隐藏“{level}”级别的记录"
+msgstr "レベル「{level}」の記録を非表示にする"
+
+#: app/src/view/list.rs
+msgid "显示“{level}”级别的记录"
+msgstr "レベル「{level}」の記録を表示する"
+
+#: app/src/view/list.rs
+msgid "没有符合条件的问题"
+msgstr "条件に合う問題はありません"
+
+#: app/src/view/list.rs
+msgid "按 Esc 取消搜索和筛选"
+msgstr "Esc キーで検索と絞り込みを解除"
+
+#: app/src/view/list.rs
+msgid "这段时间没有发现问题"
+msgstr "この期間に問題は見つかりませんでした"
+
+#: app/src/view/list.rs
+msgid "可以在右上角选择更长的时间"
+msgstr "上部でより長い期間を選べます"
+
+#: app/src/view/list.rs
+msgid "{total} 次"
+msgstr "{total} 件"
+
+#: app/src/view/list.rs
+msgctxt "日期"
+msgid "M' 月 'd' 日 'ddd"
+msgstr "M'月'd'日（'ddd'）'"
+
+#: app/src/view/list.rs
+msgctxt "日期"
+msgid "yyyy' 年 'M' 月 'd' 日 'ddd"
+msgstr "yyyy'年'M'月'd'日（'ddd'）'"
+
+#: app/src/view/list.rs
+msgid "今天"
+msgstr "今日"
+
+#: app/src/view/list.rs
+msgid "昨天"
+msgstr "昨日"
+
+#: app/src/view/list.rs
+msgid "没有符合条件的记录"
+msgstr "条件に合う記録はありません"
+
+#: app/src/view/list.rs
+msgid "换个搜索词，或放宽级别和时间"
+msgstr "別の言葉で検索するか、レベルや期間の範囲を広げてください"
+
+#: app/src/view/mod.rs
+msgid "点一下打开别的文件（Ctrl+O）"
+msgstr "クリックして別のファイルを開く（Ctrl+O）"
+
+#: app/src/view/mod.rs
+msgid "打开导出的 .evtx 日志或 .dmp 蓝屏转储（Ctrl+O），也可以直接拖进来"
+msgstr "書き出した .evtx ログや .dmp ダンプを開く（Ctrl+O）。ここにドラッグすることもできます"
+
+#: app/src/view/mod.rs
+msgid "本机"
+msgstr "この PC"
+
+#: app/src/view/mod.rs
+msgid "这台电脑的日志，有新记录时自动更新"
+msgstr "この PC のログ。新しい記録があると自動的に更新されます"
+
+#: app/src/view/mod.rs
+msgid "打开文件"
+msgstr "ファイルを開く"
+
+#: app/src/view/mod.rs
+msgid "还没有打开日志"
+msgstr "まだログを開いていません"
+
+#: app/src/view/mod.rs
+msgid "按 Ctrl+O 打开文件，或点左上角的“本机”"
+msgstr "Ctrl+O でファイルを開くか、上部の「この PC」をクリックしてください"
+
+#: app/src/view/mod.rs
+msgid "正在读取日志…"
+msgstr "ログを読み取っています…"
+
+#: app/src/view/mod.rs
+msgid "通常不到一秒"
+msgstr "通常は 1 秒もかかりません"
+
+#: app/src/view/reader.rs
+msgid "已复制"
+msgstr "コピーしました"
+
+#: app/src/view/reader.rs
+msgid "复制诊断"
+msgstr "診断をコピー"
+
+#: app/src/view/reader.rs
+msgid "发生了什么"
+msgstr "何が起きたか"
+
+#: app/src/view/reader.rs
+msgid "出事前三天的变化"
+msgstr "発生前 3 日間の変更"
+
+#: app/src/view/reader.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "時期が近いだけで、原因とは限りません。"
+
+#: app/src/view/reader.rs
+msgid "同样的问题"
+msgstr "同じ問題"
+
+#: app/src/view/reader.rs
+msgid "{period}一共出现 {count} 次"
+msgstr "{count} 回発生 · {period}"
+
+#: app/src/view/reader.rs
+msgid "另有 {rest} 次"
+msgstr "ほか {rest} 回"
+
+#: app/src/view/reader.rs
+msgid "{level} · 事件 ID {id} · {time} · {log}日志第 {record} 条"
+msgstr "{level} · イベント ID {id} · {time} · {log} ログの記録 {record}"
+
+#: app/src/view/reader.rs
+msgid "看诊断"
+msgstr "診断を見る"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "通常は無視してかまいません"
+
+#: app/src/view/reader.rs
+msgid "这条记录的意思"
+msgstr "この記録の意味"
+
+#: app/src/view/reader.rs
+msgid "这 {span}里没有任何记录"
+msgstr "{span}の間、記録がまったくありません"
+
+#: app/src/view/reader.rs
+msgid "更早还有 {count} 条"
+msgstr "これより前に {count} 件"
+
+#: app/src/view/reader.rs
+msgid "之后还有 {count} 条"
+msgstr "これより後に {count} 件"
+
+#: app/src/view/reader.rs
+msgid "中间还有 {count} 条"
+msgstr "この間に {count} 件"
+
+#: app/src/view/reader.rs
+msgid "前后记录"
+msgstr "前後の記録"
+
+#: app/src/view/reader.rs
+msgid "写下这条记录的程序没有提供说明文字，可能没有安装在这台电脑上。可以复制 XML 查看全部字段。"
+msgstr "この記録を書き込んだプログラムは説明文を提供していません。この PC にインストールされていない可能性があります。XML をコピーすると、すべてのフィールドを確認できます。"
+
+#: app/src/view/reader.rs
+msgid "复制原文"
+msgstr "メッセージをコピー"
+
+#: app/src/view/reader.rs
+msgid "复制 XML"
+msgstr "XML をコピー"
+
+#: app/src/view/reader.rs
+msgid "在全部记录中定位"
+msgstr "すべての記録で表示"
+
+#: app/src/view/reader.rs
+msgid "全部日志里"
+msgstr "すべてのログ"
+
+#: app/src/view/reader.rs
+msgid "最近 24 小时里"
+msgstr "過去 24 時間"
+
+#: app/src/view/reader.rs
+msgid "最近 7 天里"
+msgstr "過去 7 日間"
+
+#: app/src/view/reader.rs
+msgid "最近 30 天里"
+msgstr "過去 30 日間"
+
+#: app/src/view/reader.rs
+msgid "{from} 到 {to} 之间"
+msgstr "{from} ～ {to}"
+
+#: app/src/view/reader.rs
+msgid "{period}没有发现问题"
+msgstr "問題は見つかりませんでした · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}没有{kind}"
+msgstr "{kind}：なし · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}有 {total} 个问题"
+msgstr "{total} 件の問題 · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}有 {total} 次{kind}"
+msgstr "{kind}：{total} 件 · {period}"
+
+#: app/src/view/reader.rs
+msgid "这里没有{log}日志，所以看不到{hidden}。"
+msgstr "{log} ログがないため、次の項目は表示できません：{hidden}。"
+
+#: app/src/view/reader.rs
+msgid "出现最多"
+msgstr "特に多いもの"
+
+#: app/src/view/reader.rs
+msgid "各出现一次"
+msgstr "それぞれ 1 回ずつ発生"
+
+#: app/src/view/reader.rs
+msgid "{count} 次"
+msgstr "{count} 回"
+
+#: app/src/view/reader.rs
+msgid "最近 {time}"
+msgstr "最新：{time}"
+
+#: app/src/view/reader.rs
+msgid "另有 {rest} 个出现较少，见左侧列表"
+msgstr "発生回数の少ない {rest} 件は、横の一覧にあります"
+
+#: app/src/view/settings.rs
+msgid "返回"
+msgstr "戻る"
+
+#: app/src/view/settings.rs
+msgid "设置"
+msgstr "設定"
+
+#: app/src/view/settings.rs
+msgid "关闭"
+msgstr "オフ"
+
+#: app/src/view/settings.rs
+msgid "深浅色"
+msgstr "外観モード"
+
+#: app/src/view/settings.rs
+msgid "跟着 Windows 变，或固定为一种"
+msgstr "Windows に合わせて切り替えるか、どちらかに固定します"
+
+#: app/src/view/settings.rs
+msgid "动画"
+msgstr "アニメーション"
+
+#: app/src/view/settings.rs
+msgid "跟随系统时，由 Windows 的“动画效果”开关决定"
+msgstr "システムに従う場合は、Windows の「アニメーション効果」の設定で決まります"
+
+#: app/src/view/settings.rs
+msgid "打开时先看"
+msgstr "最初に表示する期間"
+
+#: app/src/view/settings.rs
+msgid "下次打开本机日志时的时间范围。打开文件时总是先看全部"
+msgstr "次にこの PC のログを開いたときの期間。ファイルを開いたときは常にすべてを表示します"
+
+#: app/src/view/settings.rs
+msgid "界面"
+msgstr "表示"
+
+#: app/src/view/settings.rs
+msgid "语言"
+msgstr "言語"
+
+#: app/src/view/settings.rs
+msgid "跟随系统时，用 Windows 的显示语言。系统写下的原文不受这里影响"
+msgstr "システムに従う場合は、Windows の表示言語を使います。システムが書き込んだ元のメッセージには影響しません"
+
+#: app/src/view/settings.rs
+msgid "允许"
+msgstr "許可する"
+
+#: app/src/view/settings.rs
+msgid "不允许"
+msgstr "許可しない"
+
+#: app/src/view/settings.rs
+msgid "让 Agent 读取诊断和日志"
+msgstr "AI エージェントに診断とログの読み取りを許可"
+
+#: app/src/view/settings.rs
+msgid "只读，通过 MCP 协议。日志内容会交给那个程序，它若使用云端模型，内容也会发到云端"
+msgstr "読み取り専用で、MCP を使います。ログの内容は相手のプログラムに渡されます。そのプログラムがクラウド上のモデルを使う場合は、内容もクラウドに送信されます"
+
+#: app/src/view/settings.rs
+msgid "把下面的配置加进支持 MCP 的程序，由它在需要时启动 Klio。挪动 klio.exe 之后要重新配置"
+msgstr "次の構成を MCP 対応のプログラムに追加すると、必要なときに Klio が起動されます。klio.exe を移動した場合は、構成し直してください"
+
+#: app/src/view/settings.rs
+msgid "复制配置"
+msgstr "構成をコピー"
+
+#: app/src/view/settings.rs
+msgid "复制 Claude Code 的添加命令"
+msgstr "Claude Code の追加コマンドをコピー"
+
+#: app/src/view/settings.rs
+msgid "读不到容量：{err}"
+msgstr "容量を読み取れません：{err}"
+
+#: app/src/view/settings.rs
+msgid "上限 {limit} MB，已写满，每来一条新的就丢掉最早的。"
+msgstr "上限 {limit} MB。いっぱいのため、新しい記録が増えるたびに最も古いものから消えます。"
+
+#: app/src/view/settings.rs
+msgid "上限 {limit} MB，用了 {used} MB。"
+msgstr "上限 {limit} MB、使用済み {used} MB。"
+
+#: app/src/view/settings.rs
+msgid "现在最早到 {since}，{days} 天前。"
+msgstr "現在残っている最も古い記録は {since}、{days} 日前のものです。"
+
+#: app/src/view/settings.rs
+msgid "想查到更久以前，可以把上限调到 {limit} MB：用管理员身份打开终端，运行下面的命令。Klio 不会替你改系统设置"
+msgstr "さらに前まで調べられるようにするには、上限を {limit} MB に増やします。管理者としてターミナルを開き、次のコマンドを実行してください。Klio がシステムの設定を変更することはありません"
+
+#: app/src/view/settings.rs
+msgid "复制命令"
+msgstr "コマンドをコピー"
+
+#: app/src/view/settings.rs
+msgid "日志能留多久"
+msgstr "ログが残る期間"
+
+#: app/src/view/settings.rs
+msgid "项目主页"
+msgstr "プロジェクト ページ"
+
+#: app/src/view/settings.rs
+msgid "只读取日志，不修改任何记录，也不联网。MIT 许可证"
+msgstr "ログを読み取るだけで、記録の変更もインターネットへの接続もしません。MIT ライセンス"
+
+#: app/src/view/settings.rs
+msgid "关于"
+msgstr "バージョン情報"
+
+#: app/src/view/settings.rs
+msgid "设置（Ctrl+,）"
+msgstr "設定（Ctrl+,）"
+
+#: core/src/codes.rs
+msgid "驱动程序问题"
+msgstr "ドライバーの問題"
+
+#: core/src/codes.rs
+msgid "驱动程序或内存问题"
+msgstr "ドライバーまたはメモリの問題"
+
+#: core/src/codes.rs
+msgid "显卡或显卡驱动问题"
+msgstr "グラフィックス カードまたはそのドライバーの問題"
+
+#: core/src/codes.rs
+msgid "硬盘、数据线或存储驱动问题"
+msgstr "ドライブ、ケーブル、または記憶域ドライバーの問題"
+
+#: core/src/codes.rs
+msgid "内存问题，也可能是驱动写坏了内存"
+msgstr "メモリの問題、またはドライバーによるメモリの破損"
+
+#: core/src/codes.rs
+msgid "内存或主板问题"
+msgstr "メモリまたはマザーボードの問題"
+
+#: core/src/codes.rs
+msgid "注册表损坏或硬盘读取出错"
+msgstr "レジストリの破損、またはドライブの読み取りエラー"
+
+#: core/src/codes.rs
+msgid "主板 BIOS 或硬件不兼容"
+msgstr "マザーボードの BIOS またはハードウェアの非互換"
+
+#: core/src/codes.rs
+msgid "注册表或启动配置损坏"
+msgstr "レジストリまたは起動構成の破損"
+
+#: core/src/codes.rs
+msgid "系统盘或存储驱动问题"
+msgstr "システム ドライブまたは記憶域ドライバーの問題"
+
+#: core/src/codes.rs
+msgid "内存、超频不稳定，或驱动程序问题"
+msgstr "メモリやオーバークロックの不安定さ、またはドライバーの問題"
+
+#: core/src/codes.rs
+msgid "硬件故障"
+msgstr "ハードウェアの故障"
+
+#: core/src/codes.rs
+msgid "处理器、内存或供电问题"
+msgstr "プロセッサ、メモリ、または電源供給の問題"
+
+#: core/src/codes.rs
+msgid "驱动程序在睡眠、唤醒或关机时出错"
+msgstr "スリープ、復帰、またはシャットダウン中のドライバーのエラー"
+
+#: core/src/codes.rs
+msgid "电源管理或睡眠出错"
+msgstr "電源管理またはスリープのエラー"
+
+#: core/src/codes.rs
+msgid "主板 BIOS 问题"
+msgstr "マザーボードの BIOS の問題"
+
+#: core/src/codes.rs
+msgid "“驱动程序验证程序”查出某个驱动有错"
+msgstr "「ドライバーの検証ツール」が検出したドライバーのエラー"
+
+#: core/src/codes.rs
+msgid "驱动程序问题，常见于网卡驱动"
+msgstr "ドライバーの問題（ネットワーク アダプターのドライバーに多い）"
+
+#: core/src/codes.rs
+msgid "有人用键盘或工具手动触发"
+msgstr "キーボードまたはツールによる手動での発生"
+
+#: core/src/codes.rs
+msgid "系统盘的文件系统损坏或硬盘问题"
+msgstr "システム ドライブのファイル システムの破損、またはドライブの問題"
+
+#: core/src/codes.rs
+msgid "关键系统进程意外退出，常见于系统文件损坏或硬盘问题"
+msgstr "重要なシステム プロセスの予期しない終了（システム ファイルの破損やドライブの問題に多い）"
+
+#: core/src/codes.rs
+msgid "关键系统进程意外退出，常见于硬盘掉线"
+msgstr "重要なシステム プロセスの予期しない終了（ドライブの切断に多い）"
+
+#: core/src/codes.rs
+msgid "USB 设备或它的驱动问题"
+msgstr "USB デバイスまたはそのドライバーの問題"
+
+#: core/src/codes.rs
+msgid "处理器的某个核心没有响应，超频时更常见"
+msgstr "プロセッサ コアの応答停止（オーバークロック時に多い）"
+
+#: core/src/codes.rs
+msgid "显卡或显卡驱动没有响应"
+msgstr "グラフィックス カードまたはそのドライバーの応答停止"
+
+#: core/src/codes.rs
+msgid "硬件错误报告机制出错"
+msgstr "ハードウェア エラー報告機能自体のエラー"
+
+#: core/src/codes.rs
+msgid "处理器、内存或主板报告了硬件错误"
+msgstr "プロセッサ、メモリ、またはマザーボードが報告したハードウェア エラー"
+
+#: core/src/codes.rs
+msgid "内存硬件问题"
+msgstr "メモリのハードウェアの問題"
+
+#: core/src/codes.rs
+msgid "驱动程序占用处理器过久"
+msgstr "ドライバーによるプロセッサの長時間の占有"
+
+#: core/src/codes.rs
+msgid "睡眠或唤醒时系统组件没有响应"
+msgstr "スリープまたは復帰中のシステム コンポーネントの応答停止"
+
+#: core/src/codes.rs
+msgid "硬盘或内存问题"
+msgstr "ドライブまたはメモリの問題"
+
+#: core/src/codes.rs
+msgid "整个系统长时间没有响应，多见于虚拟机"
+msgstr "システム全体の長時間の応答停止（主に仮想マシンで発生）"
+
+#: core/src/codes.rs
+msgid "杀毒、代理等网络过滤软件的驱动问题"
+msgstr "ウイルス対策やプロキシなど、通信をフィルターするソフトウェアのドライバーの問題"
+
+#: core/src/codes.rs
+msgid "某个设备的驱动没有响应"
+msgstr "デバイス ドライバーの応答停止"
+
+#: core/src/codes.rs
+msgid "先重启电脑再检查更新；仍然失败就运行 Windows 更新疑难解答"
+msgstr "PC を再起動してから、もう一度更新プログラムを確認してください。それでも失敗する場合は、Windows Update のトラブルシューティング ツールを実行してください"
+
+#: core/src/codes.rs
+msgid "用管理员终端依次运行 DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow，再重试"
+msgstr "管理者として開いたターミナルで DISM /Online /Cleanup-Image /RestoreHealth、sfc /scannow の順に実行してから、もう一度お試しください"
+
+#: core/src/codes.rs
+msgid "安装时系统正在关机"
+msgstr "インストール中にシステムがシャットダウン処理に入っていました"
+
+#: core/src/codes.rs
+msgid "下次会自动重试"
+msgstr "次回、自動的に再試行されます"
+
+#: core/src/codes.rs
+msgid "这个更新已经不适用，多半是装上了更新的版本"
+msgstr "この更新プログラムはすでに対象外です。おそらく、より新しいものがインストール済みです"
+
+#: core/src/codes.rs
+msgid "不用处理"
+msgstr "対処は不要です"
+
+#: core/src/codes.rs
+msgid "更新要重启后才算完成"
+msgstr "更新は再起動後に完了します"
+
+#: core/src/codes.rs
+msgid "重启电脑"
+msgstr "PC を再起動してください"
+
+#: core/src/codes.rs
+msgid "应用当时正在运行，没法替换它的文件"
+msgstr "アプリが実行中だったため、ファイルを置き換えられませんでした"
+
+#: core/src/codes.rs
+msgid "完全退出这个应用（包括托盘里的），再到 Microsoft Store 里更新"
+msgstr "アプリを（通知領域にあるものも含めて）完全に終了してから、Microsoft Store で更新してください"
+
+#: core/src/codes.rs
+msgid "已经装了更新的版本"
+msgstr "より新しいバージョンがすでにインストールされています"
+
+#: core/src/codes.rs
+msgid "它依赖的组件有冲突或缺失"
+msgstr "必要なコンポーネントが競合しているか、不足しています"
+
+#: core/src/codes.rs
+msgid "到 Microsoft Store 里重试；仍然失败就重装这个应用"
+msgstr "Microsoft Store でもう一度お試しください。それでも失敗する場合は、アプリを再インストールしてください"
+
+#: core/src/codes.rs
+msgid "应用安装失败"
+msgstr "アプリをインストールできませんでした"
+
+#: core/src/codes.rs
+msgid "找不到更新需要的文件"
+msgstr "更新に必要なファイルが見つかりません"
+
+#: core/src/codes.rs
+msgid "没有权限写入需要更新的文件"
+msgstr "更新対象のファイルに書き込む権限がありません"
+
+#: core/src/codes.rs
+msgid "暂时关闭第三方杀毒软件后重试"
+msgstr "他社製のウイルス対策ソフトを一時的に無効にしてから、もう一度お試しください"
+
+#: core/src/codes.rs
+msgid "需要更新的文件正被其他程序占用"
+msgstr "更新対象のファイルが別のプログラムで使用中です"
+
+#: core/src/codes.rs
+msgid "磁盘空间不足"
+msgstr "ディスクの空き領域が不足しています"
+
+#: core/src/codes.rs
+msgid "清理系统盘后重试"
+msgstr "システム ドライブの空き領域を増やしてから、もう一度お試しください"
+
+#: core/src/codes.rs
+msgid "更新自带的安装程序执行失败"
+msgstr "更新プログラムに含まれるインストーラーが失敗しました"
+
+#: core/src/codes.rs
+msgid "系统的组件存储已损坏"
+msgstr "システムのコンポーネント ストアが破損しています"
+
+#: core/src/codes.rs
+msgid "找不到修复系统组件所需的源文件"
+msgstr "システム コンポーネントの修復に必要なソース ファイルが見つかりません"
+
+#: core/src/codes.rs
+msgid "安装超时"
+msgstr "インストールがタイムアウトしました"
+
+#: core/src/codes.rs
+msgid "另一个安装正在进行，或者有更新等着重启"
+msgstr "別のインストールが進行中か、再起動待ちの更新があります"
+
+#: core/src/codes.rs
+msgid "重启电脑后重试"
+msgstr "PC を再起動してから、もう一度お試しください"
+
+#: core/src/codes.rs
+msgid "这一批更新全部失败"
+msgstr "今回まとめて実行された更新がすべて失敗しました"
+
+#: core/src/codes.rs
+msgid "更新没有下载完整"
+msgstr "更新プログラムのダウンロードが完了していません"
+
+#: core/src/codes.rs
+msgid "检查网络后重试"
+msgstr "ネットワークを確認してから、もう一度お試しください"
+
+#: core/src/codes.rs
+msgid "连不上更新服务器"
+msgstr "更新サーバーに接続できません"
+
+#: core/src/codes.rs
+msgid "检查网络和代理设置后重试"
+msgstr "ネットワークとプロキシの設定を確認してから、もう一度お試しください"
+
+#: core/src/codes.rs
+msgid "访问了无效的内存地址"
+msgstr "無効なメモリ アドレスへのアクセス"
+
+#: core/src/codes.rs
+msgid "读取文件时出错，文件所在的磁盘或网络盘可能有问题"
+msgstr "ファイルの読み取りエラー（ファイルのあるディスクまたはネットワーク ドライブに問題がある可能性あり）"
+
+#: core/src/codes.rs
+msgid "执行了处理器不支持的指令"
+msgstr "プロセッサが対応していない命令の実行"
+
+#: core/src/codes.rs
+msgid "整数除以零"
+msgstr "整数のゼロ除算"
+
+#: core/src/codes.rs
+msgid "栈空间耗尽，多半是无限递归"
+msgstr "スタック領域の枯渇（おそらく無限再帰）"
+
+#: core/src/codes.rs
+msgid "缺少程序需要的 DLL"
+msgstr "プログラムに必要な DLL の不足"
+
+#: core/src/codes.rs
+msgid "DLL 初始化失败"
+msgstr "DLL の初期化の失敗"
+
+#: core/src/codes.rs
+msgid "堆内存已损坏"
+msgstr "ヒープ メモリの破損"
+
+#: core/src/codes.rs
+msgid "程序检测到自身状态异常，主动终止"
+msgstr "プログラムが自身の異常な状態を検出し、自ら終了"
+
+#: core/src/codes.rs
+msgid "应用内部出现未处理的错误"
+msgstr "アプリ内部の未処理のエラー"
+
+#: core/src/codes.rs
+msgid "程序检测到严重错误，主动终止"
+msgstr "プログラムが重大なエラーを検出し、自ら終了"
+
+#: core/src/codes.rs
+msgid "程序主动异常终止"
+msgstr "プログラム自身による異常終了"
+
+#: core/src/codes.rs
+msgid "触发断点，通常是程序内部检查没有通过"
+msgstr "ブレークポイントに到達（通常はプログラムの内部チェックの失敗）"
+
+#: core/src/codes.rs
+msgid ".NET 程序有未处理的异常"
+msgstr ".NET プログラムの未処理の例外"
+
+#: core/src/codes.rs
+msgid "C++ 程序有未处理的异常"
+msgstr "C++ プログラムの未処理の例外"
+
+#: core/src/diagnose/hardware.rs
+msgid "{count} 条"
+msgstr "{count} 件"
+
+#: core/src/diagnose/hardware.rs
+msgid "连续记录"
+msgstr "連続した記録"
+
+#: core/src/diagnose/hardware.rs
+msgid "来源"
+msgstr "ソース"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘坏块"
+msgstr "ディスクの不良ブロック"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘有坏块"
+msgstr "ディスクに不良ブロックがあります"
+
+#: core/src/diagnose/hardware.rs
+msgid "读写磁盘时遇到了坏块，这部分数据可能读不出来。"
+msgstr "ディスクの読み書き中に不良ブロックが見つかりました。その部分のデータは読み取れない可能性があります。"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘老化或损坏"
+msgstr "ドライブの劣化または損傷"
+
+#: core/src/diagnose/hardware.rs
+msgid "尽快备份重要数据，再检查硬盘健康状态"
+msgstr "早めに大切なデータをバックアップしてから、ドライブの正常性を確認してください"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘预警"
+msgstr "ドライブの故障予告"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘预告自己快要坏了"
+msgstr "ドライブが自身の故障を予告しています"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘的自我检测认为它即将损坏，随时可能丢失数据。"
+msgstr "ドライブの自己診断で、まもなく故障すると判断されました。いつデータが失われてもおかしくありません。"
+
+#: core/src/diagnose/hardware.rs
+msgid "现在就备份数据，然后更换这块硬盘"
+msgstr "今すぐデータをバックアップし、このドライブを交換してください"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器"
+msgstr "ディスク コントローラー"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器出错"
+msgstr "ディスク コントローラーのエラー"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器报告了错误。"
+msgstr "ディスク コントローラーがエラーを報告しました。"
+
+#: core/src/diagnose/hardware.rs
+msgid "数据线、接口或硬盘有问题"
+msgstr "データ ケーブル、ポート、またはドライブの問題"
+
+#: core/src/diagnose/hardware.rs
+msgid "重新插好或更换数据线；仍然出现就先备份数据"
+msgstr "データ ケーブルを挿し直すか交換してください。それでも発生する場合は、先にデータをバックアップしてください"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘读写"
+msgstr "ディスクの読み書き"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘读写出现异常"
+msgstr "ディスクの読み書きに異常がありました"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘的一次读写没有顺利完成，系统进行了重试。"
+msgstr "ディスクの読み書きが 1 回正常に完了せず、システムが再試行しました。"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘、数据线或 USB 连接不稳定"
+msgstr "ドライブ、データ ケーブル、または USB 接続の不安定さ"
+
+#: core/src/diagnose/hardware.rs
+msgid "确认是哪块硬盘；如果不是移动硬盘，先备份再检查健康状态"
+msgstr "どのドライブかを確認してください。外付けドライブでなければ、先にバックアップしてから正常性を確認してください"
+
+#: core/src/diagnose/hardware.rs
+msgid "存储重置"
+msgstr "記憶域のリセット"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘没有及时响应"
+msgstr "ドライブが時間内に応答しませんでした"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘长时间没有响应，系统重置了它的连接。这会让电脑短暂卡住。"
+msgstr "ドライブが長時間応答しなかったため、システムが接続をリセットしました。このとき、PC が一時的に固まることがあります。"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘固件、存储驱动、数据线或节能设置有问题"
+msgstr "ドライブのファームウェア、記憶域ドライバー、データ ケーブル、または省電力設定の問題"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新硬盘固件和主板驱动；反复出现时先备份数据"
+msgstr "ドライブのファームウェアとマザーボードのドライバーを更新してください。繰り返し発生する場合は、先にデータをバックアップしてください"
+
+#: core/src/diagnose/hardware.rs
+msgid "文件系统"
+msgstr "ファイル システム"
+
+#: core/src/diagnose/hardware.rs
+msgid "文件系统有损坏"
+msgstr "ファイル システムが破損しています"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 发现磁盘上的文件系统结构有损坏。"
+msgstr "Windows がディスク上のファイル システム構造に破損を見つけました。"
+
+#: core/src/diagnose/hardware.rs
+msgid "异常断电，或硬盘出现故障"
+msgstr "突然の電源断、またはドライブの故障"
+
+#: core/src/diagnose/hardware.rs
+msgid "先备份，再对该磁盘运行错误检查"
+msgstr "先にバックアップしてから、このディスクのエラー チェックを実行してください"
+
+#: core/src/diagnose/hardware.rs
+msgid "写入丢失"
+msgstr "書き込みの消失"
+
+#: core/src/diagnose/hardware.rs
+msgid "有数据没能写进磁盘"
+msgstr "ディスクに書き込めなかったデータがあります"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 没能把缓存里的数据写进磁盘，那部分内容已经丢失。"
+msgstr "Windows がキャッシュ内のデータをディスクに書き込めず、その部分は失われました。"
+
+#: core/src/diagnose/hardware.rs
+msgid "移动硬盘或 U 盘没有安全弹出就拔掉，或者连接中断"
+msgstr "外付けドライブや USB メモリの安全でない取り外し、または接続の切断"
+
+#: core/src/diagnose/hardware.rs
+msgid "检查当时正在写的文件；如果是固定硬盘，尽快备份并检查健康状态"
+msgstr "そのとき書き込み中だったファイルを確認してください。内蔵ドライブの場合は、早めにバックアップして正常性を確認してください"
+
+#: core/src/diagnose/hardware.rs
+msgid "还原点"
+msgstr "復元ポイント"
+
+#: core/src/diagnose/hardware.rs
+msgid "还原点被系统删除"
+msgstr "復元ポイントがシステムによって削除されました"
+
+#: core/src/diagnose/hardware.rs
+msgid "系统没法继续保留卷影副本，已把它们删掉。这个盘之前的还原点和“以前的版本”不能再用。"
+msgstr "システムがシャドウ コピーを維持できなくなり、削除しました。このドライブの以前の復元ポイントと「以前のバージョン」は使用できません。"
+
+#: core/src/diagnose/hardware.rs
+msgid "留给还原点的空间不够，或当时磁盘太忙"
+msgstr "復元ポイント用の領域の不足、またはそのときのディスクの過負荷"
+
+#: core/src/diagnose/hardware.rs
+msgid "需要还原点的话，在“系统保护”里调大它能用的空间"
+msgstr "復元ポイントが必要な場合は、「システムの保護」で使用できる領域を増やしてください"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘 {number}"
+msgstr "ディスク {number}"
+
+#: core/src/diagnose/hardware.rs
+msgid "在“磁盘管理”里能看到这个编号对应哪块硬盘"
+msgstr "この番号がどのドライブかは「ディスクの管理」で確認できます"
+
+#: core/src/diagnose/hardware.rs
+msgid "设备"
+msgstr "デバイス"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器 APIC ID {id}"
+msgstr "プロセッサ APIC ID {id}"
+
+#: core/src/diagnose/hardware.rs
+msgid "已纠正的硬件错误"
+msgstr "修正済みのハードウェア エラー"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬件错误（已自动纠正）"
+msgstr "ハードウェア エラー（自動修正済み）"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器、内存或 PCIe 设备报告了一个错误，硬件已自动纠正。"
+msgstr "プロセッサ、メモリ、または PCIe デバイスがエラーを報告し、ハードウェアが自動的に修正しました。"
+
+#: core/src/diagnose/hardware.rs
+msgid "超频、供电或某个设备接触不良"
+msgstr "オーバークロック、電源供給、またはデバイスの接触不良"
+
+#: core/src/diagnose/hardware.rs
+msgid "偶尔出现可以忽略；大量出现时先取消超频，再更新主板 BIOS"
+msgstr "たまに発生する程度なら無視してかまいません。多発する場合は、まずオーバークロックを解除し、次にマザーボードの BIOS を更新してください"
+
+#: core/src/diagnose/hardware.rs
+msgid "严重硬件错误"
+msgstr "重大なハードウェア エラー"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器、内存或 PCIe 设备报告了无法纠正的错误。"
+msgstr "プロセッサ、メモリ、または PCIe デバイスが、修正できないエラーを報告しました。"
+
+#: core/src/diagnose/hardware.rs
+msgid "超频不稳定、温度过高，或硬件有故障"
+msgstr "不安定なオーバークロック、過熱、またはハードウェアの故障"
+
+#: core/src/diagnose/hardware.rs
+msgid "先取消超频并检查温度；仍然出现就逐一排查内存和处理器"
+msgstr "まずオーバークロックを解除し、温度を確認してください。それでも発生する場合は、メモリとプロセッサを順に調べてください"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动"
+msgstr "グラフィックス ドライバー"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动停止响应"
+msgstr "グラフィックス ドライバーが応答を停止しました"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动一度没有响应，系统已将它恢复。当时屏幕可能黑了一下。"
+msgstr "グラフィックス ドライバーが一時的に応答しなくなり、システムが回復させました。このとき、画面が一瞬暗くなった可能性があります。"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动有缺陷、超频或显卡过热"
+msgstr "グラフィックス ドライバーの不具合、オーバークロック、またはグラフィックス カードの過熱"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频"
+msgstr "グラフィックス ドライバーを更新し、グラフィックス カードのオーバークロックを解除してください"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动报告错误"
+msgstr "グラフィックス ドライバーがエラーを報告しました"
+
+#: core/src/diagnose/hardware.rs
+msgid "NVIDIA 显卡驱动记下了一个错误。当时画面可能卡住、花屏或闪黑。"
+msgstr "NVIDIA のグラフィックス ドライバーがエラーを記録しました。このとき、画面が固まる、乱れる、一瞬暗くなるなどの症状が出た可能性があります。"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动有缺陷、超频不稳定或显卡过热"
+msgstr "グラフィックス ドライバーの不具合、不安定なオーバークロック、またはグラフィックス カードの過熱"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频；只在某个游戏里出现时先更新那个游戏"
+msgstr "グラフィックス ドライバーを更新し、グラフィックス カードのオーバークロックを解除してください。特定のゲームでだけ発生する場合は、先にそのゲームを更新してください"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡重置"
+msgstr "ネットワーク アダプターのリセット"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡被重置"
+msgstr "ネットワーク アダプターがリセットされました"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡没有正常工作，系统把它重置了。网络会短暂中断。"
+msgstr "ネットワーク アダプターが正常に動作していなかったため、システムがリセットしました。ネットワークが一時的に切断されます。"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡驱动有缺陷，或网卡节能设置有问题"
+msgstr "ネットワーク ドライバーの不具合、またはアダプターの省電力設定の問題"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新网卡驱动；反复出现时，在设备管理器里关掉它的节能选项"
+msgstr "ネットワーク ドライバーを更新してください。繰り返し発生する場合は、デバイス マネージャーで省電力のオプションをオフにしてください"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器"
+msgstr "Bluetooth アダプター"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器停止工作"
+msgstr "Bluetooth アダプターが動作を停止しました"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器出错，系统停用了它。蓝牙设备会全部断开。"
+msgstr "Bluetooth アダプターにエラーが発生し、システムが無効にしました。Bluetooth デバイスはすべて切断されます。"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙驱动有缺陷，或适配器接触不良"
+msgstr "Bluetooth ドライバーの不具合、またはアダプターの接触不良"
+
+#: core/src/diagnose/hardware.rs
+msgid "重启电脑；反复出现时更新蓝牙驱动，USB 适配器换一个接口"
+msgstr "PC を再起動してください。繰り返し発生する場合は、Bluetooth ドライバーを更新するか、USB アダプターを別のポートに挿してください"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存检测"
+msgstr "メモリ テスト"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存检测发现错误"
+msgstr "メモリ テストでエラーが見つかりました"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 内存诊断查出内存有硬件错误。这会造成蓝屏、程序崩溃和文件损坏。"
+msgstr "Windows メモリ診断で、メモリのハードウェア エラーが見つかりました。ブルースクリーン、プログラムのクラッシュ、ファイルの破損の原因になります。"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存条损坏、没插好，或内存超频不稳定"
+msgstr "メモリ モジュールの故障や挿し込み不良、または不安定なメモリのオーバークロック"
+
+#: core/src/diagnose/hardware.rs
+msgid "先恢复内存默认频率并重新插好；再测仍有错误，就逐条测试并更换坏的那条"
+msgstr "まずメモリを既定の速度に戻し、挿し直してください。再テストでもエラーが出る場合は、1 枚ずつテストして故障したものを交換してください"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡一度停止响应"
+msgstr "グラフィックス カードが一時的に応答を停止しました"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡没有及时完成工作，系统重置了它，没有蓝屏。当时画面可能卡住或闪黑。"
+msgstr "グラフィックス カードの処理が時間内に終わらなかったため、システムがリセットしました。ブルースクリーンにはなっていません。このとき、画面が固まったり一瞬暗くなったりした可能性があります。"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频；只在某个程序里出现时先更新那个程序"
+msgstr "グラフィックス ドライバーを更新し、グラフィックス カードのオーバークロックを解除してください。特定のプログラムでだけ発生する場合は、先にそのプログラムを更新してください"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器"
+msgstr "USB コントローラー"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器出错"
+msgstr "USB コントローラーのエラー"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器或某个 USB 设备出错，系统把它恢复了，没有蓝屏。"
+msgstr "USB コントローラーまたは USB デバイスでエラーが発生し、システムが回復させました。ブルースクリーンにはなっていません。"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 设备、线材或主板芯片组驱动有问题"
+msgstr "USB デバイス、ケーブル、またはマザーボードのチップセット ドライバーの問題"
+
+#: core/src/diagnose/hardware.rs
+msgid "回想当时插拔或使用了哪个 USB 设备，换一个接口再试"
+msgstr "そのとき抜き挿ししたり使用したりしていた USB デバイスを思い出し、別のポートで試してください"
+
+#: core/src/diagnose/hardware.rs
+msgid "内核错误"
+msgstr "カーネル エラー"
+
+#: core/src/diagnose/hardware.rs
+msgid "系统内核出过一次错"
+msgstr "システムのカーネルでエラーが発生しました"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 内核或某个驱动出错，系统自己恢复了，没有蓝屏。"
+msgstr "Windows のカーネルまたはドライバーでエラーが発生し、システムが自力で回復しました。ブルースクリーンにはなっていません。"
+
+#: core/src/diagnose/hardware.rs
+msgid "驱动程序有缺陷"
+msgstr "ドライバーの不具合"
+
+#: core/src/diagnose/hardware.rs
+msgid "偶尔一次可以忽略；反复出现时更新主板、显卡和网卡驱动"
+msgstr "たまに 1 回発生する程度なら無視してかまいません。繰り返し発生する場合は、マザーボード、グラフィックス、ネットワークの各ドライバーを更新してください"
+
+#: core/src/diagnose/hardware.rs
+msgid "错误代码"
+msgstr "エラー コード"
+
+#: core/src/diagnose/hardware.rs
+msgid "写错误报告的时刻，出错会更早一点"
+msgstr "エラー レポートが書き込まれた時刻です。実際のエラーはその少し前に発生しています"
+
+#: core/src/diagnose/hardware.rs
+msgctxt "小数点"
+msgid "."
+msgstr "."
+
+#: core/src/diagnose/hardware.rs
+msgid "内存不足"
+msgstr "メモリ不足"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存不够用了"
+msgstr "メモリが足りなくなりました"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存和虚拟内存几乎用尽。这时程序会变得很慢，也可能崩溃。"
+msgstr "メモリと仮想メモリがほとんど使い尽くされました。この状態ではプログラムの動作が非常に遅くなり、クラッシュすることもあります。"
+
+#: core/src/diagnose/hardware.rs
+msgid "某个程序占用过多内存，或者内存在慢慢泄漏"
+msgstr "プログラムによるメモリの使いすぎ、または徐々に進むメモリ リーク"
+
+#: core/src/diagnose/hardware.rs
+msgid "关掉占用最多的程序；经常出现时让系统自动管理虚拟内存，或加装内存"
+msgstr "使用量の最も多いプログラムを終了してください。頻繁に発生する場合は、仮想メモリをシステムに自動管理させるか、メモリを増設してください"
+
+#: core/src/diagnose/hardware.rs
+msgid "占用最多"
+msgstr "使用量の上位"
+
+#: core/src/diagnose/program.rs
+msgid ".NET 异常"
+msgstr ".NET 例外"
+
+#: core/src/diagnose/program.rs
+msgid ".NET 未处理异常"
+msgstr "未処理の .NET 例外"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 因未处理的 .NET 异常而退出。"
+msgstr "{app} は未処理の .NET 例外のため終了しました。"
+
+#: core/src/diagnose/program.rs
+msgid "程序自身的缺陷，或它依赖的文件、配置有问题"
+msgstr "プログラム自体の不具合、または必要なファイルや設定の問題"
+
+#: core/src/diagnose/program.rs
+msgid "更新程序；如果是你自己开发的，原始记录里有调用栈"
+msgstr "プログラムを更新してください。自分で開発したものであれば、元の記録で呼び出し履歴を確認できます"
+
+#: core/src/diagnose/program.rs
+msgid "异常代码"
+msgstr "例外コード"
+
+#: core/src/diagnose/program.rs
+msgid "出错模块"
+msgstr "障害モジュール"
+
+#: core/src/diagnose/program.rs
+msgid "程序版本"
+msgstr "プログラム バージョン"
+
+#: core/src/diagnose/program.rs
+msgid "程序路径"
+msgstr "プログラムのパス"
+
+#: core/src/diagnose/program.rs
+msgid "模块路径"
+msgstr "モジュールのパス"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 意外退出，原因是{reason}。"
+msgstr "{app} が予期せず終了しました。原因：{reason}。"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 意外退出。"
+msgstr "{app} が予期せず終了しました。"
+
+#: core/src/diagnose/program.rs
+msgid "出错模块 {module}"
+msgstr "障害モジュール {module}"
+
+#: core/src/diagnose/program.rs
+msgid "日志没有记下崩溃发生在哪个模块"
+msgstr "どのモジュールでクラッシュしたかは、ログに記録されていません"
+
+#: core/src/diagnose/program.rs
+msgid "更新或重装这个程序"
+msgstr "このプログラムを更新または再インストールしてください"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在程序自己的代码里，多半是程序缺陷"
+msgstr "クラッシュはプログラム自身のコードで発生しました。おそらくプログラムの不具合です"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在显卡驱动 {module} 里"
+msgstr "クラッシュはグラフィックス ドライバー {module} で発生しました"
+
+#: core/src/diagnose/program.rs
+msgid "更新显卡驱动；如果最近刚更新过，试试回退到上一版"
+msgstr "グラフィックス ドライバーを更新してください。最近更新したばかりの場合は、前のバージョンに戻してみてください"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在公共系统组件 {module} 里，但通常是程序自身或它的插件用错了，不代表 Windows 坏了"
+msgstr "クラッシュは共有のシステム コンポーネント {module} で発生しましたが、通常はプログラム自体やそのプラグインの使い方に問題があります。Windows が壊れているわけではありません"
+
+#: core/src/diagnose/program.rs
+msgid "更新这个程序，并停用它的插件再试"
+msgstr "このプログラムを更新し、プラグインを無効にして試してください"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在 {module} 里，它可能是程序的组件，也可能是注入进来的其他软件"
+msgstr "クラッシュは {module} で発生しました。これはプログラムの一部か、プログラムに入り込んだ別のソフトウェアの可能性があります"
+
+#: core/src/diagnose/program.rs
+msgid "更新程序和这个模块所属的软件"
+msgstr "プログラムと、このモジュールが属するソフトウェアを更新してください"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 的窗口停止响应，随后被关闭。"
+msgstr "{app} のウィンドウが応答しなくなり、その後閉じられました。"
+
+#: core/src/diagnose/program.rs
+msgid "停止响应后被关闭"
+msgstr "応答停止後に閉じられました"
+
+#: core/src/diagnose/program.rs
+msgid "程序正在等待磁盘、网络或其他程序"
+msgstr "ディスク、ネットワーク、または別のプログラムの応答待ち"
+
+#: core/src/diagnose/program.rs
+msgid "程序内部死锁或计算量过大"
+msgstr "プログラム内部のデッドロック、または計算量の過多"
+
+#: core/src/diagnose/program.rs
+msgid "偶尔一次可以忽略；反复出现时更新程序，并看看当时磁盘是否繁忙"
+msgstr "たまに 1 回発生する程度なら無視してかまいません。繰り返し発生する場合は、プログラムを更新し、そのときディスクの負荷が高くなかったか確認してください"
+
+#: core/src/diagnose/remark.rs
+msgid "写下它的时候系统正在关机，别的组件已经停了，所以才报错。重新开机后就没事。"
+msgstr "この記録が書き込まれたとき、システムはシャットダウン中でした。ほかのコンポーネントがすでに停止していたためにエラーになったもので、次に起動すれば問題ありません。"
+
+#: core/src/diagnose/remark.rs
+msgid "网卡的接口被移除时留下的说明，原文里也写了它不一定是错误。睡眠唤醒、开关 VPN 或虚拟网卡时都会出现。"
+msgstr "ネットワーク アダプターのインターフェイスが取り除かれたときに残る説明です。元のメッセージにも、エラーとは限らないと書かれています。スリープからの復帰時や、VPN や仮想ネットワーク アダプターのオン/オフ時に記録されます。"
+
+#: core/src/diagnose/remark.rs
+msgid "后台组件想用一个没有权限的功能，被系统拒绝。微软说明这是设计如此，不影响使用。"
+msgstr "バックグラウンドのコンポーネントが、権限のない機能を使おうとしてシステムに拒否されました。Microsoft はこれを仕様どおりの動作と説明しており、使用に影響はありません。"
+
+#: core/src/diagnose/remark.rs
+msgid "某个后台组件没有按时启动。偶尔出现不影响使用，系统需要时会再试。"
+msgstr "バックグラウンドのコンポーネントが時間内に起動しませんでした。たまに発生する程度なら使用に影響はなく、必要になればシステムが再試行します。"
+
+#: core/src/diagnose/remark.rs
+msgid "错误 {code}：{meaning}。{advice}。"
+msgstr "エラー {code}：{meaning}。{advice}。"
+
+#: core/src/diagnose/remark.rs
+msgid "一个性能分析工具想附加到 .NET 程序上，没有成功。程序本身照常运行。"
+msgstr "パフォーマンス分析ツールが .NET プログラムへの接続を試みましたが、成功しませんでした。プログラム自体は通常どおり動作します。"
+
+#: core/src/diagnose/remark.rs
+msgid "某个软件的性能计数器没法读取，只影响性能监视，不影响使用。"
+msgstr "あるソフトウェアのパフォーマンス カウンターを読み取れません。影響するのはパフォーマンスの監視だけで、通常の使用に影響はありません。"
+
+#: core/src/diagnose/remark.rs
+msgid "蓝牙适配器有一次回应不符合预期，驱动已经跳过它。蓝牙设备没有断开的话不用管。"
+msgstr "Bluetooth アダプターから想定外の応答が 1 回あり、ドライバーが読み飛ばしました。Bluetooth デバイスが切断されていなければ、対処は不要です。"
+
+#: core/src/diagnose/remark.rs
+msgid "快速启动没有成功，这次改成了普通开机，只是慢一点，不影响使用。"
+msgstr "高速スタートアップに失敗したため、今回は通常の方法で起動しました。少し遅くなるだけで、使用に影響はありません。"
+
+#: core/src/diagnose/remark.rs
+msgid "某个设备的驱动在开机时没有马上加载好，通常随后会自动重试。设备能用就不用管。"
+msgstr "あるデバイスのドライバーが、起動時にすぐには読み込まれませんでした。通常はその後、自動的に再試行されます。デバイスが使えていれば、対処は不要です。"
+
+#: core/src/diagnose/remark.rs
+msgid "有驱动没有在开机时加载。其中 dam 在台式机上常年如此；其他名字多半来自已经不用的软件。"
+msgstr "起動時に読み込まれなかったドライバーがあります。そのうち dam は、デスクトップ PC では常に表示されます。ほかの名前は、ほとんどがもう使っていないソフトウェアのものです。"
+
+#: core/src/diagnose/remark.rs
+msgid "安装程序想先关掉一个正在运行的程序，没有成功。最多是装完要重启一次。"
+msgstr "インストーラーが実行中のプログラムを先に終了しようとしましたが、できませんでした。最悪でも、インストール後に再起動が 1 回必要になるだけです。"
+
+#: core/src/diagnose/remark.rs
+msgid "这个程序"
+msgstr "このプログラム"
+
+#: core/src/diagnose/remark.rs
+msgid "{file} 需要的运行库没有找到。如果它打不开，安装对应的 Microsoft Visual C++ 运行库；能正常打开就不用管。"
+msgstr "{file} に必要なランタイム ライブラリが見つかりませんでした。開けない場合は、対応する Microsoft Visual C++ ランタイムをインストールしてください。正常に開ける場合、対処は不要です。"
+
+#: core/src/diagnose/remark.rs
+msgid "{file} 自带的清单文件写得不合规范。它能正常打开就不用管，打不开就重装。"
+msgstr "{file} に含まれるマニフェストの書き方が正しくありません。正常に開ける場合、対処は不要です。開けない場合は再インストールしてください。"
+
+#: core/src/diagnose/remark.rs
+msgid "Windows 搜索的索引没法接着用，服务会自动重启并重建索引。这段时间里搜索可能找不全。"
+msgstr "Windows Search のインデックスが使えなくなりました。サービスが自動的に再起動し、インデックスを作り直します。それまでは、検索結果に漏れがあるかもしれません。"
+
+#: core/src/diagnose/remark.rs
+msgid "系统没能为蓝屏转储做好准备，以后蓝屏可能不会留下转储文件。检查虚拟内存是否被关掉。"
+msgstr "システムがブルースクリーンのダンプを準備できませんでした。今後ブルースクリーンになっても、ダンプ ファイルが残らない可能性があります。仮想メモリがオフになっていないか確認してください。"
+
+#: core/src/diagnose/remark.rs
+msgid "某个程序"
+msgstr "あるプログラム"
+
+#: core/src/diagnose/remark.rs
+msgid "Windows 发现 {app} 的内存占用涨得比较快，记下来做统计。不代表它一定有问题；如果它一直越用越多，可以重启它。"
+msgstr "{app} のメモリ使用量が比較的速く増えていることを Windows が検出し、統計用に記録しました。問題があるとは限りません。使用量が増え続ける場合は、再起動してみてください。"
+
+#: core/src/diagnose/remark.rs
+msgid "Microsoft Store 的一次安装或更新没有完成，这是给微软的统计，会自动重试。"
+msgstr "Microsoft Store でのインストールまたは更新が 1 件完了しませんでした。これは Microsoft 向けの統計情報で、自動的に再試行されます。"
+
+#: core/src/diagnose/remark.rs
+msgid "{app} 自带的错误上报组件留下的记录，不是 Windows 发现的故障。"
+msgstr "{app} に組み込まれたエラー報告コンポーネントが残した記録です。Windows が検出した障害ではありません。"
+
+#: core/src/diagnose/service.rs
+msgid "服务所属的软件有缺陷，或它依赖的组件不可用"
+msgstr "サービスを提供するソフトウェアの不具合、または必要なコンポーネントの利用不可"
+
+#: core/src/diagnose/service.rs
+msgid "如果相关软件工作正常，可以忽略；否则更新或重装那个软件"
+msgstr "関連するソフトウェアが正常に動作していれば、無視してかまいません。そうでない場合は、そのソフトウェアを更新または再インストールしてください"
+
+#: core/src/diagnose/service.rs
+msgid "本次开机累计"
+msgstr "今回の起動後の累計"
+
+#: core/src/diagnose/service.rs
+msgid "意外终止"
+msgstr "予期しない終了"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”意外终止。"
+msgstr "サービス「{name}」が予期せず終了しました。"
+
+#: core/src/diagnose/service.rs
+msgid "启动失败"
+msgstr "開始の失敗"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”没能启动。"
+msgstr "サービス「{name}」を開始できませんでした。"
+
+#: core/src/diagnose/service.rs
+msgid "出错停止"
+msgstr "エラーによる停止"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”出错后停止。"
+msgstr "サービス「{name}」がエラーのため停止しました。"
+
+#: core/src/diagnose/service.rs
+msgid "它依赖的服务“{needs}”没有启动成功"
+msgstr "依存先のサービス「{needs}」が開始されませんでした"
+
+#: core/src/diagnose/service.rs
+msgid "先解决它依赖的那个服务，这一个通常会跟着恢复"
+msgstr "先に依存先のサービスの問題を解決してください。通常はこのサービスも一緒に回復します"
+
+#: core/src/diagnose/service.rs
+msgid "依赖的服务"
+msgstr "依存先のサービス"
+
+#: core/src/diagnose/service.rs
+msgid "等待了"
+msgstr "待機時間"
+
+#: core/src/diagnose/service.rs
+msgid "当时磁盘或处理器很忙，或者服务自己卡住了"
+msgstr "ディスクやプロセッサの高負荷、またはサービス自体の停滞"
+
+#: core/src/diagnose/service.rs
+msgid "刚开机时偶尔一次可以忽略；反复出现时更新它所属的软件"
+msgstr "起動直後にたまに 1 回発生する程度なら無視してかまいません。繰り返し発生する場合は、このサービスを提供するソフトウェアを更新してください"
+
+#: core/src/diagnose/service.rs
+msgid "没有响应"
+msgstr "応答なし"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”迟迟没有响应。"
+msgstr "サービス「{name}」が長時間応答しませんでした。"
+
+#: core/src/diagnose/service.rs
+msgid "服务自定义代码"
+msgstr "サービス固有のコード"
+
+#: core/src/diagnose/service.rs
+msgid "登录账户"
+msgstr "ログオン アカウント"
+
+#: core/src/diagnose/service.rs
+msgid "账户的密码改过，或者账户被停用、没有登录权限"
+msgstr "アカウントのパスワードの変更、アカウントの無効化、またはログオン権限の不足"
+
+#: core/src/diagnose/service.rs
+msgid "在“服务”管理工具里打开它的属性，重新填写登录账户的密码"
+msgstr "「サービス」管理ツールでこのサービスのプロパティを開き、ログオン アカウントのパスワードを入力し直してください"
+
+#: core/src/diagnose/service.rs
+msgid "登录失败"
+msgstr "ログオンの失敗"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”没能用指定的账户登录。"
+msgstr "サービス「{name}」が指定のアカウントでログオンできませんでした。"
+
+#: core/src/diagnose/service.rs
+msgid "出错的步骤"
+msgstr "失敗した手順"
+
+#: core/src/diagnose/service.rs
+msgid "错误"
+msgstr "エラー"
+
+#: core/src/diagnose/service.rs
+msgid "卷影复制"
+msgstr "ボリューム シャドウ コピー"
+
+#: core/src/diagnose/service.rs
+msgid "卷影复制出错"
+msgstr "ボリューム シャドウ コピーのエラー"
+
+#: core/src/diagnose/service.rs
+msgid "还原点或备份可能没做成"
+msgstr "復元ポイントまたはバックアップが作成されていない可能性があります"
+
+#: core/src/diagnose/service.rs
+msgid "负责生成还原点和备份快照的服务出错了，当时的备份可能没有完成。"
+msgstr "復元ポイントとバックアップ用スナップショットを作成するサービスでエラーが発生しました。そのときのバックアップは完了していない可能性があります。"
+
+#: core/src/diagnose/service.rs
+msgid "磁盘空间不足，或者两个备份软件同时在运行"
+msgstr "ディスクの空き領域の不足、または 2 つのバックアップ ソフトの同時実行"
+
+#: core/src/diagnose/service.rs
+msgid "备份软件的组件损坏或没有卸载干净"
+msgstr "バックアップ ソフトのコンポーネントの破損、または不完全なアンインストール"
+
+#: core/src/diagnose/service.rs
+msgid "打开备份软件，确认最近一次备份是否成功；没有就手动再做一次"
+msgstr "バックアップ ソフトを開き、最後のバックアップが成功したか確認してください。成功していなければ、手動でもう一度実行してください"
+
+#: core/src/diagnose/stop.rs
+msgid "最后一条日志"
+msgstr "最後のログ記録"
+
+#: core/src/diagnose/stop.rs
+msgid "重新开机"
+msgstr "次の起動"
+
+#: core/src/diagnose/stop.rs
+msgid "中断时长"
+msgstr "中断時間"
+
+#: core/src/diagnose/stop.rs
+msgid "异常关机"
+msgstr "予期しないシャットダウン"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑没有正常关机"
+msgstr "PC が正常にシャットダウンされませんでした"
+
+#: core/src/diagnose/stop.rs
+msgid "中断 {span}"
+msgstr "中断時間：{span}"
+
+#: core/src/diagnose/stop.rs
+msgid "过热关机"
+msgstr "過熱によるシャットダウン"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑因过热关机"
+msgstr "PC が過熱のためシャットダウンしました"
+
+#: core/src/diagnose/stop.rs
+msgid "温度达到了主板设定的上限，Windows 为了保护硬件把电脑关掉了。"
+msgstr "温度がマザーボードの設定した上限に達したため、Windows がハードウェアを保護するために PC の電源を切りました。"
+
+#: core/src/diagnose/stop.rs
+msgid "散热器积灰、风扇不转或硅脂老化"
+msgstr "クーラーのほこり、ファンの停止、または CPU グリスの劣化"
+
+#: core/src/diagnose/stop.rs
+msgid "通风不好，或长时间高负载"
+msgstr "通気不良、または長時間の高負荷"
+
+#: core/src/diagnose/stop.rs
+msgid "先清灰并确认风扇在转，再看看高负载时的温度"
+msgstr "まずほこりを取り除き、ファンが回っていることを確認してから、高負荷時の温度を調べてください"
+
+#: core/src/diagnose/stop.rs
+msgid "长按电源键强制关机"
+msgstr "電源ボタンの長押しによる強制終了"
+
+#: core/src/diagnose/stop.rs
+msgid "强制关机"
+msgstr "強制終了"
+
+#: core/src/diagnose/stop.rs
+msgid "日志记录到电源键被长按，电脑因此被强制关闭。"
+msgstr "電源ボタンが長押しされ、PC の電源が強制的に切られたことがログに記録されています。"
+
+#: core/src/diagnose/stop.rs
+msgid "通常是系统卡死后手动强制关机"
+msgstr "通常は、システムが固まった後の手動での強制終了"
+
+#: core/src/diagnose/stop.rs
+msgid "如果经常卡死，留意卡死前在运行什么程序"
+msgstr "よく固まる場合は、固まる直前にどのプログラムを実行していたかに注意してください"
+
+#: core/src/diagnose/stop.rs
+msgid "关机过程没有完成"
+msgstr "シャットダウンが完了しませんでした"
+
+#: core/src/diagnose/stop.rs
+msgid "系统收到了关机或重启请求，但没有走完关机流程就停止了。"
+msgstr "システムはシャットダウンまたは再起動の要求を受けましたが、処理が終わる前に停止しました。"
+
+#: core/src/diagnose/stop.rs
+msgid "某个驱动或程序卡住了关机过程"
+msgstr "ドライバーまたはプログラムによるシャットダウン処理の停滞"
+
+#: core/src/diagnose/stop.rs
+msgid "关机时被切断了电源"
+msgstr "シャットダウン中の電源の切断"
+
+#: core/src/diagnose/stop.rs
+msgid "如果反复出现，先更新主板、显卡和网卡驱动"
+msgstr "繰り返し発生する場合は、まずマザーボード、グラフィックス、ネットワークの各ドライバーを更新してください"
+
+#: core/src/diagnose/stop.rs
+msgid "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。停止后过了 {span}才重新开机，不是自动重启。日志只能证明没有正常关机，看不出具体原因。"
+msgstr "システムが突然停止しました。その前にシャットダウンの記録はなく、ブルースクリーンのコードも残っていません。停止から{span}たった後に起動されているため、自動的な再起動ではありません。ログからわかるのは正常にシャットダウンされなかったことだけで、具体的な原因はわかりません。"
+
+#: core/src/diagnose/stop.rs
+msgid "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。日志只能证明没有正常关机，看不出具体原因。"
+msgstr "システムが突然停止しました。その前にシャットダウンの記録はなく、ブルースクリーンのコードも残っていません。ログからわかるのは正常にシャットダウンされなかったことだけで、具体的な原因はわかりません。"
+
+#: core/src/diagnose/stop.rs
+msgid "停电、关掉插排或拔了电源"
+msgstr "停電、電源タップのスイッチ オフ、または電源ケーブルの抜け"
+
+#: core/src/diagnose/stop.rs
+msgid "长按电源键或按了重启键"
+msgstr "電源ボタンの長押し、またはリセット ボタンの押下"
+
+#: core/src/diagnose/stop.rs
+msgid "系统彻底卡死，来不及写日志"
+msgstr "システムの完全なフリーズ（ログを書き込む余裕なし）"
+
+#: core/src/diagnose/stop.rs
+msgid "电源或主板供电不稳"
+msgstr "電源ユニットまたはマザーボードからの不安定な電源供給"
+
+#: core/src/diagnose/stop.rs
+msgid "先回想当时有没有断电或手动断开电源"
+msgstr "まず、そのとき停電がなかったか、誰かが電源を切らなかったかを思い出してください"
+
+#: core/src/diagnose/stop.rs
+msgid "如果没有，且总在高负载时发生，再检查电源和温度"
+msgstr "心当たりがなく、いつも高負荷時に発生する場合は、電源ユニットと温度を確認してください"
+
+#: core/src/diagnose/stop.rs
+msgid "蓝屏代码"
+msgstr "ブルースクリーン コード"
+
+#: core/src/diagnose/stop.rs
+msgid "转储文件"
+msgstr "ダンプ ファイル"
+
+#: core/src/diagnose/stop.rs
+msgid "写入时出错，没有留下"
+msgstr "書き込みエラーのため、残っていません"
+
+#: core/src/diagnose/stop.rs
+msgid "蓝屏 {hex}"
+msgstr "ブルースクリーン {hex}"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑蓝屏"
+msgstr "PC がブルースクリーンになりました"
+
+#: core/src/diagnose/stop.rs
+msgid "Windows 遇到无法恢复的错误，蓝屏后重新启动。"
+msgstr "Windows で回復できないエラーが発生し、ブルースクリーンの後に再起動しました。"
+
+#: core/src/diagnose/stop.rs
+msgid "这个代码常见于：{cause}"
+msgstr "このコードのよくある原因：{cause}"
+
+#: core/src/diagnose/stop.rs
+msgid "回想蓝屏前是否新装了驱动、软件或硬件"
+msgstr "ブルースクリーンの前に、ドライバー、ソフトウェア、ハードウェアを新しく追加しなかったか思い出してください"
+
+#: core/src/diagnose/stop.rs
+msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
+msgstr "関連するドライバーを更新するか、前のバージョンに戻してください。ブルースクリーンが繰り返される場合は、メモリとドライブを確認してください"
+
+#: core/src/diagnose/stop.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "Windows 更新プログラムのインストール：{name}"
+
+#: core/src/diagnose/stop.rs
+msgid "新增了驱动：{name}"
+msgstr "新しいドライバーの追加：{name}"
+
+#: core/src/diagnose/stop.rs
+msgid "安装了设备驱动：{name}"
+msgstr "デバイス ドライバーのインストール：{name}"
+
+#: core/src/diagnose/stop.rs
+msgid "安装了软件：{name}"
+msgstr "ソフトウェアのインストール：{name}"
+
+#: core/src/diagnose/update.rs
+msgid "失败次数"
+msgstr "失敗回数"
+
+#: core/src/diagnose/update.rs
+msgid "系统的说明"
+msgstr "システムの説明"
+
+#: core/src/diagnose/update.rs
+msgid "来自"
+msgstr "提供元"
+
+#: core/src/diagnose/update.rs
+msgid "安装途中出错，日志只留下了代码"
+msgstr "インストール中にエラーが発生しました。ログに残っているのはコードだけです"
+
+#: core/src/diagnose/update.rs
+msgid "重启电脑后再检查更新；仍然失败就用错误代码搜索"
+msgstr "PC を再起動してから、もう一度更新プログラムを確認してください。それでも失敗する場合は、エラー コードで検索してください"
+
+#: core/src/diagnose/update.rs
+msgid "更新没装上"
+msgstr "更新プログラムがインストールされませんでした"
+
+#: core/src/diagnose/update.rs
+msgid "应用“{name}”的更新没有装上，之后也没有成功的记录。"
+msgstr "アプリ「{name}」の更新はインストールされず、その後に成功した記録もありません。"
+
+#: core/src/diagnose/update.rs
+msgid "“{name}”没有装上，之后也没有成功的记录。"
+msgstr "「{name}」はインストールされず、その後に成功した記録もありません。"
+
+#: core/src/diagnose/update.rs
+msgid "版本"
+msgstr "バージョン"
+
+#: core/src/diagnose/update.rs
+msgid "发布者"
+msgstr "発行元"
+
+#: core/src/diagnose/update.rs
+msgid "安装失败"
+msgstr "インストールの失敗"
+
+#: core/src/diagnose/update.rs
+msgid "安装“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "「{name}」のインストールに失敗し、インストーラーが変更を元に戻しました。"
+
+#: core/src/diagnose/update.rs
+msgid "卸载失败"
+msgstr "アンインストールの失敗"
+
+#: core/src/diagnose/update.rs
+msgid "卸载“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "「{name}」のアンインストールに失敗し、インストーラーが変更を元に戻しました。"
+
+#: core/src/diagnose/update.rs
+msgid "修改失败"
+msgstr "変更の失敗"
+
+#: core/src/diagnose/update.rs
+msgid "修改“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "「{name}」の変更に失敗し、インストーラーが変更を元に戻しました。"
+
+#: core/src/diagnose/update.rs
+msgid "打补丁失败"
+msgstr "修正プログラムの適用失敗"
+
+#: core/src/diagnose/update.rs
+msgid "给“{name}”打补丁时失败，安装程序已经撤销了改动。"
+msgstr "「{name}」への修正プログラムの適用に失敗し、インストーラーが変更を元に戻しました。"
+
+#: core/src/diagnose/update.rs
+msgid "另一个安装正在进行"
+msgstr "別のインストールが進行中です"
+
+#: core/src/diagnose/update.rs
+msgid "系统策略不允许安装"
+msgstr "システム ポリシーでインストールが許可されていません"
+
+#: core/src/diagnose/update.rs
+msgid "已经装了这个软件的另一个版本"
+msgstr "このソフトウェアの別のバージョンがすでにインストールされています"
+
+#: core/src/diagnose/update.rs
+msgid "安装程序执行到一半出错，常见于旧版本没卸干净或权限不足"
+msgstr "インストーラーが途中で失敗しました。古いバージョンが完全に削除されていない場合や、権限が足りない場合によく起こります"
+
+#: core/src/diagnose/update.rs
+msgid "重启后以管理员身份再装一次；仍然失败就先卸载旧版本"
+msgstr "再起動してから、管理者としてもう一度インストールしてください。それでも失敗する場合は、先に古いバージョンをアンインストールしてください"
+
+#: core/src/diagnose.rs
+msgid "蓝屏与异常关机"
+msgstr "ブルースクリーンと異常停止"
+
+#: core/src/diagnose.rs
+msgid "程序崩溃"
+msgstr "プログラムのクラッシュ"
+
+#: core/src/diagnose.rs
+msgid "程序无响应"
+msgstr "プログラムの応答なし"
+
+#: core/src/diagnose.rs
+msgid "服务故障"
+msgstr "サービスの障害"
+
+#: core/src/diagnose.rs
+msgid "磁盘与硬件"
+msgstr "ディスクとハードウェア"
+
+#: core/src/diagnose.rs
+msgid "更新与安装"
+msgstr "更新とインストール"
+
+#: core/src/diagnose.rs
+msgid "{s} 秒"
+msgstr "{s} 秒"
+
+#: core/src/diagnose.rs
+msgid "{m} 分 {s} 秒"
+msgstr "{m} 分 {s} 秒"
+
+#: core/src/diagnose.rs
+msgid "{h} 小时 {m} 分"
+msgstr "{h} 時間 {m} 分"
+
+#: core/src/diagnose.rs
+msgid "{d} 天 {h} 小时"
+msgstr "{d} 日 {h} 時間"
+
+#: core/src/dump/admin.rs
+msgid "没能启动读取程序"
+msgstr "読み取りプログラムを起動できませんでした"
+
+#: core/src/dump/admin.rs
+msgid "没有得到许可"
+msgstr "許可が得られませんでした"
+
+#: core/src/dump/admin.rs
+msgid "无法建立管道"
+msgstr "パイプを作成できませんでした"
+
+#: core/src/dump/admin.rs
+msgid "读取程序没有回应"
+msgstr "読み取りプログラムが応答しませんでした"
+
+#: core/src/dump/admin.rs
+msgid "读取中断"
+msgstr "読み取りが中断されました"
+
+#: core/src/dump/admin.rs
+msgid "收到的内容太大"
+msgstr "受信した内容が大きすぎます"
+
+#: core/src/dump/admin.rs
+msgid "参数不对"
+msgstr "引数が正しくありません"
+
+#: core/src/dump/admin.rs
+msgid "管道名不对"
+msgstr "パイプ名が正しくありません"
+
+#: core/src/dump/admin.rs
+msgid "管理员也没有权限读取转储文件夹"
+msgstr "管理者にもダンプ フォルダーを読み取る権限がありません"
+
+#: core/src/dump/verdict.rs
+msgid "这个代码由处理器或主板直接报告，当时在运行哪个驱动没有参考价值。"
+msgstr "このコードはプロセッサまたはマザーボードが直接報告したものです。そのときどのドライバーが動いていたかは参考になりません。"
+
+#: core/src/dump/verdict.rs
+msgid "先取消处理器和内存超频，检查温度和供电"
+msgstr "まずプロセッサとメモリのオーバークロックを解除し、温度と電源供給を確認してください"
+
+#: core/src/dump/verdict.rs
+msgid "仍然出现就逐条测试内存，并更新主板 BIOS"
+msgstr "それでも発生する場合は、メモリを 1 枚ずつテストし、マザーボードの BIOS を更新してください"
+
+#: core/src/dump/verdict.rs
+msgid "硬件报告了错误，不是某个驱动的问题"
+msgstr "ハードウェアがエラーを報告しており、ドライバーの問題ではありません"
+
+#: core/src/dump/verdict.rs
+msgid "更新“{product}”；如果最近刚更新过，退回上一版"
+msgstr "「{product}」を更新してください。最近更新したばかりの場合は、前のバージョンに戻してください"
+
+#: core/src/dump/verdict.rs
+msgid "查清 {name} 属于哪个软件或设备，更新或卸载它"
+msgstr "{name} がどのソフトウェアまたはデバイスのものかを調べ、更新またはアンインストールしてください"
+
+#: core/src/dump/verdict.rs
+msgid "出错的指令就在 {name} 里。"
+msgstr "エラーが発生した命令は {name} の中にありました。"
+
+#: core/src/dump/verdict.rs
+msgid "很可能是 {driver} 引起的"
+msgstr "{driver} が原因の可能性が高いです"
+
+#: core/src/dump/verdict.rs
+msgid "系统记下的出错驱动是 {name}。"
+msgstr "システムがエラーの原因として記録したドライバーは {name} です。"
+
+#: core/src/dump/verdict.rs
+msgid "很可能和 {driver} 有关"
+msgstr "{driver} が関係している可能性が高いです"
+
+#: core/src/dump/verdict.rs
+msgid "出错的线程上有 {name} 的痕迹，但出错的指令不在它里面，它也可能只是碰巧经过。"
+msgstr "エラーが発生したスレッドに {name} の痕跡がありますが、エラーが発生した命令はその中にはありません。処理がたまたまそこを通っただけの可能性もあります。"
+
+#: core/src/dump/verdict.rs
+msgid "只有一次时先观察；几次蓝屏都指向它，才能认定"
+msgstr "1 回だけなら、まず様子を見てください。複数回のブルースクリーンが同じドライバーを示して初めて、原因と断定できます"
+
+#: core/src/dump/verdict.rs
+msgid "可能和 {driver} 有关，还不能确定"
+msgstr "{driver} が関係している可能性がありますが、まだ確実ではありません"
+
+#: core/src/dump/verdict.rs
+msgid "这是完整或内核转储，Klio 只读取了其中的代码和参数，没有分析驱动。"
+msgstr "これは完全ダンプまたはカーネル ダンプです。Klio はコードとパラメーターだけを読み取り、ドライバーは分析していません。"
+
+#: core/src/dump/verdict.rs
+msgid "C:\\Windows\\Minidump 里通常有同一次蓝屏的小型转储，打开那一份"
+msgstr "通常、C:\\Windows\\Minidump に同じブルースクリーンの最小ダンプがあります。そちらを開いてください"
+
+#: core/src/dump/verdict.rs
+msgid "只看得到蓝屏代码"
+msgstr "ブルースクリーン コードしかわかりません"
+
+#: core/src/dump/verdict.rs
+msgid "转储里没有驱动列表，可能没有写完整。"
+msgstr "ダンプにドライバーの一覧がありません。最後まで書き込まれなかった可能性があります。"
+
+#: core/src/dump/verdict.rs
+msgid "出错的线程上只有 Windows 自己的组件。多半是别的驱动或内存先写坏了数据，系统后来才发现。"
+msgstr "エラーが発生したスレッドには Windows 自身のコンポーネントしかありません。おそらく、別のドライバーまたはメモリが先にデータを壊し、システムが後から気付いたものです。"
+
+#: core/src/dump/verdict.rs
+msgid "运行 Windows 内存诊断；反复蓝屏时对比几次的代码是否相同"
+msgstr "Windows メモリ診断を実行してください。ブルースクリーンが繰り返される場合は、毎回同じコードかどうかを比べてください"
+
+#: core/src/dump/verdict.rs
+msgid "看不出是哪个驱动"
+msgstr "どのドライバーかは特定できません"
+
+#: core/src/dump/verdict.rs
+msgid "这个代码表示内存里的数据已经被写坏，发现问题的地方不一定就是写坏它的地方。"
+msgstr "このコードは、メモリ内のデータがすでに壊れていたことを示します。問題が見つかった場所が、データを壊した場所とは限りません。"
+
+#: core/src/dump/verdict.rs
+msgid "参数"
+msgstr "パラメーター"
+
+#: core/src/dump/verdict.rs
+msgid "出错位置"
+msgstr "エラーの発生場所"
+
+#: core/src/dump/verdict.rs
+msgid "蓝屏前运行了"
+msgstr "発生までの稼働時間"
+
+#: core/src/dump/verdict.rs
+msgid "系统版本"
+msgstr "システムのバージョン"
+
+#: core/src/dump/verdict.rs
+msgid "已加载驱动"
+msgstr "読み込み済みドライバー"
+
+#: core/src/dump/verdict.rs
+msgid "{count} 个"
+msgstr "{count} 個"
+
+#: core/src/dump/verdict.rs
+msgid "{driver}，现在的版本 {version}"
+msgstr "{driver}、現在のバージョン {version}"
+
+#: core/src/dump/verdict.rs
+msgid "可疑的驱动"
+msgstr "疑わしいドライバー"
+
+#: core/src/dump/verdict.rs
+msgid "某个设备太久没有完成睡眠、唤醒或关机的请求。"
+msgstr "デバイスがスリープ、復帰、またはシャットダウンの要求を長時間完了しませんでした。"
+
+#: core/src/dump/verdict.rs
+msgid "处理器报告了机器检查错误，常见于处理器、内存或供电。"
+msgstr "プロセッサがマシン チェック エラーを報告しました。プロセッサ、メモリ、または電源供給の問題でよく起こります。"
+
+#: core/src/dump/verdict.rs
+msgid "PCIe 设备报告了无法纠正的错误，常见于显卡、固态硬盘或它们的插槽。"
+msgstr "PCIe デバイスが修正できないエラーを報告しました。グラフィックス カード、SSD、またはそれらのスロットの問題でよく起こります。"
+
+#: core/src/dump/verdict.rs
+msgid "某个驱动的一次后台处理超过了时限。"
+msgstr "ドライバーの 1 回のバックグラウンド処理が制限時間を超えました。"
+
+#: core/src/dump/verdict.rs
+msgid "系统长时间忙于驱动的后台处理，抽不出身。"
+msgstr "システムが長時間ドライバーのバックグラウンド処理にかかりきりになっていました。"
+
+#: core/src/dump/verdict.rs
+msgid "读取硬盘时遇到坏块。"
+msgstr "ドライブの読み取り中に不良ブロックが見つかりました。"
+
+#: core/src/dump/verdict.rs
+msgid "读取时硬盘掉线了，检查连接和供电。"
+msgstr "読み取り中にドライブが切断されました。接続と電源供給を確認してください。"
+
+#: core/src/dump/verdict.rs
+msgid "读取硬盘时出错，常见于数据线或接口接触不良。"
+msgstr "ドライブの読み取り中にエラーが発生しました。データ ケーブルやポートの接触不良でよく起こります。"
+
+#: core/src/dump.rs
+msgid "这是 32 位系统的转储，Klio 只能分析 64 位的"
+msgstr "これは 32 ビット システムのダンプです。Klio が分析できるのは 64 ビットのものだけです"
+
+#: core/src/dump.rs
+msgid "这是某个程序崩溃时的转储，不是蓝屏转储，Klio 不分析它"
+msgstr "これはプログラムがクラッシュしたときのダンプで、ブルースクリーンのダンプではありません。Klio では分析しません"
+
+#: core/src/dump.rs
+msgid "它不是蓝屏转储，或者已经损坏"
+msgstr "ブルースクリーンのダンプではないか、破損しています"
+
+#: core/src/dump.rs
+msgid "转储文件不完整"
+msgstr "ダンプ ファイルが不完全です"
+
+#: core/src/dump.rs
+msgid "没有权限读取 {path}"
+msgstr "{path} を読み取る権限がありません"
+
+#: core/src/dump.rs
+msgid "找不到 {path}"
+msgstr "{path} が見つかりません"
+
+#: core/src/dump.rs
+msgid "无法读取 {path}：{err}"
+msgstr "{path} を読み取れません：{err}"
+
+#: core/src/evt.rs
+msgid "无法打开"
+msgstr "開けません"
+
+#: core/src/evt.rs
+msgid "无法打开 {path}：{err}"
+msgstr "{path} を開けません：{err}"
+
+#: core/src/evt.rs
+msgid "找不到这个文件"
+msgstr "このファイルが見つかりません"
+
+#: core/src/evt.rs
+msgid "它不是有效的事件日志，或者已经损坏"
+msgstr "有効なイベント ログではないか、破損しています"
+
+#: core/src/evt.rs
+msgid "读取事件失败"
+msgstr "イベントを読み取れませんでした"
+
+#: core/src/evt.rs
+msgid "无法订阅{log}日志"
+msgstr "{log} ログの更新を受け取れません"
+
+#: core/src/evt.rs
+msgid "系统字段不完整"
+msgstr "システム フィールドが不完全です"
+
+#: core/src/evt.rs
+msgid "找不到这条记录，可能已被系统清除"
+msgstr "この記録が見つかりません。システムによって消去された可能性があります"
+
+#: core/src/lang.rs
+msgctxt "列举"
+msgid "、"
+msgstr "、"
+
+#: core/src/lang.rs
+msgid "{name}（{note}）"
+msgstr "{name}（{note}）"
+
+#: core/src/lang.rs
+msgctxt "千位分隔"
+msgid ","
+msgstr ","
+
+#: core/src/model.rs
+msgid "系统"
+msgstr "システム"
+
+#: core/src/model.rs
+msgid "应用程序"
+msgstr "Application"
+
+#: core/src/model.rs
+msgid "严重"
+msgstr "重大"
+
+#: core/src/model.rs
+msgid "警告"
+msgstr "警告"
+
+#: core/src/model.rs
+msgid "信息"
+msgstr "情報"

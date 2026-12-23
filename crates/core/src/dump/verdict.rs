@@ -1,8 +1,8 @@
 //! 从转储里能看出什么。只说看得出来的，看不出就明说。
 
 use super::{Dump, Form, Maker, Module};
-use crate::codes;
 use crate::diagnose::span;
+use crate::{codes, lang};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Place {
@@ -26,7 +26,7 @@ impl Suspect {
     /// `nvlddmkm.sys（NVIDIA Corporation）`
     pub fn label(&self) -> String {
         match &self.maker {
-            Some(maker) => format!("{}（{}）", self.name, maker.company),
+            Some(maker) => lang::aside(&self.name, &maker.company),
             None => self.name.clone(),
         }
     }
@@ -59,87 +59,96 @@ pub fn judge(dump: &Dump, maker: impl Fn(&str) -> Option<Maker>) -> Verdict {
     }
     let headline = match suspects.first() {
         _ if hardware(code) => {
-            reasons.push("这个代码由处理器或主板直接报告，当时在运行哪个驱动没有参考价值。".into());
-            advice.push("先取消处理器和内存超频，检查温度和供电".into());
-            advice.push("仍然出现就逐条测试内存，并更新主板 BIOS".into());
-            "硬件报告了错误，不是某个驱动的问题".to_owned()
+            reasons.push(
+                t!("这个代码由处理器或主板直接报告，当时在运行哪个驱动没有参考价值。").into(),
+            );
+            advice.push(t!("先取消处理器和内存超频，检查温度和供电").into());
+            advice.push(t!("仍然出现就逐条测试内存，并更新主板 BIOS").into());
+            t!("硬件报告了错误，不是某个驱动的问题").to_owned()
         }
         Some(first) => {
+            let (name, driver) = (&first.name, first.label());
             // 全角括号后面不用再空格。
-            let label = match &first.maker {
-                Some(_) => first.label(),
-                None => format!("{} ", first.name),
-            };
+            let tight = |text: String| text.replace("） ", "）");
             advice.push(match &first.maker {
                 Some(maker) if !maker.product.is_empty() => {
                     // 有的厂商把版本号也写进名称里：“… Driver, Version 621.40”。
-                    let name = maker.product.split(", Version").next();
-                    let name = name.unwrap_or(&maker.product);
-                    format!("更新“{name}”；如果最近刚更新过，退回上一版")
+                    let product = maker.product.split(", Version").next();
+                    let product = product.unwrap_or(&maker.product);
+                    tf!("更新“{product}”；如果最近刚更新过，退回上一版", product)
                 }
-                _ => format!("查清 {} 属于哪个软件或设备，更新或卸载它", first.name),
+                _ => tf!("查清 {name} 属于哪个软件或设备，更新或卸载它", name),
             });
             match first.place {
                 Place::Fault => {
-                    reasons.push(format!("出错的指令就在 {} 里。", first.name));
-                    format!("很可能是 {label}引起的")
+                    reasons.push(tf!("出错的指令就在 {name} 里。", name));
+                    tight(tf!("很可能是 {driver} 引起的", driver))
                 }
                 Place::Named => {
-                    reasons.push(format!("系统记下的出错驱动是 {}。", first.name));
-                    format!("很可能和 {label}有关")
+                    reasons.push(tf!("系统记下的出错驱动是 {name}。", name));
+                    tight(tf!("很可能和 {driver} 有关", driver))
                 }
                 Place::Stack => {
-                    reasons.push(format!(
-                        "出错的线程上有 {} 的痕迹，但出错的指令不在它里面，它也可能只是碰巧经过。",
-                        first.name
+                    reasons.push(tf!(
+                        "出错的线程上有 {name} 的痕迹，但出错的指令不在它里面，它也可能只是碰巧经过。",
+                        name
                     ));
-                    advice.push("只有一次时先观察；几次蓝屏都指向它，才能认定".into());
-                    format!("可能和 {label}有关，还不能确定")
+                    advice.push(t!("只有一次时先观察；几次蓝屏都指向它，才能认定").into());
+                    tight(tf!("可能和 {driver} 有关，还不能确定", driver))
                 }
             }
         }
         None if dump.form == Form::Large => {
-            reasons
-                .push("这是完整或内核转储，Klio 只读取了其中的代码和参数，没有分析驱动。".into());
-            advice.push("C:\\Windows\\Minidump 里通常有同一次蓝屏的小型转储，打开那一份".into());
-            "只看得到蓝屏代码".to_owned()
+            reasons.push(
+                t!("这是完整或内核转储，Klio 只读取了其中的代码和参数，没有分析驱动。").into(),
+            );
+            advice
+                .push(t!("C:\\Windows\\Minidump 里通常有同一次蓝屏的小型转储，打开那一份").into());
+            t!("只看得到蓝屏代码").to_owned()
         }
         None if dump.modules.is_empty() => {
-            reasons.push("转储里没有驱动列表，可能没有写完整。".into());
-            "只看得到蓝屏代码".to_owned()
+            reasons.push(t!("转储里没有驱动列表，可能没有写完整。").into());
+            t!("只看得到蓝屏代码").to_owned()
         }
         None => {
             reasons.push(
-                "出错的线程上只有 Windows 自己的组件。多半是别的驱动或内存先写坏了数据，系统后来才发现。"
+                t!("出错的线程上只有 Windows 自己的组件。多半是别的驱动或内存先写坏了数据，系统后来才发现。")
                     .into(),
             );
-            advice.push("运行 Windows 内存诊断；反复蓝屏时对比几次的代码是否相同".into());
-            "看不出是哪个驱动".to_owned()
+            advice.push(t!("运行 Windows 内存诊断；反复蓝屏时对比几次的代码是否相同").into());
+            t!("看不出是哪个驱动").to_owned()
         }
     };
     if corrupted(code) && !suspects.is_empty() {
         reasons.push(
-            "这个代码表示内存里的数据已经被写坏，发现问题的地方不一定就是写坏它的地方。".into(),
+            t!("这个代码表示内存里的数据已经被写坏，发现问题的地方不一定就是写坏它的地方。").into(),
         );
     }
 
-    let mut facts = vec![("蓝屏代码", codes::bugcheck_label(u64::from(code)))];
+    let mut facts = vec![(t!("蓝屏代码"), codes::bugcheck_label(u64::from(code)))];
     let params = dump.params.map(|p| format!("0x{p:X}"));
-    facts.push(("参数", params.join("、")));
+    facts.push((t!("参数"), lang::list(&params)));
     if let Some(module) = dump.module_at(dump.instruction) {
-        facts.push(("出错位置", place(module, dump.instruction)));
+        facts.push((t!("出错位置"), place(module, dump.instruction)));
     }
-    facts.push(("蓝屏前运行了", span(dump.uptime)));
-    facts.push(("系统版本", dump.build.to_string()));
+    facts.push((t!("蓝屏前运行了"), span(dump.uptime)));
+    facts.push((t!("系统版本"), dump.build.to_string()));
     if !dump.modules.is_empty() {
-        facts.push(("已加载驱动", format!("{} 个", dump.modules.len())));
+        facts.push((
+            t!("已加载驱动"),
+            tf!("{count} 个", count = dump.modules.len()),
+        ));
     }
     for suspect in &suspects {
         let version = suspect.maker.as_ref().map(|m| m.version.as_str());
         let version = version.filter(|v| !v.is_empty());
         // 版本取自现在磁盘上的文件，蓝屏之后可能更新过。
-        let version = version.map_or_else(String::new, |v| format!("，现在的版本 {v}"));
-        facts.push(("可疑的驱动", format!("{}{version}", suspect.label())));
+        let driver = suspect.label();
+        let text = match version {
+            Some(version) => tf!("{driver}，现在的版本 {version}", driver, version),
+            None => driver,
+        };
+        facts.push((t!("可疑的驱动"), text));
     }
     Verdict {
         headline,
@@ -326,15 +335,15 @@ fn part_of_windows(name: &str) -> bool {
 /// 参数里能直接读出的含义，见微软的蓝屏代码说明。
 fn detail(code: u32, params: &[u64; 4]) -> Option<&'static str> {
     Some(match (code, params[0]) {
-        (0x9F, 3) => "某个设备太久没有完成睡眠、唤醒或关机的请求。",
-        (0x124, 0) => "处理器报告了机器检查错误，常见于处理器、内存或供电。",
-        (0x124, 4) => "PCIe 设备报告了无法纠正的错误，常见于显卡、固态硬盘或它们的插槽。",
-        (0x133, 0) => "某个驱动的一次后台处理超过了时限。",
-        (0x133, 1) => "系统长时间忙于驱动的后台处理，抽不出身。",
+        (0x9F, 3) => t!("某个设备太久没有完成睡眠、唤醒或关机的请求。"),
+        (0x124, 0) => t!("处理器报告了机器检查错误，常见于处理器、内存或供电。"),
+        (0x124, 4) => t!("PCIe 设备报告了无法纠正的错误，常见于显卡、固态硬盘或它们的插槽。"),
+        (0x133, 0) => t!("某个驱动的一次后台处理超过了时限。"),
+        (0x133, 1) => t!("系统长时间忙于驱动的后台处理，抽不出身。"),
         (0x7A, _) => match params[1] as u32 {
-            0xC000_009C => "读取硬盘时遇到坏块。",
-            0xC000_009D | 0xC000_000E => "读取时硬盘掉线了，检查连接和供电。",
-            0xC000_0185 => "读取硬盘时出错，常见于数据线或接口接触不良。",
+            0xC000_009C => t!("读取硬盘时遇到坏块。"),
+            0xC000_009D | 0xC000_000E => t!("读取时硬盘掉线了，检查连接和供电。"),
+            0xC000_0185 => t!("读取硬盘时出错，常见于数据线或接口接触不良。"),
             _ => return None,
         },
         _ => return None,

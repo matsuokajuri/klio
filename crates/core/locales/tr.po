@@ -1,0 +1,2258 @@
+
+
+#: app/src/app.rs
+msgid "搜索程序、来源、事件 ID、错误代码"
+msgstr "Program, kaynak, olay kimliği, hata kodu ara"
+
+#: app/src/app.rs
+msgctxt "分句"
+msgid "；"
+msgstr "; "
+
+#: app/src/app.rs
+msgid "不能自动刷新，要按 F5 更新：{err}"
+msgstr "Otomatik yenilenemiyor; güncellemek için F5 tuşuna basın: {err}"
+
+#: app/src/app.rs
+msgid "打开事件日志或蓝屏转储"
+msgstr "Olay günlüğü veya mavi ekran dökümü aç"
+
+#: app/src/app.rs
+msgid "事件日志和蓝屏转储"
+msgstr "Olay günlükleri ve mavi ekran dökümleri"
+
+#: app/src/data.rs
+msgid "读取线程意外退出"
+msgstr "Okuma iş parçacığı beklenmedik şekilde sona erdi"
+
+#: app/src/data.rs
+msgid "{log}日志"
+msgstr "{log} günlüğü"
+
+#: app/src/data.rs
+msgid "24 小时"
+msgstr "24 saat"
+
+#: app/src/data.rs
+msgid "7 天"
+msgstr "7 gün"
+
+#: app/src/data.rs
+msgid "30 天"
+msgstr "30 gün"
+
+#: app/src/data.rs
+msgid "全部"
+msgstr "Tümü"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "M-dd"
+msgstr "d.MM"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "yyyy' 年'"
+msgstr "yyyy"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "M' 月'"
+msgstr "MMM"
+
+#: app/src/data.rs
+msgid "时间"
+msgstr "Zaman"
+
+#: app/src/data.rs
+msgid "{title}："
+msgstr "{title}:"
+
+#: app/src/data.rs
+msgid "可能的原因"
+msgstr "Olası nedenler"
+
+#: app/src/data.rs
+msgid "可以这样做"
+msgstr "Yapabilecekleriniz"
+
+#: app/src/data.rs
+msgid "日志里的依据"
+msgstr "Günlükteki kanıtlar"
+
+#: app/src/data.rs
+msgid "转储分析"
+msgstr "Döküm analizi"
+
+#: app/src/data.rs
+msgid "出事前三天的变化（只是时间上接近）"
+msgstr "Önceki üç gündeki değişiklikler (yalnızca zaman açısından yakın)"
+
+#: app/src/data.rs
+msgid "系统原文"
+msgstr "Özgün sistem iletisi"
+
+#: app/src/data.rs
+msgid "蓝屏转储"
+msgstr "Mavi ekran dökümü"
+
+#: app/src/mcp/tools.rs
+msgid "没有名为 {name} 的工具"
+msgstr "{name} adında bir araç yok"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 应该是字符串，收到的是 {other}"
+msgstr "{name} parametresi bir dize olmalı, alınan: {other}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 应该是不小于 0 的整数，收到的是 {value}"
+msgstr "{name} parametresi 0 veya daha büyük bir tam sayı olmalı, alınan: {value}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 只能是 {options}"
+msgstr "{name} parametresi yalnızca şunlardan biri olabilir: {options}"
+
+#: app/src/mcp/tools.rs
+msgid "（后面还有，已省略）"
+msgstr "(devamı atlandı)"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 不是能识别的时间：{asked}"
+msgstr "{name} parametresindeki zaman anlaşılamadı: {asked}"
+
+#: app/src/mcp/tools.rs
+msgid "from 比 to 还晚"
+msgstr "from değeri to değerinden daha geç"
+
+#: app/src/mcp/tools.rs
+msgid "缺少 id"
+msgstr "id eksik"
+
+#: app/src/mcp/tools.rs
+msgid "id 应该像 System/12345，收到的是 {asked}"
+msgstr "id değeri System/12345 biçiminde olmalı, alınan: {asked}"
+
+#: app/src/mcp/tools.rs
+msgid "（读取失败：{err}）"
+msgstr "(okunamadı: {err})"
+
+#: app/src/mcp/tools.rs
+msgid "{id} 不属于任何问题；用 get_record 看这条记录本身"
+msgstr "{id} kaydı hiçbir soruna ait değil; kaydın kendisini görmek için get_record kullanın"
+
+#: app/src/mcp/tools.rs
+msgid "{label}：{value}"
+msgstr "{label}: {value}"
+
+#: app/src/mcp/tools.rs
+msgid "转储只有管理员能读。用户可以在 Klio 里打开这个问题，点“以管理员身份读取”。"
+msgstr "Dökümü yalnızca yönetici okuyabilir. Kullanıcı bu sorunu Klio'da açıp “Yönetici olarak oku” düğmesine tıklayabilir."
+
+#: app/src/mcp/tools.rs
+msgid "没有找到这次的转储文件"
+msgstr "Bu olaya ait döküm dosyası bulunamadı"
+
+#: app/src/mcp/tools.rs
+msgid "没有 {id}，可能已经被系统覆盖"
+msgstr "{id} kaydı yok; sistem üzerine yazmış olabilir"
+
+#: app/src/mcp.rs
+msgid "用户在 Klio 的设置里关掉了 Agent 读取。请用户自己决定是否打开。"
+msgstr "Kullanıcı, Klio ayarlarında yapay zekâ ajanlarının erişimini kapatmış. Açıp açmamaya kullanıcının kendisi karar vermeli."
+
+#: app/src/settings.rs
+msgid "跟随系统"
+msgstr "Sistemle aynı"
+
+#: app/src/settings.rs
+msgid "浅色"
+msgstr "Açık"
+
+#: app/src/settings.rs
+msgid "深色"
+msgstr "Koyu"
+
+#: app/src/settings.rs
+msgid "找不到存放设置的文件夹"
+msgstr "Ayarların saklanacağı klasör bulunamıyor"
+
+#: app/src/settings.rs
+msgid "设置没能存下来：{err}"
+msgstr "Ayarlar kaydedilemedi: {err}"
+
+#: app/src/view/autopsy.rs
+msgid "文件"
+msgstr "Dosya"
+
+#: app/src/view/autopsy.rs
+msgid "转储里的依据"
+msgstr "Dökümdeki kanıtlar"
+
+#: app/src/view/autopsy.rs
+msgid "正在找这次的转储文件…"
+msgstr "Bu çökmenin döküm dosyası aranıyor…"
+
+#: app/src/view/autopsy.rs
+msgid "请在系统弹出的窗口里确认…"
+msgstr "Lütfen Windows'un açtığı pencerede onaylayın…"
+
+#: app/src/view/autopsy.rs
+msgid "没有找到这次的转储文件，可能已经被清理，或者当时没有写成。"
+msgstr "Bu çökmeye ait döküm dosyası bulunamadı. Temizlenmiş ya da hiç yazılmamış olabilir."
+
+#: app/src/view/autopsy.rs
+msgid "存放转储的文件夹只有管理员能看。Klio 可以临时用管理员身份读出这一份，只读，不改动任何东西。"
+msgstr "Dökümlerin bulunduğu klasörü yalnızca yöneticiler görebilir. Klio bu dökümü bir kereliğine yönetici haklarıyla okuyabilir. Yalnızca okur, hiçbir şeyi değiştirmez."
+
+#: app/src/view/autopsy.rs
+msgid "没能分析转储：{err}。"
+msgstr "Döküm analiz edilemedi: {err}."
+
+#: app/src/view/autopsy.rs
+msgid "以管理员身份读取"
+msgstr "Yönetici olarak oku"
+
+#: app/src/view/autopsy.rs
+msgid "复制分析"
+msgstr "Analizi kopyala"
+
+#: app/src/view/autopsy.rs
+msgid "蓝屏转储 · {time}"
+msgstr "Mavi ekran dökümü · {time}"
+
+#: app/src/view/autopsy.rs
+msgid "看出了什么"
+msgstr "Dökümden anlaşılan"
+
+#: app/src/view/autopsy.rs
+msgid "没能打开"
+msgstr "Açılamadı"
+
+#: app/src/view/autopsy.rs
+msgid "{err}。"
+msgstr "{err}."
+
+#: app/src/view/autopsy.rs
+msgid "正在读取…"
+msgstr "Okunuyor…"
+
+#: app/src/view/lanes.rs
+msgid "点一下恢复显示全部类别"
+msgstr "Tüm kategorileri yeniden göstermek için tıklayın"
+
+#: app/src/view/lanes.rs
+msgid "点一下只看这一类"
+msgstr "Yalnızca bu kategoriyi göstermek için tıklayın"
+
+#: app/src/view/lanes.rs
+msgid "拖选或滚轮可放大"
+msgstr "Büyütmek için sürükleyin/kaydırın"
+
+#: app/src/view/lanes.rs
+msgid "退出放大"
+msgstr "Uzaklaştır"
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有{log}日志，无法判断有没有出过问题。"
+msgstr "Bu dosyada {log} günlüğü yok, bu yüzden sorun yaşanıp yaşanmadığı bilinemiyor."
+
+#: app/src/view/lanes.rs
+msgid "{log}日志最早只到 {since}，更早的情况查不到。"
+msgstr "{log} günlüğündeki en eski kayıt: {since}. Daha öncesine bakılamıyor."
+
+#: app/src/view/lanes.rs
+msgid "{kind} {total} 次"
+msgstr "{kind}: {total}"
+
+#: app/src/view/lanes.rs
+msgid "另有 {rest} 次，放大可逐个查看"
+msgstr "{rest} tane daha var; tek tek görmek için yakınlaştırın"
+
+#: app/src/view/list.rs
+msgid "问题"
+msgstr "Sorunlar"
+
+#: app/src/view/list.rs
+msgid "全部记录"
+msgstr "Tüm kayıtlar"
+
+#: app/src/view/list.rs
+msgid "隐藏“{level}”级别的记录"
+msgstr "“{level}” düzeyindeki kayıtları gizle"
+
+#: app/src/view/list.rs
+msgid "显示“{level}”级别的记录"
+msgstr "“{level}” düzeyindeki kayıtları göster"
+
+#: app/src/view/list.rs
+msgid "没有符合条件的问题"
+msgstr "Eşleşen sorun yok"
+
+#: app/src/view/list.rs
+msgid "按 Esc 取消搜索和筛选"
+msgstr "Aramayı ve filtreleri temizlemek için Esc tuşuna basın"
+
+#: app/src/view/list.rs
+msgid "这段时间没有发现问题"
+msgstr "Bu sürede sorun bulunamadı"
+
+#: app/src/view/list.rs
+msgid "可以在右上角选择更长的时间"
+msgstr "Üst kısımdan daha uzun bir süre seçebilirsiniz"
+
+#: app/src/view/list.rs
+msgid "{total} 次"
+msgstr "{total} sorun"
+
+#: app/src/view/list.rs
+msgctxt "日期"
+msgid "M' 月 'd' 日 'ddd"
+msgstr "d MMMM ddd"
+
+#: app/src/view/list.rs
+msgctxt "日期"
+msgid "yyyy' 年 'M' 月 'd' 日 'ddd"
+msgstr "d MMMM yyyy ddd"
+
+#: app/src/view/list.rs
+msgid "今天"
+msgstr "Bugün"
+
+#: app/src/view/list.rs
+msgid "昨天"
+msgstr "Dün"
+
+#: app/src/view/list.rs
+msgid "没有符合条件的记录"
+msgstr "Eşleşen kayıt yok"
+
+#: app/src/view/list.rs
+msgid "换个搜索词，或放宽级别和时间"
+msgstr "Başka bir arama deneyin, daha çok düzey ekleyin veya daha uzun bir süre seçin"
+
+#: app/src/view/mod.rs
+msgid "点一下打开别的文件（Ctrl+O）"
+msgstr "Başka bir dosya açmak için tıklayın (Ctrl+O)"
+
+#: app/src/view/mod.rs
+msgid "打开导出的 .evtx 日志或 .dmp 蓝屏转储（Ctrl+O），也可以直接拖进来"
+msgstr "Dışa aktarılmış bir .evtx günlüğü veya .dmp mavi ekran dökümü açın (Ctrl+O) ya da dosyayı buraya sürükleyin"
+
+#: app/src/view/mod.rs
+msgid "本机"
+msgstr "Bu bilgisayar"
+
+#: app/src/view/mod.rs
+msgid "这台电脑的日志，有新记录时自动更新"
+msgstr "Bu bilgisayarın günlükleri; yeni kayıt geldikçe güncellenir"
+
+#: app/src/view/mod.rs
+msgid "打开文件"
+msgstr "Dosya aç"
+
+#: app/src/view/mod.rs
+msgid "还没有打开日志"
+msgstr "Henüz açık günlük yok"
+
+#: app/src/view/mod.rs
+msgid "按 Ctrl+O 打开文件，或点左上角的“本机”"
+msgstr "Dosya açmak için Ctrl+O tuşlarına basın veya üst kısımdaki “Bu bilgisayar” seçeneğine tıklayın"
+
+#: app/src/view/mod.rs
+msgid "正在读取日志…"
+msgstr "Günlükler okunuyor…"
+
+#: app/src/view/mod.rs
+msgid "通常不到一秒"
+msgstr "Genellikle bir saniyeden kısa sürer"
+
+#: app/src/view/reader.rs
+msgid "已复制"
+msgstr "Kopyalandı"
+
+#: app/src/view/reader.rs
+msgid "复制诊断"
+msgstr "Tanıyı kopyala"
+
+#: app/src/view/reader.rs
+msgid "发生了什么"
+msgstr "Ne oldu"
+
+#: app/src/view/reader.rs
+msgid "出事前三天的变化"
+msgstr "Önceki üç gündeki değişiklikler"
+
+#: app/src/view/reader.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "Bunlar yalnızca zaman açısından yakın. Bu, nedenin onlar olduğu anlamına gelmez."
+
+#: app/src/view/reader.rs
+msgid "同样的问题"
+msgstr "Aynı sorun"
+
+#: app/src/view/reader.rs
+msgid "{period}一共出现 {count} 次"
+msgstr "{count} kez görüldü · {period}"
+
+#: app/src/view/reader.rs
+msgid "另有 {rest} 次"
+msgstr "{rest} kez daha"
+
+#: app/src/view/reader.rs
+msgid "{level} · 事件 ID {id} · {time} · {log}日志第 {record} 条"
+msgstr "{level} · Olay kimliği {id} · {time} · {log} günlüğü, kayıt {record}"
+
+#: app/src/view/reader.rs
+msgid "看诊断"
+msgstr "Tanıyı gör"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "Genellikle göz ardı edilebilir"
+
+#: app/src/view/reader.rs
+msgid "这条记录的意思"
+msgstr "Bu kaydın anlamı"
+
+#: app/src/view/reader.rs
+msgid "这 {span}里没有任何记录"
+msgstr "{span} boyunca hiç kayıt yok"
+
+#: app/src/view/reader.rs
+msgid "更早还有 {count} 条"
+msgstr "Öncesinde {count} kayıt daha"
+
+#: app/src/view/reader.rs
+msgid "之后还有 {count} 条"
+msgstr "Sonrasında {count} kayıt daha"
+
+#: app/src/view/reader.rs
+msgid "中间还有 {count} 条"
+msgstr "Arada {count} kayıt daha"
+
+#: app/src/view/reader.rs
+msgid "前后记录"
+msgstr "Önceki ve sonraki kayıtlar"
+
+#: app/src/view/reader.rs
+msgid "写下这条记录的程序没有提供说明文字，可能没有安装在这台电脑上。可以复制 XML 查看全部字段。"
+msgstr "Bu kaydı yazan program açıklama sağlamamış. Bu bilgisayarda yüklü olmayabilir. Tüm alanları görmek için XML'yi kopyalayın."
+
+#: app/src/view/reader.rs
+msgid "复制原文"
+msgstr "İletiyi kopyala"
+
+#: app/src/view/reader.rs
+msgid "复制 XML"
+msgstr "XML'yi kopyala"
+
+#: app/src/view/reader.rs
+msgid "在全部记录中定位"
+msgstr "Tüm kayıtlarda bul"
+
+#: app/src/view/reader.rs
+msgid "全部日志里"
+msgstr "tüm günlükler"
+
+#: app/src/view/reader.rs
+msgid "最近 24 小时里"
+msgstr "son 24 saat"
+
+#: app/src/view/reader.rs
+msgid "最近 7 天里"
+msgstr "son 7 gün"
+
+#: app/src/view/reader.rs
+msgid "最近 30 天里"
+msgstr "son 30 gün"
+
+#: app/src/view/reader.rs
+msgid "{from} 到 {to} 之间"
+msgstr "{from} – {to}"
+
+#: app/src/view/reader.rs
+msgid "{period}没有发现问题"
+msgstr "Sorun bulunamadı · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}没有{kind}"
+msgstr "{kind}: yok · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}有 {total} 个问题"
+msgstr "{total} sorun · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}有 {total} 次{kind}"
+msgstr "{kind}: {total} · {period}"
+
+#: app/src/view/reader.rs
+msgid "这里没有{log}日志，所以看不到{hidden}。"
+msgstr "Burada {log} günlüğü yok, bu yüzden şunlar gösterilemiyor: {hidden}."
+
+#: app/src/view/reader.rs
+msgid "出现最多"
+msgstr "En sık görülenler"
+
+#: app/src/view/reader.rs
+msgid "各出现一次"
+msgstr "Her biri bir kez görüldü"
+
+#: app/src/view/reader.rs
+msgid "{count} 次"
+msgstr "{count} kez"
+
+#: app/src/view/reader.rs
+msgid "最近 {time}"
+msgstr "En son: {time}"
+
+#: app/src/view/reader.rs
+msgid "另有 {rest} 个出现较少，见左侧列表"
+msgstr "Daha seyrek görülen {rest} sorun yandaki listede"
+
+#: app/src/view/settings.rs
+msgid "返回"
+msgstr "Geri"
+
+#: app/src/view/settings.rs
+msgid "设置"
+msgstr "Ayarlar"
+
+#: app/src/view/settings.rs
+msgid "关闭"
+msgstr "Kapalı"
+
+#: app/src/view/settings.rs
+msgid "深浅色"
+msgstr "Tema"
+
+#: app/src/view/settings.rs
+msgid "跟着 Windows 变，或固定为一种"
+msgstr "Windows ile birlikte değişir veya seçtiğiniz gibi kalır"
+
+#: app/src/view/settings.rs
+msgid "动画"
+msgstr "Animasyonlar"
+
+#: app/src/view/settings.rs
+msgid "跟随系统时，由 Windows 的“动画效果”开关决定"
+msgstr "“Sistemle aynı” seçiliyken Windows'taki “Animasyon efektleri” anahtarı belirler"
+
+#: app/src/view/settings.rs
+msgid "打开时先看"
+msgstr "İlk gösterilen"
+
+#: app/src/view/settings.rs
+msgid "下次打开本机日志时的时间范围。打开文件时总是先看全部"
+msgstr "Bu bilgisayarın günlükleri açıldığında gösterilen süre. Dosyalar her zaman tümüyle açılır"
+
+#: app/src/view/settings.rs
+msgid "界面"
+msgstr "Arayüz"
+
+#: app/src/view/settings.rs
+msgid "语言"
+msgstr "Dil"
+
+#: app/src/view/settings.rs
+msgid "跟随系统时，用 Windows 的显示语言。系统写下的原文不受这里影响"
+msgstr "“Sistemle aynı” seçiliyken Windows'un görüntüleme dili kullanılır. Özgün sistem iletileri bundan etkilenmez"
+
+#: app/src/view/settings.rs
+msgid "允许"
+msgstr "İzin ver"
+
+#: app/src/view/settings.rs
+msgid "不允许"
+msgstr "İzin verme"
+
+#: app/src/view/settings.rs
+msgid "让 Agent 读取诊断和日志"
+msgstr "Yapay zekâ ajanları tanıları ve günlükleri okusun"
+
+#: app/src/view/settings.rs
+msgid "只读，通过 MCP 协议。日志内容会交给那个程序，它若使用云端模型，内容也会发到云端"
+msgstr "Salt okunur, MCP üzerinden. Günlük içeriği ajanın programına verilir; program bir bulut modeli kullanıyorsa içerik buluta da gönderilir"
+
+#: app/src/view/settings.rs
+msgid "把下面的配置加进支持 MCP 的程序，由它在需要时启动 Klio。挪动 klio.exe 之后要重新配置"
+msgstr "Bu yapılandırmayı MCP destekleyen bir programa ekleyin; program gerektiğinde Klio'yu başlatır. klio.exe dosyasını taşırsanız yeniden yapılandırın"
+
+#: app/src/view/settings.rs
+msgid "复制配置"
+msgstr "Yapılandırmayı kopyala"
+
+#: app/src/view/settings.rs
+msgid "复制 Claude Code 的添加命令"
+msgstr "Claude Code komutunu kopyala"
+
+#: app/src/view/settings.rs
+msgid "读不到容量：{err}"
+msgstr "Boyut okunamadı: {err}"
+
+#: app/src/view/settings.rs
+msgid "上限 {limit} MB，已写满，每来一条新的就丢掉最早的。"
+msgstr "Sınır {limit} MB. Günlük dolu; gelen her yeni kayıt en eskisini siliyor."
+
+#: app/src/view/settings.rs
+msgid "上限 {limit} MB，用了 {used} MB。"
+msgstr "Sınır {limit} MB, {used} MB kullanılıyor."
+
+#: app/src/view/settings.rs
+msgid "现在最早到 {since}，{days} 天前。"
+msgstr "Şu anda en eski kayıt: {since} ({days} gün önce)."
+
+#: app/src/view/settings.rs
+msgid "想查到更久以前，可以把上限调到 {limit} MB：用管理员身份打开终端，运行下面的命令。Klio 不会替你改系统设置"
+msgstr "Daha eskiye bakabilmek için sınırı {limit} MB yapın: terminali yönetici olarak açıp aşağıdaki komutları çalıştırın. Klio sistem ayarlarını sizin yerinize değiştirmez"
+
+#: app/src/view/settings.rs
+msgid "复制命令"
+msgstr "Komutları kopyala"
+
+#: app/src/view/settings.rs
+msgid "日志能留多久"
+msgstr "Günlükler ne kadar geriye gidiyor"
+
+#: app/src/view/settings.rs
+msgid "项目主页"
+msgstr "Proje sayfası"
+
+#: app/src/view/settings.rs
+msgid "只读取日志，不修改任何记录，也不联网。MIT 许可证"
+msgstr "Yalnızca günlükleri okur; hiçbir kaydı değiştirmez, internete bağlanmaz. MIT Lisansı"
+
+#: app/src/view/settings.rs
+msgid "关于"
+msgstr "Hakkında"
+
+#: app/src/view/settings.rs
+msgid "设置（Ctrl+,）"
+msgstr "Ayarlar (Ctrl+,)"
+
+#: core/src/codes.rs
+msgid "驱动程序问题"
+msgstr "Sürücü sorunu"
+
+#: core/src/codes.rs
+msgid "驱动程序或内存问题"
+msgstr "Sürücü veya bellek sorunu"
+
+#: core/src/codes.rs
+msgid "显卡或显卡驱动问题"
+msgstr "Ekran kartı veya ekran kartı sürücüsü sorunu"
+
+#: core/src/codes.rs
+msgid "硬盘、数据线或存储驱动问题"
+msgstr "Disk, kablo veya depolama sürücüsü sorunu"
+
+#: core/src/codes.rs
+msgid "内存问题，也可能是驱动写坏了内存"
+msgstr "Bellek sorunu veya belleği bozan bir sürücü"
+
+#: core/src/codes.rs
+msgid "内存或主板问题"
+msgstr "Bellek veya anakart sorunu"
+
+#: core/src/codes.rs
+msgid "注册表损坏或硬盘读取出错"
+msgstr "Bozuk kayıt defteri veya disk okuma hatası"
+
+#: core/src/codes.rs
+msgid "主板 BIOS 或硬件不兼容"
+msgstr "Uyumsuz anakart BIOS'u veya donanım"
+
+#: core/src/codes.rs
+msgid "注册表或启动配置损坏"
+msgstr "Bozuk kayıt defteri veya önyükleme yapılandırması"
+
+#: core/src/codes.rs
+msgid "系统盘或存储驱动问题"
+msgstr "Sistem diski veya depolama sürücüsü sorunu"
+
+#: core/src/codes.rs
+msgid "内存、超频不稳定，或驱动程序问题"
+msgstr "Kararsız bellek veya hız aşırtma ya da sürücü sorunu"
+
+#: core/src/codes.rs
+msgid "硬件故障"
+msgstr "Donanım arızası"
+
+#: core/src/codes.rs
+msgid "处理器、内存或供电问题"
+msgstr "İşlemci, bellek veya güç beslemesi sorunu"
+
+#: core/src/codes.rs
+msgid "驱动程序在睡眠、唤醒或关机时出错"
+msgstr "Uyku, uyanma veya kapanma sırasında sürücü hatası"
+
+#: core/src/codes.rs
+msgid "电源管理或睡眠出错"
+msgstr "Güç yönetimi veya uyku hatası"
+
+#: core/src/codes.rs
+msgid "主板 BIOS 问题"
+msgstr "Anakart BIOS'u sorunu"
+
+#: core/src/codes.rs
+msgid "“驱动程序验证程序”查出某个驱动有错"
+msgstr "Sürücü Doğrulayıcı hatalı bir sürücü buldu"
+
+#: core/src/codes.rs
+msgid "驱动程序问题，常见于网卡驱动"
+msgstr "Sürücü sorunu, çoğunlukla ağ bağdaştırıcısı sürücüsü"
+
+#: core/src/codes.rs
+msgid "有人用键盘或工具手动触发"
+msgstr "Klavyeyle veya bir araçla bilerek tetiklendi"
+
+#: core/src/codes.rs
+msgid "系统盘的文件系统损坏或硬盘问题"
+msgstr "Sistem diskinde bozuk dosya sistemi veya disk sorunu"
+
+#: core/src/codes.rs
+msgid "关键系统进程意外退出，常见于系统文件损坏或硬盘问题"
+msgstr "Kritik bir sistem işlemi beklenmedik şekilde sona erdi; çoğunlukla bozuk sistem dosyaları veya disk sorunu yüzünden olur"
+
+#: core/src/codes.rs
+msgid "关键系统进程意外退出，常见于硬盘掉线"
+msgstr "Kritik bir sistem işlemi beklenmedik şekilde sona erdi; çoğunlukla disk bağlantısının kopması yüzünden olur"
+
+#: core/src/codes.rs
+msgid "USB 设备或它的驱动问题"
+msgstr "USB aygıtı veya sürücüsü sorunu"
+
+#: core/src/codes.rs
+msgid "处理器的某个核心没有响应，超频时更常见"
+msgstr "Bir işlemci çekirdeği yanıt vermedi; hız aşırtmada daha sık görülür"
+
+#: core/src/codes.rs
+msgid "显卡或显卡驱动没有响应"
+msgstr "Ekran kartı veya sürücüsü yanıt vermedi"
+
+#: core/src/codes.rs
+msgid "硬件错误报告机制出错"
+msgstr "Donanım hatası bildirme düzeneğinin kendisi hata verdi"
+
+#: core/src/codes.rs
+msgid "处理器、内存或主板报告了硬件错误"
+msgstr "İşlemci, bellek veya anakart bir donanım hatası bildirdi"
+
+#: core/src/codes.rs
+msgid "内存硬件问题"
+msgstr "Bellek donanımı sorunu"
+
+#: core/src/codes.rs
+msgid "驱动程序占用处理器过久"
+msgstr "Bir sürücü işlemciyi çok uzun süre meşgul etti"
+
+#: core/src/codes.rs
+msgid "睡眠或唤醒时系统组件没有响应"
+msgstr "Uyku veya uyanma sırasında bir sistem bileşeni yanıt vermedi"
+
+#: core/src/codes.rs
+msgid "硬盘或内存问题"
+msgstr "Disk veya bellek sorunu"
+
+#: core/src/codes.rs
+msgid "整个系统长时间没有响应，多见于虚拟机"
+msgstr "Tüm sistem uzun süre yanıt vermedi; daha çok sanal makinelerde görülür"
+
+#: core/src/codes.rs
+msgid "杀毒、代理等网络过滤软件的驱动问题"
+msgstr "Virüsten koruma veya proxy gibi ağ filtreleme yazılımlarında sürücü sorunu"
+
+#: core/src/codes.rs
+msgid "某个设备的驱动没有响应"
+msgstr "Bir aygıtın sürücüsü yanıt vermedi"
+
+#: core/src/codes.rs
+msgid "先重启电脑再检查更新；仍然失败就运行 Windows 更新疑难解答"
+msgstr "Bilgisayarı yeniden başlatıp güncellemeleri tekrar denetleyin; yine başarısız olursa Windows Update sorun gidericisini çalıştırın"
+
+#: core/src/codes.rs
+msgid "用管理员终端依次运行 DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow，再重试"
+msgstr "Yönetici terminalinde önce DISM /Online /Cleanup-Image /RestoreHealth, ardından sfc /scannow komutunu çalıştırıp yeniden deneyin"
+
+#: core/src/codes.rs
+msgid "安装时系统正在关机"
+msgstr "Yükleme sırasında sistem kapanıyordu"
+
+#: core/src/codes.rs
+msgid "下次会自动重试"
+msgstr "Otomatik olarak yeniden denenecek"
+
+#: core/src/codes.rs
+msgid "这个更新已经不适用，多半是装上了更新的版本"
+msgstr "Bu güncelleme artık geçerli değil; büyük olasılıkla daha yenisi yüklü"
+
+#: core/src/codes.rs
+msgid "不用处理"
+msgstr "Bir şey yapmanız gerekmez"
+
+#: core/src/codes.rs
+msgid "更新要重启后才算完成"
+msgstr "Güncelleme ancak yeniden başlatınca tamamlanır"
+
+#: core/src/codes.rs
+msgid "重启电脑"
+msgstr "Bilgisayarı yeniden başlatın"
+
+#: core/src/codes.rs
+msgid "应用当时正在运行，没法替换它的文件"
+msgstr "Uygulama çalışıyordu, bu yüzden dosyaları değiştirilemedi"
+
+#: core/src/codes.rs
+msgid "完全退出这个应用（包括托盘里的），再到 Microsoft Store 里更新"
+msgstr "Uygulamayı tamamen kapatın (bildirim alanındaki simgesi dahil), ardından Microsoft Store'da güncelleyin"
+
+#: core/src/codes.rs
+msgid "已经装了更新的版本"
+msgstr "Daha yeni bir sürüm zaten yüklü"
+
+#: core/src/codes.rs
+msgid "它依赖的组件有冲突或缺失"
+msgstr "Bağlı olduğu bir bileşen eksik veya çakışıyor"
+
+#: core/src/codes.rs
+msgid "到 Microsoft Store 里重试；仍然失败就重装这个应用"
+msgstr "Microsoft Store'da yeniden deneyin; yine başarısız olursa uygulamayı yeniden yükleyin"
+
+#: core/src/codes.rs
+msgid "应用安装失败"
+msgstr "Uygulama yüklenemedi"
+
+#: core/src/codes.rs
+msgid "找不到更新需要的文件"
+msgstr "Güncelleme için gereken dosyalar bulunamadı"
+
+#: core/src/codes.rs
+msgid "没有权限写入需要更新的文件"
+msgstr "Güncellenecek dosyalara yazma izni yok"
+
+#: core/src/codes.rs
+msgid "暂时关闭第三方杀毒软件后重试"
+msgstr "Üçüncü taraf virüsten koruma yazılımını geçici olarak kapatıp yeniden deneyin"
+
+#: core/src/codes.rs
+msgid "需要更新的文件正被其他程序占用"
+msgstr "Güncellenecek dosyalar başka bir program tarafından kullanılıyor"
+
+#: core/src/codes.rs
+msgid "磁盘空间不足"
+msgstr "Yeterli disk alanı yok"
+
+#: core/src/codes.rs
+msgid "清理系统盘后重试"
+msgstr "Sistem diskinde yer açıp yeniden deneyin"
+
+#: core/src/codes.rs
+msgid "更新自带的安装程序执行失败"
+msgstr "Güncellemenin içindeki yükleyici başarısız oldu"
+
+#: core/src/codes.rs
+msgid "系统的组件存储已损坏"
+msgstr "Sistemin bileşen deposu bozuk"
+
+#: core/src/codes.rs
+msgid "找不到修复系统组件所需的源文件"
+msgstr "Sistem bileşenlerini onarmak için gereken kaynak dosyalar bulunamadı"
+
+#: core/src/codes.rs
+msgid "安装超时"
+msgstr "Yükleme zaman aşımına uğradı"
+
+#: core/src/codes.rs
+msgid "另一个安装正在进行，或者有更新等着重启"
+msgstr "Başka bir yükleme sürüyor veya bir güncelleme yeniden başlatma bekliyor"
+
+#: core/src/codes.rs
+msgid "重启电脑后重试"
+msgstr "Bilgisayarı yeniden başlatıp tekrar deneyin"
+
+#: core/src/codes.rs
+msgid "这一批更新全部失败"
+msgstr "Bu gruptaki tüm güncellemeler başarısız oldu"
+
+#: core/src/codes.rs
+msgid "更新没有下载完整"
+msgstr "Güncelleme tam olarak indirilemedi"
+
+#: core/src/codes.rs
+msgid "检查网络后重试"
+msgstr "Ağı kontrol edip yeniden deneyin"
+
+#: core/src/codes.rs
+msgid "连不上更新服务器"
+msgstr "Güncelleme sunucusuna ulaşılamıyor"
+
+#: core/src/codes.rs
+msgid "检查网络和代理设置后重试"
+msgstr "Ağı ve proxy ayarlarını kontrol edip yeniden deneyin"
+
+#: core/src/codes.rs
+msgid "访问了无效的内存地址"
+msgstr "geçersiz bir bellek adresine erişildi"
+
+#: core/src/codes.rs
+msgid "读取文件时出错，文件所在的磁盘或网络盘可能有问题"
+msgstr "dosya okunurken hata oluştu; dosyanın bulunduğu diskte veya ağ sürücüsünde sorun olabilir"
+
+#: core/src/codes.rs
+msgid "执行了处理器不支持的指令"
+msgstr "işlemcinin desteklemediği bir komut çalıştırıldı"
+
+#: core/src/codes.rs
+msgid "整数除以零"
+msgstr "tam sayı sıfıra bölündü"
+
+#: core/src/codes.rs
+msgid "栈空间耗尽，多半是无限递归"
+msgstr "yığın (stack) alanı tükendi, büyük olasılıkla sonsuz özyineleme"
+
+#: core/src/codes.rs
+msgid "缺少程序需要的 DLL"
+msgstr "programın gerektirdiği bir DLL eksik"
+
+#: core/src/codes.rs
+msgid "DLL 初始化失败"
+msgstr "bir DLL başlatılamadı"
+
+#: core/src/codes.rs
+msgid "堆内存已损坏"
+msgstr "dinamik bellek (heap) bozuldu"
+
+#: core/src/codes.rs
+msgid "程序检测到自身状态异常，主动终止"
+msgstr "program kendi durumunda bir bozukluk saptayıp kendini sonlandırdı"
+
+#: core/src/codes.rs
+msgid "应用内部出现未处理的错误"
+msgstr "uygulama içinde işlenmeyen hata"
+
+#: core/src/codes.rs
+msgid "程序检测到严重错误，主动终止"
+msgstr "program ciddi bir hata saptayıp kendini sonlandırdı"
+
+#: core/src/codes.rs
+msgid "程序主动异常终止"
+msgstr "program kendini olağan dışı biçimde sonlandırdı"
+
+#: core/src/codes.rs
+msgid "触发断点，通常是程序内部检查没有通过"
+msgstr "bir kesme noktasına gelindi, genellikle başarısız bir iç denetim"
+
+#: core/src/codes.rs
+msgid ".NET 程序有未处理的异常"
+msgstr "bir .NET programında işlenmeyen özel durum"
+
+#: core/src/codes.rs
+msgid "C++ 程序有未处理的异常"
+msgstr "bir C++ programında işlenmeyen özel durum"
+
+#: core/src/diagnose/hardware.rs
+msgid "{count} 条"
+msgstr "{count} kayıt"
+
+#: core/src/diagnose/hardware.rs
+msgid "连续记录"
+msgstr "Art arda kayıtlar"
+
+#: core/src/diagnose/hardware.rs
+msgid "来源"
+msgstr "Kaynak"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘坏块"
+msgstr "Bozuk disk blokları"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘有坏块"
+msgstr "Diskte bozuk bloklar var"
+
+#: core/src/diagnose/hardware.rs
+msgid "读写磁盘时遇到了坏块，这部分数据可能读不出来。"
+msgstr "Disk okunurken veya diske yazılırken bozuk bir bloğa rastlandı. Oradaki veriler okunamayabilir."
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘老化或损坏"
+msgstr "Disk eskimiş veya hasarlı"
+
+#: core/src/diagnose/hardware.rs
+msgid "尽快备份重要数据，再检查硬盘健康状态"
+msgstr "Önemli verileri en kısa sürede yedekleyin, ardından diskin sağlık durumunu kontrol edin"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘预警"
+msgstr "Disk arızası uyarısı"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘预告自己快要坏了"
+msgstr "Disk yakında bozulacağını bildiriyor"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘的自我检测认为它即将损坏，随时可能丢失数据。"
+msgstr "Diskin kendi denetimine göre disk bozulmak üzere. Veriler her an kaybolabilir."
+
+#: core/src/diagnose/hardware.rs
+msgid "现在就备份数据，然后更换这块硬盘"
+msgstr "Verilerinizi hemen yedekleyin, ardından bu diski değiştirin"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器"
+msgstr "Disk denetleyicisi"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器出错"
+msgstr "Disk denetleyicisi hatası"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器报告了错误。"
+msgstr "Disk denetleyicisi bir hata bildirdi."
+
+#: core/src/diagnose/hardware.rs
+msgid "数据线、接口或硬盘有问题"
+msgstr "Veri kablosunda, bağlantı noktasında veya diskte sorun"
+
+#: core/src/diagnose/hardware.rs
+msgid "重新插好或更换数据线；仍然出现就先备份数据"
+msgstr "Veri kablosunu yeniden takın veya değiştirin; yine olursa önce verilerinizi yedekleyin"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘读写"
+msgstr "Disk okuma ve yazma"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘读写出现异常"
+msgstr "Disk okuma veya yazmada sorun"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘的一次读写没有顺利完成，系统进行了重试。"
+msgstr "Bir disk okuma veya yazma işlemi sorunsuz tamamlanamadı ve sistem işlemi yeniden denedi."
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘、数据线或 USB 连接不稳定"
+msgstr "Kararsız disk, veri kablosu veya USB bağlantısı"
+
+#: core/src/diagnose/hardware.rs
+msgid "确认是哪块硬盘；如果不是移动硬盘，先备份再检查健康状态"
+msgstr "Hangi disk olduğunu belirleyin; harici disk değilse önce yedekleyin, sonra sağlık durumunu kontrol edin"
+
+#: core/src/diagnose/hardware.rs
+msgid "存储重置"
+msgstr "Depolama sıfırlaması"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘没有及时响应"
+msgstr "Disk zamanında yanıt vermedi"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘长时间没有响应，系统重置了它的连接。这会让电脑短暂卡住。"
+msgstr "Disk uzun süre yanıt vermediği için sistem bağlantısını sıfırladı. Bu, bilgisayarın kısa süre donmasına yol açabilir."
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘固件、存储驱动、数据线或节能设置有问题"
+msgstr "Disk üretici yazılımında, depolama sürücüsünde, veri kablosunda veya güç tasarrufu ayarlarında sorun"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新硬盘固件和主板驱动；反复出现时先备份数据"
+msgstr "Diskin üretici yazılımını ve anakart sürücülerini güncelleyin; tekrarlanıyorsa önce verilerinizi yedekleyin"
+
+#: core/src/diagnose/hardware.rs
+msgid "文件系统"
+msgstr "Dosya sistemi"
+
+#: core/src/diagnose/hardware.rs
+msgid "文件系统有损坏"
+msgstr "Dosya sistemi bozulmuş"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 发现磁盘上的文件系统结构有损坏。"
+msgstr "Windows, bir diskteki dosya sistemi yapısında bozulma buldu."
+
+#: core/src/diagnose/hardware.rs
+msgid "异常断电，或硬盘出现故障"
+msgstr "Ani elektrik kesilmesi veya arızalı disk"
+
+#: core/src/diagnose/hardware.rs
+msgid "先备份，再对该磁盘运行错误检查"
+msgstr "Önce yedekleyin, ardından bu diskte hata denetimi çalıştırın"
+
+#: core/src/diagnose/hardware.rs
+msgid "写入丢失"
+msgstr "Yazarken veri kaybı"
+
+#: core/src/diagnose/hardware.rs
+msgid "有数据没能写进磁盘"
+msgstr "Bazı veriler diske yazılamadı"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 没能把缓存里的数据写进磁盘，那部分内容已经丢失。"
+msgstr "Windows önbellekteki verileri diske yazamadı ve bu veriler kayboldu."
+
+#: core/src/diagnose/hardware.rs
+msgid "移动硬盘或 U 盘没有安全弹出就拔掉，或者连接中断"
+msgstr "Harici disk veya USB bellek güvenle çıkarılmadan söküldü ya da bağlantı koptu"
+
+#: core/src/diagnose/hardware.rs
+msgid "检查当时正在写的文件；如果是固定硬盘，尽快备份并检查健康状态"
+msgstr "O sırada yazılan dosyaları kontrol edin; dahili bir diskse kısa sürede yedekleyip sağlık durumunu kontrol edin"
+
+#: core/src/diagnose/hardware.rs
+msgid "还原点"
+msgstr "Geri yükleme noktaları"
+
+#: core/src/diagnose/hardware.rs
+msgid "还原点被系统删除"
+msgstr "Geri yükleme noktaları sistem tarafından silindi"
+
+#: core/src/diagnose/hardware.rs
+msgid "系统没法继续保留卷影副本，已把它们删掉。这个盘之前的还原点和“以前的版本”不能再用。"
+msgstr "Sistem gölge kopyaları saklayamadığı için sildi. Bu diskteki daha eski geri yükleme noktaları ve “Önceki Sürümler” artık kullanılamaz."
+
+#: core/src/diagnose/hardware.rs
+msgid "留给还原点的空间不够，或当时磁盘太忙"
+msgstr "Geri yükleme noktalarına ayrılan alan yetersizdi veya disk o sırada çok meşguldü"
+
+#: core/src/diagnose/hardware.rs
+msgid "需要还原点的话，在“系统保护”里调大它能用的空间"
+msgstr "Geri yükleme noktalarına ihtiyacınız varsa “Sistem Koruması” bölümünde onlara daha çok alan ayırın"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘 {number}"
+msgstr "Disk {number}"
+
+#: core/src/diagnose/hardware.rs
+msgid "在“磁盘管理”里能看到这个编号对应哪块硬盘"
+msgstr "Bu numaranın hangi diske ait olduğunu “Disk Yönetimi” gösterir"
+
+#: core/src/diagnose/hardware.rs
+msgid "设备"
+msgstr "Aygıt"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器 APIC ID {id}"
+msgstr "İşlemci APIC ID {id}"
+
+#: core/src/diagnose/hardware.rs
+msgid "已纠正的硬件错误"
+msgstr "Düzeltilen donanım hataları"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬件错误（已自动纠正）"
+msgstr "Donanım hatası (otomatik düzeltildi)"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器、内存或 PCIe 设备报告了一个错误，硬件已自动纠正。"
+msgstr "İşlemci, bellek veya bir PCIe aygıtı hata bildirdi ve donanım bunu otomatik olarak düzeltti."
+
+#: core/src/diagnose/hardware.rs
+msgid "超频、供电或某个设备接触不良"
+msgstr "Hız aşırtma, güç beslemesi veya tam oturmamış bir aygıt"
+
+#: core/src/diagnose/hardware.rs
+msgid "偶尔出现可以忽略；大量出现时先取消超频，再更新主板 BIOS"
+msgstr "Ara sıra olursa göz ardı edilebilir; çok sayıdaysa önce hız aşırtmayı kaldırın, ardından anakart BIOS'unu güncelleyin"
+
+#: core/src/diagnose/hardware.rs
+msgid "严重硬件错误"
+msgstr "Ciddi donanım hatası"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器、内存或 PCIe 设备报告了无法纠正的错误。"
+msgstr "İşlemci, bellek veya bir PCIe aygıtı düzeltilemeyen bir hata bildirdi."
+
+#: core/src/diagnose/hardware.rs
+msgid "超频不稳定、温度过高，或硬件有故障"
+msgstr "Kararsız hız aşırtma, aşırı ısınma veya arızalı donanım"
+
+#: core/src/diagnose/hardware.rs
+msgid "先取消超频并检查温度；仍然出现就逐一排查内存和处理器"
+msgstr "Önce hız aşırtmayı kaldırıp sıcaklığı kontrol edin; yine olursa belleği ve işlemciyi tek tek sınayın"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动"
+msgstr "Ekran kartı sürücüsü"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动停止响应"
+msgstr "Ekran kartı sürücüsü yanıt vermedi"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动一度没有响应，系统已将它恢复。当时屏幕可能黑了一下。"
+msgstr "Ekran kartı sürücüsü bir süre yanıt vermedi ve sistem onu kurtardı. O sırada ekran kısa süre kararmış olabilir."
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动有缺陷、超频或显卡过热"
+msgstr "Hatalı ekran kartı sürücüsü, hız aşırtma veya aşırı ısınan ekran kartı"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频"
+msgstr "Ekran kartı sürücüsünü güncelleyin ve ekran kartındaki hız aşırtmayı kaldırın"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动报告错误"
+msgstr "Ekran kartı sürücüsü hata bildirdi"
+
+#: core/src/diagnose/hardware.rs
+msgid "NVIDIA 显卡驱动记下了一个错误。当时画面可能卡住、花屏或闪黑。"
+msgstr "NVIDIA ekran kartı sürücüsü bir hata kaydetti. O sırada görüntü donmuş, bozulmuş veya bir an kararmış olabilir."
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动有缺陷、超频不稳定或显卡过热"
+msgstr "Hatalı ekran kartı sürücüsü, kararsız hız aşırtma veya aşırı ısınan ekran kartı"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频；只在某个游戏里出现时先更新那个游戏"
+msgstr "Ekran kartı sürücüsünü güncelleyin ve ekran kartındaki hız aşırtmayı kaldırın; yalnızca tek bir oyunda oluyorsa önce o oyunu güncelleyin"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡重置"
+msgstr "Ağ bağdaştırıcısı sıfırlaması"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡被重置"
+msgstr "Ağ bağdaştırıcısı sıfırlandı"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡没有正常工作，系统把它重置了。网络会短暂中断。"
+msgstr "Ağ bağdaştırıcısı düzgün çalışmadığı için sistem onu sıfırladı. Ağ bağlantısı kısa süre kesilir."
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡驱动有缺陷，或网卡节能设置有问题"
+msgstr "Hatalı ağ sürücüsü veya bağdaştırıcının güç tasarrufu ayarlarında sorun"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新网卡驱动；反复出现时，在设备管理器里关掉它的节能选项"
+msgstr "Ağ sürücüsünü güncelleyin; tekrarlanıyorsa Aygıt Yöneticisi'nde güç tasarrufu seçeneğini kapatın"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器"
+msgstr "Bluetooth bağdaştırıcısı"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器停止工作"
+msgstr "Bluetooth bağdaştırıcısı çalışmayı durdurdu"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器出错，系统停用了它。蓝牙设备会全部断开。"
+msgstr "Bluetooth bağdaştırıcısı hata verdi ve sistem onu devre dışı bıraktı. Tüm Bluetooth aygıtlarının bağlantısı kesilir."
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙驱动有缺陷，或适配器接触不良"
+msgstr "Hatalı Bluetooth sürücüsü veya tam oturmamış bağdaştırıcı"
+
+#: core/src/diagnose/hardware.rs
+msgid "重启电脑；反复出现时更新蓝牙驱动，USB 适配器换一个接口"
+msgstr "Bilgisayarı yeniden başlatın; tekrarlanıyorsa Bluetooth sürücüsünü güncelleyin, USB bağdaştırıcısını başka bir bağlantı noktasına takın"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存检测"
+msgstr "Bellek testi"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存检测发现错误"
+msgstr "Bellek testi hata buldu"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 内存诊断查出内存有硬件错误。这会造成蓝屏、程序崩溃和文件损坏。"
+msgstr "Windows Bellek Tanılama, bellekte donanım hataları buldu. Bunlar mavi ekrana, program çökmelerine ve dosyaların bozulmasına yol açar."
+
+#: core/src/diagnose/hardware.rs
+msgid "内存条损坏、没插好，或内存超频不稳定"
+msgstr "Arızalı veya iyi takılmamış bellek modülü ya da kararsız bellek hız aşırtması"
+
+#: core/src/diagnose/hardware.rs
+msgid "先恢复内存默认频率并重新插好；再测仍有错误，就逐条测试并更换坏的那条"
+msgstr "Önce belleği varsayılan hızına döndürüp yeniden takın; hatalar sürerse modülleri tek tek sınayıp arızalı olanı değiştirin"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡一度停止响应"
+msgstr "Ekran kartı bir süre yanıt vermedi"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡没有及时完成工作，系统重置了它，没有蓝屏。当时画面可能卡住或闪黑。"
+msgstr "Ekran kartı işini zamanında bitiremedi ve sistem onu sıfırladı; mavi ekran oluşmadı. O sırada görüntü donmuş veya bir an kararmış olabilir."
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频；只在某个程序里出现时先更新那个程序"
+msgstr "Ekran kartı sürücüsünü güncelleyin ve ekran kartındaki hız aşırtmayı kaldırın; yalnızca tek bir programda oluyorsa önce o programı güncelleyin"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器"
+msgstr "USB denetleyicisi"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器出错"
+msgstr "USB denetleyicisi hatası"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器或某个 USB 设备出错，系统把它恢复了，没有蓝屏。"
+msgstr "USB denetleyicisi veya bir USB aygıtı hata verdi ve sistem onu kurtardı; mavi ekran oluşmadı."
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 设备、线材或主板芯片组驱动有问题"
+msgstr "USB aygıtında, kabloda veya anakart yonga seti sürücüsünde sorun"
+
+#: core/src/diagnose/hardware.rs
+msgid "回想当时插拔或使用了哪个 USB 设备，换一个接口再试"
+msgstr "O sırada hangi USB aygıtını taktığınızı, çıkardığınızı veya kullandığınızı düşünün ve başka bir bağlantı noktası deneyin"
+
+#: core/src/diagnose/hardware.rs
+msgid "内核错误"
+msgstr "Çekirdek hatası"
+
+#: core/src/diagnose/hardware.rs
+msgid "系统内核出过一次错"
+msgstr "Sistem çekirdeğinde bir hata oluştu"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 内核或某个驱动出错，系统自己恢复了，没有蓝屏。"
+msgstr "Windows çekirdeği veya bir sürücü hata verdi ve sistem kendi kendine toparlandı; mavi ekran oluşmadı."
+
+#: core/src/diagnose/hardware.rs
+msgid "驱动程序有缺陷"
+msgstr "Hatalı sürücü"
+
+#: core/src/diagnose/hardware.rs
+msgid "偶尔一次可以忽略；反复出现时更新主板、显卡和网卡驱动"
+msgstr "Arada bir olursa göz ardı edilebilir; tekrarlanıyorsa anakart, ekran kartı ve ağ sürücülerini güncelleyin"
+
+#: core/src/diagnose/hardware.rs
+msgid "错误代码"
+msgstr "Hata kodu"
+
+#: core/src/diagnose/hardware.rs
+msgid "写错误报告的时刻，出错会更早一点"
+msgstr "Hata raporunun yazıldığı an; hatanın kendisi biraz daha önce oldu"
+
+#: core/src/diagnose/hardware.rs
+msgctxt "小数点"
+msgid "."
+msgstr ","
+
+#: core/src/diagnose/hardware.rs
+msgid "内存不足"
+msgstr "Yetersiz bellek"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存不够用了"
+msgstr "Bilgisayarın belleği yetmedi"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存和虚拟内存几乎用尽。这时程序会变得很慢，也可能崩溃。"
+msgstr "Bellek ve sanal bellek neredeyse tükendi. Bu durumda programlar çok yavaşlar ve çökebilir."
+
+#: core/src/diagnose/hardware.rs
+msgid "某个程序占用过多内存，或者内存在慢慢泄漏"
+msgstr "Bir program çok fazla bellek kullanıyor veya bellek yavaş yavaş sızıyor"
+
+#: core/src/diagnose/hardware.rs
+msgid "关掉占用最多的程序；经常出现时让系统自动管理虚拟内存，或加装内存"
+msgstr "En çok bellek kullanan programları kapatın; sık oluyorsa sanal belleği sistemin yönetmesine izin verin veya bellek ekleyin"
+
+#: core/src/diagnose/hardware.rs
+msgid "占用最多"
+msgstr "En çok kullananlar"
+
+#: core/src/diagnose/program.rs
+msgid ".NET 异常"
+msgstr ".NET özel durumu"
+
+#: core/src/diagnose/program.rs
+msgid ".NET 未处理异常"
+msgstr "İşlenmeyen .NET özel durumu"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 因未处理的 .NET 异常而退出。"
+msgstr "{app} programı, işlenmeyen bir .NET özel durumu nedeniyle kapandı."
+
+#: core/src/diagnose/program.rs
+msgid "程序自身的缺陷，或它依赖的文件、配置有问题"
+msgstr "Programın kendi hatası veya bağlı olduğu dosya ya da ayarlarda sorun"
+
+#: core/src/diagnose/program.rs
+msgid "更新程序；如果是你自己开发的，原始记录里有调用栈"
+msgstr "Programı güncelleyin; programı siz geliştirdiyseniz çağrı yığını özgün kayıtta yer alır"
+
+#: core/src/diagnose/program.rs
+msgid "异常代码"
+msgstr "Özel durum kodu"
+
+#: core/src/diagnose/program.rs
+msgid "出错模块"
+msgstr "Hatalı modül"
+
+#: core/src/diagnose/program.rs
+msgid "程序版本"
+msgstr "Program sürümü"
+
+#: core/src/diagnose/program.rs
+msgid "程序路径"
+msgstr "Program yolu"
+
+#: core/src/diagnose/program.rs
+msgid "模块路径"
+msgstr "Modül yolu"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 意外退出，原因是{reason}。"
+msgstr "{app} programı beklenmedik şekilde kapandı. Neden: {reason}."
+
+#: core/src/diagnose/program.rs
+msgid "{app} 意外退出。"
+msgstr "{app} programı beklenmedik şekilde kapandı."
+
+#: core/src/diagnose/program.rs
+msgid "出错模块 {module}"
+msgstr "Hatalı modül: {module}"
+
+#: core/src/diagnose/program.rs
+msgid "日志没有记下崩溃发生在哪个模块"
+msgstr "Günlükte hangi modülde çöktüğü belirtilmiyor"
+
+#: core/src/diagnose/program.rs
+msgid "更新或重装这个程序"
+msgstr "Bu programı güncelleyin veya yeniden yükleyin"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在程序自己的代码里，多半是程序缺陷"
+msgstr "Çökme programın kendi kodunda gerçekleşti; büyük olasılıkla bir program hatası"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在显卡驱动 {module} 里"
+msgstr "Çökme {module} ekran kartı sürücüsünde gerçekleşti"
+
+#: core/src/diagnose/program.rs
+msgid "更新显卡驱动；如果最近刚更新过，试试回退到上一版"
+msgstr "Ekran kartı sürücüsünü güncelleyin; kısa süre önce güncellediyseniz önceki sürüme dönmeyi deneyin"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在公共系统组件 {module} 里，但通常是程序自身或它的插件用错了，不代表 Windows 坏了"
+msgstr "Çökme {module} adlı ortak sistem bileşeninde gerçekleşti, ama genellikle programın kendisi veya bir eklentisi onu yanlış kullanmıştır. Bu, Windows'un bozuk olduğu anlamına gelmez"
+
+#: core/src/diagnose/program.rs
+msgid "更新这个程序，并停用它的插件再试"
+msgstr "Bu programı güncelleyin ve eklentilerini kapatarak yeniden deneyin"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在 {module} 里，它可能是程序的组件，也可能是注入进来的其他软件"
+msgstr "Çökme {module} modülünde gerçekleşti; bu modül programın bir parçası veya programa sonradan eklenen başka bir yazılım olabilir"
+
+#: core/src/diagnose/program.rs
+msgid "更新程序和这个模块所属的软件"
+msgstr "Programı ve bu modülün ait olduğu yazılımı güncelleyin"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 的窗口停止响应，随后被关闭。"
+msgstr "{app} programının penceresi yanıt vermedi ve ardından kapatıldı."
+
+#: core/src/diagnose/program.rs
+msgid "停止响应后被关闭"
+msgstr "Yanıt vermeyince kapatıldı"
+
+#: core/src/diagnose/program.rs
+msgid "程序正在等待磁盘、网络或其他程序"
+msgstr "Program diski, ağı veya başka bir programı bekliyordu"
+
+#: core/src/diagnose/program.rs
+msgid "程序内部死锁或计算量过大"
+msgstr "Program içinde kilitlenme veya aşırı hesaplama yükü"
+
+#: core/src/diagnose/program.rs
+msgid "偶尔一次可以忽略；反复出现时更新程序，并看看当时磁盘是否繁忙"
+msgstr "Arada bir olursa göz ardı edilebilir; tekrarlanıyorsa programı güncelleyin ve o sırada diskin meşgul olup olmadığına bakın"
+
+#: core/src/diagnose/remark.rs
+msgid "写下它的时候系统正在关机，别的组件已经停了，所以才报错。重新开机后就没事。"
+msgstr "Bu kayıt yazılırken sistem kapanıyordu. Diğer bileşenler zaten durmuştu, hata bu yüzden oluştu. Bilgisayar yeniden açılınca sorun kalmaz."
+
+#: core/src/diagnose/remark.rs
+msgid "网卡的接口被移除时留下的说明，原文里也写了它不一定是错误。睡眠唤醒、开关 VPN 或虚拟网卡时都会出现。"
+msgstr "Bir ağ arabirimi kaldırıldığında bırakılan not; kendi metni de bunun hata olmayabileceğini söyler. Uykudan uyanırken ve VPN veya sanal ağ bağdaştırıcısı açılıp kapatılırken görülür."
+
+#: core/src/diagnose/remark.rs
+msgid "后台组件想用一个没有权限的功能，被系统拒绝。微软说明这是设计如此，不影响使用。"
+msgstr "Bir arka plan bileşeni izni olmayan bir özelliği kullanmak istedi ve sistem bunu reddetti. Microsoft bunun tasarım gereği olduğunu belirtiyor; kullanımı etkilemez."
+
+#: core/src/diagnose/remark.rs
+msgid "某个后台组件没有按时启动。偶尔出现不影响使用，系统需要时会再试。"
+msgstr "Bir arka plan bileşeni zamanında başlamadı. Ara sıra olması kullanımı etkilemez; sistem gerektiğinde yeniden dener."
+
+#: core/src/diagnose/remark.rs
+msgid "错误 {code}：{meaning}。{advice}。"
+msgstr "Hata {code}: {meaning}. {advice}."
+
+#: core/src/diagnose/remark.rs
+msgid "一个性能分析工具想附加到 .NET 程序上，没有成功。程序本身照常运行。"
+msgstr "Bir performans analizi aracı bir .NET programına bağlanmayı denedi, ama başaramadı. Program normal çalışmaya devam eder."
+
+#: core/src/diagnose/remark.rs
+msgid "某个软件的性能计数器没法读取，只影响性能监视，不影响使用。"
+msgstr "Bir yazılımın performans sayaçları okunamıyor. Bu yalnızca performans izlemeyi etkiler, normal kullanımı etkilemez."
+
+#: core/src/diagnose/remark.rs
+msgid "蓝牙适配器有一次回应不符合预期，驱动已经跳过它。蓝牙设备没有断开的话不用管。"
+msgstr "Bluetooth bağdaştırıcısı bir kez beklenmedik bir yanıt verdi ve sürücü bunu atladı. Bluetooth aygıtlarının bağlantısı kesilmediyse bir şey yapmanız gerekmez."
+
+#: core/src/diagnose/remark.rs
+msgid "快速启动没有成功，这次改成了普通开机，只是慢一点，不影响使用。"
+msgstr "Hızlı başlatma işe yaramadı, bu yüzden bilgisayar normal yoldan açıldı. Bu yalnızca biraz daha yavaştır ve kullanımı etkilemez."
+
+#: core/src/diagnose/remark.rs
+msgid "某个设备的驱动在开机时没有马上加载好，通常随后会自动重试。设备能用就不用管。"
+msgstr "Bir aygıtın sürücüsü açılışta hemen yüklenmedi. Genellikle kısa süre sonra yeniden denenir. Aygıt çalışıyorsa bir şey yapmanız gerekmez."
+
+#: core/src/diagnose/remark.rs
+msgid "有驱动没有在开机时加载。其中 dam 在台式机上常年如此；其他名字多半来自已经不用的软件。"
+msgstr "Bazı sürücüler açılışta yüklenmedi. Masaüstü bilgisayarlarda dam her zaman bunların arasındadır; diğer adlar çoğunlukla artık kullanılmayan yazılımlardan kalmadır."
+
+#: core/src/diagnose/remark.rs
+msgid "安装程序想先关掉一个正在运行的程序，没有成功。最多是装完要重启一次。"
+msgstr "Yükleyici önce çalışan bir programı kapatmak istedi, ama başaramadı. En fazla, yüklemeden sonra yeniden başlatmak gerekir."
+
+#: core/src/diagnose/remark.rs
+msgid "这个程序"
+msgstr "Bu program"
+
+#: core/src/diagnose/remark.rs
+msgid "{file} 需要的运行库没有找到。如果它打不开，安装对应的 Microsoft Visual C++ 运行库；能正常打开就不用管。"
+msgstr "{file} için gereken çalışma zamanı kitaplığı bulunamadı. Açılmıyorsa uygun Microsoft Visual C++ Yeniden Dağıtılabilir paketini yükleyin; normal açılıyorsa bir şey yapmanız gerekmez."
+
+#: core/src/diagnose/remark.rs
+msgid "{file} 自带的清单文件写得不合规范。它能正常打开就不用管，打不开就重装。"
+msgstr "{file} içindeki manifest dosyası kurallara uygun yazılmamış. Normal açılıyorsa bir şey yapmanız gerekmez; açılmıyorsa yeniden yükleyin."
+
+#: core/src/diagnose/remark.rs
+msgid "Windows 搜索的索引没法接着用，服务会自动重启并重建索引。这段时间里搜索可能找不全。"
+msgstr "Windows Arama dizini artık kullanılamıyor. Hizmet kendiliğinden yeniden başlar ve dizini yeniden oluşturur. Bu sürede aramalar eksik sonuç verebilir."
+
+#: core/src/diagnose/remark.rs
+msgid "系统没能为蓝屏转储做好准备，以后蓝屏可能不会留下转储文件。检查虚拟内存是否被关掉。"
+msgstr "Sistem mavi ekran dökümü için hazırlık yapamadı; bundan sonraki mavi ekranlarda döküm dosyası kalmayabilir. Sanal belleğin kapalı olup olmadığını kontrol edin."
+
+#: core/src/diagnose/remark.rs
+msgid "某个程序"
+msgstr "Programlardan biri"
+
+#: core/src/diagnose/remark.rs
+msgid "Windows 发现 {app} 的内存占用涨得比较快，记下来做统计。不代表它一定有问题；如果它一直越用越多，可以重启它。"
+msgstr "{app}: Windows bu programın bellek kullanımının hızlı arttığını fark etti ve istatistik için not aldı. Bu, mutlaka bir sorun olduğu anlamına gelmez; kullanım artmayı sürdürürse programı yeniden başlatabilirsiniz."
+
+#: core/src/diagnose/remark.rs
+msgid "Microsoft Store 的一次安装或更新没有完成，这是给微软的统计，会自动重试。"
+msgstr "Bir Microsoft Store yüklemesi veya güncellemesi tamamlanmadı. Bu, Microsoft için bir istatistiktir; işlem otomatik olarak yeniden denenir."
+
+#: core/src/diagnose/remark.rs
+msgid "{app} 自带的错误上报组件留下的记录，不是 Windows 发现的故障。"
+msgstr "{app}: Bu kaydı programın kendi hata bildirme bileşeni bıraktı. Windows'un bulduğu bir arıza değildir."
+
+#: core/src/diagnose/service.rs
+msgid "服务所属的软件有缺陷，或它依赖的组件不可用"
+msgstr "Hizmetin ait olduğu yazılımda hata var veya bağlı olduğu bir bileşen kullanılamıyor"
+
+#: core/src/diagnose/service.rs
+msgid "如果相关软件工作正常，可以忽略；否则更新或重装那个软件"
+msgstr "İlgili yazılım normal çalışıyorsa göz ardı edilebilir; çalışmıyorsa o yazılımı güncelleyin veya yeniden yükleyin"
+
+#: core/src/diagnose/service.rs
+msgid "本次开机累计"
+msgstr "Bu açılıştan beri"
+
+#: core/src/diagnose/service.rs
+msgid "意外终止"
+msgstr "Beklenmedik şekilde sona erdi"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”意外终止。"
+msgstr "“{name}” hizmeti beklenmedik şekilde sona erdi."
+
+#: core/src/diagnose/service.rs
+msgid "启动失败"
+msgstr "Başlatılamadı"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”没能启动。"
+msgstr "“{name}” hizmeti başlatılamadı."
+
+#: core/src/diagnose/service.rs
+msgid "出错停止"
+msgstr "Hata nedeniyle durdu"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”出错后停止。"
+msgstr "“{name}” hizmeti bir hatadan sonra durdu."
+
+#: core/src/diagnose/service.rs
+msgid "它依赖的服务“{needs}”没有启动成功"
+msgstr "Bağlı olduğu “{needs}” hizmeti başlamadı"
+
+#: core/src/diagnose/service.rs
+msgid "先解决它依赖的那个服务，这一个通常会跟着恢复"
+msgstr "Önce bağlı olduğu hizmeti düzeltin; bu hizmet de genellikle onunla birlikte düzelir"
+
+#: core/src/diagnose/service.rs
+msgid "依赖的服务"
+msgstr "Bağlı olduğu hizmet"
+
+#: core/src/diagnose/service.rs
+msgid "等待了"
+msgstr "Bekleme süresi"
+
+#: core/src/diagnose/service.rs
+msgid "当时磁盘或处理器很忙，或者服务自己卡住了"
+msgstr "O sırada disk veya işlemci çok meşguldü ya da hizmetin kendisi takıldı"
+
+#: core/src/diagnose/service.rs
+msgid "刚开机时偶尔一次可以忽略；反复出现时更新它所属的软件"
+msgstr "Açılıştan hemen sonra arada bir olursa göz ardı edilebilir; tekrarlanıyorsa ait olduğu yazılımı güncelleyin"
+
+#: core/src/diagnose/service.rs
+msgid "没有响应"
+msgstr "Yanıt yok"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”迟迟没有响应。"
+msgstr "“{name}” hizmeti uzun süre yanıt vermedi."
+
+#: core/src/diagnose/service.rs
+msgid "服务自定义代码"
+msgstr "Hizmetin kendi kodu"
+
+#: core/src/diagnose/service.rs
+msgid "登录账户"
+msgstr "Oturum açma hesabı"
+
+#: core/src/diagnose/service.rs
+msgid "账户的密码改过，或者账户被停用、没有登录权限"
+msgstr "Hesabın parolası değiştirilmiş ya da hesap devre dışı veya oturum açma izni yok"
+
+#: core/src/diagnose/service.rs
+msgid "在“服务”管理工具里打开它的属性，重新填写登录账户的密码"
+msgstr "“Hizmetler” aracında hizmetin özelliklerini açın ve oturum açma hesabının parolasını yeniden girin"
+
+#: core/src/diagnose/service.rs
+msgid "登录失败"
+msgstr "Oturum açılamadı"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”没能用指定的账户登录。"
+msgstr "“{name}” hizmeti belirtilen hesapla oturum açamadı."
+
+#: core/src/diagnose/service.rs
+msgid "出错的步骤"
+msgstr "Başarısız adım"
+
+#: core/src/diagnose/service.rs
+msgid "错误"
+msgstr "Hata"
+
+#: core/src/diagnose/service.rs
+msgid "卷影复制"
+msgstr "Birim Gölge Kopyası"
+
+#: core/src/diagnose/service.rs
+msgid "卷影复制出错"
+msgstr "Birim Gölge Kopyası hatası"
+
+#: core/src/diagnose/service.rs
+msgid "还原点或备份可能没做成"
+msgstr "Geri yükleme noktaları veya yedekler oluşturulamamış olabilir"
+
+#: core/src/diagnose/service.rs
+msgid "负责生成还原点和备份快照的服务出错了，当时的备份可能没有完成。"
+msgstr "Geri yükleme noktalarını ve yedekleme anlık görüntülerini oluşturan hizmet hata verdi. O sıradaki yedekleme tamamlanmamış olabilir."
+
+#: core/src/diagnose/service.rs
+msgid "磁盘空间不足，或者两个备份软件同时在运行"
+msgstr "Yeterli disk alanı yok veya iki yedekleme programı aynı anda çalışıyor"
+
+#: core/src/diagnose/service.rs
+msgid "备份软件的组件损坏或没有卸载干净"
+msgstr "Bir yedekleme programının bileşenleri bozuk veya tam kaldırılmamış"
+
+#: core/src/diagnose/service.rs
+msgid "打开备份软件，确认最近一次备份是否成功；没有就手动再做一次"
+msgstr "Yedekleme programınızı açıp son yedeklemenin başarılı olduğundan emin olun; değilse elle yeniden yedekleyin"
+
+#: core/src/diagnose/stop.rs
+msgid "最后一条日志"
+msgstr "Son günlük kaydı"
+
+#: core/src/diagnose/stop.rs
+msgid "重新开机"
+msgstr "Yeniden açılış"
+
+#: core/src/diagnose/stop.rs
+msgid "中断时长"
+msgstr "Kesinti süresi"
+
+#: core/src/diagnose/stop.rs
+msgid "异常关机"
+msgstr "Beklenmeyen kapanma"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑没有正常关机"
+msgstr "Bilgisayar düzgün kapatılmadı"
+
+#: core/src/diagnose/stop.rs
+msgid "中断 {span}"
+msgstr "Kesinti: {span}"
+
+#: core/src/diagnose/stop.rs
+msgid "过热关机"
+msgstr "Aşırı ısınma nedeniyle kapanma"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑因过热关机"
+msgstr "Bilgisayar aşırı ısınma nedeniyle kapandı"
+
+#: core/src/diagnose/stop.rs
+msgid "温度达到了主板设定的上限，Windows 为了保护硬件把电脑关掉了。"
+msgstr "Sıcaklık anakartın belirlediği sınıra ulaştı ve Windows donanımı korumak için bilgisayarı kapattı."
+
+#: core/src/diagnose/stop.rs
+msgid "散热器积灰、风扇不转或硅脂老化"
+msgstr "Tozlanmış soğutucu, dönmeyen fan veya eskimiş termal macun"
+
+#: core/src/diagnose/stop.rs
+msgid "通风不好，或长时间高负载"
+msgstr "Yetersiz havalandırma veya uzun süreli ağır yük"
+
+#: core/src/diagnose/stop.rs
+msgid "先清灰并确认风扇在转，再看看高负载时的温度"
+msgstr "Önce tozu temizleyip fanların döndüğünden emin olun, ardından ağır yük altındaki sıcaklığa bakın"
+
+#: core/src/diagnose/stop.rs
+msgid "长按电源键强制关机"
+msgstr "Güç düğmesi basılı tutularak kapatıldı"
+
+#: core/src/diagnose/stop.rs
+msgid "强制关机"
+msgstr "Zorla kapatma"
+
+#: core/src/diagnose/stop.rs
+msgid "日志记录到电源键被长按，电脑因此被强制关闭。"
+msgstr "Günlüğe göre güç düğmesi basılı tutuldu ve bilgisayar bu yüzden zorla kapandı."
+
+#: core/src/diagnose/stop.rs
+msgid "通常是系统卡死后手动强制关机"
+msgstr "Genellikle sistem donduktan sonra elle yapılan zorla kapatma"
+
+#: core/src/diagnose/stop.rs
+msgid "如果经常卡死，留意卡死前在运行什么程序"
+msgstr "Sık sık donuyorsa donmadan önce hangi programların çalıştığına dikkat edin"
+
+#: core/src/diagnose/stop.rs
+msgid "关机过程没有完成"
+msgstr "Kapanma tamamlanmadı"
+
+#: core/src/diagnose/stop.rs
+msgid "系统收到了关机或重启请求，但没有走完关机流程就停止了。"
+msgstr "Sistemden kapanması veya yeniden başlaması istendi, ama sistem kapanma tamamlanmadan durdu."
+
+#: core/src/diagnose/stop.rs
+msgid "某个驱动或程序卡住了关机过程"
+msgstr "Bir sürücü veya program kapanma sırasında takıldı"
+
+#: core/src/diagnose/stop.rs
+msgid "关机时被切断了电源"
+msgstr "Kapanma sırasında güç kesildi"
+
+#: core/src/diagnose/stop.rs
+msgid "如果反复出现，先更新主板、显卡和网卡驱动"
+msgstr "Tekrarlanıyorsa önce anakart, ekran kartı ve ağ sürücülerini güncelleyin"
+
+#: core/src/diagnose/stop.rs
+msgid "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。停止后过了 {span}才重新开机，不是自动重启。日志只能证明没有正常关机，看不出具体原因。"
+msgstr "Sistem aniden durdu; öncesinde kapanma kaydı da mavi ekran kodu da yok. Ancak {span} sonra yeniden açıldı, yani bu otomatik bir yeniden başlatma değildi. Günlük yalnızca bilgisayarın düzgün kapanmadığını kanıtlar, nedenini göstermez."
+
+#: core/src/diagnose/stop.rs
+msgid "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。日志只能证明没有正常关机，看不出具体原因。"
+msgstr "Sistem aniden durdu; öncesinde kapanma kaydı da mavi ekran kodu da yok. Günlük yalnızca bilgisayarın düzgün kapanmadığını kanıtlar, nedenini göstermez."
+
+#: core/src/diagnose/stop.rs
+msgid "停电、关掉插排或拔了电源"
+msgstr "Elektrik kesintisi, kapatılan çoklu priz veya çekilen fiş"
+
+#: core/src/diagnose/stop.rs
+msgid "长按电源键或按了重启键"
+msgstr "Güç düğmesinin basılı tutulması veya sıfırlama düğmesine basılması"
+
+#: core/src/diagnose/stop.rs
+msgid "系统彻底卡死，来不及写日志"
+msgstr "Sistem tamamen dondu ve günlüğe yazmaya vakit bulamadı"
+
+#: core/src/diagnose/stop.rs
+msgid "电源或主板供电不稳"
+msgstr "Kararsız güç kaynağı veya anakart güç beslemesi"
+
+#: core/src/diagnose/stop.rs
+msgid "先回想当时有没有断电或手动断开电源"
+msgstr "Önce düşünün: O sırada elektrik kesildi mi ya da biri fişi çekti mi?"
+
+#: core/src/diagnose/stop.rs
+msgid "如果没有，且总在高负载时发生，再检查电源和温度"
+msgstr "Böyle bir şey olmadıysa ve sorun hep ağır yük altında çıkıyorsa güç kaynağını ve sıcaklığı kontrol edin"
+
+#: core/src/diagnose/stop.rs
+msgid "蓝屏代码"
+msgstr "Mavi ekran kodu"
+
+#: core/src/diagnose/stop.rs
+msgid "转储文件"
+msgstr "Döküm dosyası"
+
+#: core/src/diagnose/stop.rs
+msgid "写入时出错，没有留下"
+msgstr "Yazarken hata oluştu, dosya kalmadı"
+
+#: core/src/diagnose/stop.rs
+msgid "蓝屏 {hex}"
+msgstr "Mavi ekran {hex}"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑蓝屏"
+msgstr "Mavi ekran"
+
+#: core/src/diagnose/stop.rs
+msgid "Windows 遇到无法恢复的错误，蓝屏后重新启动。"
+msgstr "Windows düzeltemediği bir hatayla karşılaştı, mavi ekran gösterdi ve yeniden başladı."
+
+#: core/src/diagnose/stop.rs
+msgid "这个代码常见于：{cause}"
+msgstr "Bu kodun yaygın nedenleri: {cause}"
+
+#: core/src/diagnose/stop.rs
+msgid "回想蓝屏前是否新装了驱动、软件或硬件"
+msgstr "Düşünün: Mavi ekrandan kısa süre önce yeni bir sürücü, yazılım veya donanım yüklendi mi?"
+
+#: core/src/diagnose/stop.rs
+msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
+msgstr "İlgili sürücüyü güncelleyin veya önceki sürüme döndürün; mavi ekran tekrarlanıyorsa belleği ve diski kontrol edin"
+
+#: core/src/diagnose/stop.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "Windows güncellemesi yüklendi: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "新增了驱动：{name}"
+msgstr "Yeni sürücü eklendi: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "安装了设备驱动：{name}"
+msgstr "Aygıt sürücüsü yüklendi: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "安装了软件：{name}"
+msgstr "Yazılım yüklendi: {name}"
+
+#: core/src/diagnose/update.rs
+msgid "失败次数"
+msgstr "Başarısız oldu"
+
+#: core/src/diagnose/update.rs
+msgid "系统的说明"
+msgstr "Windows açıklaması"
+
+#: core/src/diagnose/update.rs
+msgid "来自"
+msgstr "Kaynak"
+
+#: core/src/diagnose/update.rs
+msgid "安装途中出错，日志只留下了代码"
+msgstr "Yükleme sırasında hata oluştu; günlükte yalnızca kod var"
+
+#: core/src/diagnose/update.rs
+msgid "重启电脑后再检查更新；仍然失败就用错误代码搜索"
+msgstr "Bilgisayarı yeniden başlatıp güncellemeleri tekrar denetleyin; yine başarısız olursa hata kodunu aratın"
+
+#: core/src/diagnose/update.rs
+msgid "更新没装上"
+msgstr "Güncelleme yüklenemedi"
+
+#: core/src/diagnose/update.rs
+msgid "应用“{name}”的更新没有装上，之后也没有成功的记录。"
+msgstr "“{name}” uygulamasının güncellemesi yüklenemedi; sonradan başarılı olduğuna dair kayıt da yok."
+
+#: core/src/diagnose/update.rs
+msgid "“{name}”没有装上，之后也没有成功的记录。"
+msgstr "“{name}” yüklenemedi; sonradan başarılı olduğuna dair kayıt da yok."
+
+#: core/src/diagnose/update.rs
+msgid "版本"
+msgstr "Sürüm"
+
+#: core/src/diagnose/update.rs
+msgid "发布者"
+msgstr "Yayımcı"
+
+#: core/src/diagnose/update.rs
+msgid "安装失败"
+msgstr "Yükleme başarısız"
+
+#: core/src/diagnose/update.rs
+msgid "安装“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "“{name}” yüklenemedi; yükleyici değişiklikleri geri aldı."
+
+#: core/src/diagnose/update.rs
+msgid "卸载失败"
+msgstr "Kaldırma başarısız"
+
+#: core/src/diagnose/update.rs
+msgid "卸载“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "“{name}” kaldırılamadı; yükleyici değişiklikleri geri aldı."
+
+#: core/src/diagnose/update.rs
+msgid "修改失败"
+msgstr "Değiştirme başarısız"
+
+#: core/src/diagnose/update.rs
+msgid "修改“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "“{name}” değiştirilemedi; yükleyici değişiklikleri geri aldı."
+
+#: core/src/diagnose/update.rs
+msgid "打补丁失败"
+msgstr "Yama başarısız"
+
+#: core/src/diagnose/update.rs
+msgid "给“{name}”打补丁时失败，安装程序已经撤销了改动。"
+msgstr "“{name}” için yama uygulanamadı; yükleyici değişiklikleri geri aldı."
+
+#: core/src/diagnose/update.rs
+msgid "另一个安装正在进行"
+msgstr "Başka bir yükleme sürüyor"
+
+#: core/src/diagnose/update.rs
+msgid "系统策略不允许安装"
+msgstr "Sistem ilkesi yüklemeye izin vermiyor"
+
+#: core/src/diagnose/update.rs
+msgid "已经装了这个软件的另一个版本"
+msgstr "Bu yazılımın başka bir sürümü zaten yüklü"
+
+#: core/src/diagnose/update.rs
+msgid "安装程序执行到一半出错，常见于旧版本没卸干净或权限不足"
+msgstr "Yükleyici yarı yolda hata verdi; çoğunlukla eski sürüm tam kaldırılmadığı veya izinler yetersiz olduğu için olur"
+
+#: core/src/diagnose/update.rs
+msgid "重启后以管理员身份再装一次；仍然失败就先卸载旧版本"
+msgstr "Yeniden başlatıp yönetici olarak bir daha yükleyin; yine başarısız olursa önce eski sürümü kaldırın"
+
+#: core/src/diagnose.rs
+msgid "蓝屏与异常关机"
+msgstr "Mavi ekran ve ani kapanma"
+
+#: core/src/diagnose.rs
+msgid "程序崩溃"
+msgstr "Program çökmeleri"
+
+#: core/src/diagnose.rs
+msgid "程序无响应"
+msgstr "Yanıt vermeyen programlar"
+
+#: core/src/diagnose.rs
+msgid "服务故障"
+msgstr "Hizmet hataları"
+
+#: core/src/diagnose.rs
+msgid "磁盘与硬件"
+msgstr "Disk ve donanım"
+
+#: core/src/diagnose.rs
+msgid "更新与安装"
+msgstr "Güncelleme ve yükleme"
+
+#: core/src/diagnose.rs
+msgid "{s} 秒"
+msgstr "{s} sn"
+
+#: core/src/diagnose.rs
+msgid "{m} 分 {s} 秒"
+msgstr "{m} dk {s} sn"
+
+#: core/src/diagnose.rs
+msgid "{h} 小时 {m} 分"
+msgstr "{h} sa {m} dk"
+
+#: core/src/diagnose.rs
+msgid "{d} 天 {h} 小时"
+msgstr "{d} gün {h} sa"
+
+#: core/src/dump/admin.rs
+msgid "没能启动读取程序"
+msgstr "Okuma programı başlatılamadı"
+
+#: core/src/dump/admin.rs
+msgid "没有得到许可"
+msgstr "İzin verilmedi"
+
+#: core/src/dump/admin.rs
+msgid "无法建立管道"
+msgstr "Kanal oluşturulamadı"
+
+#: core/src/dump/admin.rs
+msgid "读取程序没有回应"
+msgstr "Okuma programı yanıt vermedi"
+
+#: core/src/dump/admin.rs
+msgid "读取中断"
+msgstr "Okuma yarıda kesildi"
+
+#: core/src/dump/admin.rs
+msgid "收到的内容太大"
+msgstr "Alınan içerik çok büyük"
+
+#: core/src/dump/admin.rs
+msgid "参数不对"
+msgstr "Bağımsız değişkenler yanlış"
+
+#: core/src/dump/admin.rs
+msgid "管道名不对"
+msgstr "Kanal adı yanlış"
+
+#: core/src/dump/admin.rs
+msgid "管理员也没有权限读取转储文件夹"
+msgstr "Yöneticinin bile döküm klasörünü okuma izni yok"
+
+#: core/src/dump/verdict.rs
+msgid "这个代码由处理器或主板直接报告，当时在运行哪个驱动没有参考价值。"
+msgstr "Bu kodu doğrudan işlemci veya anakart bildirdi. O sırada hangi sürücünün çalıştığı önemli değil."
+
+#: core/src/dump/verdict.rs
+msgid "先取消处理器和内存超频，检查温度和供电"
+msgstr "Önce işlemci ve bellek hız aşırtmasını kaldırın, ardından sıcaklığı ve güç beslemesini kontrol edin"
+
+#: core/src/dump/verdict.rs
+msgid "仍然出现就逐条测试内存，并更新主板 BIOS"
+msgstr "Yine olursa bellek modüllerini tek tek sınayın ve anakart BIOS'unu güncelleyin"
+
+#: core/src/dump/verdict.rs
+msgid "硬件报告了错误，不是某个驱动的问题"
+msgstr "Hatayı donanım bildirdi; bu bir sürücü sorunu değil"
+
+#: core/src/dump/verdict.rs
+msgid "更新“{product}”；如果最近刚更新过，退回上一版"
+msgstr "“{product}” yazılımını güncelleyin; kısa süre önce güncellediyseniz önceki sürüme dönün"
+
+#: core/src/dump/verdict.rs
+msgid "查清 {name} 属于哪个软件或设备，更新或卸载它"
+msgstr "{name} sürücüsünün hangi yazılıma veya aygıta ait olduğunu bulun, ardından onu güncelleyin veya kaldırın"
+
+#: core/src/dump/verdict.rs
+msgid "出错的指令就在 {name} 里。"
+msgstr "Hataya yol açan komut doğrudan {name} sürücüsünün içinde."
+
+#: core/src/dump/verdict.rs
+msgid "很可能是 {driver} 引起的"
+msgstr "Büyük olasılıkla nedeni: {driver}"
+
+#: core/src/dump/verdict.rs
+msgid "系统记下的出错驱动是 {name}。"
+msgstr "Sistemin kaydettiği hatalı sürücü: {name}."
+
+#: core/src/dump/verdict.rs
+msgid "很可能和 {driver} 有关"
+msgstr "Büyük olasılıkla {driver} ile ilgili"
+
+#: core/src/dump/verdict.rs
+msgid "出错的线程上有 {name} 的痕迹，但出错的指令不在它里面，它也可能只是碰巧经过。"
+msgstr "Hatalı iş parçacığında {name} sürücüsünün izleri var, ama hataya yol açan komut onun içinde değil. Yalnızca tesadüfen oradan geçmiş olabilir."
+
+#: core/src/dump/verdict.rs
+msgid "只有一次时先观察；几次蓝屏都指向它，才能认定"
+msgstr "Yalnızca bir kez olduysa şimdilik izleyin; ancak birkaç mavi ekran da onu gösterirse emin olabilirsiniz"
+
+#: core/src/dump/verdict.rs
+msgid "可能和 {driver} 有关，还不能确定"
+msgstr "{driver} ile ilgili olabilir, ama kesin değil"
+
+#: core/src/dump/verdict.rs
+msgid "这是完整或内核转储，Klio 只读取了其中的代码和参数，没有分析驱动。"
+msgstr "Bu bir tam döküm veya çekirdek dökümü. Klio yalnızca kodu ve parametreleri okudu, sürücüleri analiz etmedi."
+
+#: core/src/dump/verdict.rs
+msgid "C:\\Windows\\Minidump 里通常有同一次蓝屏的小型转储，打开那一份"
+msgstr "C:\\Windows\\Minidump klasöründe genellikle aynı mavi ekranın küçük dökümü bulunur; onu açın"
+
+#: core/src/dump/verdict.rs
+msgid "只看得到蓝屏代码"
+msgstr "Yalnızca mavi ekran kodu görülebiliyor"
+
+#: core/src/dump/verdict.rs
+msgid "转储里没有驱动列表，可能没有写完整。"
+msgstr "Dökümde sürücü listesi yok. Tam yazılmamış olabilir."
+
+#: core/src/dump/verdict.rs
+msgid "出错的线程上只有 Windows 自己的组件。多半是别的驱动或内存先写坏了数据，系统后来才发现。"
+msgstr "Hatalı iş parçacığında yalnızca Windows bileşenleri var. Büyük olasılıkla verileri daha önce başka bir sürücü veya bellek bozdu, sistem bunu sonradan fark etti."
+
+#: core/src/dump/verdict.rs
+msgid "运行 Windows 内存诊断；反复蓝屏时对比几次的代码是否相同"
+msgstr "Windows Bellek Tanılama aracını çalıştırın; mavi ekran tekrarlanıyorsa kodların aynı olup olmadığını karşılaştırın"
+
+#: core/src/dump/verdict.rs
+msgid "看不出是哪个驱动"
+msgstr "Hangi sürücü olduğu anlaşılamıyor"
+
+#: core/src/dump/verdict.rs
+msgid "这个代码表示内存里的数据已经被写坏，发现问题的地方不一定就是写坏它的地方。"
+msgstr "Bu kod, bellekteki verilerin zaten bozulmuş olduğunu gösterir. Sorunun fark edildiği yer, verileri bozan yer olmayabilir."
+
+#: core/src/dump/verdict.rs
+msgid "参数"
+msgstr "Parametreler"
+
+#: core/src/dump/verdict.rs
+msgid "出错位置"
+msgstr "Hata konumu"
+
+#: core/src/dump/verdict.rs
+msgid "蓝屏前运行了"
+msgstr "Çökme öncesi çalışma"
+
+#: core/src/dump/verdict.rs
+msgid "系统版本"
+msgstr "Sistem sürümü"
+
+#: core/src/dump/verdict.rs
+msgid "已加载驱动"
+msgstr "Yüklenmiş sürücüler"
+
+#: core/src/dump/verdict.rs
+msgid "{count} 个"
+msgstr "{count}"
+
+#: core/src/dump/verdict.rs
+msgid "{driver}，现在的版本 {version}"
+msgstr "{driver}, şu anda yüklü sürüm: {version}"
+
+#: core/src/dump/verdict.rs
+msgid "可疑的驱动"
+msgstr "Şüpheli sürücü"
+
+#: core/src/dump/verdict.rs
+msgid "某个设备太久没有完成睡眠、唤醒或关机的请求。"
+msgstr "Bir aygıt uyku, uyanma veya kapanma isteğini çok uzun süre tamamlayamadı."
+
+#: core/src/dump/verdict.rs
+msgid "处理器报告了机器检查错误，常见于处理器、内存或供电。"
+msgstr "İşlemci bir makine denetimi hatası bildirdi; genellikle işlemci, bellek veya güç beslemesi sorunlarında görülür."
+
+#: core/src/dump/verdict.rs
+msgid "PCIe 设备报告了无法纠正的错误，常见于显卡、固态硬盘或它们的插槽。"
+msgstr "Bir PCIe aygıtı düzeltilemeyen bir hata bildirdi; genellikle ekran kartı, SSD veya bunların yuvalarındaki sorunlarda görülür."
+
+#: core/src/dump/verdict.rs
+msgid "某个驱动的一次后台处理超过了时限。"
+msgstr "Bir sürücünün arka plan görevlerinden biri süre sınırını aştı."
+
+#: core/src/dump/verdict.rs
+msgid "系统长时间忙于驱动的后台处理，抽不出身。"
+msgstr "Sistem çok uzun süre sürücülerin arka plan görevleriyle meşguldü."
+
+#: core/src/dump/verdict.rs
+msgid "读取硬盘时遇到坏块。"
+msgstr "Disk okunurken bozuk bir bloğa rastlandı."
+
+#: core/src/dump/verdict.rs
+msgid "读取时硬盘掉线了，检查连接和供电。"
+msgstr "Okuma sırasında disk bağlantısı koptu. Bağlantısını ve güç beslemesini kontrol edin."
+
+#: core/src/dump/verdict.rs
+msgid "读取硬盘时出错，常见于数据线或接口接触不良。"
+msgstr "Disk okunurken hata oluştu; genellikle veri kablosu veya bağlantı noktası temassızlığında görülür."
+
+#: core/src/dump.rs
+msgid "这是 32 位系统的转储，Klio 只能分析 64 位的"
+msgstr "Bu döküm 32 bit bir sisteme ait; Klio yalnızca 64 bit dökümleri analiz edebilir"
+
+#: core/src/dump.rs
+msgid "这是某个程序崩溃时的转储，不是蓝屏转储，Klio 不分析它"
+msgstr "Bu, çöken bir programın dökümü; mavi ekran dökümü değil. Klio bunu analiz etmez"
+
+#: core/src/dump.rs
+msgid "它不是蓝屏转储，或者已经损坏"
+msgstr "Bu bir mavi ekran dökümü değil veya dosya bozuk"
+
+#: core/src/dump.rs
+msgid "转储文件不完整"
+msgstr "Döküm dosyası tam değil"
+
+#: core/src/dump.rs
+msgid "没有权限读取 {path}"
+msgstr "{path} için okuma izni yok"
+
+#: core/src/dump.rs
+msgid "找不到 {path}"
+msgstr "{path} bulunamıyor"
+
+#: core/src/dump.rs
+msgid "无法读取 {path}：{err}"
+msgstr "{path} okunamıyor: {err}"
+
+#: core/src/evt.rs
+msgid "无法打开"
+msgstr "Açılamıyor"
+
+#: core/src/evt.rs
+msgid "无法打开 {path}：{err}"
+msgstr "{path} açılamıyor: {err}"
+
+#: core/src/evt.rs
+msgid "找不到这个文件"
+msgstr "Bu dosya bulunamıyor"
+
+#: core/src/evt.rs
+msgid "它不是有效的事件日志，或者已经损坏"
+msgstr "Bu geçerli bir olay günlüğü değil veya dosya bozuk"
+
+#: core/src/evt.rs
+msgid "读取事件失败"
+msgstr "Olaylar okunamadı"
+
+#: core/src/evt.rs
+msgid "无法订阅{log}日志"
+msgstr "{log} günlüğü izlenemiyor"
+
+#: core/src/evt.rs
+msgid "系统字段不完整"
+msgstr "Sistem alanları tam değil"
+
+#: core/src/evt.rs
+msgid "找不到这条记录，可能已被系统清除"
+msgstr "Bu kayıt bulunamıyor; sistem silmiş olabilir"
+
+#: core/src/lang.rs
+msgctxt "列举"
+msgid "、"
+msgstr ", "
+
+#: core/src/lang.rs
+msgid "{name}（{note}）"
+msgstr "{name} ({note})"
+
+#: core/src/lang.rs
+msgctxt "千位分隔"
+msgid ","
+msgstr "."
+
+#: core/src/model.rs
+msgid "系统"
+msgstr "Sistem"
+
+#: core/src/model.rs
+msgid "应用程序"
+msgstr "Uygulama"
+
+#: core/src/model.rs
+msgid "严重"
+msgstr "Kritik"
+
+#: core/src/model.rs
+msgid "警告"
+msgstr "Uyarı"
+
+#: core/src/model.rs
+msgid "信息"
+msgstr "Bilgi"

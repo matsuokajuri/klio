@@ -1,0 +1,2258 @@
+
+
+#: app/src/app.rs
+msgid "搜索程序、来源、事件 ID、错误代码"
+msgstr "Cari program, sumber, ID peristiwa, kode kesalahan"
+
+#: app/src/app.rs
+msgctxt "分句"
+msgid "；"
+msgstr "; "
+
+#: app/src/app.rs
+msgid "不能自动刷新，要按 F5 更新：{err}"
+msgstr "Tidak dapat menyegarkan secara otomatis; tekan F5 untuk memperbarui: {err}"
+
+#: app/src/app.rs
+msgid "打开事件日志或蓝屏转储"
+msgstr "Buka log peristiwa atau file dump layar biru"
+
+#: app/src/app.rs
+msgid "事件日志和蓝屏转储"
+msgstr "Log peristiwa dan file dump layar biru"
+
+#: app/src/data.rs
+msgid "读取线程意外退出"
+msgstr "Thread pembaca berhenti secara tidak terduga"
+
+#: app/src/data.rs
+msgid "{log}日志"
+msgstr "Log {log}"
+
+#: app/src/data.rs
+msgid "24 小时"
+msgstr "24 jam"
+
+#: app/src/data.rs
+msgid "7 天"
+msgstr "7 hari"
+
+#: app/src/data.rs
+msgid "30 天"
+msgstr "30 hari"
+
+#: app/src/data.rs
+msgid "全部"
+msgstr "Semua"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "M-dd"
+msgstr "d/M"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "yyyy' 年'"
+msgstr "yyyy"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "M' 月'"
+msgstr "MMM"
+
+#: app/src/data.rs
+msgid "时间"
+msgstr "Waktu"
+
+#: app/src/data.rs
+msgid "{title}："
+msgstr "{title}:"
+
+#: app/src/data.rs
+msgid "可能的原因"
+msgstr "Kemungkinan penyebab"
+
+#: app/src/data.rs
+msgid "可以这样做"
+msgstr "Yang bisa dilakukan"
+
+#: app/src/data.rs
+msgid "日志里的依据"
+msgstr "Bukti dalam log"
+
+#: app/src/data.rs
+msgid "转储分析"
+msgstr "Analisis dump"
+
+#: app/src/data.rs
+msgid "出事前三天的变化（只是时间上接近）"
+msgstr "Perubahan dalam tiga hari sebelumnya (hanya berdekatan waktunya)"
+
+#: app/src/data.rs
+msgid "系统原文"
+msgstr "Pesan asli dari sistem"
+
+#: app/src/data.rs
+msgid "蓝屏转储"
+msgstr "File dump layar biru"
+
+#: app/src/mcp/tools.rs
+msgid "没有名为 {name} 的工具"
+msgstr "Tidak ada alat bernama {name}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 应该是字符串，收到的是 {other}"
+msgstr "{name} harus berupa string, tetapi yang diterima {other}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 应该是不小于 0 的整数，收到的是 {value}"
+msgstr "{name} harus berupa bilangan bulat 0 atau lebih, tetapi yang diterima {value}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 只能是 {options}"
+msgstr "{name} hanya boleh salah satu dari: {options}"
+
+#: app/src/mcp/tools.rs
+msgid "（后面还有，已省略）"
+msgstr "(sisanya tidak ditampilkan)"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 不是能识别的时间：{asked}"
+msgstr "{name} bukan waktu yang bisa dikenali: {asked}"
+
+#: app/src/mcp/tools.rs
+msgid "from 比 to 还晚"
+msgstr "from lebih akhir daripada to"
+
+#: app/src/mcp/tools.rs
+msgid "缺少 id"
+msgstr "id tidak ada"
+
+#: app/src/mcp/tools.rs
+msgid "id 应该像 System/12345，收到的是 {asked}"
+msgstr "id harus seperti System/12345, tetapi yang diterima {asked}"
+
+#: app/src/mcp/tools.rs
+msgid "（读取失败：{err}）"
+msgstr "(tidak dapat dibaca: {err})"
+
+#: app/src/mcp/tools.rs
+msgid "{id} 不属于任何问题；用 get_record 看这条记录本身"
+msgstr "{id} tidak termasuk dalam masalah mana pun; gunakan get_record untuk melihat entri itu sendiri"
+
+#: app/src/mcp/tools.rs
+msgid "{label}：{value}"
+msgstr "{label}: {value}"
+
+#: app/src/mcp/tools.rs
+msgid "转储只有管理员能读。用户可以在 Klio 里打开这个问题，点“以管理员身份读取”。"
+msgstr "Hanya administrator yang dapat membaca file dump. Pengguna dapat membuka masalah ini di Klio, lalu mengeklik “Baca sebagai admin”."
+
+#: app/src/mcp/tools.rs
+msgid "没有找到这次的转储文件"
+msgstr "File dump untuk kejadian ini tidak ditemukan"
+
+#: app/src/mcp/tools.rs
+msgid "没有 {id}，可能已经被系统覆盖"
+msgstr "Tidak ada {id}; mungkin sudah ditimpa oleh sistem"
+
+#: app/src/mcp.rs
+msgid "用户在 Klio 的设置里关掉了 Agent 读取。请用户自己决定是否打开。"
+msgstr "Pengguna telah menonaktifkan akses agen di pengaturan Klio. Biarkan pengguna memutuskan sendiri apakah akan mengaktifkannya."
+
+#: app/src/settings.rs
+msgid "跟随系统"
+msgstr "Ikuti sistem"
+
+#: app/src/settings.rs
+msgid "浅色"
+msgstr "Terang"
+
+#: app/src/settings.rs
+msgid "深色"
+msgstr "Gelap"
+
+#: app/src/settings.rs
+msgid "找不到存放设置的文件夹"
+msgstr "Folder untuk menyimpan pengaturan tidak ditemukan"
+
+#: app/src/settings.rs
+msgid "设置没能存下来：{err}"
+msgstr "Pengaturan tidak dapat disimpan: {err}"
+
+#: app/src/view/autopsy.rs
+msgid "文件"
+msgstr "File"
+
+#: app/src/view/autopsy.rs
+msgid "转储里的依据"
+msgstr "Bukti dalam dump"
+
+#: app/src/view/autopsy.rs
+msgid "正在找这次的转储文件…"
+msgstr "Mencari file dump untuk kejadian ini…"
+
+#: app/src/view/autopsy.rs
+msgid "请在系统弹出的窗口里确认…"
+msgstr "Konfirmasikan di jendela yang dibuka Windows…"
+
+#: app/src/view/autopsy.rs
+msgid "没有找到这次的转储文件，可能已经被清理，或者当时没有写成。"
+msgstr "File dump untuk kejadian ini tidak ditemukan. Mungkin sudah dibersihkan, atau saat itu gagal ditulis."
+
+#: app/src/view/autopsy.rs
+msgid "存放转储的文件夹只有管理员能看。Klio 可以临时用管理员身份读出这一份，只读，不改动任何东西。"
+msgstr "Folder tempat dump disimpan hanya bisa dilihat oleh administrator. Klio dapat membaca satu file ini dengan hak administrator untuk sementara. Klio hanya membaca dan tidak mengubah apa pun."
+
+#: app/src/view/autopsy.rs
+msgid "没能分析转储：{err}。"
+msgstr "Dump tidak dapat dianalisis: {err}."
+
+#: app/src/view/autopsy.rs
+msgid "以管理员身份读取"
+msgstr "Baca sebagai admin"
+
+#: app/src/view/autopsy.rs
+msgid "复制分析"
+msgstr "Salin analisis"
+
+#: app/src/view/autopsy.rs
+msgid "蓝屏转储 · {time}"
+msgstr "Dump layar biru · {time}"
+
+#: app/src/view/autopsy.rs
+msgid "看出了什么"
+msgstr "Yang ditemukan"
+
+#: app/src/view/autopsy.rs
+msgid "没能打开"
+msgstr "Tidak dapat dibuka"
+
+#: app/src/view/autopsy.rs
+msgid "{err}。"
+msgstr "{err}."
+
+#: app/src/view/autopsy.rs
+msgid "正在读取…"
+msgstr "Membaca…"
+
+#: app/src/view/lanes.rs
+msgid "点一下恢复显示全部类别"
+msgstr "Klik untuk menampilkan semua kategori lagi"
+
+#: app/src/view/lanes.rs
+msgid "点一下只看这一类"
+msgstr "Klik untuk melihat kategori ini saja"
+
+#: app/src/view/lanes.rs
+msgid "拖选或滚轮可放大"
+msgstr "Seret atau gulir untuk memperbesar"
+
+#: app/src/view/lanes.rs
+msgid "退出放大"
+msgstr "Keluar dari zoom"
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有{log}日志，无法判断有没有出过问题。"
+msgstr "File ini tidak berisi log {log}, jadi tidak bisa diketahui apakah pernah ada masalah."
+
+#: app/src/view/lanes.rs
+msgid "{log}日志最早只到 {since}，更早的情况查不到。"
+msgstr "Log {log} hanya tersedia sejak {since}. Kejadian sebelum itu tidak bisa dilihat."
+
+#: app/src/view/lanes.rs
+msgid "{kind} {total} 次"
+msgstr "{kind}: {total} kali"
+
+#: app/src/view/lanes.rs
+msgid "另有 {rest} 次，放大可逐个查看"
+msgstr "{rest} kali lagi; perbesar untuk melihat satu per satu"
+
+#: app/src/view/list.rs
+msgid "问题"
+msgstr "Masalah"
+
+#: app/src/view/list.rs
+msgid "全部记录"
+msgstr "Semua entri"
+
+#: app/src/view/list.rs
+msgid "隐藏“{level}”级别的记录"
+msgstr "Sembunyikan entri tingkat “{level}”"
+
+#: app/src/view/list.rs
+msgid "显示“{level}”级别的记录"
+msgstr "Tampilkan entri tingkat “{level}”"
+
+#: app/src/view/list.rs
+msgid "没有符合条件的问题"
+msgstr "Tidak ada masalah yang cocok"
+
+#: app/src/view/list.rs
+msgid "按 Esc 取消搜索和筛选"
+msgstr "Tekan Esc untuk menghapus pencarian dan filter"
+
+#: app/src/view/list.rs
+msgid "这段时间没有发现问题"
+msgstr "Tidak ditemukan masalah dalam periode ini"
+
+#: app/src/view/list.rs
+msgid "可以在右上角选择更长的时间"
+msgstr "Anda bisa memilih periode yang lebih panjang di bagian atas"
+
+#: app/src/view/list.rs
+msgid "{total} 次"
+msgstr "{total} kali"
+
+#: app/src/view/list.rs
+msgctxt "日期"
+msgid "M' 月 'd' 日 'ddd"
+msgstr "ddd, d MMMM"
+
+#: app/src/view/list.rs
+msgctxt "日期"
+msgid "yyyy' 年 'M' 月 'd' 日 'ddd"
+msgstr "ddd, d MMMM yyyy"
+
+#: app/src/view/list.rs
+msgid "今天"
+msgstr "Hari ini"
+
+#: app/src/view/list.rs
+msgid "昨天"
+msgstr "Kemarin"
+
+#: app/src/view/list.rs
+msgid "没有符合条件的记录"
+msgstr "Tidak ada entri yang cocok"
+
+#: app/src/view/list.rs
+msgid "换个搜索词，或放宽级别和时间"
+msgstr "Coba kata kunci lain, atau perluas tingkat dan periodenya"
+
+#: app/src/view/mod.rs
+msgid "点一下打开别的文件（Ctrl+O）"
+msgstr "Klik untuk membuka file lain (Ctrl+O)"
+
+#: app/src/view/mod.rs
+msgid "打开导出的 .evtx 日志或 .dmp 蓝屏转储（Ctrl+O），也可以直接拖进来"
+msgstr "Buka log .evtx hasil ekspor atau dump layar biru .dmp (Ctrl+O), atau langsung seret ke sini"
+
+#: app/src/view/mod.rs
+msgid "本机"
+msgstr "PC ini"
+
+#: app/src/view/mod.rs
+msgid "这台电脑的日志，有新记录时自动更新"
+msgstr "Log komputer ini, diperbarui otomatis saat ada entri baru"
+
+#: app/src/view/mod.rs
+msgid "打开文件"
+msgstr "Buka file"
+
+#: app/src/view/mod.rs
+msgid "还没有打开日志"
+msgstr "Belum ada log yang dibuka"
+
+#: app/src/view/mod.rs
+msgid "按 Ctrl+O 打开文件，或点左上角的“本机”"
+msgstr "Tekan Ctrl+O untuk membuka file, atau klik “PC ini” di bagian atas"
+
+#: app/src/view/mod.rs
+msgid "正在读取日志…"
+msgstr "Membaca log…"
+
+#: app/src/view/mod.rs
+msgid "通常不到一秒"
+msgstr "Biasanya kurang dari satu detik"
+
+#: app/src/view/reader.rs
+msgid "已复制"
+msgstr "Disalin"
+
+#: app/src/view/reader.rs
+msgid "复制诊断"
+msgstr "Salin diagnosis"
+
+#: app/src/view/reader.rs
+msgid "发生了什么"
+msgstr "Apa yang terjadi"
+
+#: app/src/view/reader.rs
+msgid "出事前三天的变化"
+msgstr "Perubahan dalam tiga hari sebelumnya"
+
+#: app/src/view/reader.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "Hanya berdekatan waktunya, belum tentu penyebabnya."
+
+#: app/src/view/reader.rs
+msgid "同样的问题"
+msgstr "Masalah yang sama"
+
+#: app/src/view/reader.rs
+msgid "{period}一共出现 {count} 次"
+msgstr "Terjadi {count} kali · {period}"
+
+#: app/src/view/reader.rs
+msgid "另有 {rest} 次"
+msgstr "{rest} kali lagi"
+
+#: app/src/view/reader.rs
+msgid "{level} · 事件 ID {id} · {time} · {log}日志第 {record} 条"
+msgstr "{level} · ID Peristiwa {id} · {time} · Log {log}, entri {record}"
+
+#: app/src/view/reader.rs
+msgid "看诊断"
+msgstr "Lihat diagnosis"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "Biasanya bisa diabaikan"
+
+#: app/src/view/reader.rs
+msgid "这条记录的意思"
+msgstr "Arti entri ini"
+
+#: app/src/view/reader.rs
+msgid "这 {span}里没有任何记录"
+msgstr "Tidak ada entri sama sekali selama {span}"
+
+#: app/src/view/reader.rs
+msgid "更早还有 {count} 条"
+msgstr "{count} entri lagi sebelumnya"
+
+#: app/src/view/reader.rs
+msgid "之后还有 {count} 条"
+msgstr "{count} entri lagi sesudahnya"
+
+#: app/src/view/reader.rs
+msgid "中间还有 {count} 条"
+msgstr "{count} entri lagi di antaranya"
+
+#: app/src/view/reader.rs
+msgid "前后记录"
+msgstr "Entri sebelum dan sesudah"
+
+#: app/src/view/reader.rs
+msgid "写下这条记录的程序没有提供说明文字，可能没有安装在这台电脑上。可以复制 XML 查看全部字段。"
+msgstr "Program yang menulis entri ini tidak menyediakan keterangan, mungkin karena tidak terinstal di komputer ini. Anda bisa menyalin XML untuk melihat semua bidangnya."
+
+#: app/src/view/reader.rs
+msgid "复制原文"
+msgstr "Salin pesan asli"
+
+#: app/src/view/reader.rs
+msgid "复制 XML"
+msgstr "Salin XML"
+
+#: app/src/view/reader.rs
+msgid "在全部记录中定位"
+msgstr "Cari di semua entri"
+
+#: app/src/view/reader.rs
+msgid "全部日志里"
+msgstr "semua log"
+
+#: app/src/view/reader.rs
+msgid "最近 24 小时里"
+msgstr "24 jam terakhir"
+
+#: app/src/view/reader.rs
+msgid "最近 7 天里"
+msgstr "7 hari terakhir"
+
+#: app/src/view/reader.rs
+msgid "最近 30 天里"
+msgstr "30 hari terakhir"
+
+#: app/src/view/reader.rs
+msgid "{from} 到 {to} 之间"
+msgstr "{from} – {to}"
+
+#: app/src/view/reader.rs
+msgid "{period}没有发现问题"
+msgstr "Tidak ditemukan masalah · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}没有{kind}"
+msgstr "{kind}: tidak ada · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}有 {total} 个问题"
+msgstr "{total} masalah · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}有 {total} 次{kind}"
+msgstr "{kind}: {total} kali · {period}"
+
+#: app/src/view/reader.rs
+msgid "这里没有{log}日志，所以看不到{hidden}。"
+msgstr "Di sini tidak ada log {log}, jadi yang berikut tidak bisa ditampilkan: {hidden}."
+
+#: app/src/view/reader.rs
+msgid "出现最多"
+msgstr "Paling sering terjadi"
+
+#: app/src/view/reader.rs
+msgid "各出现一次"
+msgstr "Masing-masing terjadi sekali"
+
+#: app/src/view/reader.rs
+msgid "{count} 次"
+msgstr "{count} kali"
+
+#: app/src/view/reader.rs
+msgid "最近 {time}"
+msgstr "Terakhir: {time}"
+
+#: app/src/view/reader.rs
+msgid "另有 {rest} 个出现较少，见左侧列表"
+msgstr "{rest} masalah lain yang lebih jarang ada di daftar di samping"
+
+#: app/src/view/settings.rs
+msgid "返回"
+msgstr "Kembali"
+
+#: app/src/view/settings.rs
+msgid "设置"
+msgstr "Pengaturan"
+
+#: app/src/view/settings.rs
+msgid "关闭"
+msgstr "Nonaktif"
+
+#: app/src/view/settings.rs
+msgid "深浅色"
+msgstr "Mode terang/gelap"
+
+#: app/src/view/settings.rs
+msgid "跟着 Windows 变，或固定为一种"
+msgstr "Berubah mengikuti Windows, atau tetap pada satu pilihan"
+
+#: app/src/view/settings.rs
+msgid "动画"
+msgstr "Animasi"
+
+#: app/src/view/settings.rs
+msgid "跟随系统时，由 Windows 的“动画效果”开关决定"
+msgstr "Saat mengikuti sistem, sakelar “Efek animasi” di Windows yang menentukan"
+
+#: app/src/view/settings.rs
+msgid "打开时先看"
+msgstr "Tampilkan saat dibuka"
+
+#: app/src/view/settings.rs
+msgid "下次打开本机日志时的时间范围。打开文件时总是先看全部"
+msgstr "Rentang waktu saat log komputer ini dibuka berikutnya. File selalu dibuka dengan menampilkan semuanya"
+
+#: app/src/view/settings.rs
+msgid "界面"
+msgstr "Tampilan"
+
+#: app/src/view/settings.rs
+msgid "语言"
+msgstr "Bahasa"
+
+#: app/src/view/settings.rs
+msgid "跟随系统时，用 Windows 的显示语言。系统写下的原文不受这里影响"
+msgstr "Saat mengikuti sistem, bahasa tampilan Windows yang dipakai. Pesan asli dari sistem tidak terpengaruh"
+
+#: app/src/view/settings.rs
+msgid "允许"
+msgstr "Izinkan"
+
+#: app/src/view/settings.rs
+msgid "不允许"
+msgstr "Jangan izinkan"
+
+#: app/src/view/settings.rs
+msgid "让 Agent 读取诊断和日志"
+msgstr "Izinkan agen AI membaca diagnosis dan log"
+
+#: app/src/view/settings.rs
+msgid "只读，通过 MCP 协议。日志内容会交给那个程序，它若使用云端模型，内容也会发到云端"
+msgstr "Hanya baca, melalui protokol MCP. Isi log diserahkan ke program tersebut; jika program itu memakai model di cloud, isinya juga akan dikirim ke cloud"
+
+#: app/src/view/settings.rs
+msgid "把下面的配置加进支持 MCP 的程序，由它在需要时启动 Klio。挪动 klio.exe 之后要重新配置"
+msgstr "Tambahkan konfigurasi di bawah ini ke program yang mendukung MCP, dan program itu akan menjalankan Klio saat diperlukan. Jika klio.exe dipindahkan, konfigurasikan ulang"
+
+#: app/src/view/settings.rs
+msgid "复制配置"
+msgstr "Salin konfigurasi"
+
+#: app/src/view/settings.rs
+msgid "复制 Claude Code 的添加命令"
+msgstr "Salin perintah untuk Claude Code"
+
+#: app/src/view/settings.rs
+msgid "读不到容量：{err}"
+msgstr "Ukuran tidak dapat dibaca: {err}"
+
+#: app/src/view/settings.rs
+msgid "上限 {limit} MB，已写满，每来一条新的就丢掉最早的。"
+msgstr "Batas {limit} MB dan sudah penuh. Setiap entri baru akan menggusur entri terlama."
+
+#: app/src/view/settings.rs
+msgid "上限 {limit} MB，用了 {used} MB。"
+msgstr "Batas {limit} MB, terpakai {used} MB."
+
+#: app/src/view/settings.rs
+msgid "现在最早到 {since}，{days} 天前。"
+msgstr "Saat ini tersedia sejak {since}, {days} hari yang lalu."
+
+#: app/src/view/settings.rs
+msgid "想查到更久以前，可以把上限调到 {limit} MB：用管理员身份打开终端，运行下面的命令。Klio 不会替你改系统设置"
+msgstr "Untuk melihat lebih jauh ke belakang, naikkan batasnya menjadi {limit} MB: buka terminal sebagai administrator, lalu jalankan perintah di bawah ini. Klio tidak akan mengubah pengaturan sistem untuk Anda"
+
+#: app/src/view/settings.rs
+msgid "复制命令"
+msgstr "Salin perintah"
+
+#: app/src/view/settings.rs
+msgid "日志能留多久"
+msgstr "Berapa lama log tersimpan"
+
+#: app/src/view/settings.rs
+msgid "项目主页"
+msgstr "Halaman proyek"
+
+#: app/src/view/settings.rs
+msgid "只读取日志，不修改任何记录，也不联网。MIT 许可证"
+msgstr "Hanya membaca log, tidak mengubah entri apa pun, dan tidak terhubung ke internet. Lisensi MIT"
+
+#: app/src/view/settings.rs
+msgid "关于"
+msgstr "Tentang"
+
+#: app/src/view/settings.rs
+msgid "设置（Ctrl+,）"
+msgstr "Pengaturan (Ctrl+,)"
+
+#: core/src/codes.rs
+msgid "驱动程序问题"
+msgstr "Masalah driver"
+
+#: core/src/codes.rs
+msgid "驱动程序或内存问题"
+msgstr "Masalah driver atau RAM"
+
+#: core/src/codes.rs
+msgid "显卡或显卡驱动问题"
+msgstr "Masalah kartu grafis atau drivernya"
+
+#: core/src/codes.rs
+msgid "硬盘、数据线或存储驱动问题"
+msgstr "Masalah drive, kabel data, atau driver penyimpanan"
+
+#: core/src/codes.rs
+msgid "内存问题，也可能是驱动写坏了内存"
+msgstr "Masalah RAM, atau mungkin driver yang merusak isi memori"
+
+#: core/src/codes.rs
+msgid "内存或主板问题"
+msgstr "Masalah RAM atau motherboard"
+
+#: core/src/codes.rs
+msgid "注册表损坏或硬盘读取出错"
+msgstr "Registri rusak atau kesalahan saat membaca drive"
+
+#: core/src/codes.rs
+msgid "主板 BIOS 或硬件不兼容"
+msgstr "BIOS motherboard atau perangkat keras tidak kompatibel"
+
+#: core/src/codes.rs
+msgid "注册表或启动配置损坏"
+msgstr "Registri atau konfigurasi boot rusak"
+
+#: core/src/codes.rs
+msgid "系统盘或存储驱动问题"
+msgstr "Masalah drive sistem atau driver penyimpanan"
+
+#: core/src/codes.rs
+msgid "内存、超频不稳定，或驱动程序问题"
+msgstr "RAM bermasalah, overclock tidak stabil, atau masalah driver"
+
+#: core/src/codes.rs
+msgid "硬件故障"
+msgstr "Kerusakan perangkat keras"
+
+#: core/src/codes.rs
+msgid "处理器、内存或供电问题"
+msgstr "Masalah prosesor, RAM, atau pasokan daya"
+
+#: core/src/codes.rs
+msgid "驱动程序在睡眠、唤醒或关机时出错"
+msgstr "Driver gagal saat komputer masuk mode tidur, bangun, atau dimatikan"
+
+#: core/src/codes.rs
+msgid "电源管理或睡眠出错"
+msgstr "Kesalahan pada manajemen daya atau mode tidur"
+
+#: core/src/codes.rs
+msgid "主板 BIOS 问题"
+msgstr "Masalah BIOS motherboard"
+
+#: core/src/codes.rs
+msgid "“驱动程序验证程序”查出某个驱动有错"
+msgstr "Driver Verifier menemukan driver yang bermasalah"
+
+#: core/src/codes.rs
+msgid "驱动程序问题，常见于网卡驱动"
+msgstr "Masalah driver, sering kali driver adaptor jaringan"
+
+#: core/src/codes.rs
+msgid "有人用键盘或工具手动触发"
+msgstr "Sengaja dipicu dengan keyboard atau alat tertentu"
+
+#: core/src/codes.rs
+msgid "系统盘的文件系统损坏或硬盘问题"
+msgstr "Sistem file di drive sistem rusak, atau drive bermasalah"
+
+#: core/src/codes.rs
+msgid "关键系统进程意外退出，常见于系统文件损坏或硬盘问题"
+msgstr "Proses sistem yang penting berhenti tak terduga, sering karena file sistem rusak atau drive bermasalah"
+
+#: core/src/codes.rs
+msgid "关键系统进程意外退出，常见于硬盘掉线"
+msgstr "Proses sistem yang penting berhenti tak terduga, sering karena sambungan drive terputus"
+
+#: core/src/codes.rs
+msgid "USB 设备或它的驱动问题"
+msgstr "Masalah perangkat USB atau drivernya"
+
+#: core/src/codes.rs
+msgid "处理器的某个核心没有响应，超频时更常见"
+msgstr "Salah satu inti prosesor tidak merespons, lebih sering terjadi saat overclock"
+
+#: core/src/codes.rs
+msgid "显卡或显卡驱动没有响应"
+msgstr "Kartu grafis atau drivernya tidak merespons"
+
+#: core/src/codes.rs
+msgid "硬件错误报告机制出错"
+msgstr "Mekanisme pelaporan kesalahan perangkat keras gagal"
+
+#: core/src/codes.rs
+msgid "处理器、内存或主板报告了硬件错误"
+msgstr "Prosesor, RAM, atau motherboard melaporkan kesalahan perangkat keras"
+
+#: core/src/codes.rs
+msgid "内存硬件问题"
+msgstr "Masalah perangkat keras pada RAM"
+
+#: core/src/codes.rs
+msgid "驱动程序占用处理器过久"
+msgstr "Driver memakai prosesor terlalu lama"
+
+#: core/src/codes.rs
+msgid "睡眠或唤醒时系统组件没有响应"
+msgstr "Komponen sistem tidak merespons saat komputer tidur atau bangun"
+
+#: core/src/codes.rs
+msgid "硬盘或内存问题"
+msgstr "Masalah drive atau RAM"
+
+#: core/src/codes.rs
+msgid "整个系统长时间没有响应，多见于虚拟机"
+msgstr "Seluruh sistem lama tidak merespons, kebanyakan terjadi di mesin virtual"
+
+#: core/src/codes.rs
+msgid "杀毒、代理等网络过滤软件的驱动问题"
+msgstr "Masalah driver pada perangkat lunak penyaring jaringan, seperti antivirus atau proxy"
+
+#: core/src/codes.rs
+msgid "某个设备的驱动没有响应"
+msgstr "Driver suatu perangkat tidak merespons"
+
+#: core/src/codes.rs
+msgid "先重启电脑再检查更新；仍然失败就运行 Windows 更新疑难解答"
+msgstr "Hidupkan ulang komputer lalu periksa pembaruan lagi; jika masih gagal, jalankan pemecah masalah Windows Update"
+
+#: core/src/codes.rs
+msgid "用管理员终端依次运行 DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow，再重试"
+msgstr "Di terminal administrator, jalankan DISM /Online /Cleanup-Image /RestoreHealth lalu sfc /scannow, kemudian coba lagi"
+
+#: core/src/codes.rs
+msgid "安装时系统正在关机"
+msgstr "Sistem sedang dimatikan saat instalasi berlangsung"
+
+#: core/src/codes.rs
+msgid "下次会自动重试"
+msgstr "Nanti akan dicoba lagi secara otomatis"
+
+#: core/src/codes.rs
+msgid "这个更新已经不适用，多半是装上了更新的版本"
+msgstr "Pembaruan ini sudah tidak berlaku, kemungkinan besar karena versi yang lebih baru sudah terinstal"
+
+#: core/src/codes.rs
+msgid "不用处理"
+msgstr "Tidak perlu melakukan apa-apa"
+
+#: core/src/codes.rs
+msgid "更新要重启后才算完成"
+msgstr "Pembaruan baru selesai setelah komputer dihidupkan ulang"
+
+#: core/src/codes.rs
+msgid "重启电脑"
+msgstr "Hidupkan ulang komputer"
+
+#: core/src/codes.rs
+msgid "应用当时正在运行，没法替换它的文件"
+msgstr "Saat itu aplikasi sedang berjalan sehingga filenya tidak bisa diganti"
+
+#: core/src/codes.rs
+msgid "完全退出这个应用（包括托盘里的），再到 Microsoft Store 里更新"
+msgstr "Tutup aplikasi ini sepenuhnya (termasuk yang ada di baki sistem), lalu perbarui di Microsoft Store"
+
+#: core/src/codes.rs
+msgid "已经装了更新的版本"
+msgstr "Versi yang lebih baru sudah terinstal"
+
+#: core/src/codes.rs
+msgid "它依赖的组件有冲突或缺失"
+msgstr "Komponen yang dibutuhkannya hilang atau bentrok"
+
+#: core/src/codes.rs
+msgid "到 Microsoft Store 里重试；仍然失败就重装这个应用"
+msgstr "Coba lagi di Microsoft Store; jika masih gagal, instal ulang aplikasinya"
+
+#: core/src/codes.rs
+msgid "应用安装失败"
+msgstr "Aplikasi gagal diinstal"
+
+#: core/src/codes.rs
+msgid "找不到更新需要的文件"
+msgstr "File yang diperlukan pembaruan tidak ditemukan"
+
+#: core/src/codes.rs
+msgid "没有权限写入需要更新的文件"
+msgstr "Tidak ada izin untuk menulis ke file yang perlu diperbarui"
+
+#: core/src/codes.rs
+msgid "暂时关闭第三方杀毒软件后重试"
+msgstr "Nonaktifkan sementara antivirus pihak ketiga, lalu coba lagi"
+
+#: core/src/codes.rs
+msgid "需要更新的文件正被其他程序占用"
+msgstr "File yang perlu diperbarui sedang dipakai program lain"
+
+#: core/src/codes.rs
+msgid "磁盘空间不足"
+msgstr "Ruang disk tidak cukup"
+
+#: core/src/codes.rs
+msgid "清理系统盘后重试"
+msgstr "Kosongkan ruang di drive sistem, lalu coba lagi"
+
+#: core/src/codes.rs
+msgid "更新自带的安装程序执行失败"
+msgstr "Penginstal bawaan pembaruan gagal dijalankan"
+
+#: core/src/codes.rs
+msgid "系统的组件存储已损坏"
+msgstr "Penyimpanan komponen sistem rusak"
+
+#: core/src/codes.rs
+msgid "找不到修复系统组件所需的源文件"
+msgstr "File sumber untuk memperbaiki komponen sistem tidak ditemukan"
+
+#: core/src/codes.rs
+msgid "安装超时"
+msgstr "Waktu instalasi habis"
+
+#: core/src/codes.rs
+msgid "另一个安装正在进行，或者有更新等着重启"
+msgstr "Instalasi lain sedang berlangsung, atau ada pembaruan yang menunggu komputer dihidupkan ulang"
+
+#: core/src/codes.rs
+msgid "重启电脑后重试"
+msgstr "Hidupkan ulang komputer, lalu coba lagi"
+
+#: core/src/codes.rs
+msgid "这一批更新全部失败"
+msgstr "Semua pembaruan dalam kelompok ini gagal"
+
+#: core/src/codes.rs
+msgid "更新没有下载完整"
+msgstr "Pembaruan tidak terunduh sepenuhnya"
+
+#: core/src/codes.rs
+msgid "检查网络后重试"
+msgstr "Periksa jaringan, lalu coba lagi"
+
+#: core/src/codes.rs
+msgid "连不上更新服务器"
+msgstr "Tidak dapat terhubung ke server pembaruan"
+
+#: core/src/codes.rs
+msgid "检查网络和代理设置后重试"
+msgstr "Periksa pengaturan jaringan dan proxy, lalu coba lagi"
+
+#: core/src/codes.rs
+msgid "访问了无效的内存地址"
+msgstr "mengakses alamat memori yang tidak valid"
+
+#: core/src/codes.rs
+msgid "读取文件时出错，文件所在的磁盘或网络盘可能有问题"
+msgstr "kesalahan saat membaca file; disk atau drive jaringan tempat file itu berada mungkin bermasalah"
+
+#: core/src/codes.rs
+msgid "执行了处理器不支持的指令"
+msgstr "menjalankan instruksi yang tidak didukung prosesor"
+
+#: core/src/codes.rs
+msgid "整数除以零"
+msgstr "pembagian bilangan bulat dengan nol"
+
+#: core/src/codes.rs
+msgid "栈空间耗尽，多半是无限递归"
+msgstr "ruang stack habis, kemungkinan besar karena rekursi tanpa akhir"
+
+#: core/src/codes.rs
+msgid "缺少程序需要的 DLL"
+msgstr "DLL yang dibutuhkan program tidak ada"
+
+#: core/src/codes.rs
+msgid "DLL 初始化失败"
+msgstr "DLL gagal diinisialisasi"
+
+#: core/src/codes.rs
+msgid "堆内存已损坏"
+msgstr "memori heap rusak"
+
+#: core/src/codes.rs
+msgid "程序检测到自身状态异常，主动终止"
+msgstr "program mendeteksi kondisinya sendiri tidak normal lalu menghentikan diri"
+
+#: core/src/codes.rs
+msgid "应用内部出现未处理的错误"
+msgstr "kesalahan yang tidak tertangani di dalam aplikasi"
+
+#: core/src/codes.rs
+msgid "程序检测到严重错误，主动终止"
+msgstr "program mendeteksi kesalahan serius lalu menghentikan diri"
+
+#: core/src/codes.rs
+msgid "程序主动异常终止"
+msgstr "program menghentikan dirinya sendiri secara tidak normal"
+
+#: core/src/codes.rs
+msgid "触发断点，通常是程序内部检查没有通过"
+msgstr "mencapai breakpoint, biasanya karena pemeriksaan internal program gagal"
+
+#: core/src/codes.rs
+msgid ".NET 程序有未处理的异常"
+msgstr "pengecualian yang tidak tertangani di program .NET"
+
+#: core/src/codes.rs
+msgid "C++ 程序有未处理的异常"
+msgstr "pengecualian yang tidak tertangani di program C++"
+
+#: core/src/diagnose/hardware.rs
+msgid "{count} 条"
+msgstr "{count} entri"
+
+#: core/src/diagnose/hardware.rs
+msgid "连续记录"
+msgstr "Entri beruntun"
+
+#: core/src/diagnose/hardware.rs
+msgid "来源"
+msgstr "Sumber"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘坏块"
+msgstr "Blok rusak di disk"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘有坏块"
+msgstr "Disk memiliki blok rusak (bad sector)"
+
+#: core/src/diagnose/hardware.rs
+msgid "读写磁盘时遇到了坏块，这部分数据可能读不出来。"
+msgstr "Blok rusak ditemukan saat membaca atau menulis disk. Data di bagian itu mungkin tidak bisa dibaca lagi."
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘老化或损坏"
+msgstr "Drive sudah tua atau rusak"
+
+#: core/src/diagnose/hardware.rs
+msgid "尽快备份重要数据，再检查硬盘健康状态"
+msgstr "Segera cadangkan data penting, lalu periksa kesehatan drive"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘预警"
+msgstr "Peringatan drive akan rusak"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘预告自己快要坏了"
+msgstr "Drive memperkirakan dirinya akan segera rusak"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘的自我检测认为它即将损坏，随时可能丢失数据。"
+msgstr "Pemeriksaan mandiri drive menyatakan bahwa drive akan segera rusak. Data bisa hilang kapan saja."
+
+#: core/src/diagnose/hardware.rs
+msgid "现在就备份数据，然后更换这块硬盘"
+msgstr "Cadangkan data sekarang juga, lalu ganti drive ini"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器"
+msgstr "Pengontrol disk"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器出错"
+msgstr "Kesalahan pengontrol disk"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器报告了错误。"
+msgstr "Pengontrol disk melaporkan kesalahan."
+
+#: core/src/diagnose/hardware.rs
+msgid "数据线、接口或硬盘有问题"
+msgstr "Masalah pada kabel data, port, atau drive"
+
+#: core/src/diagnose/hardware.rs
+msgid "重新插好或更换数据线；仍然出现就先备份数据"
+msgstr "Pasang ulang atau ganti kabel data; jika terjadi lagi, cadangkan data terlebih dahulu"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘读写"
+msgstr "Baca/tulis disk"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘读写出现异常"
+msgstr "Gangguan saat membaca atau menulis disk"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘的一次读写没有顺利完成，系统进行了重试。"
+msgstr "Satu proses baca atau tulis disk tidak berjalan lancar, dan sistem mencobanya lagi."
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘、数据线或 USB 连接不稳定"
+msgstr "Drive, kabel data, atau koneksi USB tidak stabil"
+
+#: core/src/diagnose/hardware.rs
+msgid "确认是哪块硬盘；如果不是移动硬盘，先备份再检查健康状态"
+msgstr "Cari tahu drive mana yang dimaksud; jika bukan drive eksternal, cadangkan dulu lalu periksa kesehatannya"
+
+#: core/src/diagnose/hardware.rs
+msgid "存储重置"
+msgstr "Reset penyimpanan"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘没有及时响应"
+msgstr "Drive tidak merespons tepat waktu"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘长时间没有响应，系统重置了它的连接。这会让电脑短暂卡住。"
+msgstr "Drive lama tidak merespons, sehingga sistem mereset koneksinya. Ini bisa membuat komputer macet sebentar."
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘固件、存储驱动、数据线或节能设置有问题"
+msgstr "Masalah pada firmware drive, driver penyimpanan, kabel data, atau pengaturan hemat daya"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新硬盘固件和主板驱动；反复出现时先备份数据"
+msgstr "Perbarui firmware drive dan driver motherboard; jika berulang kali terjadi, cadangkan data terlebih dahulu"
+
+#: core/src/diagnose/hardware.rs
+msgid "文件系统"
+msgstr "Sistem file"
+
+#: core/src/diagnose/hardware.rs
+msgid "文件系统有损坏"
+msgstr "Sistem file rusak"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 发现磁盘上的文件系统结构有损坏。"
+msgstr "Windows menemukan kerusakan pada struktur sistem file di disk."
+
+#: core/src/diagnose/hardware.rs
+msgid "异常断电，或硬盘出现故障"
+msgstr "Listrik padam mendadak, atau drive mengalami kerusakan"
+
+#: core/src/diagnose/hardware.rs
+msgid "先备份，再对该磁盘运行错误检查"
+msgstr "Cadangkan dulu, lalu jalankan pemeriksaan kesalahan pada disk ini"
+
+#: core/src/diagnose/hardware.rs
+msgid "写入丢失"
+msgstr "Data gagal ditulis"
+
+#: core/src/diagnose/hardware.rs
+msgid "有数据没能写进磁盘"
+msgstr "Ada data yang tidak tertulis ke disk"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 没能把缓存里的数据写进磁盘，那部分内容已经丢失。"
+msgstr "Windows gagal menulis data dari cache ke disk, dan data itu sudah hilang."
+
+#: core/src/diagnose/hardware.rs
+msgid "移动硬盘或 U 盘没有安全弹出就拔掉，或者连接中断"
+msgstr "Drive eksternal atau flash disk dicabut tanpa dikeluarkan dengan aman, atau koneksinya terputus"
+
+#: core/src/diagnose/hardware.rs
+msgid "检查当时正在写的文件；如果是固定硬盘，尽快备份并检查健康状态"
+msgstr "Periksa file yang sedang ditulis saat itu; jika ini drive internal, segera cadangkan dan periksa kesehatannya"
+
+#: core/src/diagnose/hardware.rs
+msgid "还原点"
+msgstr "Titik pemulihan"
+
+#: core/src/diagnose/hardware.rs
+msgid "还原点被系统删除"
+msgstr "Titik pemulihan dihapus oleh sistem"
+
+#: core/src/diagnose/hardware.rs
+msgid "系统没法继续保留卷影副本，已把它们删掉。这个盘之前的还原点和“以前的版本”不能再用。"
+msgstr "Sistem tidak bisa mempertahankan salinan bayangan dan telah menghapusnya. Titik pemulihan dan “Versi Sebelumnya (Previous Versions)” yang lama di drive ini tidak bisa dipakai lagi."
+
+#: core/src/diagnose/hardware.rs
+msgid "留给还原点的空间不够，或当时磁盘太忙"
+msgstr "Ruang untuk titik pemulihan tidak cukup, atau saat itu disk terlalu sibuk"
+
+#: core/src/diagnose/hardware.rs
+msgid "需要还原点的话，在“系统保护”里调大它能用的空间"
+msgstr "Jika Anda memerlukan titik pemulihan, tambah ruang untuknya di “Perlindungan Sistem (System Protection)”"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘 {number}"
+msgstr "Disk {number}"
+
+#: core/src/diagnose/hardware.rs
+msgid "在“磁盘管理”里能看到这个编号对应哪块硬盘"
+msgstr "“Manajemen Disk (Disk Management)” menunjukkan drive mana yang memakai nomor ini"
+
+#: core/src/diagnose/hardware.rs
+msgid "设备"
+msgstr "Perangkat"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器 APIC ID {id}"
+msgstr "Prosesor APIC ID {id}"
+
+#: core/src/diagnose/hardware.rs
+msgid "已纠正的硬件错误"
+msgstr "Kesalahan perangkat keras yang sudah dikoreksi"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬件错误（已自动纠正）"
+msgstr "Kesalahan perangkat keras (dikoreksi otomatis)"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器、内存或 PCIe 设备报告了一个错误，硬件已自动纠正。"
+msgstr "Prosesor, RAM, atau perangkat PCIe melaporkan kesalahan, dan perangkat keras sudah mengoreksinya secara otomatis."
+
+#: core/src/diagnose/hardware.rs
+msgid "超频、供电或某个设备接触不良"
+msgstr "Overclock, pasokan daya, atau perangkat yang terpasang kurang rapat"
+
+#: core/src/diagnose/hardware.rs
+msgid "偶尔出现可以忽略；大量出现时先取消超频，再更新主板 BIOS"
+msgstr "Bisa diabaikan jika hanya sesekali; jika banyak, batalkan overclock dulu, lalu perbarui BIOS motherboard"
+
+#: core/src/diagnose/hardware.rs
+msgid "严重硬件错误"
+msgstr "Kesalahan perangkat keras serius"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器、内存或 PCIe 设备报告了无法纠正的错误。"
+msgstr "Prosesor, RAM, atau perangkat PCIe melaporkan kesalahan yang tidak dapat dikoreksi."
+
+#: core/src/diagnose/hardware.rs
+msgid "超频不稳定、温度过高，或硬件有故障"
+msgstr "Overclock tidak stabil, suhu terlalu tinggi, atau perangkat keras rusak"
+
+#: core/src/diagnose/hardware.rs
+msgid "先取消超频并检查温度；仍然出现就逐一排查内存和处理器"
+msgstr "Batalkan overclock dan periksa suhu dulu; jika terjadi lagi, periksa RAM dan prosesor satu per satu"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动"
+msgstr "Driver grafis"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动停止响应"
+msgstr "Driver grafis berhenti merespons"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动一度没有响应，系统已将它恢复。当时屏幕可能黑了一下。"
+msgstr "Driver grafis sempat tidak merespons, dan sistem sudah memulihkannya. Saat itu layar mungkin menjadi hitam sejenak."
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动有缺陷、超频或显卡过热"
+msgstr "Bug pada driver grafis, overclock, atau kartu grafis terlalu panas"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频"
+msgstr "Perbarui driver grafis dan batalkan overclock kartu grafis"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动报告错误"
+msgstr "Driver grafis melaporkan kesalahan"
+
+#: core/src/diagnose/hardware.rs
+msgid "NVIDIA 显卡驱动记下了一个错误。当时画面可能卡住、花屏或闪黑。"
+msgstr "Driver grafis NVIDIA mencatat sebuah kesalahan. Saat itu gambar mungkin macet, rusak, atau berkedip hitam."
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动有缺陷、超频不稳定或显卡过热"
+msgstr "Bug pada driver grafis, overclock tidak stabil, atau kartu grafis terlalu panas"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频；只在某个游戏里出现时先更新那个游戏"
+msgstr "Perbarui driver grafis dan batalkan overclock kartu grafis; jika hanya terjadi di satu game, perbarui game itu dulu"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡重置"
+msgstr "Reset adaptor jaringan"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡被重置"
+msgstr "Adaptor jaringan direset"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡没有正常工作，系统把它重置了。网络会短暂中断。"
+msgstr "Adaptor jaringan tidak bekerja dengan normal, jadi sistem meresetnya. Jaringan akan terputus sebentar."
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡驱动有缺陷，或网卡节能设置有问题"
+msgstr "Bug pada driver jaringan, atau masalah pada pengaturan hemat daya adaptor"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新网卡驱动；反复出现时，在设备管理器里关掉它的节能选项"
+msgstr "Perbarui driver jaringan; jika berulang kali terjadi, matikan opsi hemat dayanya di Manajer Perangkat (Device Manager)"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器"
+msgstr "Adaptor Bluetooth"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器停止工作"
+msgstr "Adaptor Bluetooth berhenti bekerja"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器出错，系统停用了它。蓝牙设备会全部断开。"
+msgstr "Adaptor Bluetooth mengalami kesalahan dan sistem menonaktifkannya. Semua perangkat Bluetooth akan terputus."
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙驱动有缺陷，或适配器接触不良"
+msgstr "Bug pada driver Bluetooth, atau adaptor terpasang kurang rapat"
+
+#: core/src/diagnose/hardware.rs
+msgid "重启电脑；反复出现时更新蓝牙驱动，USB 适配器换一个接口"
+msgstr "Hidupkan ulang komputer; jika berulang kali terjadi, perbarui driver Bluetooth, atau pindahkan adaptor USB ke port lain"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存检测"
+msgstr "Tes RAM"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存检测发现错误"
+msgstr "Tes RAM menemukan kesalahan"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 内存诊断查出内存有硬件错误。这会造成蓝屏、程序崩溃和文件损坏。"
+msgstr "Diagnostik Memori Windows menemukan kesalahan perangkat keras pada RAM. Ini bisa menyebabkan layar biru, program crash, dan file rusak."
+
+#: core/src/diagnose/hardware.rs
+msgid "内存条损坏、没插好，或内存超频不稳定"
+msgstr "Keping RAM rusak atau terpasang kurang rapat, atau overclock RAM tidak stabil"
+
+#: core/src/diagnose/hardware.rs
+msgid "先恢复内存默认频率并重新插好；再测仍有错误，就逐条测试并更换坏的那条"
+msgstr "Kembalikan RAM ke kecepatan bawaan dan pasang ulang dulu; jika tes berikutnya masih menemukan kesalahan, tes kepingnya satu per satu dan ganti yang rusak"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡一度停止响应"
+msgstr "Kartu grafis sempat berhenti merespons"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡没有及时完成工作，系统重置了它，没有蓝屏。当时画面可能卡住或闪黑。"
+msgstr "Kartu grafis tidak menyelesaikan tugasnya tepat waktu dan sistem meresetnya, tanpa layar biru. Saat itu gambar mungkin macet atau berkedip hitam."
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频；只在某个程序里出现时先更新那个程序"
+msgstr "Perbarui driver grafis dan batalkan overclock kartu grafis; jika hanya terjadi di satu program, perbarui program itu dulu"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器"
+msgstr "Pengontrol USB"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器出错"
+msgstr "Kesalahan pengontrol USB"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器或某个 USB 设备出错，系统把它恢复了，没有蓝屏。"
+msgstr "Pengontrol USB atau sebuah perangkat USB mengalami kesalahan dan sistem memulihkannya, tanpa layar biru."
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 设备、线材或主板芯片组驱动有问题"
+msgstr "Masalah pada perangkat USB, kabel, atau driver chipset motherboard"
+
+#: core/src/diagnose/hardware.rs
+msgid "回想当时插拔或使用了哪个 USB 设备，换一个接口再试"
+msgstr "Ingat-ingat perangkat USB mana yang saat itu dipasang, dicabut, atau dipakai, lalu coba port lain"
+
+#: core/src/diagnose/hardware.rs
+msgid "内核错误"
+msgstr "Kesalahan kernel"
+
+#: core/src/diagnose/hardware.rs
+msgid "系统内核出过一次错"
+msgstr "Kernel sistem pernah mengalami kesalahan"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 内核或某个驱动出错，系统自己恢复了，没有蓝屏。"
+msgstr "Kernel Windows atau sebuah driver mengalami kesalahan dan sistem pulih sendiri, tanpa layar biru."
+
+#: core/src/diagnose/hardware.rs
+msgid "驱动程序有缺陷"
+msgstr "Bug pada driver"
+
+#: core/src/diagnose/hardware.rs
+msgid "偶尔一次可以忽略；反复出现时更新主板、显卡和网卡驱动"
+msgstr "Bisa diabaikan jika hanya sesekali; jika berulang kali terjadi, perbarui driver motherboard, grafis, dan jaringan"
+
+#: core/src/diagnose/hardware.rs
+msgid "错误代码"
+msgstr "Kode kesalahan"
+
+#: core/src/diagnose/hardware.rs
+msgid "写错误报告的时刻，出错会更早一点"
+msgstr "Waktu laporan kesalahan ditulis; kesalahannya sendiri terjadi sedikit lebih awal"
+
+#: core/src/diagnose/hardware.rs
+msgctxt "小数点"
+msgid "."
+msgstr ","
+
+#: core/src/diagnose/hardware.rs
+msgid "内存不足"
+msgstr "Memori tidak cukup"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存不够用了"
+msgstr "Komputer kehabisan memori"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存和虚拟内存几乎用尽。这时程序会变得很慢，也可能崩溃。"
+msgstr "RAM dan memori virtual hampir habis. Dalam kondisi ini program menjadi sangat lambat dan bisa saja crash."
+
+#: core/src/diagnose/hardware.rs
+msgid "某个程序占用过多内存，或者内存在慢慢泄漏"
+msgstr "Sebuah program memakai terlalu banyak memori, atau memori perlahan-lahan bocor"
+
+#: core/src/diagnose/hardware.rs
+msgid "关掉占用最多的程序；经常出现时让系统自动管理虚拟内存，或加装内存"
+msgstr "Tutup program yang paling banyak memakai memori; jika sering terjadi, biarkan sistem mengelola memori virtual atau tambah RAM"
+
+#: core/src/diagnose/hardware.rs
+msgid "占用最多"
+msgstr "Pemakaian terbanyak"
+
+#: core/src/diagnose/program.rs
+msgid ".NET 异常"
+msgstr "Pengecualian .NET"
+
+#: core/src/diagnose/program.rs
+msgid ".NET 未处理异常"
+msgstr "Pengecualian .NET yang tidak tertangani"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 因未处理的 .NET 异常而退出。"
+msgstr "{app} keluar karena pengecualian .NET yang tidak tertangani."
+
+#: core/src/diagnose/program.rs
+msgid "程序自身的缺陷，或它依赖的文件、配置有问题"
+msgstr "Bug pada program itu sendiri, atau masalah pada file atau pengaturan yang dibutuhkannya"
+
+#: core/src/diagnose/program.rs
+msgid "更新程序；如果是你自己开发的，原始记录里有调用栈"
+msgstr "Perbarui program; jika Anda sendiri yang membuatnya, call stack ada di entri aslinya"
+
+#: core/src/diagnose/program.rs
+msgid "异常代码"
+msgstr "Kode pengecualian"
+
+#: core/src/diagnose/program.rs
+msgid "出错模块"
+msgstr "Modul bermasalah"
+
+#: core/src/diagnose/program.rs
+msgid "程序版本"
+msgstr "Versi program"
+
+#: core/src/diagnose/program.rs
+msgid "程序路径"
+msgstr "Lokasi program"
+
+#: core/src/diagnose/program.rs
+msgid "模块路径"
+msgstr "Lokasi modul"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 意外退出，原因是{reason}。"
+msgstr "{app} berhenti tak terduga. Alasannya: {reason}."
+
+#: core/src/diagnose/program.rs
+msgid "{app} 意外退出。"
+msgstr "{app} berhenti tak terduga."
+
+#: core/src/diagnose/program.rs
+msgid "出错模块 {module}"
+msgstr "Modul bermasalah {module}"
+
+#: core/src/diagnose/program.rs
+msgid "日志没有记下崩溃发生在哪个模块"
+msgstr "Log tidak mencatat di modul mana crash terjadi"
+
+#: core/src/diagnose/program.rs
+msgid "更新或重装这个程序"
+msgstr "Perbarui atau instal ulang program ini"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在程序自己的代码里，多半是程序缺陷"
+msgstr "Crash terjadi di kode program itu sendiri, kemungkinan besar bug pada program"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在显卡驱动 {module} 里"
+msgstr "Crash terjadi di driver grafis {module}"
+
+#: core/src/diagnose/program.rs
+msgid "更新显卡驱动；如果最近刚更新过，试试回退到上一版"
+msgstr "Perbarui driver grafis; jika baru saja diperbarui, coba kembali ke versi sebelumnya"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在公共系统组件 {module} 里，但通常是程序自身或它的插件用错了，不代表 Windows 坏了"
+msgstr "Crash terjadi di komponen sistem bersama {module}, tetapi biasanya program itu sendiri atau pluginnya yang salah memakainya. Ini tidak berarti Windows rusak"
+
+#: core/src/diagnose/program.rs
+msgid "更新这个程序，并停用它的插件再试"
+msgstr "Perbarui program ini, lalu coba lagi dengan plugin dinonaktifkan"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在 {module} 里，它可能是程序的组件，也可能是注入进来的其他软件"
+msgstr "Crash terjadi di {module}, yang mungkin bagian dari program itu, atau perangkat lunak lain yang disisipkan ke dalamnya"
+
+#: core/src/diagnose/program.rs
+msgid "更新程序和这个模块所属的软件"
+msgstr "Perbarui program ini dan perangkat lunak pemilik modul tersebut"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 的窗口停止响应，随后被关闭。"
+msgstr "Jendela {app} berhenti merespons, lalu ditutup."
+
+#: core/src/diagnose/program.rs
+msgid "停止响应后被关闭"
+msgstr "Ditutup setelah berhenti merespons"
+
+#: core/src/diagnose/program.rs
+msgid "程序正在等待磁盘、网络或其他程序"
+msgstr "Program sedang menunggu disk, jaringan, atau program lain"
+
+#: core/src/diagnose/program.rs
+msgid "程序内部死锁或计算量过大"
+msgstr "Deadlock di dalam program, atau beban perhitungannya terlalu besar"
+
+#: core/src/diagnose/program.rs
+msgid "偶尔一次可以忽略；反复出现时更新程序，并看看当时磁盘是否繁忙"
+msgstr "Bisa diabaikan jika hanya sesekali; jika berulang kali terjadi, perbarui program dan lihat apakah disk sedang sibuk saat itu"
+
+#: core/src/diagnose/remark.rs
+msgid "写下它的时候系统正在关机，别的组件已经停了，所以才报错。重新开机后就没事。"
+msgstr "Saat entri ini ditulis, sistem sedang dimatikan dan komponen lain sudah berhenti, sehingga muncul kesalahan. Setelah komputer dinyalakan lagi, semuanya normal."
+
+#: core/src/diagnose/remark.rs
+msgid "网卡的接口被移除时留下的说明，原文里也写了它不一定是错误。睡眠唤醒、开关 VPN 或虚拟网卡时都会出现。"
+msgstr "Catatan yang ditinggalkan saat antarmuka jaringan dihapus; teks aslinya juga menyebutkan bahwa ini belum tentu kesalahan. Ini muncul saat komputer bangun dari tidur, atau saat VPN atau adaptor jaringan virtual dinyalakan atau dimatikan."
+
+#: core/src/diagnose/remark.rs
+msgid "后台组件想用一个没有权限的功能，被系统拒绝。微软说明这是设计如此，不影响使用。"
+msgstr "Sebuah komponen latar belakang mencoba memakai fitur tanpa izin, dan sistem menolaknya. Menurut Microsoft, ini memang dirancang demikian dan tidak mengganggu pemakaian."
+
+#: core/src/diagnose/remark.rs
+msgid "某个后台组件没有按时启动。偶尔出现不影响使用，系统需要时会再试。"
+msgstr "Sebuah komponen latar belakang tidak dimulai tepat waktu. Jika hanya sesekali, ini tidak mengganggu; sistem akan mencobanya lagi saat diperlukan."
+
+#: core/src/diagnose/remark.rs
+msgid "错误 {code}：{meaning}。{advice}。"
+msgstr "Kesalahan {code}: {meaning}. {advice}."
+
+#: core/src/diagnose/remark.rs
+msgid "一个性能分析工具想附加到 .NET 程序上，没有成功。程序本身照常运行。"
+msgstr "Sebuah alat analisis performa mencoba menempel ke program .NET, tetapi tidak berhasil. Programnya sendiri tetap berjalan normal."
+
+#: core/src/diagnose/remark.rs
+msgid "某个软件的性能计数器没法读取，只影响性能监视，不影响使用。"
+msgstr "Penghitung performa sebuah perangkat lunak tidak dapat dibaca. Ini hanya memengaruhi pemantauan performa, bukan pemakaian sehari-hari."
+
+#: core/src/diagnose/remark.rs
+msgid "蓝牙适配器有一次回应不符合预期，驱动已经跳过它。蓝牙设备没有断开的话不用管。"
+msgstr "Adaptor Bluetooth sekali memberi jawaban yang tidak sesuai harapan, dan driver sudah melewatinya. Jika tidak ada perangkat Bluetooth yang terputus, tidak perlu melakukan apa-apa."
+
+#: core/src/diagnose/remark.rs
+msgid "快速启动没有成功，这次改成了普通开机，只是慢一点，不影响使用。"
+msgstr "Startup cepat tidak berhasil, jadi kali ini komputer dinyalakan dengan cara biasa. Hanya sedikit lebih lambat dan tidak mengganggu pemakaian."
+
+#: core/src/diagnose/remark.rs
+msgid "某个设备的驱动在开机时没有马上加载好，通常随后会自动重试。设备能用就不用管。"
+msgstr "Driver suatu perangkat tidak langsung dimuat saat komputer dinyalakan; biasanya segera dicoba lagi secara otomatis. Jika perangkatnya berfungsi, tidak perlu melakukan apa-apa."
+
+#: core/src/diagnose/remark.rs
+msgid "有驱动没有在开机时加载。其中 dam 在台式机上常年如此；其他名字多半来自已经不用的软件。"
+msgstr "Ada driver yang tidak dimuat saat komputer dinyalakan. Di komputer desktop, dam memang selalu begitu; nama lainnya kebanyakan berasal dari perangkat lunak yang sudah tidak dipakai."
+
+#: core/src/diagnose/remark.rs
+msgid "安装程序想先关掉一个正在运行的程序，没有成功。最多是装完要重启一次。"
+msgstr "Penginstal mencoba menutup dulu program yang sedang berjalan, tetapi tidak berhasil. Paling-paling komputer perlu dihidupkan ulang sekali setelah instalasi."
+
+#: core/src/diagnose/remark.rs
+msgid "这个程序"
+msgstr "Program ini"
+
+#: core/src/diagnose/remark.rs
+msgid "{file} 需要的运行库没有找到。如果它打不开，安装对应的 Microsoft Visual C++ 运行库；能正常打开就不用管。"
+msgstr "{file} membutuhkan pustaka runtime yang tidak ditemukan. Jika tidak bisa dibuka, instal runtime Microsoft Visual C++ yang sesuai; jika bisa dibuka dengan normal, tidak perlu melakukan apa-apa."
+
+#: core/src/diagnose/remark.rs
+msgid "{file} 自带的清单文件写得不合规范。它能正常打开就不用管，打不开就重装。"
+msgstr "{file} membawa file manifes yang tidak ditulis sesuai aturan. Jika bisa dibuka dengan normal, tidak perlu melakukan apa-apa; jika tidak, instal ulang."
+
+#: core/src/diagnose/remark.rs
+msgid "Windows 搜索的索引没法接着用，服务会自动重启并重建索引。这段时间里搜索可能找不全。"
+msgstr "Indeks Pencarian Windows tidak bisa dipakai lagi. Layanannya akan dimulai ulang dan membangun ulang indeks secara otomatis. Selama itu, hasil pencarian mungkin tidak lengkap."
+
+#: core/src/diagnose/remark.rs
+msgid "系统没能为蓝屏转储做好准备，以后蓝屏可能不会留下转储文件。检查虚拟内存是否被关掉。"
+msgstr "Sistem gagal menyiapkan diri untuk menulis dump layar biru, sehingga layar biru berikutnya mungkin tidak meninggalkan file dump. Periksa apakah memori virtual dimatikan."
+
+#: core/src/diagnose/remark.rs
+msgid "某个程序"
+msgstr "Sebuah program"
+
+#: core/src/diagnose/remark.rs
+msgid "Windows 发现 {app} 的内存占用涨得比较快，记下来做统计。不代表它一定有问题；如果它一直越用越多，可以重启它。"
+msgstr "{app} memakai memori yang bertambah cukup cepat, dan Windows mencatatnya untuk statistik. Ini tidak berarti pasti ada masalah; jika pemakaiannya terus bertambah, program itu bisa dimulai ulang."
+
+#: core/src/diagnose/remark.rs
+msgid "Microsoft Store 的一次安装或更新没有完成，这是给微软的统计，会自动重试。"
+msgstr "Satu instalasi atau pembaruan dari Microsoft Store tidak selesai. Ini hanya statistik untuk Microsoft, dan akan dicoba lagi secara otomatis."
+
+#: core/src/diagnose/remark.rs
+msgid "{app} 自带的错误上报组件留下的记录，不是 Windows 发现的故障。"
+msgstr "{app} memiliki komponen pelaporan kesalahan sendiri yang meninggalkan entri ini; ini bukan gangguan yang ditemukan oleh Windows."
+
+#: core/src/diagnose/service.rs
+msgid "服务所属的软件有缺陷，或它依赖的组件不可用"
+msgstr "Bug pada perangkat lunak pemilik layanan ini, atau komponen yang dibutuhkannya tidak tersedia"
+
+#: core/src/diagnose/service.rs
+msgid "如果相关软件工作正常，可以忽略；否则更新或重装那个软件"
+msgstr "Jika perangkat lunak terkait bekerja normal, ini bisa diabaikan; jika tidak, perbarui atau instal ulang perangkat lunak itu"
+
+#: core/src/diagnose/service.rs
+msgid "本次开机累计"
+msgstr "Sejak dinyalakan"
+
+#: core/src/diagnose/service.rs
+msgid "意外终止"
+msgstr "Berhenti tak terduga"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”意外终止。"
+msgstr "Layanan “{name}” berhenti tak terduga."
+
+#: core/src/diagnose/service.rs
+msgid "启动失败"
+msgstr "Gagal dimulai"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”没能启动。"
+msgstr "Layanan “{name}” gagal dimulai."
+
+#: core/src/diagnose/service.rs
+msgid "出错停止"
+msgstr "Berhenti karena kesalahan"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”出错后停止。"
+msgstr "Layanan “{name}” berhenti setelah terjadi kesalahan."
+
+#: core/src/diagnose/service.rs
+msgid "它依赖的服务“{needs}”没有启动成功"
+msgstr "Layanan yang dibutuhkannya, “{needs}”, gagal dimulai"
+
+#: core/src/diagnose/service.rs
+msgid "先解决它依赖的那个服务，这一个通常会跟着恢复"
+msgstr "Atasi dulu layanan yang dibutuhkannya; layanan ini biasanya akan ikut pulih"
+
+#: core/src/diagnose/service.rs
+msgid "依赖的服务"
+msgstr "Bergantung pada"
+
+#: core/src/diagnose/service.rs
+msgid "等待了"
+msgstr "Lama menunggu"
+
+#: core/src/diagnose/service.rs
+msgid "当时磁盘或处理器很忙，或者服务自己卡住了"
+msgstr "Saat itu disk atau prosesor sangat sibuk, atau layanan itu sendiri macet"
+
+#: core/src/diagnose/service.rs
+msgid "刚开机时偶尔一次可以忽略；反复出现时更新它所属的软件"
+msgstr "Bisa diabaikan jika hanya sesekali terjadi tepat setelah komputer dinyalakan; jika berulang kali terjadi, perbarui perangkat lunak pemilik layanan ini"
+
+#: core/src/diagnose/service.rs
+msgid "没有响应"
+msgstr "Tidak merespons"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”迟迟没有响应。"
+msgstr "Layanan “{name}” lama tidak merespons."
+
+#: core/src/diagnose/service.rs
+msgid "服务自定义代码"
+msgstr "Kode dari layanan"
+
+#: core/src/diagnose/service.rs
+msgid "登录账户"
+msgstr "Akun untuk masuk"
+
+#: core/src/diagnose/service.rs
+msgid "账户的密码改过，或者账户被停用、没有登录权限"
+msgstr "Kata sandi akun sudah diubah, atau akun dinonaktifkan atau tidak punya izin untuk masuk"
+
+#: core/src/diagnose/service.rs
+msgid "在“服务”管理工具里打开它的属性，重新填写登录账户的密码"
+msgstr "Buka propertinya di alat “Layanan (Services)”, lalu masukkan lagi kata sandi akun yang dipakai untuk masuk"
+
+#: core/src/diagnose/service.rs
+msgid "登录失败"
+msgstr "Gagal masuk"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”没能用指定的账户登录。"
+msgstr "Layanan “{name}” gagal masuk dengan akun yang ditentukan."
+
+#: core/src/diagnose/service.rs
+msgid "出错的步骤"
+msgstr "Langkah yang gagal"
+
+#: core/src/diagnose/service.rs
+msgid "错误"
+msgstr "Kesalahan"
+
+#: core/src/diagnose/service.rs
+msgid "卷影复制"
+msgstr "Volume Shadow Copy"
+
+#: core/src/diagnose/service.rs
+msgid "卷影复制出错"
+msgstr "Kesalahan Volume Shadow Copy"
+
+#: core/src/diagnose/service.rs
+msgid "还原点或备份可能没做成"
+msgstr "Titik pemulihan atau cadangan mungkin tidak berhasil dibuat"
+
+#: core/src/diagnose/service.rs
+msgid "负责生成还原点和备份快照的服务出错了，当时的备份可能没有完成。"
+msgstr "Layanan yang membuat titik pemulihan dan snapshot cadangan mengalami kesalahan. Pencadangan saat itu mungkin tidak selesai."
+
+#: core/src/diagnose/service.rs
+msgid "磁盘空间不足，或者两个备份软件同时在运行"
+msgstr "Ruang disk tidak cukup, atau dua program pencadangan berjalan bersamaan"
+
+#: core/src/diagnose/service.rs
+msgid "备份软件的组件损坏或没有卸载干净"
+msgstr "Komponen program pencadangan rusak atau tidak dihapus sampai bersih"
+
+#: core/src/diagnose/service.rs
+msgid "打开备份软件，确认最近一次备份是否成功；没有就手动再做一次"
+msgstr "Buka program pencadangan dan pastikan pencadangan terakhir berhasil; jika tidak, jalankan sekali lagi secara manual"
+
+#: core/src/diagnose/stop.rs
+msgid "最后一条日志"
+msgstr "Entri log terakhir"
+
+#: core/src/diagnose/stop.rs
+msgid "重新开机"
+msgstr "Dinyalakan lagi"
+
+#: core/src/diagnose/stop.rs
+msgid "中断时长"
+msgstr "Lama terhenti"
+
+#: core/src/diagnose/stop.rs
+msgid "异常关机"
+msgstr "Mati tidak normal"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑没有正常关机"
+msgstr "Komputer tidak dimatikan dengan benar"
+
+#: core/src/diagnose/stop.rs
+msgid "中断 {span}"
+msgstr "Terhenti selama {span}"
+
+#: core/src/diagnose/stop.rs
+msgid "过热关机"
+msgstr "Mati karena terlalu panas"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑因过热关机"
+msgstr "Komputer mati karena terlalu panas"
+
+#: core/src/diagnose/stop.rs
+msgid "温度达到了主板设定的上限，Windows 为了保护硬件把电脑关掉了。"
+msgstr "Suhu mencapai batas yang ditetapkan motherboard, dan Windows mematikan komputer untuk melindungi perangkat keras."
+
+#: core/src/diagnose/stop.rs
+msgid "散热器积灰、风扇不转或硅脂老化"
+msgstr "Pendingin berdebu, kipas tidak berputar, atau pasta termal sudah tua"
+
+#: core/src/diagnose/stop.rs
+msgid "通风不好，或长时间高负载"
+msgstr "Ventilasi buruk, atau beban berat dalam waktu lama"
+
+#: core/src/diagnose/stop.rs
+msgid "先清灰并确认风扇在转，再看看高负载时的温度"
+msgstr "Bersihkan debu dan pastikan kipas berputar dulu, lalu pantau suhu saat beban berat"
+
+#: core/src/diagnose/stop.rs
+msgid "长按电源键强制关机"
+msgstr "Dimatikan paksa dengan menahan tombol daya"
+
+#: core/src/diagnose/stop.rs
+msgid "强制关机"
+msgstr "Dimatikan paksa"
+
+#: core/src/diagnose/stop.rs
+msgid "日志记录到电源键被长按，电脑因此被强制关闭。"
+msgstr "Log mencatat bahwa tombol daya ditekan lama, sehingga komputer dimatikan secara paksa."
+
+#: core/src/diagnose/stop.rs
+msgid "通常是系统卡死后手动强制关机"
+msgstr "Biasanya dimatikan paksa secara manual setelah sistem macet total"
+
+#: core/src/diagnose/stop.rs
+msgid "如果经常卡死，留意卡死前在运行什么程序"
+msgstr "Jika sering macet, perhatikan program apa yang sedang berjalan sebelumnya"
+
+#: core/src/diagnose/stop.rs
+msgid "关机过程没有完成"
+msgstr "Proses mematikan komputer tidak selesai"
+
+#: core/src/diagnose/stop.rs
+msgid "系统收到了关机或重启请求，但没有走完关机流程就停止了。"
+msgstr "Sistem menerima permintaan untuk mematikan atau menghidupkan ulang komputer, tetapi berhenti sebelum prosesnya selesai."
+
+#: core/src/diagnose/stop.rs
+msgid "某个驱动或程序卡住了关机过程"
+msgstr "Sebuah driver atau program menghambat proses mematikan komputer"
+
+#: core/src/diagnose/stop.rs
+msgid "关机时被切断了电源"
+msgstr "Listrik terputus saat komputer sedang dimatikan"
+
+#: core/src/diagnose/stop.rs
+msgid "如果反复出现，先更新主板、显卡和网卡驱动"
+msgstr "Jika berulang kali terjadi, perbarui dulu driver motherboard, grafis, dan jaringan"
+
+#: core/src/diagnose/stop.rs
+msgid "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。停止后过了 {span}才重新开机，不是自动重启。日志只能证明没有正常关机，看不出具体原因。"
+msgstr "Sistem berhenti mendadak, tanpa catatan proses mematikan komputer dan tanpa kode layar biru. Komputer baru dinyalakan lagi setelah {span}, jadi komputer tidak hidup ulang dengan sendirinya. Log hanya membuktikan bahwa komputer tidak dimatikan dengan benar, bukan apa penyebabnya."
+
+#: core/src/diagnose/stop.rs
+msgid "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。日志只能证明没有正常关机，看不出具体原因。"
+msgstr "Sistem berhenti mendadak, tanpa catatan proses mematikan komputer dan tanpa kode layar biru. Log hanya membuktikan bahwa komputer tidak dimatikan dengan benar, bukan apa penyebabnya."
+
+#: core/src/diagnose/stop.rs
+msgid "停电、关掉插排或拔了电源"
+msgstr "Listrik padam, stopkontak dimatikan, atau kabel listrik dicabut"
+
+#: core/src/diagnose/stop.rs
+msgid "长按电源键或按了重启键"
+msgstr "Tombol daya ditahan lama, atau tombol reset ditekan"
+
+#: core/src/diagnose/stop.rs
+msgid "系统彻底卡死，来不及写日志"
+msgstr "Sistem macet total sehingga tidak sempat menulis log"
+
+#: core/src/diagnose/stop.rs
+msgid "电源或主板供电不稳"
+msgstr "Catu daya (PSU) atau pasokan daya motherboard tidak stabil"
+
+#: core/src/diagnose/stop.rs
+msgid "先回想当时有没有断电或手动断开电源"
+msgstr "Ingat-ingat dulu, apakah saat itu listrik padam atau ada yang memutus dayanya"
+
+#: core/src/diagnose/stop.rs
+msgid "如果没有，且总在高负载时发生，再检查电源和温度"
+msgstr "Jika tidak, dan ini selalu terjadi saat beban berat, periksa catu daya dan suhu"
+
+#: core/src/diagnose/stop.rs
+msgid "蓝屏代码"
+msgstr "Kode layar biru"
+
+#: core/src/diagnose/stop.rs
+msgid "转储文件"
+msgstr "File dump"
+
+#: core/src/diagnose/stop.rs
+msgid "写入时出错，没有留下"
+msgstr "Gagal saat menulis; tidak ada file yang tersimpan"
+
+#: core/src/diagnose/stop.rs
+msgid "蓝屏 {hex}"
+msgstr "Layar biru {hex}"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑蓝屏"
+msgstr "Komputer mengalami layar biru"
+
+#: core/src/diagnose/stop.rs
+msgid "Windows 遇到无法恢复的错误，蓝屏后重新启动。"
+msgstr "Windows mengalami kesalahan yang tidak dapat dipulihkan, menampilkan layar biru, lalu menghidupkan ulang komputer."
+
+#: core/src/diagnose/stop.rs
+msgid "这个代码常见于：{cause}"
+msgstr "Penyebab umum kode ini: {cause}"
+
+#: core/src/diagnose/stop.rs
+msgid "回想蓝屏前是否新装了驱动、软件或硬件"
+msgstr "Ingat-ingat apakah ada driver, perangkat lunak, atau perangkat keras yang baru dipasang sebelum layar biru"
+
+#: core/src/diagnose/stop.rs
+msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
+msgstr "Perbarui driver terkait atau kembalikan ke versi sebelumnya; jika layar biru terus berulang, periksa RAM dan drive"
+
+#: core/src/diagnose/stop.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "Pembaruan Windows terinstal: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "新增了驱动：{name}"
+msgstr "Driver baru ditambahkan: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "安装了设备驱动：{name}"
+msgstr "Driver perangkat terinstal: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "安装了软件：{name}"
+msgstr "Perangkat lunak terinstal: {name}"
+
+#: core/src/diagnose/update.rs
+msgid "失败次数"
+msgstr "Jumlah kegagalan"
+
+#: core/src/diagnose/update.rs
+msgid "系统的说明"
+msgstr "Keterangan sistem"
+
+#: core/src/diagnose/update.rs
+msgid "来自"
+msgstr "Berasal dari"
+
+#: core/src/diagnose/update.rs
+msgid "安装途中出错，日志只留下了代码"
+msgstr "Terjadi kesalahan di tengah instalasi; log hanya mencatat kodenya"
+
+#: core/src/diagnose/update.rs
+msgid "重启电脑后再检查更新；仍然失败就用错误代码搜索"
+msgstr "Hidupkan ulang komputer lalu periksa pembaruan lagi; jika masih gagal, cari dengan kode kesalahannya"
+
+#: core/src/diagnose/update.rs
+msgid "更新没装上"
+msgstr "Pembaruan tidak terinstal"
+
+#: core/src/diagnose/update.rs
+msgid "应用“{name}”的更新没有装上，之后也没有成功的记录。"
+msgstr "Pembaruan aplikasi “{name}” tidak terinstal, dan setelah itu tidak ada catatan bahwa instalasinya berhasil."
+
+#: core/src/diagnose/update.rs
+msgid "“{name}”没有装上，之后也没有成功的记录。"
+msgstr "“{name}” tidak terinstal, dan setelah itu tidak ada catatan bahwa instalasinya berhasil."
+
+#: core/src/diagnose/update.rs
+msgid "版本"
+msgstr "Versi"
+
+#: core/src/diagnose/update.rs
+msgid "发布者"
+msgstr "Penerbit"
+
+#: core/src/diagnose/update.rs
+msgid "安装失败"
+msgstr "Instalasi gagal"
+
+#: core/src/diagnose/update.rs
+msgid "安装“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "Instalasi “{name}” gagal, dan penginstal sudah membatalkan perubahannya."
+
+#: core/src/diagnose/update.rs
+msgid "卸载失败"
+msgstr "Penghapusan instalasi gagal"
+
+#: core/src/diagnose/update.rs
+msgid "卸载“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "Penghapusan instalasi “{name}” gagal, dan penginstal sudah membatalkan perubahannya."
+
+#: core/src/diagnose/update.rs
+msgid "修改失败"
+msgstr "Perubahan gagal"
+
+#: core/src/diagnose/update.rs
+msgid "修改“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "Perubahan “{name}” gagal, dan penginstal sudah mengembalikannya seperti semula."
+
+#: core/src/diagnose/update.rs
+msgid "打补丁失败"
+msgstr "Pemasangan patch gagal"
+
+#: core/src/diagnose/update.rs
+msgid "给“{name}”打补丁时失败，安装程序已经撤销了改动。"
+msgstr "Pemasangan patch untuk “{name}” gagal, dan penginstal sudah membatalkan perubahannya."
+
+#: core/src/diagnose/update.rs
+msgid "另一个安装正在进行"
+msgstr "Instalasi lain sedang berlangsung"
+
+#: core/src/diagnose/update.rs
+msgid "系统策略不允许安装"
+msgstr "Kebijakan sistem tidak mengizinkan instalasi"
+
+#: core/src/diagnose/update.rs
+msgid "已经装了这个软件的另一个版本"
+msgstr "Versi lain dari perangkat lunak ini sudah terinstal"
+
+#: core/src/diagnose/update.rs
+msgid "安装程序执行到一半出错，常见于旧版本没卸干净或权限不足"
+msgstr "Penginstal gagal di tengah jalan, sering karena versi lama belum dihapus sampai bersih atau izinnya kurang"
+
+#: core/src/diagnose/update.rs
+msgid "重启后以管理员身份再装一次；仍然失败就先卸载旧版本"
+msgstr "Hidupkan ulang lalu instal lagi sebagai administrator; jika masih gagal, hapus dulu versi lamanya"
+
+#: core/src/diagnose.rs
+msgid "蓝屏与异常关机"
+msgstr "Layar biru & mati mendadak"
+
+#: core/src/diagnose.rs
+msgid "程序崩溃"
+msgstr "Program crash"
+
+#: core/src/diagnose.rs
+msgid "程序无响应"
+msgstr "Program tidak merespons"
+
+#: core/src/diagnose.rs
+msgid "服务故障"
+msgstr "Gangguan layanan"
+
+#: core/src/diagnose.rs
+msgid "磁盘与硬件"
+msgstr "Disk & perangkat keras"
+
+#: core/src/diagnose.rs
+msgid "更新与安装"
+msgstr "Pembaruan & instalasi"
+
+#: core/src/diagnose.rs
+msgid "{s} 秒"
+msgstr "{s} dtk"
+
+#: core/src/diagnose.rs
+msgid "{m} 分 {s} 秒"
+msgstr "{m} mnt {s} dtk"
+
+#: core/src/diagnose.rs
+msgid "{h} 小时 {m} 分"
+msgstr "{h} jam {m} mnt"
+
+#: core/src/diagnose.rs
+msgid "{d} 天 {h} 小时"
+msgstr "{d} hari {h} jam"
+
+#: core/src/dump/admin.rs
+msgid "没能启动读取程序"
+msgstr "Program pembaca gagal dijalankan"
+
+#: core/src/dump/admin.rs
+msgid "没有得到许可"
+msgstr "Izin tidak diberikan"
+
+#: core/src/dump/admin.rs
+msgid "无法建立管道"
+msgstr "Pipe tidak dapat dibuat"
+
+#: core/src/dump/admin.rs
+msgid "读取程序没有回应"
+msgstr "Program pembaca tidak menjawab"
+
+#: core/src/dump/admin.rs
+msgid "读取中断"
+msgstr "Pembacaan terputus"
+
+#: core/src/dump/admin.rs
+msgid "收到的内容太大"
+msgstr "Isi yang diterima terlalu besar"
+
+#: core/src/dump/admin.rs
+msgid "参数不对"
+msgstr "Argumen salah"
+
+#: core/src/dump/admin.rs
+msgid "管道名不对"
+msgstr "Nama pipe salah"
+
+#: core/src/dump/admin.rs
+msgid "管理员也没有权限读取转储文件夹"
+msgstr "Administrator pun tidak punya izin untuk membaca folder dump"
+
+#: core/src/dump/verdict.rs
+msgid "这个代码由处理器或主板直接报告，当时在运行哪个驱动没有参考价值。"
+msgstr "Kode ini dilaporkan langsung oleh prosesor atau motherboard. Driver mana yang sedang berjalan saat itu tidak bisa dijadikan petunjuk."
+
+#: core/src/dump/verdict.rs
+msgid "先取消处理器和内存超频，检查温度和供电"
+msgstr "Batalkan overclock prosesor dan RAM dulu, lalu periksa suhu dan pasokan daya"
+
+#: core/src/dump/verdict.rs
+msgid "仍然出现就逐条测试内存，并更新主板 BIOS"
+msgstr "Jika terjadi lagi, tes keping RAM satu per satu dan perbarui BIOS motherboard"
+
+#: core/src/dump/verdict.rs
+msgid "硬件报告了错误，不是某个驱动的问题"
+msgstr "Perangkat keras melaporkan kesalahan; ini bukan masalah driver"
+
+#: core/src/dump/verdict.rs
+msgid "更新“{product}”；如果最近刚更新过，退回上一版"
+msgstr "Perbarui “{product}”; jika baru saja diperbarui, kembalikan ke versi sebelumnya"
+
+#: core/src/dump/verdict.rs
+msgid "查清 {name} 属于哪个软件或设备，更新或卸载它"
+msgstr "Cari tahu {name} milik perangkat lunak atau perangkat apa, lalu perbarui atau hapus instalasinya"
+
+#: core/src/dump/verdict.rs
+msgid "出错的指令就在 {name} 里。"
+msgstr "Instruksi yang gagal ada di dalam {name}."
+
+#: core/src/dump/verdict.rs
+msgid "很可能是 {driver} 引起的"
+msgstr "Kemungkinan besar disebabkan oleh {driver}"
+
+#: core/src/dump/verdict.rs
+msgid "系统记下的出错驱动是 {name}。"
+msgstr "Driver bermasalah yang dicatat sistem adalah {name}."
+
+#: core/src/dump/verdict.rs
+msgid "很可能和 {driver} 有关"
+msgstr "Kemungkinan besar terkait dengan {driver}"
+
+#: core/src/dump/verdict.rs
+msgid "出错的线程上有 {name} 的痕迹，但出错的指令不在它里面，它也可能只是碰巧经过。"
+msgstr "Ada jejak {name} di thread yang gagal, tetapi instruksi yang gagal tidak ada di dalamnya, jadi bisa saja hanya kebetulan lewat."
+
+#: core/src/dump/verdict.rs
+msgid "只有一次时先观察；几次蓝屏都指向它，才能认定"
+msgstr "Jika baru sekali terjadi, amati dulu; baru bisa dipastikan kalau beberapa layar biru sama-sama menunjuk ke sana"
+
+#: core/src/dump/verdict.rs
+msgid "可能和 {driver} 有关，还不能确定"
+msgstr "Mungkin terkait dengan {driver}, tetapi belum pasti"
+
+#: core/src/dump/verdict.rs
+msgid "这是完整或内核转储，Klio 只读取了其中的代码和参数，没有分析驱动。"
+msgstr "Ini dump lengkap atau dump kernel. Klio hanya membaca kode dan parameternya, dan tidak menganalisis driver."
+
+#: core/src/dump/verdict.rs
+msgid "C:\\Windows\\Minidump 里通常有同一次蓝屏的小型转储，打开那一份"
+msgstr "C:\\Windows\\Minidump biasanya berisi dump kecil dari layar biru yang sama; buka file itu"
+
+#: core/src/dump/verdict.rs
+msgid "只看得到蓝屏代码"
+msgstr "Hanya kode layar biru yang terlihat"
+
+#: core/src/dump/verdict.rs
+msgid "转储里没有驱动列表，可能没有写完整。"
+msgstr "Dump ini tidak berisi daftar driver, mungkin karena tidak ditulis sampai selesai."
+
+#: core/src/dump/verdict.rs
+msgid "出错的线程上只有 Windows 自己的组件。多半是别的驱动或内存先写坏了数据，系统后来才发现。"
+msgstr "Di thread yang gagal hanya ada komponen Windows sendiri. Kemungkinan besar driver lain atau RAM sudah merusak data sebelumnya, dan sistem baru menyadarinya kemudian."
+
+#: core/src/dump/verdict.rs
+msgid "运行 Windows 内存诊断；反复蓝屏时对比几次的代码是否相同"
+msgstr "Jalankan Diagnostik Memori Windows (Windows Memory Diagnostic); jika layar biru berulang, bandingkan apakah kodenya sama"
+
+#: core/src/dump/verdict.rs
+msgid "看不出是哪个驱动"
+msgstr "Tidak terlihat driver mana penyebabnya"
+
+#: core/src/dump/verdict.rs
+msgid "这个代码表示内存里的数据已经被写坏，发现问题的地方不一定就是写坏它的地方。"
+msgstr "Kode ini berarti data di memori sudah rusak. Tempat kerusakan ditemukan belum tentu tempat yang merusaknya."
+
+#: core/src/dump/verdict.rs
+msgid "参数"
+msgstr "Parameter"
+
+#: core/src/dump/verdict.rs
+msgid "出错位置"
+msgstr "Lokasi kesalahan"
+
+#: core/src/dump/verdict.rs
+msgid "蓝屏前运行了"
+msgstr "Lama menyala sebelumnya"
+
+#: core/src/dump/verdict.rs
+msgid "系统版本"
+msgstr "Versi sistem"
+
+#: core/src/dump/verdict.rs
+msgid "已加载驱动"
+msgstr "Driver yang dimuat"
+
+#: core/src/dump/verdict.rs
+msgid "{count} 个"
+msgstr "{count}"
+
+#: core/src/dump/verdict.rs
+msgid "{driver}，现在的版本 {version}"
+msgstr "{driver}, versi saat ini: {version}"
+
+#: core/src/dump/verdict.rs
+msgid "可疑的驱动"
+msgstr "Driver yang dicurigai"
+
+#: core/src/dump/verdict.rs
+msgid "某个设备太久没有完成睡眠、唤醒或关机的请求。"
+msgstr "Sebuah perangkat terlalu lama menyelesaikan permintaan untuk tidur, bangun, atau mati."
+
+#: core/src/dump/verdict.rs
+msgid "处理器报告了机器检查错误，常见于处理器、内存或供电。"
+msgstr "Prosesor melaporkan kesalahan machine check, yang umum terjadi pada masalah prosesor, RAM, atau pasokan daya."
+
+#: core/src/dump/verdict.rs
+msgid "PCIe 设备报告了无法纠正的错误，常见于显卡、固态硬盘或它们的插槽。"
+msgstr "Perangkat PCIe melaporkan kesalahan yang tidak dapat dikoreksi, yang umum terjadi pada kartu grafis, SSD, atau slotnya."
+
+#: core/src/dump/verdict.rs
+msgid "某个驱动的一次后台处理超过了时限。"
+msgstr "Satu pemrosesan latar belakang dari sebuah driver melewati batas waktu."
+
+#: core/src/dump/verdict.rs
+msgid "系统长时间忙于驱动的后台处理，抽不出身。"
+msgstr "Sistem terlalu lama sibuk dengan pemrosesan latar belakang driver sehingga tidak bisa mengerjakan yang lain."
+
+#: core/src/dump/verdict.rs
+msgid "读取硬盘时遇到坏块。"
+msgstr "Blok rusak ditemukan saat membaca drive."
+
+#: core/src/dump/verdict.rs
+msgid "读取时硬盘掉线了，检查连接和供电。"
+msgstr "Drive terputus saat sedang dibaca. Periksa sambungan dan pasokan dayanya."
+
+#: core/src/dump/verdict.rs
+msgid "读取硬盘时出错，常见于数据线或接口接触不良。"
+msgstr "Kesalahan saat membaca drive, sering karena kabel data atau port tidak tersambung dengan baik."
+
+#: core/src/dump.rs
+msgid "这是 32 位系统的转储，Klio 只能分析 64 位的"
+msgstr "Ini dump dari sistem 32-bit; Klio hanya bisa menganalisis yang 64-bit"
+
+#: core/src/dump.rs
+msgid "这是某个程序崩溃时的转储，不是蓝屏转储，Klio 不分析它"
+msgstr "Ini dump dari program yang crash, bukan dump layar biru; Klio tidak menganalisisnya"
+
+#: core/src/dump.rs
+msgid "它不是蓝屏转储，或者已经损坏"
+msgstr "Ini bukan dump layar biru, atau filenya sudah rusak"
+
+#: core/src/dump.rs
+msgid "转储文件不完整"
+msgstr "File dump tidak lengkap"
+
+#: core/src/dump.rs
+msgid "没有权限读取 {path}"
+msgstr "Tidak ada izin untuk membaca {path}"
+
+#: core/src/dump.rs
+msgid "找不到 {path}"
+msgstr "{path} tidak ditemukan"
+
+#: core/src/dump.rs
+msgid "无法读取 {path}：{err}"
+msgstr "{path} tidak dapat dibaca: {err}"
+
+#: core/src/evt.rs
+msgid "无法打开"
+msgstr "Tidak dapat dibuka"
+
+#: core/src/evt.rs
+msgid "无法打开 {path}：{err}"
+msgstr "{path} tidak dapat dibuka: {err}"
+
+#: core/src/evt.rs
+msgid "找不到这个文件"
+msgstr "File ini tidak ditemukan"
+
+#: core/src/evt.rs
+msgid "它不是有效的事件日志，或者已经损坏"
+msgstr "Ini bukan log peristiwa yang valid, atau filenya sudah rusak"
+
+#: core/src/evt.rs
+msgid "读取事件失败"
+msgstr "Gagal membaca peristiwa"
+
+#: core/src/evt.rs
+msgid "无法订阅{log}日志"
+msgstr "Tidak dapat memantau log {log}"
+
+#: core/src/evt.rs
+msgid "系统字段不完整"
+msgstr "Bidang sistem tidak lengkap"
+
+#: core/src/evt.rs
+msgid "找不到这条记录，可能已被系统清除"
+msgstr "Entri ini tidak ditemukan; mungkin sudah dihapus oleh sistem"
+
+#: core/src/lang.rs
+msgctxt "列举"
+msgid "、"
+msgstr ", "
+
+#: core/src/lang.rs
+msgid "{name}（{note}）"
+msgstr "{name} ({note})"
+
+#: core/src/lang.rs
+msgctxt "千位分隔"
+msgid ","
+msgstr "."
+
+#: core/src/model.rs
+msgid "系统"
+msgstr "Sistem"
+
+#: core/src/model.rs
+msgid "应用程序"
+msgstr "Aplikasi"
+
+#: core/src/model.rs
+msgid "严重"
+msgstr "Kritis"
+
+#: core/src/model.rs
+msgid "警告"
+msgstr "Peringatan"
+
+#: core/src/model.rs
+msgid "信息"
+msgstr "Informasi"

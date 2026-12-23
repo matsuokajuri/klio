@@ -1,0 +1,2258 @@
+
+
+#: app/src/app.rs
+msgid "搜索程序、来源、事件 ID、错误代码"
+msgstr "प्रोग्राम, स्रोत, इवेंट ID, त्रुटि कोड खोजें"
+
+#: app/src/app.rs
+msgctxt "分句"
+msgid "；"
+msgstr "; "
+
+#: app/src/app.rs
+msgid "不能自动刷新，要按 F5 更新：{err}"
+msgstr "अपने-आप रीफ़्रेश नहीं हो पा रहा; अपडेट करने के लिए F5 दबाएँ: {err}"
+
+#: app/src/app.rs
+msgid "打开事件日志或蓝屏转储"
+msgstr "इवेंट लॉग या ब्लू स्क्रीन डंप खोलें"
+
+#: app/src/app.rs
+msgid "事件日志和蓝屏转储"
+msgstr "इवेंट लॉग और ब्लू स्क्रीन डंप"
+
+#: app/src/data.rs
+msgid "读取线程意外退出"
+msgstr "पढ़ने वाला थ्रेड अचानक बंद हो गया"
+
+#: app/src/data.rs
+msgid "{log}日志"
+msgstr "{log} लॉग"
+
+#: app/src/data.rs
+msgid "24 小时"
+msgstr "24 घंटे"
+
+#: app/src/data.rs
+msgid "7 天"
+msgstr "7 दिन"
+
+#: app/src/data.rs
+msgid "30 天"
+msgstr "30 दिन"
+
+#: app/src/data.rs
+msgid "全部"
+msgstr "सभी"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "M-dd"
+msgstr "d/M"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "yyyy' 年'"
+msgstr "yyyy"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "M' 月'"
+msgstr "MMM"
+
+#: app/src/data.rs
+msgid "时间"
+msgstr "समय"
+
+#: app/src/data.rs
+msgid "{title}："
+msgstr "{title}:"
+
+#: app/src/data.rs
+msgid "可能的原因"
+msgstr "संभावित कारण"
+
+#: app/src/data.rs
+msgid "可以这样做"
+msgstr "आप क्या कर सकते हैं"
+
+#: app/src/data.rs
+msgid "日志里的依据"
+msgstr "लॉग में मिले प्रमाण"
+
+#: app/src/data.rs
+msgid "转储分析"
+msgstr "डंप का विश्लेषण"
+
+#: app/src/data.rs
+msgid "出事前三天的变化（只是时间上接近）"
+msgstr "इससे पहले के तीन दिनों में हुए बदलाव (सिर्फ़ समय में करीब)"
+
+#: app/src/data.rs
+msgid "系统原文"
+msgstr "सिस्टम का मूल संदेश"
+
+#: app/src/data.rs
+msgid "蓝屏转储"
+msgstr "ब्लू स्क्रीन डंप"
+
+#: app/src/mcp/tools.rs
+msgid "没有名为 {name} 的工具"
+msgstr "{name} नाम का कोई टूल नहीं है"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 应该是字符串，收到的是 {other}"
+msgstr "{name} एक स्ट्रिंग होना चाहिए, लेकिन यह मिला: {other}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 应该是不小于 0 的整数，收到的是 {value}"
+msgstr "{name} 0 या उससे बड़ा पूर्णांक होना चाहिए, लेकिन यह मिला: {value}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 只能是 {options}"
+msgstr "{name} इनमें से ही कोई एक हो सकता है: {options}"
+
+#: app/src/mcp/tools.rs
+msgid "（后面还有，已省略）"
+msgstr "(बाकी हिस्सा छोड़ दिया गया है)"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 不是能识别的时间：{asked}"
+msgstr "{name} में दिया गया समय समझ में नहीं आया: {asked}"
+
+#: app/src/mcp/tools.rs
+msgid "from 比 to 还晚"
+msgstr "from का समय to के बाद का है"
+
+#: app/src/mcp/tools.rs
+msgid "缺少 id"
+msgstr "id नहीं दिया गया है"
+
+#: app/src/mcp/tools.rs
+msgid "id 应该像 System/12345，收到的是 {asked}"
+msgstr "id कुछ ऐसा होना चाहिए: System/12345, लेकिन यह मिला: {asked}"
+
+#: app/src/mcp/tools.rs
+msgid "（读取失败：{err}）"
+msgstr "(पढ़ा नहीं जा सका: {err})"
+
+#: app/src/mcp/tools.rs
+msgid "{id} 不属于任何问题；用 get_record 看这条记录本身"
+msgstr "{id} किसी समस्या का हिस्सा नहीं है; सिर्फ़ यह रिकॉर्ड देखने के लिए get_record इस्तेमाल करें"
+
+#: app/src/mcp/tools.rs
+msgid "{label}：{value}"
+msgstr "{label}: {value}"
+
+#: app/src/mcp/tools.rs
+msgid "转储只有管理员能读。用户可以在 Klio 里打开这个问题，点“以管理员身份读取”。"
+msgstr "डंप सिर्फ़ एडमिनिस्ट्रेटर पढ़ सकता है। उपयोगकर्ता Klio में यह समस्या खोलकर “एडमिनिस्ट्रेटर के रूप में पढ़ें” पर क्लिक कर सकता है।"
+
+#: app/src/mcp/tools.rs
+msgid "没有找到这次的转储文件"
+msgstr "इस बार की कोई डंप फ़ाइल नहीं मिली"
+
+#: app/src/mcp/tools.rs
+msgid "没有 {id}，可能已经被系统覆盖"
+msgstr "{id} मौजूद नहीं है; हो सकता है कि सिस्टम ने उसे ओवरराइट कर दिया हो"
+
+#: app/src/mcp.rs
+msgid "用户在 Klio 的设置里关掉了 Agent 读取。请用户自己决定是否打开。"
+msgstr "उपयोगकर्ता ने Klio की सेटिंग में एजेंट के लिए पढ़ने की अनुमति बंद कर दी है। इसे चालू करना है या नहीं, यह उपयोगकर्ता को ही तय करने दें।"
+
+#: app/src/settings.rs
+msgid "跟随系统"
+msgstr "सिस्टम के अनुसार"
+
+#: app/src/settings.rs
+msgid "浅色"
+msgstr "लाइट"
+
+#: app/src/settings.rs
+msgid "深色"
+msgstr "डार्क"
+
+#: app/src/settings.rs
+msgid "找不到存放设置的文件夹"
+msgstr "सेटिंग का फ़ोल्डर नहीं मिल रहा"
+
+#: app/src/settings.rs
+msgid "设置没能存下来：{err}"
+msgstr "सेटिंग सेव नहीं हो सकीं: {err}"
+
+#: app/src/view/autopsy.rs
+msgid "文件"
+msgstr "फ़ाइल"
+
+#: app/src/view/autopsy.rs
+msgid "转储里的依据"
+msgstr "डंप में मिले प्रमाण"
+
+#: app/src/view/autopsy.rs
+msgid "正在找这次的转储文件…"
+msgstr "इस क्रैश की डंप फ़ाइल खोजी जा रही है…"
+
+#: app/src/view/autopsy.rs
+msgid "请在系统弹出的窗口里确认…"
+msgstr "Windows ने जो विंडो खोली है, उसमें पुष्टि करें…"
+
+#: app/src/view/autopsy.rs
+msgid "没有找到这次的转储文件，可能已经被清理，或者当时没有写成。"
+msgstr "इस क्रैश की कोई डंप फ़ाइल नहीं मिली। हो सकता है कि वह हटा दी गई हो, या उस समय बन ही न पाई हो।"
+
+#: app/src/view/autopsy.rs
+msgid "存放转储的文件夹只有管理员能看。Klio 可以临时用管理员身份读出这一份，只读，不改动任何东西。"
+msgstr "डंप वाला फ़ोल्डर सिर्फ़ एडमिनिस्ट्रेटर देख सकते हैं। Klio सिर्फ़ इस बार एडमिनिस्ट्रेटर अधिकारों से यह एक डंप पढ़ सकता है। वह सिर्फ़ पढ़ता है, कुछ भी बदलता नहीं।"
+
+#: app/src/view/autopsy.rs
+msgid "没能分析转储：{err}。"
+msgstr "डंप का विश्लेषण नहीं हो सका: {err}।"
+
+#: app/src/view/autopsy.rs
+msgid "以管理员身份读取"
+msgstr "एडमिनिस्ट्रेटर के रूप में पढ़ें"
+
+#: app/src/view/autopsy.rs
+msgid "复制分析"
+msgstr "विश्लेषण कॉपी करें"
+
+#: app/src/view/autopsy.rs
+msgid "蓝屏转储 · {time}"
+msgstr "ब्लू स्क्रीन डंप · {time}"
+
+#: app/src/view/autopsy.rs
+msgid "看出了什么"
+msgstr "इससे क्या पता चलता है"
+
+#: app/src/view/autopsy.rs
+msgid "没能打开"
+msgstr "खोला नहीं जा सका"
+
+#: app/src/view/autopsy.rs
+msgid "{err}。"
+msgstr "{err}।"
+
+#: app/src/view/autopsy.rs
+msgid "正在读取…"
+msgstr "पढ़ा जा रहा है…"
+
+#: app/src/view/lanes.rs
+msgid "点一下恢复显示全部类别"
+msgstr "सभी श्रेणियाँ फिर से दिखाने के लिए क्लिक करें"
+
+#: app/src/view/lanes.rs
+msgid "点一下只看这一类"
+msgstr "सिर्फ़ यह श्रेणी देखने के लिए क्लिक करें"
+
+#: app/src/view/lanes.rs
+msgid "拖选或滚轮可放大"
+msgstr "ज़ूम इन करने के लिए खींचें या स्क्रॉल करें"
+
+#: app/src/view/lanes.rs
+msgid "退出放大"
+msgstr "ज़ूम हटाएँ"
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有{log}日志，无法判断有没有出过问题。"
+msgstr "इस फ़ाइल में {log} लॉग नहीं है, इसलिए यह नहीं कहा जा सकता कि कोई गड़बड़ी हुई थी या नहीं।"
+
+#: app/src/view/lanes.rs
+msgid "{log}日志最早只到 {since}，更早的情况查不到。"
+msgstr "{log} लॉग में सबसे पुराना रिकॉर्ड {since} का है। उससे पहले का कुछ नहीं देखा जा सकता।"
+
+#: app/src/view/lanes.rs
+msgid "{kind} {total} 次"
+msgstr "{kind}: {total}"
+
+#: app/src/view/lanes.rs
+msgid "另有 {rest} 次，放大可逐个查看"
+msgstr "{rest} और; हर एक को देखने के लिए ज़ूम इन करें"
+
+#: app/src/view/list.rs
+msgid "问题"
+msgstr "समस्याएँ"
+
+#: app/src/view/list.rs
+msgid "全部记录"
+msgstr "सभी रिकॉर्ड"
+
+#: app/src/view/list.rs
+msgid "隐藏“{level}”级别的记录"
+msgstr "“{level}” स्तर के रिकॉर्ड छिपाएँ"
+
+#: app/src/view/list.rs
+msgid "显示“{level}”级别的记录"
+msgstr "“{level}” स्तर के रिकॉर्ड दिखाएँ"
+
+#: app/src/view/list.rs
+msgid "没有符合条件的问题"
+msgstr "मेल खाती कोई समस्या नहीं"
+
+#: app/src/view/list.rs
+msgid "按 Esc 取消搜索和筛选"
+msgstr "खोज और फ़िल्टर हटाने के लिए Esc दबाएँ"
+
+#: app/src/view/list.rs
+msgid "这段时间没有发现问题"
+msgstr "इस अवधि में कोई समस्या नहीं मिली"
+
+#: app/src/view/list.rs
+msgid "可以在右上角选择更长的时间"
+msgstr "आप सबसे ऊपर लंबी अवधि चुन सकते हैं"
+
+#: app/src/view/list.rs
+msgid "{total} 次"
+msgstr "{total|# समस्या|# समस्याएँ}"
+
+#: app/src/view/list.rs
+msgctxt "日期"
+msgid "M' 月 'd' 日 'ddd"
+msgstr "ddd, d MMMM"
+
+#: app/src/view/list.rs
+msgctxt "日期"
+msgid "yyyy' 年 'M' 月 'd' 日 'ddd"
+msgstr "ddd, d MMMM yyyy"
+
+#: app/src/view/list.rs
+msgid "今天"
+msgstr "आज"
+
+#: app/src/view/list.rs
+msgid "昨天"
+msgstr "कल"
+
+#: app/src/view/list.rs
+msgid "没有符合条件的记录"
+msgstr "मेल खाता कोई रिकॉर्ड नहीं"
+
+#: app/src/view/list.rs
+msgid "换个搜索词，或放宽级别和时间"
+msgstr "कुछ और खोजें, या ज़्यादा स्तर या लंबी अवधि चुनें"
+
+#: app/src/view/mod.rs
+msgid "点一下打开别的文件（Ctrl+O）"
+msgstr "दूसरी फ़ाइल खोलने के लिए क्लिक करें (Ctrl+O)"
+
+#: app/src/view/mod.rs
+msgid "打开导出的 .evtx 日志或 .dmp 蓝屏转储（Ctrl+O），也可以直接拖进来"
+msgstr "एक्सपोर्ट किया गया .evtx लॉग या .dmp ब्लू स्क्रीन डंप खोलें (Ctrl+O), या उसे सीधे यहाँ खींच लाएँ"
+
+#: app/src/view/mod.rs
+msgid "本机"
+msgstr "यह PC"
+
+#: app/src/view/mod.rs
+msgid "这台电脑的日志，有新记录时自动更新"
+msgstr "इस कंप्यूटर के लॉग, नए रिकॉर्ड आने पर अपने-आप अपडेट होते हैं"
+
+#: app/src/view/mod.rs
+msgid "打开文件"
+msgstr "फ़ाइल खोलें"
+
+#: app/src/view/mod.rs
+msgid "还没有打开日志"
+msgstr "अभी कोई लॉग नहीं खुला है"
+
+#: app/src/view/mod.rs
+msgid "按 Ctrl+O 打开文件，或点左上角的“本机”"
+msgstr "फ़ाइल खोलने के लिए Ctrl+O दबाएँ, या सबसे ऊपर “यह PC” पर क्लिक करें"
+
+#: app/src/view/mod.rs
+msgid "正在读取日志…"
+msgstr "लॉग पढ़े जा रहे हैं…"
+
+#: app/src/view/mod.rs
+msgid "通常不到一秒"
+msgstr "आम तौर पर एक सेकंड से भी कम लगता है"
+
+#: app/src/view/reader.rs
+msgid "已复制"
+msgstr "कॉपी हो गया"
+
+#: app/src/view/reader.rs
+msgid "复制诊断"
+msgstr "निदान कॉपी करें"
+
+#: app/src/view/reader.rs
+msgid "发生了什么"
+msgstr "क्या हुआ"
+
+#: app/src/view/reader.rs
+msgid "出事前三天的变化"
+msgstr "इससे पहले के तीन दिनों में हुए बदलाव"
+
+#: app/src/view/reader.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "ये सिर्फ़ समय में करीब हैं। इसका मतलब यह नहीं कि यही कारण हैं।"
+
+#: app/src/view/reader.rs
+msgid "同样的问题"
+msgstr "यही समस्या"
+
+#: app/src/view/reader.rs
+msgid "{period}一共出现 {count} 次"
+msgstr "कुल {count} बार · {period}"
+
+#: app/src/view/reader.rs
+msgid "另有 {rest} 次"
+msgstr "{rest} और"
+
+#: app/src/view/reader.rs
+msgid "{level} · 事件 ID {id} · {time} · {log}日志第 {record} 条"
+msgstr "{level} · इवेंट ID {id} · {time} · {log} लॉग, रिकॉर्ड {record}"
+
+#: app/src/view/reader.rs
+msgid "看诊断"
+msgstr "निदान देखें"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "आम तौर पर अनदेखा कर सकते हैं"
+
+#: app/src/view/reader.rs
+msgid "这条记录的意思"
+msgstr "इस रिकॉर्ड का मतलब"
+
+#: app/src/view/reader.rs
+msgid "这 {span}里没有任何记录"
+msgstr "{span} तक कोई रिकॉर्ड नहीं"
+
+#: app/src/view/reader.rs
+msgid "更早还有 {count} 条"
+msgstr "{count|पहले का # रिकॉर्ड और|पहले के # रिकॉर्ड और}"
+
+#: app/src/view/reader.rs
+msgid "之后还有 {count} 条"
+msgstr "{count|बाद का # रिकॉर्ड और|बाद के # रिकॉर्ड और}"
+
+#: app/src/view/reader.rs
+msgid "中间还有 {count} 条"
+msgstr "बीच में {count} रिकॉर्ड और"
+
+#: app/src/view/reader.rs
+msgid "前后记录"
+msgstr "पहले और बाद के रिकॉर्ड"
+
+#: app/src/view/reader.rs
+msgid "写下这条记录的程序没有提供说明文字，可能没有安装在这台电脑上。可以复制 XML 查看全部字段。"
+msgstr "जिस प्रोग्राम ने यह रिकॉर्ड लिखा, उसने कोई विवरण नहीं दिया। हो सकता है कि वह इस कंप्यूटर पर इंस्टॉल न हो। सभी फ़ील्ड देखने के लिए XML कॉपी करें।"
+
+#: app/src/view/reader.rs
+msgid "复制原文"
+msgstr "संदेश कॉपी करें"
+
+#: app/src/view/reader.rs
+msgid "复制 XML"
+msgstr "XML कॉपी करें"
+
+#: app/src/view/reader.rs
+msgid "在全部记录中定位"
+msgstr "सभी रिकॉर्ड में ढूँढें"
+
+#: app/src/view/reader.rs
+msgid "全部日志里"
+msgstr "सभी लॉग"
+
+#: app/src/view/reader.rs
+msgid "最近 24 小时里"
+msgstr "पिछले 24 घंटे"
+
+#: app/src/view/reader.rs
+msgid "最近 7 天里"
+msgstr "पिछले 7 दिन"
+
+#: app/src/view/reader.rs
+msgid "最近 30 天里"
+msgstr "पिछले 30 दिन"
+
+#: app/src/view/reader.rs
+msgid "{from} 到 {to} 之间"
+msgstr "{from} – {to}"
+
+#: app/src/view/reader.rs
+msgid "{period}没有发现问题"
+msgstr "कोई समस्या नहीं मिली · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}没有{kind}"
+msgstr "{kind}: कोई नहीं · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}有 {total} 个问题"
+msgstr "{total|# समस्या|# समस्याएँ} · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}有 {total} 次{kind}"
+msgstr "{kind}: {total} · {period}"
+
+#: app/src/view/reader.rs
+msgid "这里没有{log}日志，所以看不到{hidden}。"
+msgstr "यहाँ {log} लॉग नहीं है, इसलिए ये नहीं दिखाए जा सकते: {hidden}।"
+
+#: app/src/view/reader.rs
+msgid "出现最多"
+msgstr "सबसे ज़्यादा बार"
+
+#: app/src/view/reader.rs
+msgid "各出现一次"
+msgstr "हर एक सिर्फ़ एक बार"
+
+#: app/src/view/reader.rs
+msgid "{count} 次"
+msgstr "{count} बार"
+
+#: app/src/view/reader.rs
+msgid "最近 {time}"
+msgstr "सबसे हाल में: {time}"
+
+#: app/src/view/reader.rs
+msgid "另有 {rest} 个出现较少，见左侧列表"
+msgstr "कम बार होने वाली {rest|# और समस्या|# और समस्याएँ} पास की सूची में"
+
+#: app/src/view/settings.rs
+msgid "返回"
+msgstr "वापस"
+
+#: app/src/view/settings.rs
+msgid "设置"
+msgstr "सेटिंग"
+
+#: app/src/view/settings.rs
+msgid "关闭"
+msgstr "बंद"
+
+#: app/src/view/settings.rs
+msgid "深浅色"
+msgstr "थीम"
+
+#: app/src/view/settings.rs
+msgid "跟着 Windows 变，或固定为一种"
+msgstr "Windows के साथ बदलती है, या आपकी चुनी हुई बनी रहती है"
+
+#: app/src/view/settings.rs
+msgid "动画"
+msgstr "एनिमेशन"
+
+#: app/src/view/settings.rs
+msgid "跟随系统时，由 Windows 的“动画效果”开关决定"
+msgstr "सिस्टम के अनुसार रखने पर, Windows का “एनिमेशन प्रभाव” (Animation effects) स्विच तय करता है"
+
+#: app/src/view/settings.rs
+msgid "打开时先看"
+msgstr "खोलने पर दिखाएँ"
+
+#: app/src/view/settings.rs
+msgid "下次打开本机日志时的时间范围。打开文件时总是先看全部"
+msgstr "अगली बार इस कंप्यूटर के लॉग खोलने पर दिखने वाली अवधि। फ़ाइल खोलने पर हमेशा पहले सब कुछ दिखता है"
+
+#: app/src/view/settings.rs
+msgid "界面"
+msgstr "इंटरफ़ेस"
+
+#: app/src/view/settings.rs
+msgid "语言"
+msgstr "भाषा"
+
+#: app/src/view/settings.rs
+msgid "跟随系统时，用 Windows 的显示语言。系统写下的原文不受这里影响"
+msgstr "सिस्टम के अनुसार रखने पर, Windows की प्रदर्शन भाषा इस्तेमाल होती है। सिस्टम के मूल संदेशों पर इसका असर नहीं पड़ता"
+
+#: app/src/view/settings.rs
+msgid "允许"
+msgstr "अनुमति दें"
+
+#: app/src/view/settings.rs
+msgid "不允许"
+msgstr "अनुमति न दें"
+
+#: app/src/view/settings.rs
+msgid "让 Agent 读取诊断和日志"
+msgstr "एजेंट को निदान और लॉग पढ़ने दें"
+
+#: app/src/view/settings.rs
+msgid "只读，通过 MCP 协议。日志内容会交给那个程序，它若使用云端模型，内容也会发到云端"
+msgstr "सिर्फ़ पढ़ने के लिए, MCP के ज़रिए। लॉग की सामग्री उस प्रोग्राम को दी जाती है; अगर वह क्लाउड मॉडल इस्तेमाल करता है, तो सामग्री क्लाउड पर भी जाती है"
+
+#: app/src/view/settings.rs
+msgid "把下面的配置加进支持 MCP 的程序，由它在需要时启动 Klio。挪动 klio.exe 之后要重新配置"
+msgstr "यह कॉन्फ़िगरेशन MCP सपोर्ट करने वाले किसी प्रोग्राम में जोड़ें; ज़रूरत पड़ने पर वह Klio को शुरू कर देगा। klio.exe की जगह बदलने पर इसे फिर से सेट करें"
+
+#: app/src/view/settings.rs
+msgid "复制配置"
+msgstr "कॉन्फ़िगरेशन कॉपी करें"
+
+#: app/src/view/settings.rs
+msgid "复制 Claude Code 的添加命令"
+msgstr "Claude Code के लिए कमांड कॉपी करें"
+
+#: app/src/view/settings.rs
+msgid "读不到容量：{err}"
+msgstr "आकार पढ़ा नहीं जा सका: {err}"
+
+#: app/src/view/settings.rs
+msgid "上限 {limit} MB，已写满，每来一条新的就丢掉最早的。"
+msgstr "सीमा {limit} MB है। लॉग पूरा भर चुका है, इसलिए हर नया रिकॉर्ड आने पर सबसे पुराना हट जाता है।"
+
+#: app/src/view/settings.rs
+msgid "上限 {limit} MB，用了 {used} MB。"
+msgstr "सीमा {limit} MB है, {used} MB इस्तेमाल हुआ है।"
+
+#: app/src/view/settings.rs
+msgid "现在最早到 {since}，{days} 天前。"
+msgstr "अभी सबसे पुराना रिकॉर्ड {since} का है, यानी {days} दिन पहले का।"
+
+#: app/src/view/settings.rs
+msgid "想查到更久以前，可以把上限调到 {limit} MB：用管理员身份打开终端，运行下面的命令。Klio 不会替你改系统设置"
+msgstr "और पुराने समय तक देख पाने के लिए सीमा {limit} MB तक बढ़ाएँ: टर्मिनल को एडमिनिस्ट्रेटर के रूप में खोलें और नीचे दिए कमांड चलाएँ। Klio आपके लिए सिस्टम सेटिंग नहीं बदलेगा"
+
+#: app/src/view/settings.rs
+msgid "复制命令"
+msgstr "कमांड कॉपी करें"
+
+#: app/src/view/settings.rs
+msgid "日志能留多久"
+msgstr "लॉग कितने समय तक रहते हैं"
+
+#: app/src/view/settings.rs
+msgid "项目主页"
+msgstr "प्रोजेक्ट पेज"
+
+#: app/src/view/settings.rs
+msgid "只读取日志，不修改任何记录，也不联网。MIT 许可证"
+msgstr "सिर्फ़ लॉग पढ़ता है; कोई रिकॉर्ड नहीं बदलता और कभी इंटरनेट से नहीं जुड़ता। MIT लाइसेंस"
+
+#: app/src/view/settings.rs
+msgid "关于"
+msgstr "परिचय"
+
+#: app/src/view/settings.rs
+msgid "设置（Ctrl+,）"
+msgstr "सेटिंग (Ctrl+,)"
+
+#: core/src/codes.rs
+msgid "驱动程序问题"
+msgstr "ड्राइवर की समस्या"
+
+#: core/src/codes.rs
+msgid "驱动程序或内存问题"
+msgstr "ड्राइवर या मेमोरी की समस्या"
+
+#: core/src/codes.rs
+msgid "显卡或显卡驱动问题"
+msgstr "ग्राफ़िक्स कार्ड या उसके ड्राइवर की समस्या"
+
+#: core/src/codes.rs
+msgid "硬盘、数据线或存储驱动问题"
+msgstr "हार्ड ड्राइव, केबल या स्टोरेज ड्राइवर की समस्या"
+
+#: core/src/codes.rs
+msgid "内存问题，也可能是驱动写坏了内存"
+msgstr "मेमोरी की समस्या, या किसी ड्राइवर का मेमोरी के डेटा को बिगाड़ना"
+
+#: core/src/codes.rs
+msgid "内存或主板问题"
+msgstr "मेमोरी या मदरबोर्ड की समस्या"
+
+#: core/src/codes.rs
+msgid "注册表损坏或硬盘读取出错"
+msgstr "रजिस्ट्री में खराबी या हार्ड ड्राइव पढ़ने में त्रुटि"
+
+#: core/src/codes.rs
+msgid "主板 BIOS 或硬件不兼容"
+msgstr "मदरबोर्ड BIOS या हार्डवेयर का संगत न होना"
+
+#: core/src/codes.rs
+msgid "注册表或启动配置损坏"
+msgstr "रजिस्ट्री या बूट कॉन्फ़िगरेशन में खराबी"
+
+#: core/src/codes.rs
+msgid "系统盘或存储驱动问题"
+msgstr "सिस्टम ड्राइव या स्टोरेज ड्राइवर की समस्या"
+
+#: core/src/codes.rs
+msgid "内存、超频不稳定，或驱动程序问题"
+msgstr "अस्थिर मेमोरी या ओवरक्लॉकिंग, या ड्राइवर की समस्या"
+
+#: core/src/codes.rs
+msgid "硬件故障"
+msgstr "हार्डवेयर की खराबी"
+
+#: core/src/codes.rs
+msgid "处理器、内存或供电问题"
+msgstr "प्रोसेसर, मेमोरी या पावर सप्लाई की समस्या"
+
+#: core/src/codes.rs
+msgid "驱动程序在睡眠、唤醒或关机时出错"
+msgstr "स्लीप, वेक या शटडाउन के दौरान ड्राइवर में त्रुटि"
+
+#: core/src/codes.rs
+msgid "电源管理或睡眠出错"
+msgstr "पावर मैनेजमेंट या स्लीप में त्रुटि"
+
+#: core/src/codes.rs
+msgid "主板 BIOS 问题"
+msgstr "मदरबोर्ड BIOS की समस्या"
+
+#: core/src/codes.rs
+msgid "“驱动程序验证程序”查出某个驱动有错"
+msgstr "“ड्राइवर वेरिफ़ायर” को किसी ड्राइवर में गड़बड़ी मिली"
+
+#: core/src/codes.rs
+msgid "驱动程序问题，常见于网卡驱动"
+msgstr "ड्राइवर की समस्या, अक्सर नेटवर्क एडाप्टर के ड्राइवर की"
+
+#: core/src/codes.rs
+msgid "有人用键盘或工具手动触发"
+msgstr "किसी ने कीबोर्ड या टूल से जानबूझकर ऐसा किया"
+
+#: core/src/codes.rs
+msgid "系统盘的文件系统损坏或硬盘问题"
+msgstr "सिस्टम ड्राइव के फ़ाइल सिस्टम में खराबी, या हार्ड ड्राइव की समस्या"
+
+#: core/src/codes.rs
+msgid "关键系统进程意外退出，常见于系统文件损坏或硬盘问题"
+msgstr "एक ज़रूरी सिस्टम प्रोसेस अचानक बंद हो गई, अक्सर खराब सिस्टम फ़ाइलों या हार्ड ड्राइव की समस्या के कारण"
+
+#: core/src/codes.rs
+msgid "关键系统进程意外退出，常见于硬盘掉线"
+msgstr "एक ज़रूरी सिस्टम प्रोसेस अचानक बंद हो गई, अक्सर हार्ड ड्राइव का कनेक्शन टूट जाने के कारण"
+
+#: core/src/codes.rs
+msgid "USB 设备或它的驱动问题"
+msgstr "USB डिवाइस या उसके ड्राइवर की समस्या"
+
+#: core/src/codes.rs
+msgid "处理器的某个核心没有响应，超频时更常见"
+msgstr "प्रोसेसर के किसी कोर ने जवाब देना बंद कर दिया, ओवरक्लॉकिंग में ज़्यादा आम"
+
+#: core/src/codes.rs
+msgid "显卡或显卡驱动没有响应"
+msgstr "ग्राफ़िक्स कार्ड या उसके ड्राइवर ने जवाब देना बंद कर दिया"
+
+#: core/src/codes.rs
+msgid "硬件错误报告机制出错"
+msgstr "हार्डवेयर त्रुटि की सूचना देने वाली व्यवस्था में ही त्रुटि"
+
+#: core/src/codes.rs
+msgid "处理器、内存或主板报告了硬件错误"
+msgstr "प्रोसेसर, मेमोरी या मदरबोर्ड ने हार्डवेयर त्रुटि की सूचना दी"
+
+#: core/src/codes.rs
+msgid "内存硬件问题"
+msgstr "मेमोरी हार्डवेयर की समस्या"
+
+#: core/src/codes.rs
+msgid "驱动程序占用处理器过久"
+msgstr "किसी ड्राइवर ने प्रोसेसर को बहुत देर तक व्यस्त रखा"
+
+#: core/src/codes.rs
+msgid "睡眠或唤醒时系统组件没有响应"
+msgstr "स्लीप या वेक के दौरान सिस्टम के किसी कंपोनेंट ने जवाब नहीं दिया"
+
+#: core/src/codes.rs
+msgid "硬盘或内存问题"
+msgstr "हार्ड ड्राइव या मेमोरी की समस्या"
+
+#: core/src/codes.rs
+msgid "整个系统长时间没有响应，多见于虚拟机"
+msgstr "पूरे सिस्टम ने लंबे समय तक जवाब नहीं दिया, ज़्यादातर वर्चुअल मशीनों में देखा जाता है"
+
+#: core/src/codes.rs
+msgid "杀毒、代理等网络过滤软件的驱动问题"
+msgstr "एंटीवायरस या प्रॉक्सी जैसे नेटवर्क फ़िल्टर करने वाले सॉफ़्टवेयर के ड्राइवर की समस्या"
+
+#: core/src/codes.rs
+msgid "某个设备的驱动没有响应"
+msgstr "किसी डिवाइस के ड्राइवर ने जवाब नहीं दिया"
+
+#: core/src/codes.rs
+msgid "先重启电脑再检查更新；仍然失败就运行 Windows 更新疑难解答"
+msgstr "कंप्यूटर रीस्टार्ट करके फिर से अपडेट जाँचें; फिर भी काम न बने, तो Windows अपडेट ट्रबलशूटर चलाएँ"
+
+#: core/src/codes.rs
+msgid "用管理员终端依次运行 DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow，再重试"
+msgstr "एडमिनिस्ट्रेटर टर्मिनल में पहले DISM /Online /Cleanup-Image /RestoreHealth और फिर sfc /scannow चलाएँ, उसके बाद दोबारा कोशिश करें"
+
+#: core/src/codes.rs
+msgid "安装时系统正在关机"
+msgstr "इंस्टॉलेशन के समय सिस्टम बंद हो रहा था"
+
+#: core/src/codes.rs
+msgid "下次会自动重试"
+msgstr "अगली बार अपने-आप फिर से कोशिश होगी"
+
+#: core/src/codes.rs
+msgid "这个更新已经不适用，多半是装上了更新的版本"
+msgstr "यह अपडेट अब लागू नहीं होता, ज़्यादा संभावना है कि इससे नया अपडेट इंस्टॉल हो चुका है"
+
+#: core/src/codes.rs
+msgid "不用处理"
+msgstr "कुछ करने की ज़रूरत नहीं"
+
+#: core/src/codes.rs
+msgid "更新要重启后才算完成"
+msgstr "अपडेट रीस्टार्ट के बाद ही पूरा होगा"
+
+#: core/src/codes.rs
+msgid "重启电脑"
+msgstr "कंप्यूटर रीस्टार्ट करें"
+
+#: core/src/codes.rs
+msgid "应用当时正在运行，没法替换它的文件"
+msgstr "ऐप उस समय चल रहा था, इसलिए उसकी फ़ाइलें बदली नहीं जा सकीं"
+
+#: core/src/codes.rs
+msgid "完全退出这个应用（包括托盘里的），再到 Microsoft Store 里更新"
+msgstr "इस ऐप को पूरी तरह बंद करें (सिस्टम ट्रे में भी), फिर Microsoft Store में अपडेट करें"
+
+#: core/src/codes.rs
+msgid "已经装了更新的版本"
+msgstr "इससे नया संस्करण पहले से इंस्टॉल है"
+
+#: core/src/codes.rs
+msgid "它依赖的组件有冲突或缺失"
+msgstr "यह जिस कंपोनेंट पर निर्भर है, वह मौजूद नहीं है या उसका टकराव हो रहा है"
+
+#: core/src/codes.rs
+msgid "到 Microsoft Store 里重试；仍然失败就重装这个应用"
+msgstr "Microsoft Store में फिर से कोशिश करें; फिर भी काम न बने, तो ऐप दोबारा इंस्टॉल करें"
+
+#: core/src/codes.rs
+msgid "应用安装失败"
+msgstr "ऐप इंस्टॉल नहीं हो सका"
+
+#: core/src/codes.rs
+msgid "找不到更新需要的文件"
+msgstr "अपडेट के लिए ज़रूरी फ़ाइलें नहीं मिलीं"
+
+#: core/src/codes.rs
+msgid "没有权限写入需要更新的文件"
+msgstr "जिन फ़ाइलों को अपडेट करना है, उनमें लिखने की अनुमति नहीं है"
+
+#: core/src/codes.rs
+msgid "暂时关闭第三方杀毒软件后重试"
+msgstr "दूसरी कंपनी का एंटीवायरस कुछ देर के लिए बंद करके फिर से कोशिश करें"
+
+#: core/src/codes.rs
+msgid "需要更新的文件正被其他程序占用"
+msgstr "जिन फ़ाइलों को अपडेट करना है, उन्हें कोई दूसरा प्रोग्राम इस्तेमाल कर रहा है"
+
+#: core/src/codes.rs
+msgid "磁盘空间不足"
+msgstr "डिस्क में जगह कम है"
+
+#: core/src/codes.rs
+msgid "清理系统盘后重试"
+msgstr "सिस्टम ड्राइव में जगह खाली करके फिर से कोशिश करें"
+
+#: core/src/codes.rs
+msgid "更新自带的安装程序执行失败"
+msgstr "अपडेट के साथ आया इंस्टॉलर ठीक से नहीं चला"
+
+#: core/src/codes.rs
+msgid "系统的组件存储已损坏"
+msgstr "सिस्टम का कंपोनेंट स्टोर खराब हो गया है"
+
+#: core/src/codes.rs
+msgid "找不到修复系统组件所需的源文件"
+msgstr "सिस्टम के कंपोनेंट ठीक करने के लिए ज़रूरी सोर्स फ़ाइलें नहीं मिलीं"
+
+#: core/src/codes.rs
+msgid "安装超时"
+msgstr "इंस्टॉलेशन तय समय में पूरा नहीं हुआ"
+
+#: core/src/codes.rs
+msgid "另一个安装正在进行，或者有更新等着重启"
+msgstr "कोई दूसरा इंस्टॉलेशन चल रहा है, या कोई अपडेट रीस्टार्ट का इंतज़ार कर रहा है"
+
+#: core/src/codes.rs
+msgid "重启电脑后重试"
+msgstr "कंप्यूटर रीस्टार्ट करके फिर से कोशिश करें"
+
+#: core/src/codes.rs
+msgid "这一批更新全部失败"
+msgstr "इस बैच के सभी अपडेट विफल रहे"
+
+#: core/src/codes.rs
+msgid "更新没有下载完整"
+msgstr "अपडेट पूरा डाउनलोड नहीं हुआ"
+
+#: core/src/codes.rs
+msgid "检查网络后重试"
+msgstr "नेटवर्क जाँचकर फिर से कोशिश करें"
+
+#: core/src/codes.rs
+msgid "连不上更新服务器"
+msgstr "अपडेट सर्वर से संपर्क नहीं हो पा रहा"
+
+#: core/src/codes.rs
+msgid "检查网络和代理设置后重试"
+msgstr "नेटवर्क और प्रॉक्सी सेटिंग जाँचकर फिर से कोशिश करें"
+
+#: core/src/codes.rs
+msgid "访问了无效的内存地址"
+msgstr "मेमोरी के अमान्य पते तक पहुँचने की कोशिश"
+
+#: core/src/codes.rs
+msgid "读取文件时出错，文件所在的磁盘或网络盘可能有问题"
+msgstr "फ़ाइल पढ़ने में त्रुटि; जिस डिस्क या नेटवर्क ड्राइव पर वह है, उसमें समस्या हो सकती है"
+
+#: core/src/codes.rs
+msgid "执行了处理器不支持的指令"
+msgstr "ऐसा निर्देश चलाया गया जिसे प्रोसेसर सपोर्ट नहीं करता"
+
+#: core/src/codes.rs
+msgid "整数除以零"
+msgstr "पूर्णांक को शून्य से भाग दिया गया"
+
+#: core/src/codes.rs
+msgid "栈空间耗尽，多半是无限递归"
+msgstr "स्टैक की जगह खत्म हो गई, ज़्यादा संभावना अंतहीन रिकर्शन की है"
+
+#: core/src/codes.rs
+msgid "缺少程序需要的 DLL"
+msgstr "प्रोग्राम के लिए ज़रूरी DLL मौजूद नहीं है"
+
+#: core/src/codes.rs
+msgid "DLL 初始化失败"
+msgstr "कोई DLL शुरू नहीं हो सकी"
+
+#: core/src/codes.rs
+msgid "堆内存已损坏"
+msgstr "हीप मेमोरी का डेटा बिगड़ गया है"
+
+#: core/src/codes.rs
+msgid "程序检测到自身状态异常，主动终止"
+msgstr "प्रोग्राम ने अपनी स्थिति असामान्य पाई और खुद को बंद कर दिया"
+
+#: core/src/codes.rs
+msgid "应用内部出现未处理的错误"
+msgstr "ऐप के अंदर ऐसी त्रुटि जिसे सँभाला नहीं गया"
+
+#: core/src/codes.rs
+msgid "程序检测到严重错误，主动终止"
+msgstr "प्रोग्राम को गंभीर त्रुटि मिली और उसने खुद को बंद कर दिया"
+
+#: core/src/codes.rs
+msgid "程序主动异常终止"
+msgstr "प्रोग्राम ने खुद को असामान्य ढंग से बंद कर दिया"
+
+#: core/src/codes.rs
+msgid "触发断点，通常是程序内部检查没有通过"
+msgstr "ब्रेकपॉइंट पर रुका, आम तौर पर प्रोग्राम की कोई अंदरूनी जाँच विफल होने से"
+
+#: core/src/codes.rs
+msgid ".NET 程序有未处理的异常"
+msgstr ".NET प्रोग्राम में ऐसा एक्सेप्शन जिसे सँभाला नहीं गया"
+
+#: core/src/codes.rs
+msgid "C++ 程序有未处理的异常"
+msgstr "C++ प्रोग्राम में ऐसा एक्सेप्शन जिसे सँभाला नहीं गया"
+
+#: core/src/diagnose/hardware.rs
+msgid "{count} 条"
+msgstr "{count} रिकॉर्ड"
+
+#: core/src/diagnose/hardware.rs
+msgid "连续记录"
+msgstr "लगातार रिकॉर्ड"
+
+#: core/src/diagnose/hardware.rs
+msgid "来源"
+msgstr "स्रोत"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘坏块"
+msgstr "डिस्क के खराब ब्लॉक"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘有坏块"
+msgstr "डिस्क में खराब ब्लॉक हैं"
+
+#: core/src/diagnose/hardware.rs
+msgid "读写磁盘时遇到了坏块，这部分数据可能读不出来。"
+msgstr "डिस्क पढ़ते या लिखते समय खराब ब्लॉक मिला। हो सकता है कि वहाँ का डेटा पढ़ा न जा सके।"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘老化或损坏"
+msgstr "हार्ड ड्राइव पुरानी हो रही है या खराब है"
+
+#: core/src/diagnose/hardware.rs
+msgid "尽快备份重要数据，再检查硬盘健康状态"
+msgstr "ज़रूरी डेटा का जल्द से जल्द बैकअप लें, फिर हार्ड ड्राइव की सेहत जाँचें"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘预警"
+msgstr "हार्ड ड्राइव की चेतावनी"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘预告自己快要坏了"
+msgstr "हार्ड ड्राइव के अनुसार वह जल्द खराब होने वाली है"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘的自我检测认为它即将损坏，随时可能丢失数据。"
+msgstr "हार्ड ड्राइव की अपनी जाँच के अनुसार वह जल्द खराब होने वाली है। डेटा कभी भी खो सकता है।"
+
+#: core/src/diagnose/hardware.rs
+msgid "现在就备份数据，然后更换这块硬盘"
+msgstr "अभी डेटा का बैकअप लें, फिर यह हार्ड ड्राइव बदलें"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器"
+msgstr "डिस्क कंट्रोलर"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器出错"
+msgstr "डिस्क कंट्रोलर में त्रुटि"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器报告了错误。"
+msgstr "डिस्क कंट्रोलर ने त्रुटि की सूचना दी।"
+
+#: core/src/diagnose/hardware.rs
+msgid "数据线、接口或硬盘有问题"
+msgstr "डेटा केबल, पोर्ट या हार्ड ड्राइव में समस्या"
+
+#: core/src/diagnose/hardware.rs
+msgid "重新插好或更换数据线；仍然出现就先备份数据"
+msgstr "डेटा केबल दोबारा ठीक से लगाएँ या बदलें; फिर भी ऐसा हो, तो पहले डेटा का बैकअप लें"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘读写"
+msgstr "डिस्क पढ़ना और लिखना"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘读写出现异常"
+msgstr "डिस्क पढ़ने या लिखने में गड़बड़ी"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘的一次读写没有顺利完成，系统进行了重试。"
+msgstr "डिस्क पर एक बार पढ़ना या लिखना ठीक से पूरा नहीं हुआ, और सिस्टम ने दोबारा कोशिश की।"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘、数据线或 USB 连接不稳定"
+msgstr "हार्ड ड्राइव, डेटा केबल या USB कनेक्शन स्थिर नहीं है"
+
+#: core/src/diagnose/hardware.rs
+msgid "确认是哪块硬盘；如果不是移动硬盘，先备份再检查健康状态"
+msgstr "पता करें कि यह कौन सी हार्ड ड्राइव है; अगर वह एक्सटर्नल नहीं है, तो पहले बैकअप लें, फिर उसकी सेहत जाँचें"
+
+#: core/src/diagnose/hardware.rs
+msgid "存储重置"
+msgstr "स्टोरेज रीसेट"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘没有及时响应"
+msgstr "हार्ड ड्राइव ने समय पर जवाब नहीं दिया"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘长时间没有响应，系统重置了它的连接。这会让电脑短暂卡住。"
+msgstr "हार्ड ड्राइव ने लंबे समय तक जवाब नहीं दिया, इसलिए सिस्टम ने उसका कनेक्शन रीसेट किया। इससे कंप्यूटर थोड़ी देर के लिए अटक सकता है।"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘固件、存储驱动、数据线或节能设置有问题"
+msgstr "हार्ड ड्राइव के फ़र्मवेयर, स्टोरेज ड्राइवर, डेटा केबल या पावर सेविंग सेटिंग में समस्या"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新硬盘固件和主板驱动；反复出现时先备份数据"
+msgstr "हार्ड ड्राइव का फ़र्मवेयर और मदरबोर्ड के ड्राइवर अपडेट करें; बार-बार ऐसा हो, तो पहले डेटा का बैकअप लें"
+
+#: core/src/diagnose/hardware.rs
+msgid "文件系统"
+msgstr "फ़ाइल सिस्टम"
+
+#: core/src/diagnose/hardware.rs
+msgid "文件系统有损坏"
+msgstr "फ़ाइल सिस्टम में खराबी है"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 发现磁盘上的文件系统结构有损坏。"
+msgstr "Windows को डिस्क के फ़ाइल सिस्टम की संरचना में खराबी मिली।"
+
+#: core/src/diagnose/hardware.rs
+msgid "异常断电，或硬盘出现故障"
+msgstr "अचानक बिजली जाना, या हार्ड ड्राइव में खराबी"
+
+#: core/src/diagnose/hardware.rs
+msgid "先备份，再对该磁盘运行错误检查"
+msgstr "पहले बैकअप लें, फिर इस डिस्क पर त्रुटि जाँच चलाएँ"
+
+#: core/src/diagnose/hardware.rs
+msgid "写入丢失"
+msgstr "डेटा नहीं लिखा गया"
+
+#: core/src/diagnose/hardware.rs
+msgid "有数据没能写进磁盘"
+msgstr "कुछ डेटा डिस्क पर नहीं लिखा जा सका"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 没能把缓存里的数据写进磁盘，那部分内容已经丢失。"
+msgstr "Windows कैश में रखा डेटा डिस्क पर नहीं लिख सका, और वह डेटा खो गया है।"
+
+#: core/src/diagnose/hardware.rs
+msgid "移动硬盘或 U 盘没有安全弹出就拔掉，或者连接中断"
+msgstr "एक्सटर्नल ड्राइव या पेन ड्राइव को सुरक्षित रूप से इजेक्ट किए बिना निकाला गया, या कनेक्शन टूट गया"
+
+#: core/src/diagnose/hardware.rs
+msgid "检查当时正在写的文件；如果是固定硬盘，尽快备份并检查健康状态"
+msgstr "उस समय लिखी जा रही फ़ाइलें जाँचें; अगर यह कंप्यूटर के अंदर लगी हार्ड ड्राइव है, तो जल्द बैकअप लें और उसकी सेहत जाँचें"
+
+#: core/src/diagnose/hardware.rs
+msgid "还原点"
+msgstr "रीस्टोर पॉइंट"
+
+#: core/src/diagnose/hardware.rs
+msgid "还原点被系统删除"
+msgstr "सिस्टम ने रीस्टोर पॉइंट हटा दिए"
+
+#: core/src/diagnose/hardware.rs
+msgid "系统没法继续保留卷影副本，已把它们删掉。这个盘之前的还原点和“以前的版本”不能再用。"
+msgstr "सिस्टम अपनी शैडो कॉपी बनाए नहीं रख सका और उसने उन्हें हटा दिया। इस ड्राइव के पहले के रीस्टोर पॉइंट और “पिछले संस्करण” अब इस्तेमाल नहीं किए जा सकते।"
+
+#: core/src/diagnose/hardware.rs
+msgid "留给还原点的空间不够，或当时磁盘太忙"
+msgstr "रीस्टोर पॉइंट के लिए जगह कम थी, या उस समय डिस्क बहुत व्यस्त थी"
+
+#: core/src/diagnose/hardware.rs
+msgid "需要还原点的话，在“系统保护”里调大它能用的空间"
+msgstr "रीस्टोर पॉइंट चाहिए, तो “सिस्टम सुरक्षा” (System Protection) में उनके लिए जगह बढ़ाएँ"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘 {number}"
+msgstr "डिस्क {number}"
+
+#: core/src/diagnose/hardware.rs
+msgid "在“磁盘管理”里能看到这个编号对应哪块硬盘"
+msgstr "यह नंबर किस हार्ड ड्राइव का है, यह “डिस्क प्रबंधन” (Disk Management) में दिखता है"
+
+#: core/src/diagnose/hardware.rs
+msgid "设备"
+msgstr "डिवाइस"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器 APIC ID {id}"
+msgstr "प्रोसेसर APIC ID {id}"
+
+#: core/src/diagnose/hardware.rs
+msgid "已纠正的硬件错误"
+msgstr "ठीक की गई हार्डवेयर त्रुटियाँ"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬件错误（已自动纠正）"
+msgstr "हार्डवेयर त्रुटि (अपने-आप ठीक हुई)"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器、内存或 PCIe 设备报告了一个错误，硬件已自动纠正。"
+msgstr "प्रोसेसर, मेमोरी या किसी PCIe डिवाइस ने एक त्रुटि की सूचना दी, और हार्डवेयर ने उसे अपने-आप ठीक कर दिया।"
+
+#: core/src/diagnose/hardware.rs
+msgid "超频、供电或某个设备接触不良"
+msgstr "ओवरक्लॉकिंग, पावर सप्लाई या ढीला लगा कोई डिवाइस"
+
+#: core/src/diagnose/hardware.rs
+msgid "偶尔出现可以忽略；大量出现时先取消超频，再更新主板 BIOS"
+msgstr "कभी-कभार हो, तो अनदेखा कर सकते हैं; बहुत ज़्यादा हो, तो पहले ओवरक्लॉकिंग हटाएँ, फिर मदरबोर्ड BIOS अपडेट करें"
+
+#: core/src/diagnose/hardware.rs
+msgid "严重硬件错误"
+msgstr "गंभीर हार्डवेयर त्रुटि"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器、内存或 PCIe 设备报告了无法纠正的错误。"
+msgstr "प्रोसेसर, मेमोरी या किसी PCIe डिवाइस ने ऐसी त्रुटि की सूचना दी जिसे ठीक नहीं किया जा सका।"
+
+#: core/src/diagnose/hardware.rs
+msgid "超频不稳定、温度过高，或硬件有故障"
+msgstr "अस्थिर ओवरक्लॉकिंग, बहुत ज़्यादा तापमान या खराब हार्डवेयर"
+
+#: core/src/diagnose/hardware.rs
+msgid "先取消超频并检查温度；仍然出现就逐一排查内存和处理器"
+msgstr "पहले ओवरक्लॉकिंग हटाएँ और तापमान जाँचें; फिर भी ऐसा हो, तो मेमोरी और प्रोसेसर को एक-एक करके जाँचें"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动"
+msgstr "ग्राफ़िक्स ड्राइवर"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动停止响应"
+msgstr "ग्राफ़िक्स ड्राइवर ने जवाब देना बंद कर दिया"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动一度没有响应，系统已将它恢复。当时屏幕可能黑了一下。"
+msgstr "ग्राफ़िक्स ड्राइवर ने कुछ पल के लिए जवाब देना बंद कर दिया था और सिस्टम ने उसे फिर चालू कर दिया। हो सकता है कि उस समय स्क्रीन पल भर के लिए काली हुई हो।"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动有缺陷、超频或显卡过热"
+msgstr "ग्राफ़िक्स ड्राइवर में गड़बड़ी, ओवरक्लॉकिंग या ग्राफ़िक्स कार्ड का ज़्यादा गर्म होना"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频"
+msgstr "ग्राफ़िक्स ड्राइवर अपडेट करें और ग्राफ़िक्स कार्ड की ओवरक्लॉकिंग हटाएँ"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动报告错误"
+msgstr "ग्राफ़िक्स ड्राइवर ने त्रुटि की सूचना दी"
+
+#: core/src/diagnose/hardware.rs
+msgid "NVIDIA 显卡驱动记下了一个错误。当时画面可能卡住、花屏或闪黑。"
+msgstr "NVIDIA ग्राफ़िक्स ड्राइवर ने एक त्रुटि दर्ज की। हो सकता है कि उस समय तस्वीर अटकी हो, बिगड़ी दिखी हो या स्क्रीन पल भर के लिए काली हुई हो।"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动有缺陷、超频不稳定或显卡过热"
+msgstr "ग्राफ़िक्स ड्राइवर में गड़बड़ी, अस्थिर ओवरक्लॉकिंग या ग्राफ़िक्स कार्ड का ज़्यादा गर्म होना"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频；只在某个游戏里出现时先更新那个游戏"
+msgstr "ग्राफ़िक्स ड्राइवर अपडेट करें और ग्राफ़िक्स कार्ड की ओवरक्लॉकिंग हटाएँ; सिर्फ़ किसी एक गेम में ऐसा हो, तो पहले वह गेम अपडेट करें"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡重置"
+msgstr "नेटवर्क एडाप्टर रीसेट"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡被重置"
+msgstr "नेटवर्क एडाप्टर रीसेट किया गया"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡没有正常工作，系统把它重置了。网络会短暂中断。"
+msgstr "नेटवर्क एडाप्टर ठीक से काम नहीं कर रहा था, इसलिए सिस्टम ने उसे रीसेट किया। नेटवर्क थोड़ी देर के लिए कट जाता है।"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡驱动有缺陷，或网卡节能设置有问题"
+msgstr "नेटवर्क ड्राइवर में गड़बड़ी, या एडाप्टर की पावर सेविंग सेटिंग में समस्या"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新网卡驱动；反复出现时，在设备管理器里关掉它的节能选项"
+msgstr "नेटवर्क ड्राइवर अपडेट करें; बार-बार ऐसा हो, तो डिवाइस मैनेजर में उसका पावर सेविंग विकल्प बंद करें"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器"
+msgstr "ब्लूटूथ एडाप्टर"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器停止工作"
+msgstr "ब्लूटूथ एडाप्टर ने काम करना बंद कर दिया"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器出错，系统停用了它。蓝牙设备会全部断开。"
+msgstr "ब्लूटूथ एडाप्टर में त्रुटि हुई और सिस्टम ने उसे बंद कर दिया। सभी ब्लूटूथ डिवाइस डिसकनेक्ट हो जाते हैं।"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙驱动有缺陷，或适配器接触不良"
+msgstr "ब्लूटूथ ड्राइवर में गड़बड़ी, या ढीला लगा एडाप्टर"
+
+#: core/src/diagnose/hardware.rs
+msgid "重启电脑；反复出现时更新蓝牙驱动，USB 适配器换一个接口"
+msgstr "कंप्यूटर रीस्टार्ट करें; बार-बार ऐसा हो, तो ब्लूटूथ ड्राइवर अपडेट करें, और USB एडाप्टर हो, तो उसे दूसरे पोर्ट में लगाएँ"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存检测"
+msgstr "मेमोरी जाँच"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存检测发现错误"
+msgstr "मेमोरी जाँच में त्रुटियाँ मिलीं"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 内存诊断查出内存有硬件错误。这会造成蓝屏、程序崩溃和文件损坏。"
+msgstr "Windows मेमोरी डायग्नोस्टिक को मेमोरी में हार्डवेयर त्रुटियाँ मिलीं। इनसे ब्लू स्क्रीन आती है, प्रोग्राम क्रैश होते हैं और फ़ाइलें खराब होती हैं।"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存条损坏、没插好，或内存超频不稳定"
+msgstr "खराब या ठीक से न लगा मेमोरी मॉड्यूल, या अस्थिर मेमोरी ओवरक्लॉकिंग"
+
+#: core/src/diagnose/hardware.rs
+msgid "先恢复内存默认频率并重新插好；再测仍有错误，就逐条测试并更换坏的那条"
+msgstr "पहले मेमोरी की डिफ़ॉल्ट स्पीड वापस लाएँ और उसे निकालकर ठीक से लगाएँ; फिर भी जाँच में त्रुटियाँ मिलें, तो मॉड्यूल एक-एक करके जाँचें और खराब वाला बदलें"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡一度停止响应"
+msgstr "ग्राफ़िक्स कार्ड ने कुछ पल के लिए जवाब देना बंद किया"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡没有及时完成工作，系统重置了它，没有蓝屏。当时画面可能卡住或闪黑。"
+msgstr "ग्राफ़िक्स कार्ड ने अपना काम समय पर पूरा नहीं किया और सिस्टम ने उसे रीसेट किया; ब्लू स्क्रीन नहीं आई। हो सकता है कि उस समय तस्वीर अटकी हो या स्क्रीन पल भर के लिए काली हुई हो।"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频；只在某个程序里出现时先更新那个程序"
+msgstr "ग्राफ़िक्स ड्राइवर अपडेट करें और ग्राफ़िक्स कार्ड की ओवरक्लॉकिंग हटाएँ; सिर्फ़ किसी एक प्रोग्राम में ऐसा हो, तो पहले वह प्रोग्राम अपडेट करें"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器"
+msgstr "USB कंट्रोलर"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器出错"
+msgstr "USB कंट्रोलर में त्रुटि"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器或某个 USB 设备出错，系统把它恢复了，没有蓝屏。"
+msgstr "USB कंट्रोलर या किसी USB डिवाइस में त्रुटि हुई और सिस्टम ने उसे फिर चालू कर दिया; ब्लू स्क्रीन नहीं आई।"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 设备、线材或主板芯片组驱动有问题"
+msgstr "USB डिवाइस, केबल या मदरबोर्ड के चिपसेट ड्राइवर में समस्या"
+
+#: core/src/diagnose/hardware.rs
+msgid "回想当时插拔或使用了哪个 USB 设备，换一个接口再试"
+msgstr "याद करें कि उस समय कौन सा USB डिवाइस लगाया, निकाला या इस्तेमाल किया गया था, और उसे दूसरे पोर्ट में लगाकर देखें"
+
+#: core/src/diagnose/hardware.rs
+msgid "内核错误"
+msgstr "कर्नेल त्रुटि"
+
+#: core/src/diagnose/hardware.rs
+msgid "系统内核出过一次错"
+msgstr "सिस्टम कर्नेल में एक त्रुटि हुई"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 内核或某个驱动出错，系统自己恢复了，没有蓝屏。"
+msgstr "Windows कर्नेल या किसी ड्राइवर में त्रुटि हुई और सिस्टम अपने-आप सँभल गया; ब्लू स्क्रीन नहीं आई।"
+
+#: core/src/diagnose/hardware.rs
+msgid "驱动程序有缺陷"
+msgstr "ड्राइवर में गड़बड़ी"
+
+#: core/src/diagnose/hardware.rs
+msgid "偶尔一次可以忽略；反复出现时更新主板、显卡和网卡驱动"
+msgstr "कभी-कभार हो, तो अनदेखा कर सकते हैं; बार-बार हो, तो मदरबोर्ड, ग्राफ़िक्स और नेटवर्क ड्राइवर अपडेट करें"
+
+#: core/src/diagnose/hardware.rs
+msgid "错误代码"
+msgstr "त्रुटि कोड"
+
+#: core/src/diagnose/hardware.rs
+msgid "写错误报告的时刻，出错会更早一点"
+msgstr "यह त्रुटि रिपोर्ट लिखे जाने का समय है; त्रुटि इससे थोड़ा पहले हुई थी"
+
+#: core/src/diagnose/hardware.rs
+msgctxt "小数点"
+msgid "."
+msgstr "."
+
+#: core/src/diagnose/hardware.rs
+msgid "内存不足"
+msgstr "मेमोरी की कमी"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存不够用了"
+msgstr "कंप्यूटर की मेमोरी कम पड़ गई"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存和虚拟内存几乎用尽。这时程序会变得很慢，也可能崩溃。"
+msgstr "मेमोरी और वर्चुअल मेमोरी लगभग पूरी भर गई थीं। ऐसे में प्रोग्राम बहुत धीमे हो जाते हैं और क्रैश भी हो सकते हैं।"
+
+#: core/src/diagnose/hardware.rs
+msgid "某个程序占用过多内存，或者内存在慢慢泄漏"
+msgstr "कोई प्रोग्राम बहुत ज़्यादा मेमोरी ले रहा है, या मेमोरी धीरे-धीरे लीक हो रही है"
+
+#: core/src/diagnose/hardware.rs
+msgid "关掉占用最多的程序；经常出现时让系统自动管理虚拟内存，或加装内存"
+msgstr "सबसे ज़्यादा मेमोरी लेने वाले प्रोग्राम बंद करें; अक्सर ऐसा हो, तो वर्चुअल मेमोरी को सिस्टम पर छोड़ दें या और मेमोरी लगवाएँ"
+
+#: core/src/diagnose/hardware.rs
+msgid "占用最多"
+msgstr "सबसे ज़्यादा उपयोग"
+
+#: core/src/diagnose/program.rs
+msgid ".NET 异常"
+msgstr ".NET एक्सेप्शन"
+
+#: core/src/diagnose/program.rs
+msgid ".NET 未处理异常"
+msgstr "अनहैंडल्ड .NET एक्सेप्शन"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 因未处理的 .NET 异常而退出。"
+msgstr "{app} ऐसे .NET एक्सेप्शन के कारण बंद हो गया जिसे सँभाला नहीं गया।"
+
+#: core/src/diagnose/program.rs
+msgid "程序自身的缺陷，或它依赖的文件、配置有问题"
+msgstr "प्रोग्राम में ही कोई गड़बड़ी, या जिन फ़ाइलों या सेटिंग पर वह निर्भर है, उनमें समस्या"
+
+#: core/src/diagnose/program.rs
+msgid "更新程序；如果是你自己开发的，原始记录里有调用栈"
+msgstr "प्रोग्राम अपडेट करें; अगर इसे आपने खुद बनाया है, तो मूल रिकॉर्ड में कॉल स्टैक मिलेगा"
+
+#: core/src/diagnose/program.rs
+msgid "异常代码"
+msgstr "एक्सेप्शन कोड"
+
+#: core/src/diagnose/program.rs
+msgid "出错模块"
+msgstr "त्रुटि वाला मॉड्यूल"
+
+#: core/src/diagnose/program.rs
+msgid "程序版本"
+msgstr "प्रोग्राम का संस्करण"
+
+#: core/src/diagnose/program.rs
+msgid "程序路径"
+msgstr "प्रोग्राम का पाथ"
+
+#: core/src/diagnose/program.rs
+msgid "模块路径"
+msgstr "मॉड्यूल का पाथ"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 意外退出，原因是{reason}。"
+msgstr "{app} अचानक बंद हो गया। कारण: {reason}।"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 意外退出。"
+msgstr "{app} अचानक बंद हो गया।"
+
+#: core/src/diagnose/program.rs
+msgid "出错模块 {module}"
+msgstr "त्रुटि वाला मॉड्यूल {module}"
+
+#: core/src/diagnose/program.rs
+msgid "日志没有记下崩溃发生在哪个模块"
+msgstr "लॉग में यह दर्ज नहीं है कि क्रैश किस मॉड्यूल में हुआ"
+
+#: core/src/diagnose/program.rs
+msgid "更新或重装这个程序"
+msgstr "यह प्रोग्राम अपडेट करें या दोबारा इंस्टॉल करें"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在程序自己的代码里，多半是程序缺陷"
+msgstr "क्रैश प्रोग्राम के अपने कोड में हुआ, ज़्यादा संभावना प्रोग्राम में ही गड़बड़ी की है"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在显卡驱动 {module} 里"
+msgstr "क्रैश ग्राफ़िक्स ड्राइवर {module} में हुआ"
+
+#: core/src/diagnose/program.rs
+msgid "更新显卡驱动；如果最近刚更新过，试试回退到上一版"
+msgstr "ग्राफ़िक्स ड्राइवर अपडेट करें; अगर हाल ही में अपडेट किया है, तो पिछले संस्करण पर लौटकर देखें"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在公共系统组件 {module} 里，但通常是程序自身或它的插件用错了，不代表 Windows 坏了"
+msgstr "क्रैश साझा सिस्टम कंपोनेंट {module} में हुआ, लेकिन आम तौर पर प्रोग्राम खुद या उसका कोई प्लग-इन इसे गलत ढंग से इस्तेमाल करता है। इसका मतलब यह नहीं कि Windows खराब है"
+
+#: core/src/diagnose/program.rs
+msgid "更新这个程序，并停用它的插件再试"
+msgstr "यह प्रोग्राम अपडेट करें, और उसके प्लग-इन बंद करके देखें"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在 {module} 里，它可能是程序的组件，也可能是注入进来的其他软件"
+msgstr "क्रैश {module} में हुआ, जो प्रोग्राम का हिस्सा हो सकता है, या उसमें घुसा कोई दूसरा सॉफ़्टवेयर"
+
+#: core/src/diagnose/program.rs
+msgid "更新程序和这个模块所属的软件"
+msgstr "प्रोग्राम को, और जिस सॉफ़्टवेयर का यह मॉड्यूल है उसे अपडेट करें"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 的窗口停止响应，随后被关闭。"
+msgstr "{app} की विंडो ने जवाब देना बंद कर दिया, फिर उसे बंद कर दिया गया।"
+
+#: core/src/diagnose/program.rs
+msgid "停止响应后被关闭"
+msgstr "जवाब न देने पर बंद किया गया"
+
+#: core/src/diagnose/program.rs
+msgid "程序正在等待磁盘、网络或其他程序"
+msgstr "प्रोग्राम डिस्क, नेटवर्क या किसी दूसरे प्रोग्राम का इंतज़ार कर रहा था"
+
+#: core/src/diagnose/program.rs
+msgid "程序内部死锁或计算量过大"
+msgstr "प्रोग्राम के अंदर डेडलॉक, या बहुत ज़्यादा गणना"
+
+#: core/src/diagnose/program.rs
+msgid "偶尔一次可以忽略；反复出现时更新程序，并看看当时磁盘是否繁忙"
+msgstr "कभी-कभार हो, तो अनदेखा कर सकते हैं; बार-बार हो, तो प्रोग्राम अपडेट करें और देखें कि उस समय डिस्क व्यस्त तो नहीं थी"
+
+#: core/src/diagnose/remark.rs
+msgid "写下它的时候系统正在关机，别的组件已经停了，所以才报错。重新开机后就没事。"
+msgstr "यह लिखे जाते समय सिस्टम बंद हो रहा था। दूसरे कंपोनेंट पहले ही रुक चुके थे, इसलिए यह त्रुटि आई। कंप्यूटर दोबारा चालू करने पर सब ठीक रहता है।"
+
+#: core/src/diagnose/remark.rs
+msgid "网卡的接口被移除时留下的说明，原文里也写了它不一定是错误。睡眠唤醒、开关 VPN 或虚拟网卡时都会出现。"
+msgstr "नेटवर्क इंटरफ़ेस हटाए जाने पर छोड़ा गया नोट; मूल संदेश में भी लिखा है कि ज़रूरी नहीं यह त्रुटि हो। यह स्लीप से जागने पर और VPN या वर्चुअल नेटवर्क एडाप्टर चालू या बंद करने पर दिखता है।"
+
+#: core/src/diagnose/remark.rs
+msgid "后台组件想用一个没有权限的功能，被系统拒绝。微软说明这是设计如此，不影响使用。"
+msgstr "बैकग्राउंड के एक कंपोनेंट ने ऐसी सुविधा इस्तेमाल करनी चाही जिसकी उसे अनुमति नहीं है, और सिस्टम ने मना कर दिया। Microsoft के अनुसार इसे ऐसा ही बनाया गया है और इससे कोई नुकसान नहीं होता।"
+
+#: core/src/diagnose/remark.rs
+msgid "某个后台组件没有按时启动。偶尔出现不影响使用，系统需要时会再试。"
+msgstr "बैकग्राउंड का कोई कंपोनेंट समय पर शुरू नहीं हुआ। कभी-कभार ऐसा होने से नुकसान नहीं होता; ज़रूरत पड़ने पर सिस्टम फिर कोशिश करेगा।"
+
+#: core/src/diagnose/remark.rs
+msgid "错误 {code}：{meaning}。{advice}。"
+msgstr "त्रुटि {code}: {meaning}। {advice}।"
+
+#: core/src/diagnose/remark.rs
+msgid "一个性能分析工具想附加到 .NET 程序上，没有成功。程序本身照常运行。"
+msgstr "परफ़ॉर्मेंस जाँचने वाले एक टूल ने .NET प्रोग्राम से जुड़ने की कोशिश की, पर सफल नहीं हुआ। प्रोग्राम सामान्य रूप से चलता रहता है।"
+
+#: core/src/diagnose/remark.rs
+msgid "某个软件的性能计数器没法读取，只影响性能监视，不影响使用。"
+msgstr "किसी सॉफ़्टवेयर के परफ़ॉर्मेंस काउंटर पढ़े नहीं जा सकते। इसका असर सिर्फ़ परफ़ॉर्मेंस की निगरानी पर पड़ता है, सामान्य इस्तेमाल पर नहीं।"
+
+#: core/src/diagnose/remark.rs
+msgid "蓝牙适配器有一次回应不符合预期，驱动已经跳过它。蓝牙设备没有断开的话不用管。"
+msgstr "ब्लूटूथ एडाप्टर ने एक बार उम्मीद से अलग जवाब दिया, और ड्राइवर ने उसे छोड़ दिया। अगर कोई ब्लूटूथ डिवाइस डिसकनेक्ट नहीं हुआ, तो कुछ करने की ज़रूरत नहीं।"
+
+#: core/src/diagnose/remark.rs
+msgid "快速启动没有成功，这次改成了普通开机，只是慢一点，不影响使用。"
+msgstr "फ़ास्ट स्टार्टअप ने काम नहीं किया, इसलिए इस बार कंप्यूटर सामान्य ढंग से चालू हुआ। इसमें बस थोड़ा ज़्यादा समय लगता है, कोई नुकसान नहीं होता।"
+
+#: core/src/diagnose/remark.rs
+msgid "某个设备的驱动在开机时没有马上加载好，通常随后会自动重试。设备能用就不用管。"
+msgstr "किसी डिवाइस का ड्राइवर कंप्यूटर चालू होते ही लोड नहीं हुआ। आम तौर पर थोड़ी देर बाद अपने-आप फिर कोशिश होती है। डिवाइस काम कर रहा हो, तो कुछ करने की ज़रूरत नहीं।"
+
+#: core/src/diagnose/remark.rs
+msgid "有驱动没有在开机时加载。其中 dam 在台式机上常年如此；其他名字多半来自已经不用的软件。"
+msgstr "कुछ ड्राइवर कंप्यूटर चालू होते समय लोड नहीं हुए। इनमें dam डेस्कटॉप कंप्यूटर पर हमेशा रहता है; बाकी नाम ज़्यादातर ऐसे सॉफ़्टवेयर के होते हैं जो अब इस्तेमाल में नहीं है।"
+
+#: core/src/diagnose/remark.rs
+msgid "安装程序想先关掉一个正在运行的程序，没有成功。最多是装完要重启一次。"
+msgstr "इंस्टॉलर ने पहले एक चल रहे प्रोग्राम को बंद करना चाहा, पर सफल नहीं हुआ। ज़्यादा से ज़्यादा, इंस्टॉलेशन के बाद एक बार रीस्टार्ट करना पड़ेगा।"
+
+#: core/src/diagnose/remark.rs
+msgid "这个程序"
+msgstr "यह प्रोग्राम"
+
+#: core/src/diagnose/remark.rs
+msgid "{file} 需要的运行库没有找到。如果它打不开，安装对应的 Microsoft Visual C++ 运行库；能正常打开就不用管。"
+msgstr "{file}: इसके लिए ज़रूरी रनटाइम लाइब्रेरी नहीं मिली। अगर यह न खुले, तो इससे मेल खाने वाला Microsoft Visual C++ रनटाइम इंस्टॉल करें; ठीक से खुलता हो, तो कुछ करने की ज़रूरत नहीं।"
+
+#: core/src/diagnose/remark.rs
+msgid "{file} 自带的清单文件写得不合规范。它能正常打开就不用管，打不开就重装。"
+msgstr "{file}: इसके अंदर की मैनिफ़ेस्ट फ़ाइल सही ढंग से नहीं लिखी गई है। ठीक से खुलता हो, तो कुछ करने की ज़रूरत नहीं; न खुले, तो इसे दोबारा इंस्टॉल करें।"
+
+#: core/src/diagnose/remark.rs
+msgid "Windows 搜索的索引没法接着用，服务会自动重启并重建索引。这段时间里搜索可能找不全。"
+msgstr "Windows सर्च का इंडेक्स आगे इस्तेमाल नहीं किया जा सका। यह सेवा अपने-आप फिर शुरू होकर इंडेक्स दोबारा बनाती है। तब तक खोज में कुछ नतीजे छूट सकते हैं।"
+
+#: core/src/diagnose/remark.rs
+msgid "系统没能为蓝屏转储做好准备，以后蓝屏可能不会留下转储文件。检查虚拟内存是否被关掉。"
+msgstr "सिस्टम ब्लू स्क्रीन डंप की तैयारी नहीं कर सका, इसलिए आगे ब्लू स्क्रीन आने पर हो सकता है कि डंप फ़ाइल न बने। जाँचें कि वर्चुअल मेमोरी बंद तो नहीं है।"
+
+#: core/src/diagnose/remark.rs
+msgid "某个程序"
+msgstr "कोई प्रोग्राम"
+
+#: core/src/diagnose/remark.rs
+msgid "Windows 发现 {app} 的内存占用涨得比较快，记下来做统计。不代表它一定有问题；如果它一直越用越多，可以重启它。"
+msgstr "Windows ने देखा कि {app} तेज़ी से ज़्यादा मेमोरी ले रहा था और इसे आँकड़ों के लिए दर्ज किया। इसका मतलब यह नहीं कि कोई गड़बड़ी है; अगर मेमोरी बढ़ती ही जाए, तो उस प्रोग्राम को रीस्टार्ट करें।"
+
+#: core/src/diagnose/remark.rs
+msgid "Microsoft Store 的一次安装或更新没有完成，这是给微软的统计，会自动重试。"
+msgstr "Microsoft Store का एक इंस्टॉलेशन या अपडेट पूरा नहीं हुआ। यह रिकॉर्ड Microsoft के आँकड़ों के लिए है, और अपने-आप फिर से कोशिश होगी।"
+
+#: core/src/diagnose/remark.rs
+msgid "{app} 自带的错误上报组件留下的记录，不是 Windows 发现的故障。"
+msgstr "{app}: यह रिकॉर्ड इसके अपने त्रुटि रिपोर्टिंग कंपोनेंट ने छोड़ा है; यह Windows की पकड़ी हुई खराबी नहीं है।"
+
+#: core/src/diagnose/service.rs
+msgid "服务所属的软件有缺陷，或它依赖的组件不可用"
+msgstr "जिस सॉफ़्टवेयर की यह सेवा है उसमें गड़बड़ी है, या इसके लिए ज़रूरी कोई कंपोनेंट उपलब्ध नहीं है"
+
+#: core/src/diagnose/service.rs
+msgid "如果相关软件工作正常，可以忽略；否则更新或重装那个软件"
+msgstr "अगर वह सॉफ़्टवेयर ठीक काम कर रहा है, तो अनदेखा कर सकते हैं; नहीं तो उसे अपडेट करें या दोबारा इंस्टॉल करें"
+
+#: core/src/diagnose/service.rs
+msgid "本次开机累计"
+msgstr "चालू होने के बाद से"
+
+#: core/src/diagnose/service.rs
+msgid "意外终止"
+msgstr "अचानक बंद हुई"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”意外终止。"
+msgstr "सेवा “{name}” अचानक बंद हो गई।"
+
+#: core/src/diagnose/service.rs
+msgid "启动失败"
+msgstr "शुरू नहीं हुई"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”没能启动。"
+msgstr "सेवा “{name}” शुरू नहीं हो सकी।"
+
+#: core/src/diagnose/service.rs
+msgid "出错停止"
+msgstr "त्रुटि से रुकी"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”出错后停止。"
+msgstr "सेवा “{name}” त्रुटि के बाद रुक गई।"
+
+#: core/src/diagnose/service.rs
+msgid "它依赖的服务“{needs}”没有启动成功"
+msgstr "यह जिस सेवा “{needs}” पर निर्भर है, वह शुरू नहीं हुई"
+
+#: core/src/diagnose/service.rs
+msgid "先解决它依赖的那个服务，这一个通常会跟着恢复"
+msgstr "पहले उस सेवा को ठीक करें जिस पर यह निर्भर है; आम तौर पर उसके साथ यह भी ठीक हो जाती है"
+
+#: core/src/diagnose/service.rs
+msgid "依赖的服务"
+msgstr "ज़रूरी सेवा"
+
+#: core/src/diagnose/service.rs
+msgid "等待了"
+msgstr "इंतज़ार किया"
+
+#: core/src/diagnose/service.rs
+msgid "当时磁盘或处理器很忙，或者服务自己卡住了"
+msgstr "उस समय डिस्क या प्रोसेसर बहुत व्यस्त था, या सेवा खुद अटक गई थी"
+
+#: core/src/diagnose/service.rs
+msgid "刚开机时偶尔一次可以忽略；反复出现时更新它所属的软件"
+msgstr "कंप्यूटर चालू होने के ठीक बाद कभी-कभार हो, तो अनदेखा कर सकते हैं; बार-बार हो, तो जिस सॉफ़्टवेयर की यह सेवा है, उसे अपडेट करें"
+
+#: core/src/diagnose/service.rs
+msgid "没有响应"
+msgstr "कोई जवाब नहीं"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”迟迟没有响应。"
+msgstr "सेवा “{name}” ने लंबे समय तक जवाब नहीं दिया।"
+
+#: core/src/diagnose/service.rs
+msgid "服务自定义代码"
+msgstr "सेवा का अपना कोड"
+
+#: core/src/diagnose/service.rs
+msgid "登录账户"
+msgstr "साइन-इन खाता"
+
+#: core/src/diagnose/service.rs
+msgid "账户的密码改过，或者账户被停用、没有登录权限"
+msgstr "खाते का पासवर्ड बदला गया है, या खाता बंद है या उसे साइन इन करने की अनुमति नहीं है"
+
+#: core/src/diagnose/service.rs
+msgid "在“服务”管理工具里打开它的属性，重新填写登录账户的密码"
+msgstr "“सेवाएँ” (Services) टूल में इसके गुण खोलें और साइन-इन खाते का पासवर्ड फिर से डालें"
+
+#: core/src/diagnose/service.rs
+msgid "登录失败"
+msgstr "साइन-इन विफल"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”没能用指定的账户登录。"
+msgstr "सेवा “{name}” तय किए गए खाते से साइन इन नहीं कर सकी।"
+
+#: core/src/diagnose/service.rs
+msgid "出错的步骤"
+msgstr "विफल चरण"
+
+#: core/src/diagnose/service.rs
+msgid "错误"
+msgstr "त्रुटि"
+
+#: core/src/diagnose/service.rs
+msgid "卷影复制"
+msgstr "वॉल्यूम शैडो कॉपी"
+
+#: core/src/diagnose/service.rs
+msgid "卷影复制出错"
+msgstr "वॉल्यूम शैडो कॉपी में त्रुटि"
+
+#: core/src/diagnose/service.rs
+msgid "还原点或备份可能没做成"
+msgstr "हो सकता है कि रीस्टोर पॉइंट या बैकअप न बन पाए हों"
+
+#: core/src/diagnose/service.rs
+msgid "负责生成还原点和备份快照的服务出错了，当时的备份可能没有完成。"
+msgstr "रीस्टोर पॉइंट और बैकअप स्नैपशॉट बनाने वाली सेवा में त्रुटि हुई। हो सकता है कि उस समय चल रहा बैकअप पूरा न हुआ हो।"
+
+#: core/src/diagnose/service.rs
+msgid "磁盘空间不足，或者两个备份软件同时在运行"
+msgstr "डिस्क में जगह कम है, या दो बैकअप प्रोग्राम एक साथ चल रहे हैं"
+
+#: core/src/diagnose/service.rs
+msgid "备份软件的组件损坏或没有卸载干净"
+msgstr "किसी बैकअप प्रोग्राम के कंपोनेंट खराब हैं या पूरी तरह अनइंस्टॉल नहीं हुए"
+
+#: core/src/diagnose/service.rs
+msgid "打开备份软件，确认最近一次备份是否成功；没有就手动再做一次"
+msgstr "अपना बैकअप प्रोग्राम खोलें और देखें कि पिछला बैकअप सफल हुआ या नहीं; नहीं हुआ हो, तो खुद एक बार फिर बैकअप लें"
+
+#: core/src/diagnose/stop.rs
+msgid "最后一条日志"
+msgstr "आखिरी लॉग रिकॉर्ड"
+
+#: core/src/diagnose/stop.rs
+msgid "重新开机"
+msgstr "फिर चालू हुआ"
+
+#: core/src/diagnose/stop.rs
+msgid "中断时长"
+msgstr "रुकावट की अवधि"
+
+#: core/src/diagnose/stop.rs
+msgid "异常关机"
+msgstr "असामान्य शटडाउन"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑没有正常关机"
+msgstr "कंप्यूटर ठीक से बंद नहीं हुआ"
+
+#: core/src/diagnose/stop.rs
+msgid "中断 {span}"
+msgstr "{span} तक बंद रहा"
+
+#: core/src/diagnose/stop.rs
+msgid "过热关机"
+msgstr "गर्म होने से शटडाउन"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑因过热关机"
+msgstr "बहुत गर्म होने से कंप्यूटर बंद हो गया"
+
+#: core/src/diagnose/stop.rs
+msgid "温度达到了主板设定的上限，Windows 为了保护硬件把电脑关掉了。"
+msgstr "तापमान मदरबोर्ड की तय सीमा तक पहुँच गया, और हार्डवेयर को बचाने के लिए Windows ने कंप्यूटर बंद कर दिया।"
+
+#: core/src/diagnose/stop.rs
+msgid "散热器积灰、风扇不转或硅脂老化"
+msgstr "कूलर में धूल, पंखे का न चलना या पुराना थर्मल पेस्ट"
+
+#: core/src/diagnose/stop.rs
+msgid "通风不好，或长时间高负载"
+msgstr "हवा का ठीक से न आना-जाना, या लंबे समय तक भारी लोड"
+
+#: core/src/diagnose/stop.rs
+msgid "先清灰并确认风扇在转，再看看高负载时的温度"
+msgstr "पहले धूल साफ़ करें और पक्का करें कि पंखे चल रहे हैं, फिर भारी लोड में तापमान देखें"
+
+#: core/src/diagnose/stop.rs
+msgid "长按电源键强制关机"
+msgstr "पावर बटन देर तक दबाकर जबरन बंद किया गया"
+
+#: core/src/diagnose/stop.rs
+msgid "强制关机"
+msgstr "जबरन शटडाउन"
+
+#: core/src/diagnose/stop.rs
+msgid "日志记录到电源键被长按，电脑因此被强制关闭。"
+msgstr "लॉग बताता है कि पावर बटन देर तक दबाया गया, जिससे कंप्यूटर जबरन बंद हुआ।"
+
+#: core/src/diagnose/stop.rs
+msgid "通常是系统卡死后手动强制关机"
+msgstr "आम तौर पर सिस्टम अटक जाने पर कोई उसे खुद इस तरह बंद करता है"
+
+#: core/src/diagnose/stop.rs
+msgid "如果经常卡死，留意卡死前在运行什么程序"
+msgstr "अगर यह अक्सर अटकता है, तो ध्यान दें कि ठीक पहले कौन से प्रोग्राम चल रहे थे"
+
+#: core/src/diagnose/stop.rs
+msgid "关机过程没有完成"
+msgstr "शटडाउन पूरा नहीं हुआ"
+
+#: core/src/diagnose/stop.rs
+msgid "系统收到了关机或重启请求，但没有走完关机流程就停止了。"
+msgstr "सिस्टम को शटडाउन या रीस्टार्ट का अनुरोध मिला था, लेकिन शटडाउन पूरा होने से पहले ही वह रुक गया।"
+
+#: core/src/diagnose/stop.rs
+msgid "某个驱动或程序卡住了关机过程"
+msgstr "शटडाउन के दौरान कोई ड्राइवर या प्रोग्राम अटक गया"
+
+#: core/src/diagnose/stop.rs
+msgid "关机时被切断了电源"
+msgstr "शटडाउन के दौरान बिजली कट गई"
+
+#: core/src/diagnose/stop.rs
+msgid "如果反复出现，先更新主板、显卡和网卡驱动"
+msgstr "बार-बार ऐसा हो, तो पहले मदरबोर्ड, ग्राफ़िक्स और नेटवर्क ड्राइवर अपडेट करें"
+
+#: core/src/diagnose/stop.rs
+msgid "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。停止后过了 {span}才重新开机，不是自动重启。日志只能证明没有正常关机，看不出具体原因。"
+msgstr "सिस्टम अचानक रुक गया; उससे पहले शटडाउन का कोई रिकॉर्ड नहीं है और ब्लू स्क्रीन का कोई कोड भी नहीं मिला। उसे {span} बाद ही फिर चालू किया गया, यानी यह अपने-आप हुआ रीस्टार्ट नहीं था। लॉग से बस इतना साबित होता है कि कंप्यूटर ठीक से बंद नहीं हुआ; असल कारण पता नहीं चलता।"
+
+#: core/src/diagnose/stop.rs
+msgid "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。日志只能证明没有正常关机，看不出具体原因。"
+msgstr "सिस्टम अचानक रुक गया; उससे पहले शटडाउन का कोई रिकॉर्ड नहीं है और ब्लू स्क्रीन का कोई कोड भी नहीं मिला। लॉग से बस इतना साबित होता है कि कंप्यूटर ठीक से बंद नहीं हुआ; असल कारण पता नहीं चलता।"
+
+#: core/src/diagnose/stop.rs
+msgid "停电、关掉插排或拔了电源"
+msgstr "बिजली चली गई, पावर स्ट्रिप बंद की गई या प्लग निकाला गया"
+
+#: core/src/diagnose/stop.rs
+msgid "长按电源键或按了重启键"
+msgstr "पावर बटन देर तक दबाया गया, या रीसेट बटन दबाया गया"
+
+#: core/src/diagnose/stop.rs
+msgid "系统彻底卡死，来不及写日志"
+msgstr "सिस्टम पूरी तरह अटक गया और लॉग लिखने का समय नहीं मिला"
+
+#: core/src/diagnose/stop.rs
+msgid "电源或主板供电不稳"
+msgstr "पावर सप्लाई या मदरबोर्ड को मिलने वाली बिजली स्थिर नहीं है"
+
+#: core/src/diagnose/stop.rs
+msgid "先回想当时有没有断电或手动断开电源"
+msgstr "पहले याद करें: क्या उस समय बिजली गई थी, या किसी ने पावर केबल निकाली थी?"
+
+#: core/src/diagnose/stop.rs
+msgid "如果没有，且总在高负载时发生，再检查电源和温度"
+msgstr "अगर नहीं, और ऐसा हमेशा भारी लोड में होता है, तो पावर सप्लाई और तापमान जाँचें"
+
+#: core/src/diagnose/stop.rs
+msgid "蓝屏代码"
+msgstr "ब्लू स्क्रीन कोड"
+
+#: core/src/diagnose/stop.rs
+msgid "转储文件"
+msgstr "डंप फ़ाइल"
+
+#: core/src/diagnose/stop.rs
+msgid "写入时出错，没有留下"
+msgstr "लिखने में त्रुटि हुई; कोई फ़ाइल नहीं बनी"
+
+#: core/src/diagnose/stop.rs
+msgid "蓝屏 {hex}"
+msgstr "ब्लू स्क्रीन {hex}"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑蓝屏"
+msgstr "ब्लू स्क्रीन"
+
+#: core/src/diagnose/stop.rs
+msgid "Windows 遇到无法恢复的错误，蓝屏后重新启动。"
+msgstr "Windows में ऐसी त्रुटि हुई जिससे वह उबर नहीं सका; ब्लू स्क्रीन दिखाकर वह रीस्टार्ट हुआ।"
+
+#: core/src/diagnose/stop.rs
+msgid "这个代码常见于：{cause}"
+msgstr "इस कोड के आम कारण: {cause}"
+
+#: core/src/diagnose/stop.rs
+msgid "回想蓝屏前是否新装了驱动、软件或硬件"
+msgstr "याद करें कि ब्लू स्क्रीन से पहले कोई नया ड्राइवर, सॉफ़्टवेयर या हार्डवेयर तो नहीं लगाया गया था"
+
+#: core/src/diagnose/stop.rs
+msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
+msgstr "संबंधित ड्राइवर अपडेट करें या पिछले संस्करण पर लौटें; बार-बार ब्लू स्क्रीन आए, तो मेमोरी और हार्ड ड्राइव जाँचें"
+
+#: core/src/diagnose/stop.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "Windows अपडेट इंस्टॉल हुआ: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "新增了驱动：{name}"
+msgstr "नया ड्राइवर जुड़ा: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "安装了设备驱动：{name}"
+msgstr "डिवाइस ड्राइवर इंस्टॉल हुआ: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "安装了软件：{name}"
+msgstr "सॉफ़्टवेयर इंस्टॉल हुआ: {name}"
+
+#: core/src/diagnose/update.rs
+msgid "失败次数"
+msgstr "विफल कोशिशें"
+
+#: core/src/diagnose/update.rs
+msgid "系统的说明"
+msgstr "सिस्टम का विवरण"
+
+#: core/src/diagnose/update.rs
+msgid "来自"
+msgstr "कहाँ से"
+
+#: core/src/diagnose/update.rs
+msgid "安装途中出错，日志只留下了代码"
+msgstr "इंस्टॉलेशन के दौरान त्रुटि हुई; लॉग में सिर्फ़ कोड दर्ज है"
+
+#: core/src/diagnose/update.rs
+msgid "重启电脑后再检查更新；仍然失败就用错误代码搜索"
+msgstr "कंप्यूटर रीस्टार्ट करके फिर से अपडेट जाँचें; फिर भी काम न बने, तो त्रुटि कोड से खोजें"
+
+#: core/src/diagnose/update.rs
+msgid "更新没装上"
+msgstr "अपडेट इंस्टॉल नहीं हुआ"
+
+#: core/src/diagnose/update.rs
+msgid "应用“{name}”的更新没有装上，之后也没有成功的记录。"
+msgstr "ऐप “{name}” का अपडेट इंस्टॉल नहीं हुआ, और बाद में सफल होने का भी कोई रिकॉर्ड नहीं है।"
+
+#: core/src/diagnose/update.rs
+msgid "“{name}”没有装上，之后也没有成功的记录。"
+msgstr "“{name}” इंस्टॉल नहीं हुआ, और बाद में सफल होने का भी कोई रिकॉर्ड नहीं है।"
+
+#: core/src/diagnose/update.rs
+msgid "版本"
+msgstr "संस्करण"
+
+#: core/src/diagnose/update.rs
+msgid "发布者"
+msgstr "प्रकाशक"
+
+#: core/src/diagnose/update.rs
+msgid "安装失败"
+msgstr "इंस्टॉलेशन विफल"
+
+#: core/src/diagnose/update.rs
+msgid "安装“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "“{name}” इंस्टॉल नहीं हो सका, और इंस्टॉलर ने अपने बदलाव वापस ले लिए।"
+
+#: core/src/diagnose/update.rs
+msgid "卸载失败"
+msgstr "अनइंस्टॉल विफल"
+
+#: core/src/diagnose/update.rs
+msgid "卸载“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "“{name}” अनइंस्टॉल नहीं हो सका, और इंस्टॉलर ने अपने बदलाव वापस ले लिए।"
+
+#: core/src/diagnose/update.rs
+msgid "修改失败"
+msgstr "बदलाव विफल"
+
+#: core/src/diagnose/update.rs
+msgid "修改“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "“{name}” में बदलाव नहीं हो सका, और इंस्टॉलर ने अपने बदलाव वापस ले लिए।"
+
+#: core/src/diagnose/update.rs
+msgid "打补丁失败"
+msgstr "पैच विफल"
+
+#: core/src/diagnose/update.rs
+msgid "给“{name}”打补丁时失败，安装程序已经撤销了改动。"
+msgstr "“{name}” पर पैच नहीं लग सका, और इंस्टॉलर ने अपने बदलाव वापस ले लिए।"
+
+#: core/src/diagnose/update.rs
+msgid "另一个安装正在进行"
+msgstr "कोई दूसरा इंस्टॉलेशन चल रहा है"
+
+#: core/src/diagnose/update.rs
+msgid "系统策略不允许安装"
+msgstr "सिस्टम की नीति इंस्टॉलेशन की अनुमति नहीं देती"
+
+#: core/src/diagnose/update.rs
+msgid "已经装了这个软件的另一个版本"
+msgstr "इस सॉफ़्टवेयर का कोई दूसरा संस्करण पहले से इंस्टॉल है"
+
+#: core/src/diagnose/update.rs
+msgid "安装程序执行到一半出错，常见于旧版本没卸干净或权限不足"
+msgstr "इंस्टॉलर बीच में ही विफल हो गया, अक्सर पुराना संस्करण पूरी तरह न हटने या अनुमति की कमी के कारण"
+
+#: core/src/diagnose/update.rs
+msgid "重启后以管理员身份再装一次；仍然失败就先卸载旧版本"
+msgstr "रीस्टार्ट करके एडमिनिस्ट्रेटर के रूप में फिर इंस्टॉल करें; फिर भी काम न बने, तो पहले पुराना संस्करण अनइंस्टॉल करें"
+
+#: core/src/diagnose.rs
+msgid "蓝屏与异常关机"
+msgstr "ब्लू स्क्रीन और अचानक बंद"
+
+#: core/src/diagnose.rs
+msgid "程序崩溃"
+msgstr "प्रोग्राम क्रैश"
+
+#: core/src/diagnose.rs
+msgid "程序无响应"
+msgstr "जवाब न देने वाले प्रोग्राम"
+
+#: core/src/diagnose.rs
+msgid "服务故障"
+msgstr "सेवाओं की खराबी"
+
+#: core/src/diagnose.rs
+msgid "磁盘与硬件"
+msgstr "डिस्क और हार्डवेयर"
+
+#: core/src/diagnose.rs
+msgid "更新与安装"
+msgstr "अपडेट और इंस्टॉलेशन"
+
+#: core/src/diagnose.rs
+msgid "{s} 秒"
+msgstr "{s} से॰"
+
+#: core/src/diagnose.rs
+msgid "{m} 分 {s} 秒"
+msgstr "{m} मि॰ {s} से॰"
+
+#: core/src/diagnose.rs
+msgid "{h} 小时 {m} 分"
+msgstr "{h} घं॰ {m} मि॰"
+
+#: core/src/diagnose.rs
+msgid "{d} 天 {h} 小时"
+msgstr "{d} दिन {h} घं॰"
+
+#: core/src/dump/admin.rs
+msgid "没能启动读取程序"
+msgstr "पढ़ने वाला प्रोग्राम शुरू नहीं हो सका"
+
+#: core/src/dump/admin.rs
+msgid "没有得到许可"
+msgstr "अनुमति नहीं मिली"
+
+#: core/src/dump/admin.rs
+msgid "无法建立管道"
+msgstr "पाइप नहीं बन सका"
+
+#: core/src/dump/admin.rs
+msgid "读取程序没有回应"
+msgstr "पढ़ने वाले प्रोग्राम ने जवाब नहीं दिया"
+
+#: core/src/dump/admin.rs
+msgid "读取中断"
+msgstr "पढ़ना बीच में रुक गया"
+
+#: core/src/dump/admin.rs
+msgid "收到的内容太大"
+msgstr "मिली हुई सामग्री बहुत बड़ी है"
+
+#: core/src/dump/admin.rs
+msgid "参数不对"
+msgstr "आर्ग्युमेंट सही नहीं हैं"
+
+#: core/src/dump/admin.rs
+msgid "管道名不对"
+msgstr "पाइप का नाम सही नहीं है"
+
+#: core/src/dump/admin.rs
+msgid "管理员也没有权限读取转储文件夹"
+msgstr "एडमिनिस्ट्रेटर को भी डंप फ़ोल्डर पढ़ने की अनुमति नहीं है"
+
+#: core/src/dump/verdict.rs
+msgid "这个代码由处理器或主板直接报告，当时在运行哪个驱动没有参考价值。"
+msgstr "यह कोड सीधे प्रोसेसर या मदरबोर्ड ने दिया है। उस समय कौन सा ड्राइवर चल रहा था, इससे कुछ पता नहीं चलता।"
+
+#: core/src/dump/verdict.rs
+msgid "先取消处理器和内存超频，检查温度和供电"
+msgstr "पहले प्रोसेसर और मेमोरी की ओवरक्लॉकिंग हटाएँ, फिर तापमान और पावर सप्लाई जाँचें"
+
+#: core/src/dump/verdict.rs
+msgid "仍然出现就逐条测试内存，并更新主板 BIOS"
+msgstr "फिर भी ऐसा हो, तो मेमोरी मॉड्यूल एक-एक करके जाँचें और मदरबोर्ड BIOS अपडेट करें"
+
+#: core/src/dump/verdict.rs
+msgid "硬件报告了错误，不是某个驱动的问题"
+msgstr "हार्डवेयर ने त्रुटि की सूचना दी; यह किसी ड्राइवर की समस्या नहीं है"
+
+#: core/src/dump/verdict.rs
+msgid "更新“{product}”；如果最近刚更新过，退回上一版"
+msgstr "“{product}” अपडेट करें; अगर हाल ही में अपडेट किया है, तो पिछले संस्करण पर लौटें"
+
+#: core/src/dump/verdict.rs
+msgid "查清 {name} 属于哪个软件或设备，更新或卸载它"
+msgstr "पता करें कि {name} किस सॉफ़्टवेयर या डिवाइस का है, और उसे अपडेट या अनइंस्टॉल करें"
+
+#: core/src/dump/verdict.rs
+msgid "出错的指令就在 {name} 里。"
+msgstr "त्रुटि वाला निर्देश {name} के अंदर ही था।"
+
+#: core/src/dump/verdict.rs
+msgid "很可能是 {driver} 引起的"
+msgstr "बहुत संभव है कि इसका कारण {driver} हो"
+
+#: core/src/dump/verdict.rs
+msgid "系统记下的出错驱动是 {name}。"
+msgstr "सिस्टम ने त्रुटि वाला ड्राइवर यह दर्ज किया है: {name}।"
+
+#: core/src/dump/verdict.rs
+msgid "很可能和 {driver} 有关"
+msgstr "बहुत संभव है कि इसका संबंध {driver} से हो"
+
+#: core/src/dump/verdict.rs
+msgid "出错的线程上有 {name} 的痕迹，但出错的指令不在它里面，它也可能只是碰巧经过。"
+msgstr "त्रुटि वाले थ्रेड पर {name} के निशान हैं, लेकिन त्रुटि वाला निर्देश उसके अंदर नहीं है। हो सकता है कि वह बस संयोग से वहाँ रहा हो।"
+
+#: core/src/dump/verdict.rs
+msgid "只有一次时先观察；几次蓝屏都指向它，才能认定"
+msgstr "सिर्फ़ एक बार हुआ हो, तो अभी इंतज़ार करके देखें; कई ब्लू स्क्रीन इसी की ओर इशारा करें, तभी पक्का कहा जा सकता है"
+
+#: core/src/dump/verdict.rs
+msgid "可能和 {driver} 有关，还不能确定"
+msgstr "शायद इसका संबंध {driver} से हो, पर अभी पक्का नहीं"
+
+#: core/src/dump/verdict.rs
+msgid "这是完整或内核转储，Klio 只读取了其中的代码和参数，没有分析驱动。"
+msgstr "यह पूरा डंप या कर्नेल डंप है। Klio ने इसके सिर्फ़ कोड और पैरामीटर पढ़े, ड्राइवरों का विश्लेषण नहीं किया।"
+
+#: core/src/dump/verdict.rs
+msgid "C:\\Windows\\Minidump 里通常有同一次蓝屏的小型转储，打开那一份"
+msgstr "C:\\Windows\\Minidump में आम तौर पर इसी ब्लू स्क्रीन का छोटा डंप होता है; उसे खोलें"
+
+#: core/src/dump/verdict.rs
+msgid "只看得到蓝屏代码"
+msgstr "सिर्फ़ ब्लू स्क्रीन कोड दिख रहा है"
+
+#: core/src/dump/verdict.rs
+msgid "转储里没有驱动列表，可能没有写完整。"
+msgstr "डंप में ड्राइवरों की सूची नहीं है। हो सकता है कि वह पूरा न लिखा गया हो।"
+
+#: core/src/dump/verdict.rs
+msgid "出错的线程上只有 Windows 自己的组件。多半是别的驱动或内存先写坏了数据，系统后来才发现。"
+msgstr "त्रुटि वाले थ्रेड पर सिर्फ़ Windows के अपने कंपोनेंट हैं। ज़्यादा संभावना है कि किसी दूसरे ड्राइवर या मेमोरी ने पहले ही डेटा बिगाड़ दिया था, और सिस्टम को बाद में पता चला।"
+
+#: core/src/dump/verdict.rs
+msgid "运行 Windows 内存诊断；反复蓝屏时对比几次的代码是否相同"
+msgstr "Windows मेमोरी डायग्नोस्टिक चलाएँ; बार-बार ब्लू स्क्रीन आए, तो मिलाकर देखें कि हर बार कोड एक ही है या नहीं"
+
+#: core/src/dump/verdict.rs
+msgid "看不出是哪个驱动"
+msgstr "पता नहीं चलता कि कौन सा ड्राइवर है"
+
+#: core/src/dump/verdict.rs
+msgid "这个代码表示内存里的数据已经被写坏，发现问题的地方不一定就是写坏它的地方。"
+msgstr "इस कोड का मतलब है कि मेमोरी का डेटा पहले ही बिगड़ चुका था। जहाँ गड़बड़ी पकड़ी गई, ज़रूरी नहीं कि डेटा वहीं बिगड़ा हो।"
+
+#: core/src/dump/verdict.rs
+msgid "参数"
+msgstr "पैरामीटर"
+
+#: core/src/dump/verdict.rs
+msgid "出错位置"
+msgstr "त्रुटि की जगह"
+
+#: core/src/dump/verdict.rs
+msgid "蓝屏前运行了"
+msgstr "ब्लू स्क्रीन से पहले चला"
+
+#: core/src/dump/verdict.rs
+msgid "系统版本"
+msgstr "सिस्टम का संस्करण"
+
+#: core/src/dump/verdict.rs
+msgid "已加载驱动"
+msgstr "लोड हुए ड्राइवर"
+
+#: core/src/dump/verdict.rs
+msgid "{count} 个"
+msgstr "{count}"
+
+#: core/src/dump/verdict.rs
+msgid "{driver}，现在的版本 {version}"
+msgstr "{driver}, अभी का संस्करण: {version}"
+
+#: core/src/dump/verdict.rs
+msgid "可疑的驱动"
+msgstr "संदिग्ध ड्राइवर"
+
+#: core/src/dump/verdict.rs
+msgid "某个设备太久没有完成睡眠、唤醒或关机的请求。"
+msgstr "किसी डिवाइस ने स्लीप, वेक या शटडाउन का अनुरोध पूरा करने में बहुत देर लगाई।"
+
+#: core/src/dump/verdict.rs
+msgid "处理器报告了机器检查错误，常见于处理器、内存或供电。"
+msgstr "प्रोसेसर ने मशीन चेक त्रुटि की सूचना दी, जो अक्सर प्रोसेसर, मेमोरी या पावर सप्लाई की समस्या में आती है।"
+
+#: core/src/dump/verdict.rs
+msgid "PCIe 设备报告了无法纠正的错误，常见于显卡、固态硬盘或它们的插槽。"
+msgstr "किसी PCIe डिवाइस ने ऐसी त्रुटि की सूचना दी जिसे ठीक नहीं किया जा सका; ऐसा अक्सर ग्राफ़िक्स कार्ड, SSD या उनके स्लॉट में होता है।"
+
+#: core/src/dump/verdict.rs
+msgid "某个驱动的一次后台处理超过了时限。"
+msgstr "किसी ड्राइवर का बैकग्राउंड का एक काम समय सीमा से ज़्यादा चला।"
+
+#: core/src/dump/verdict.rs
+msgid "系统长时间忙于驱动的后台处理，抽不出身。"
+msgstr "सिस्टम बहुत देर तक ड्राइवरों के बैकग्राउंड के कामों में उलझा रहा।"
+
+#: core/src/dump/verdict.rs
+msgid "读取硬盘时遇到坏块。"
+msgstr "हार्ड ड्राइव पढ़ते समय खराब ब्लॉक मिला।"
+
+#: core/src/dump/verdict.rs
+msgid "读取时硬盘掉线了，检查连接和供电。"
+msgstr "पढ़ते समय हार्ड ड्राइव डिसकनेक्ट हो गई। उसका कनेक्शन और पावर जाँचें।"
+
+#: core/src/dump/verdict.rs
+msgid "读取硬盘时出错，常见于数据线或接口接触不良。"
+msgstr "हार्ड ड्राइव पढ़ने में त्रुटि, जो अक्सर ढीली डेटा केबल या पोर्ट से होती है।"
+
+#: core/src/dump.rs
+msgid "这是 32 位系统的转储，Klio 只能分析 64 位的"
+msgstr "यह 32-बिट सिस्टम का डंप है; Klio सिर्फ़ 64-बिट डंप का विश्लेषण कर सकता है"
+
+#: core/src/dump.rs
+msgid "这是某个程序崩溃时的转储，不是蓝屏转储，Klio 不分析它"
+msgstr "यह किसी प्रोग्राम के क्रैश होने का डंप है, ब्लू स्क्रीन का नहीं; Klio इसका विश्लेषण नहीं करता"
+
+#: core/src/dump.rs
+msgid "它不是蓝屏转储，或者已经损坏"
+msgstr "यह ब्लू स्क्रीन डंप नहीं है, या खराब हो चुका है"
+
+#: core/src/dump.rs
+msgid "转储文件不完整"
+msgstr "डंप फ़ाइल अधूरी है"
+
+#: core/src/dump.rs
+msgid "没有权限读取 {path}"
+msgstr "{path} को पढ़ने की अनुमति नहीं है"
+
+#: core/src/dump.rs
+msgid "找不到 {path}"
+msgstr "{path} नहीं मिल रहा"
+
+#: core/src/dump.rs
+msgid "无法读取 {path}：{err}"
+msgstr "{path} को पढ़ा नहीं जा सकता: {err}"
+
+#: core/src/evt.rs
+msgid "无法打开"
+msgstr "खोला नहीं जा सकता"
+
+#: core/src/evt.rs
+msgid "无法打开 {path}：{err}"
+msgstr "{path} को खोला नहीं जा सकता: {err}"
+
+#: core/src/evt.rs
+msgid "找不到这个文件"
+msgstr "यह फ़ाइल नहीं मिल रही"
+
+#: core/src/evt.rs
+msgid "它不是有效的事件日志，或者已经损坏"
+msgstr "यह मान्य इवेंट लॉग नहीं है, या खराब हो चुका है"
+
+#: core/src/evt.rs
+msgid "读取事件失败"
+msgstr "इवेंट पढ़े नहीं जा सके"
+
+#: core/src/evt.rs
+msgid "无法订阅{log}日志"
+msgstr "{log} लॉग पर नज़र नहीं रखी जा सकती"
+
+#: core/src/evt.rs
+msgid "系统字段不完整"
+msgstr "सिस्टम फ़ील्ड अधूरे हैं"
+
+#: core/src/evt.rs
+msgid "找不到这条记录，可能已被系统清除"
+msgstr "यह रिकॉर्ड नहीं मिल रहा; हो सकता है कि सिस्टम ने उसे हटा दिया हो"
+
+#: core/src/lang.rs
+msgctxt "列举"
+msgid "、"
+msgstr ", "
+
+#: core/src/lang.rs
+msgid "{name}（{note}）"
+msgstr "{name} ({note})"
+
+#: core/src/lang.rs
+msgctxt "千位分隔"
+msgid ","
+msgstr ","
+
+#: core/src/model.rs
+msgid "系统"
+msgstr "सिस्टम"
+
+#: core/src/model.rs
+msgid "应用程序"
+msgstr "एप्लिकेशन"
+
+#: core/src/model.rs
+msgid "严重"
+msgstr "गंभीर"
+
+#: core/src/model.rs
+msgid "警告"
+msgstr "चेतावनी"
+
+#: core/src/model.rs
+msgid "信息"
+msgstr "जानकारी"

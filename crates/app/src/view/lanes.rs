@@ -5,9 +5,9 @@ use gpui::{
     MouseMoveEvent, MouseUpEvent, Pixels, Point, ScrollDelta, ScrollEvent, Window, canvas,
     deferred, div, fill, pattern_slash, point, prelude::*, px, size,
 };
-use gpui_component::tooltip::Tooltip;
-use klio_core::Kind;
+use klio_core::{Kind, lang};
 
+use super::flow::{Flow as _, hint, line, prose};
 use super::{icon, kind_icon, pressable, text_button};
 use crate::app::{Drag, Klio};
 use crate::data::{self, Mark, View, channel_of};
@@ -23,7 +23,7 @@ const TIP_W: f32 = 260.;
 
 /// 时间轴的宽度。
 pub fn chart_width(window: &Window) -> Pixels {
-    window.viewport_size().width - theme::LANE_LABEL_W - theme::GUTTER * 2.
+    window.viewport_size().width - theme::lane_label_w() - theme::GUTTER * 2.
 }
 
 impl Klio {
@@ -124,7 +124,7 @@ impl Klio {
                 .ml(px(-48.))
                 .w(px(96.))
                 .h(theme::AXIS_H)
-                .flex()
+                .row()
                 .items_center()
                 .justify_center()
                 .child(tick.label.clone())
@@ -134,12 +134,12 @@ impl Klio {
             .px(theme::GUTTER)
             .pt(px(6.))
             .pb(px(8.))
-            .flex()
+            .row()
             .child(
                 div()
-                    .w(theme::LANE_LABEL_W)
+                    .w(theme::lane_label_w())
                     .flex_none()
-                    .pr(px(8.))
+                    .pe(px(8.))
                     .children(Kind::ALL.map(|kind| self.lane_label(kind, cx)))
                     .child(self.zoom_hint(cx)),
             )
@@ -193,7 +193,7 @@ impl Klio {
             .w_full()
             .px(px(6.))
             .gap(px(8.))
-            .justify_start()
+            .justify_first()
             .rounded(theme::R_SMALL)
             .text_size(theme::FS_BODY)
             .text_color(if quiet { p.text_subtle } else { p.text })
@@ -201,32 +201,39 @@ impl Klio {
                 d.bg(p.wash_strong).font_weight(FontWeight::SEMIBOLD)
             })
             .child(icon(kind_icon(kind), 14., p.kind(kind)))
-            .child(div().flex_1().min_w_0().truncate().child(kind.label()))
-            .child(super::count(total))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .truncate()
+                    .child(line(kind.label())),
+            )
+            .child(lang::count(total))
             .tooltip(move |window, cx| {
-                Tooltip::new(if on {
-                    "点一下恢复显示全部类别"
+                let text = if on {
+                    t!("点一下恢复显示全部类别")
                 } else {
-                    "点一下只看这一类"
-                })
-                .build(window, cx)
+                    t!("点一下只看这一类")
+                };
+                // 名称太长时行首显示不全，在这里补上。
+                hint(format!("{}\n{text}", kind.label())).build(window, cx)
             })
             .on_click(cx.listener(move |this, _, _, cx| this.toggle_kind(kind, cx)))
     }
 
     fn zoom_hint(&self, cx: &mut Context<Self>) -> AnyElement {
         let p = Palette::get(cx);
-        let row = div().h(theme::AXIS_H).flex().items_center();
+        let row = div().h(theme::AXIS_H).row().items_center();
         if self.preset.is_some() {
             return row
                 .px(px(7.))
                 .text_size(theme::FS_CAPTION)
                 .text_color(p.text_subtle)
-                .child("拖选或滚轮可放大")
+                .child(div().truncate().child(line(t!("拖选或滚轮可放大"))))
                 .into_any_element();
         }
         row.child(
-            text_button("leave-zoom", "undo-2", "退出放大", p)
+            text_button("leave-zoom", "undo-2", t!("退出放大"), p)
                 .h(px(22.))
                 .on_click(cx.listener(|this, _, _, cx| this.leave_zoom(cx))),
         )
@@ -393,7 +400,7 @@ impl Klio {
                 .left((x - px(48.)).clamp(px(0.), (width - px(96.)).max(px(0.))))
                 .w(px(96.))
                 .h(px(20.))
-                .flex()
+                .row()
                 .items_center()
                 .justify_center()
                 .rounded(theme::R_SMALL)
@@ -451,22 +458,23 @@ impl Klio {
         let data = self.data.as_ref()?;
         let Some((kind, mark)) = self.mark_at(at) else {
             let kind = self.lane_at(at.y)?;
-            let channel = channel_of(kind).label();
+            let log = channel_of(kind).label();
             let text = match data.coverage(kind) {
-                None => format!("这个文件里没有{channel}日志，无法判断有没有出过问题。"),
-                Some(start) if self.motion.seen.at(self.fraction_at(at.x)) < start => format!(
-                    "{channel}日志最早只到 {}，更早的情况查不到。",
-                    self.clock(start, "%Y-%m-%d %H:%M")
+                None => tf!("这个文件里没有{log}日志，无法判断有没有出过问题。", log),
+                Some(start) if self.motion.seen.at(self.fraction_at(at.x)) < start => tf!(
+                    "{log}日志最早只到 {since}，更早的情况查不到。",
+                    log,
+                    since = self.clock(start, "%Y-%m-%d %H:%M")
                 ),
                 Some(_) => return None,
             };
-            return Some(div().text_color(p.text_muted).child(text));
+            return Some(prose(text).text_color(p.text_muted));
         };
         let total = mark.members.len();
         let lines = mark.members.iter().take(SHOWN).map(|&n| {
             let incident = &data.incidents[n];
             div()
-                .flex()
+                .row()
                 .gap(px(8.))
                 .child(
                     div()
@@ -479,7 +487,7 @@ impl Klio {
                         .flex_1()
                         .min_w_0()
                         .truncate()
-                        .child(incident.title.clone()),
+                        .child(line(incident.title.clone())),
                 )
         });
         Some(
@@ -489,19 +497,18 @@ impl Klio {
                 .gap(px(3.))
                 .child(
                     div()
-                        .flex()
+                        .row()
                         .items_center()
                         .gap(px(6.))
                         .font_weight(FontWeight::SEMIBOLD)
                         .child(icon(kind_icon(kind), 13., p.kind(kind)))
-                        .child(format!("{} {total} 次", kind.label())),
+                        .child(line(tf!("{kind} {total} 次", kind = kind.label(), total))),
                 )
                 .children(lines)
                 .when(total > SHOWN, |d| {
                     d.child(
-                        div()
-                            .text_color(p.text_subtle)
-                            .child(format!("另有 {} 次，放大可逐个查看", total - SHOWN)),
+                        prose(tf!("另有 {rest} 次，放大可逐个查看", rest = total - SHOWN))
+                            .text_color(p.text_subtle),
                     )
                 }),
         )

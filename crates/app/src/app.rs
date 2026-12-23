@@ -18,7 +18,7 @@ use gpui_component::VirtualListScrollHandle;
 use gpui_component::input::{InputEvent, InputState};
 use jiff::{Timestamp, civil::Date, tz::TimeZone};
 use klio_core::evt::{self, Capacity, Raw};
-use klio_core::{Channel, Event, Group, Incident, Kind, Level, Origin, Source, by_day};
+use klio_core::{Channel, Event, Group, Incident, Kind, Level, Origin, Source, by_day, lang};
 
 use crate::autopsy::{self, Examined, OpenedDump};
 use crate::data::{self, Loaded, Nearby, Range, Rank, View, source_of};
@@ -160,8 +160,7 @@ impl Klio {
     /// 建好空的界面。随后用 [`Self::open`] 载入日志。
     pub fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
         theme::apply(window, cx);
-        let search = cx
-            .new(|cx| InputState::new(window, cx).placeholder("搜索程序、来源、事件 ID、错误代码"));
+        let search = cx.new(|cx| InputState::new(window, cx));
         let subscriptions = [
             cx.subscribe(&search, |this, _, event: &InputEvent, cx| {
                 if matches!(event, InputEvent::Change) {
@@ -281,9 +280,24 @@ impl Klio {
         cx: &mut Context<Self>,
     ) {
         self.notice = Settings::change(cx, change).err();
+        if lang::set(Settings::get(cx).lang()) {
+            self.retell(window, cx);
+        }
         theme::apply(window, cx);
         theme::follow_motion_setting(cx);
         cx.notify();
+    }
+
+    /// 换了语言：诊断文字是读日志时生成的，要重新生成。这时设置页正盖着，看不到旧的文字。
+    fn retell(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        theme::follow_language(cx);
+        let dump = self.opened_dump.as_ref().map(|d| d.path.clone());
+        if self.origin().is_some() {
+            self.reload(window, cx);
+        }
+        if let Some(path) = dump {
+            self.open_dump(&path, cx);
+        }
     }
 
     /// 载入一份日志。成功前保留现在的内容，打不开文件时什么都不会丢。
@@ -308,16 +322,20 @@ impl Klio {
             this.update_in(cx, |this, window, cx| {
                 this.loading = None;
                 if loaded.events.is_empty() && !loaded.errors.is_empty() {
-                    this.notice = Some(loaded.errors.join("；"));
+                    this.notice = Some(loaded.errors.join(tc!("分句", "；")));
                     cx.notify();
                     return;
                 }
-                this.notice = (!loaded.errors.is_empty()).then(|| loaded.errors.join("；"));
+                this.notice =
+                    (!loaded.errors.is_empty()).then(|| loaded.errors.join(tc!("分句", "；")));
                 this.live_task = match watch {
                     None => Task::ready(()),
                     Some(Ok(watch)) => this.follow(watch, fresh, cx),
                     Some(Err(err)) => {
-                        this.notice = Some(format!("不能自动刷新，要按 F5 更新：{err:#}"));
+                        this.notice = Some(tf!(
+                            "不能自动刷新，要按 F5 更新：{err}",
+                            err = format!("{err:#}")
+                        ));
                         Task::ready(())
                     }
                 };
@@ -435,8 +453,8 @@ impl Klio {
 
     pub fn choose_file(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let dialog = rfd::AsyncFileDialog::new()
-            .set_title("打开事件日志或蓝屏转储")
-            .add_filter("事件日志和蓝屏转储", &["evtx", "dmp"])
+            .set_title(t!("打开事件日志或蓝屏转储"))
+            .add_filter(t!("事件日志和蓝屏转储"), &["evtx", "dmp"])
             .set_parent(window)
             .pick_file();
         cx.spawn_in(window, async move |this, cx| {

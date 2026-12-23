@@ -3,7 +3,8 @@
 use gpui::{
     App, Font, FontFallbacks, Global, Hsla, Pixels, SharedString, Window, font, px, rgb, rgba,
 };
-use klio_core::{Kind, Level};
+use gpui_base::LayoutDirection;
+use klio_core::{Kind, Level, lang};
 use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use windows::UI::ViewManagement::{UIColorType, UISettings};
 use windows::Win32::Foundation::HWND;
@@ -16,7 +17,6 @@ pub const TOP_BAR_H: Pixels = px(48.);
 /// 时间轴里每一类问题的行高，以及下方刻度的高度。
 pub const LANE_H: Pixels = px(23.);
 pub const AXIS_H: Pixels = px(24.);
-pub const LANE_LABEL_W: Pixels = px(176.);
 pub const DAY_H: Pixels = px(34.);
 pub const ISSUE_H: Pixels = px(48.);
 pub const RECORD_H: Pixels = px(46.);
@@ -44,7 +44,7 @@ const WINDOW_ICONS: &str = "Segoe Fluent Icons";
 
 fn with_fallbacks(family: &'static str, fallbacks: &[&str]) -> Font {
     Font {
-        // 必须指明中文字体：在日文等系统上，默认回退会让汉字混用几种字形。
+        // 必须指明用哪种字体：在日文等系统上，默认回退会让汉字混用几种字形。
         fallbacks: Some(FontFallbacks::from_fonts(
             fallbacks.iter().map(|s| s.to_string()).collect(),
         )),
@@ -52,16 +52,72 @@ fn with_fallbacks(family: &'static str, fallbacks: &[&str]) -> Font {
     }
 }
 
+/// 组件库自带的文字和左右方向也跟着当前语言。它自己只看系统语言，所以每次都要说明。
+pub fn follow_language(cx: &mut App) {
+    gpui_component::set_locale(lang::current().tag);
+    let direction = if lang::current().rtl {
+        LayoutDirection::Rtl
+    } else {
+        LayoutDirection::Ltr
+    };
+    direction.set_global(cx);
+}
+
+/// 一个字占一格的语言，标签和时间都短得多。
+fn compact() -> bool {
+    matches!(lang::current().tag, "zh-CN" | "zh-TW" | "ja" | "ko")
+}
+
+/// 时间轴行首的宽度。
+pub fn lane_label_w() -> Pixels {
+    let short = matches!(lang::current().tag, "zh-CN" | "zh-TW");
+    px(if short { 176. } else { 236. })
+}
+
+/// 依据一栏里标签的宽度，更长的折行。
+pub fn fact_label_w() -> Pixels {
+    px(if compact() { 84. } else { 124. })
+}
+
+/// 精确到秒的时间占多宽。
+pub fn moment_w() -> Pixels {
+    px(if compact() { 106. } else { 122. })
+}
+
+/// 总览排名里“次数”和“最近一次”两栏的宽度。
+pub fn rank_w() -> [Pixels; 2] {
+    if compact() {
+        [px(48.), px(130.)]
+    } else {
+        [px(72.), px(164.)]
+    }
+}
+
+/// 当前语言的文字用哪种字体。Segoe UI 自己有拉丁、西里尔和阿拉伯字母。
+fn script() -> &'static str {
+    match lang::current().tag {
+        "zh-TW" => "Microsoft JhengHei UI",
+        "ja" => "Yu Gothic UI",
+        "ko" => "Malgun Gothic",
+        "th" => "Leelawadee UI",
+        "hi" | "bn" => "Nirmala UI",
+        _ => "Microsoft YaHei UI",
+    }
+}
+
 pub fn sans() -> Font {
-    with_fallbacks(SANS, &["Segoe UI", "Microsoft YaHei UI", "Yu Gothic UI"])
+    with_fallbacks(
+        SANS,
+        &["Segoe UI", script(), "Microsoft YaHei UI", "Yu Gothic UI"],
+    )
 }
 
 pub fn display() -> Font {
-    with_fallbacks(DISPLAY, &["Segoe UI", "Microsoft YaHei UI"])
+    with_fallbacks(DISPLAY, &["Segoe UI", script(), "Microsoft YaHei UI"])
 }
 
 pub fn mono() -> Font {
-    with_fallbacks(MONO, &["Consolas", "Microsoft YaHei UI"])
+    with_fallbacks(MONO, &["Consolas", script(), "Microsoft YaHei UI"])
 }
 
 pub fn window_icons() -> Font {

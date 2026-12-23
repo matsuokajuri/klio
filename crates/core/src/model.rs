@@ -36,8 +36,8 @@ impl Channel {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::SYSTEM => "系统",
-            Self::APPLICATION => "应用程序",
+            Self::SYSTEM => t!("系统"),
+            Self::APPLICATION => t!("应用程序"),
             Self(name) => name,
         }
     }
@@ -74,10 +74,10 @@ impl Level {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Critical => "严重",
-            Self::Error => "错误",
-            Self::Warning => "警告",
-            Self::Info => "信息",
+            Self::Critical => t!("严重"),
+            Self::Error => t!("错误"),
+            Self::Warning => t!("警告"),
+            Self::Info => t!("信息"),
         }
     }
 }

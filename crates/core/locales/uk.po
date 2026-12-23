@@ -1,0 +1,2258 @@
+
+
+#: app/src/app.rs
+msgid "搜索程序、来源、事件 ID、错误代码"
+msgstr "Пошук програм, кодів подій і помилок"
+
+#: app/src/app.rs
+msgctxt "分句"
+msgid "；"
+msgstr "; "
+
+#: app/src/app.rs
+msgid "不能自动刷新，要按 F5 更新：{err}"
+msgstr "Не вдається оновлювати автоматично; натисніть F5, щоб оновити: {err}"
+
+#: app/src/app.rs
+msgid "打开事件日志或蓝屏转储"
+msgstr "Відкрити журнал подій або дамп синього екрана"
+
+#: app/src/app.rs
+msgid "事件日志和蓝屏转储"
+msgstr "Журнали подій і дампи синього екрана"
+
+#: app/src/data.rs
+msgid "读取线程意外退出"
+msgstr "Потік читання неочікувано завершився"
+
+#: app/src/data.rs
+msgid "{log}日志"
+msgstr "Журнал «{log}»"
+
+#: app/src/data.rs
+msgid "24 小时"
+msgstr "24 години"
+
+#: app/src/data.rs
+msgid "7 天"
+msgstr "7 днів"
+
+#: app/src/data.rs
+msgid "30 天"
+msgstr "30 днів"
+
+#: app/src/data.rs
+msgid "全部"
+msgstr "Усе"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "M-dd"
+msgstr "d.MM"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "yyyy' 年'"
+msgstr "yyyy"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "M' 月'"
+msgstr "MMM"
+
+#: app/src/data.rs
+msgid "时间"
+msgstr "Час"
+
+#: app/src/data.rs
+msgid "{title}："
+msgstr "{title}:"
+
+#: app/src/data.rs
+msgid "可能的原因"
+msgstr "Можливі причини"
+
+#: app/src/data.rs
+msgid "可以这样做"
+msgstr "Що можна зробити"
+
+#: app/src/data.rs
+msgid "日志里的依据"
+msgstr "Факти з журналу"
+
+#: app/src/data.rs
+msgid "转储分析"
+msgstr "Аналіз дампа"
+
+#: app/src/data.rs
+msgid "出事前三天的变化（只是时间上接近）"
+msgstr "Зміни за три дні до цього (просто близько за часом)"
+
+#: app/src/data.rs
+msgid "系统原文"
+msgstr "Оригінальне повідомлення системи"
+
+#: app/src/data.rs
+msgid "蓝屏转储"
+msgstr "Дамп синього екрана"
+
+#: app/src/mcp/tools.rs
+msgid "没有名为 {name} 的工具"
+msgstr "Інструмента з назвою {name} немає"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 应该是字符串，收到的是 {other}"
+msgstr "Параметр {name} має бути рядком, отримано: {other}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 应该是不小于 0 的整数，收到的是 {value}"
+msgstr "Параметр {name} має бути цілим числом не менше 0, отримано: {value}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 只能是 {options}"
+msgstr "Допустимі значення параметра {name}: {options}"
+
+#: app/src/mcp/tools.rs
+msgid "（后面还有，已省略）"
+msgstr "(решту пропущено)"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 不是能识别的时间：{asked}"
+msgstr "Не вдалося розпізнати час у параметрі {name}: {asked}"
+
+#: app/src/mcp/tools.rs
+msgid "from 比 to 还晚"
+msgstr "from пізніше, ніж to"
+
+#: app/src/mcp/tools.rs
+msgid "缺少 id"
+msgstr "Не вказано id"
+
+#: app/src/mcp/tools.rs
+msgid "id 应该像 System/12345，收到的是 {asked}"
+msgstr "id має виглядати як System/12345, отримано: {asked}"
+
+#: app/src/mcp/tools.rs
+msgid "（读取失败：{err}）"
+msgstr "(не вдалося прочитати: {err})"
+
+#: app/src/mcp/tools.rs
+msgid "{id} 不属于任何问题；用 get_record 看这条记录本身"
+msgstr "Запис {id} не належить до жодної проблеми; сам запис покаже get_record"
+
+#: app/src/mcp/tools.rs
+msgid "{label}：{value}"
+msgstr "{label}: {value}"
+
+#: app/src/mcp/tools.rs
+msgid "转储只有管理员能读。用户可以在 Klio 里打开这个问题，点“以管理员身份读取”。"
+msgstr "Прочитати дамп може лише адміністратор. Користувач може відкрити цю проблему в Klio і натиснути «Читати як адміністратор»."
+
+#: app/src/mcp/tools.rs
+msgid "没有找到这次的转储文件"
+msgstr "Файл дампа для цього випадку не знайдено"
+
+#: app/src/mcp/tools.rs
+msgid "没有 {id}，可能已经被系统覆盖"
+msgstr "Запису {id} немає; можливо, система вже перезаписала його"
+
+#: app/src/mcp.rs
+msgid "用户在 Klio 的设置里关掉了 Agent 读取。请用户自己决定是否打开。"
+msgstr "Користувач вимкнув доступ ШІ-агентів у налаштуваннях Klio. Нехай він сам вирішить, чи вмикати його."
+
+#: app/src/settings.rs
+msgid "跟随系统"
+msgstr "Як у системі"
+
+#: app/src/settings.rs
+msgid "浅色"
+msgstr "Світла"
+
+#: app/src/settings.rs
+msgid "深色"
+msgstr "Темна"
+
+#: app/src/settings.rs
+msgid "找不到存放设置的文件夹"
+msgstr "Не вдається знайти папку для налаштувань"
+
+#: app/src/settings.rs
+msgid "设置没能存下来：{err}"
+msgstr "Не вдалося зберегти налаштування: {err}"
+
+#: app/src/view/autopsy.rs
+msgid "文件"
+msgstr "Файл"
+
+#: app/src/view/autopsy.rs
+msgid "转储里的依据"
+msgstr "Факти з дампа"
+
+#: app/src/view/autopsy.rs
+msgid "正在找这次的转储文件…"
+msgstr "Пошук файлу дампа для цього збою…"
+
+#: app/src/view/autopsy.rs
+msgid "请在系统弹出的窗口里确认…"
+msgstr "Підтвердьте дію у вікні, яке відкрила Windows…"
+
+#: app/src/view/autopsy.rs
+msgid "没有找到这次的转储文件，可能已经被清理，或者当时没有写成。"
+msgstr "Файл дампа для цього збою не знайдено. Можливо, його вже видалено під час очищення або його так і не було записано."
+
+#: app/src/view/autopsy.rs
+msgid "存放转储的文件夹只有管理员能看。Klio 可以临时用管理员身份读出这一份，只读，不改动任何东西。"
+msgstr "Папку з дампами можуть переглядати лише адміністратори. Klio може один раз прочитати цей дамп із правами адміністратора. Це лише читання, нічого не зміниться."
+
+#: app/src/view/autopsy.rs
+msgid "没能分析转储：{err}。"
+msgstr "Не вдалося проаналізувати дамп: {err}."
+
+#: app/src/view/autopsy.rs
+msgid "以管理员身份读取"
+msgstr "Читати як адміністратор"
+
+#: app/src/view/autopsy.rs
+msgid "复制分析"
+msgstr "Копіювати аналіз"
+
+#: app/src/view/autopsy.rs
+msgid "蓝屏转储 · {time}"
+msgstr "Дамп синього екрана · {time}"
+
+#: app/src/view/autopsy.rs
+msgid "看出了什么"
+msgstr "Що видно з дампа"
+
+#: app/src/view/autopsy.rs
+msgid "没能打开"
+msgstr "Не вдалося відкрити"
+
+#: app/src/view/autopsy.rs
+msgid "{err}。"
+msgstr "{err}."
+
+#: app/src/view/autopsy.rs
+msgid "正在读取…"
+msgstr "Читання…"
+
+#: app/src/view/lanes.rs
+msgid "点一下恢复显示全部类别"
+msgstr "Натисніть, щоб знову показати всі категорії"
+
+#: app/src/view/lanes.rs
+msgid "点一下只看这一类"
+msgstr "Натисніть, щоб показати лише цю категорію"
+
+#: app/src/view/lanes.rs
+msgid "拖选或滚轮可放大"
+msgstr "Масштаб: виділення або коліщатко"
+
+#: app/src/view/lanes.rs
+msgid "退出放大"
+msgstr "Скинути масштаб"
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有{log}日志，无法判断有没有出过问题。"
+msgstr "У цьому файлі немає журналу «{log}», тому не можна сказати, чи були проблеми."
+
+#: app/src/view/lanes.rs
+msgid "{log}日志最早只到 {since}，更早的情况查不到。"
+msgstr "Найдавніший запис у журналі «{log}»: {since}. Що було до того, дізнатися не можна."
+
+#: app/src/view/lanes.rs
+msgid "{kind} {total} 次"
+msgstr "{kind}: {total}"
+
+#: app/src/view/lanes.rs
+msgid "另有 {rest} 次，放大可逐个查看"
+msgstr "Ще {rest}; наблизьте, щоб розглянути кожен випадок"
+
+#: app/src/view/list.rs
+msgid "问题"
+msgstr "Проблеми"
+
+#: app/src/view/list.rs
+msgid "全部记录"
+msgstr "Усі записи"
+
+#: app/src/view/list.rs
+msgid "隐藏“{level}”级别的记录"
+msgstr "Приховати записи рівня «{level}»"
+
+#: app/src/view/list.rs
+msgid "显示“{level}”级别的记录"
+msgstr "Показати записи рівня «{level}»"
+
+#: app/src/view/list.rs
+msgid "没有符合条件的问题"
+msgstr "Відповідних проблем немає"
+
+#: app/src/view/list.rs
+msgid "按 Esc 取消搜索和筛选"
+msgstr "Натисніть Esc, щоб скинути пошук і фільтри"
+
+#: app/src/view/list.rs
+msgid "这段时间没有发现问题"
+msgstr "За цей час проблем не знайдено"
+
+#: app/src/view/list.rs
+msgid "可以在右上角选择更长的时间"
+msgstr "Угорі можна вибрати довший період"
+
+#: app/src/view/list.rs
+msgid "{total} 次"
+msgstr "{total|# проблема|# проблеми|# проблем}"
+
+#: app/src/view/list.rs
+msgctxt "日期"
+msgid "M' 月 'd' 日 'ddd"
+msgstr "ddd, d MMMM"
+
+#: app/src/view/list.rs
+msgctxt "日期"
+msgid "yyyy' 年 'M' 月 'd' 日 'ddd"
+msgstr "ddd, d MMMM yyyy' р.'"
+
+#: app/src/view/list.rs
+msgid "今天"
+msgstr "Сьогодні"
+
+#: app/src/view/list.rs
+msgid "昨天"
+msgstr "Учора"
+
+#: app/src/view/list.rs
+msgid "没有符合条件的记录"
+msgstr "Відповідних записів немає"
+
+#: app/src/view/list.rs
+msgid "换个搜索词，或放宽级别和时间"
+msgstr "Змініть запит, додайте рівні або виберіть довший період"
+
+#: app/src/view/mod.rs
+msgid "点一下打开别的文件（Ctrl+O）"
+msgstr "Натисніть, щоб відкрити інший файл (Ctrl+O)"
+
+#: app/src/view/mod.rs
+msgid "打开导出的 .evtx 日志或 .dmp 蓝屏转储（Ctrl+O），也可以直接拖进来"
+msgstr "Відкрийте експортований журнал .evtx або дамп синього екрана .dmp (Ctrl+O) чи просто перетягніть файл сюди"
+
+#: app/src/view/mod.rs
+msgid "本机"
+msgstr "Цей ПК"
+
+#: app/src/view/mod.rs
+msgid "这台电脑的日志，有新记录时自动更新"
+msgstr "Журнали цього комп'ютера, оновлюються з появою нових записів"
+
+#: app/src/view/mod.rs
+msgid "打开文件"
+msgstr "Відкрити файл"
+
+#: app/src/view/mod.rs
+msgid "还没有打开日志"
+msgstr "Журнал ще не відкрито"
+
+#: app/src/view/mod.rs
+msgid "按 Ctrl+O 打开文件，或点左上角的“本机”"
+msgstr "Натисніть Ctrl+O, щоб відкрити файл, або виберіть «Цей ПК» угорі"
+
+#: app/src/view/mod.rs
+msgid "正在读取日志…"
+msgstr "Читання журналів…"
+
+#: app/src/view/mod.rs
+msgid "通常不到一秒"
+msgstr "Зазвичай це триває менше секунди"
+
+#: app/src/view/reader.rs
+msgid "已复制"
+msgstr "Скопійовано"
+
+#: app/src/view/reader.rs
+msgid "复制诊断"
+msgstr "Копіювати діагноз"
+
+#: app/src/view/reader.rs
+msgid "发生了什么"
+msgstr "Що сталося"
+
+#: app/src/view/reader.rs
+msgid "出事前三天的变化"
+msgstr "Зміни за три дні до цього"
+
+#: app/src/view/reader.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "Вони просто близькі за часом. Це не означає, що причина в них."
+
+#: app/src/view/reader.rs
+msgid "同样的问题"
+msgstr "Та сама проблема"
+
+#: app/src/view/reader.rs
+msgid "{period}一共出现 {count} 次"
+msgstr "Траплялося {count|# раз|# рази|# разів} · {period}"
+
+#: app/src/view/reader.rs
+msgid "另有 {rest} 次"
+msgstr "Ще {rest|# раз|# рази|# разів}"
+
+#: app/src/view/reader.rs
+msgid "{level} · 事件 ID {id} · {time} · {log}日志第 {record} 条"
+msgstr "{level} · Ідентифікатор події {id} · {time} · Журнал «{log}», запис {record}"
+
+#: app/src/view/reader.rs
+msgid "看诊断"
+msgstr "Відкрити діагноз"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "Зазвичай можна не зважати"
+
+#: app/src/view/reader.rs
+msgid "这条记录的意思"
+msgstr "Що означає цей запис"
+
+#: app/src/view/reader.rs
+msgid "这 {span}里没有任何记录"
+msgstr "Жодного запису за {span}"
+
+#: app/src/view/reader.rs
+msgid "更早还有 {count} 条"
+msgstr "Ще {count|# запис|# записи|# записів} раніше"
+
+#: app/src/view/reader.rs
+msgid "之后还有 {count} 条"
+msgstr "Ще {count|# запис|# записи|# записів} пізніше"
+
+#: app/src/view/reader.rs
+msgid "中间还有 {count} 条"
+msgstr "Ще {count|# запис|# записи|# записів} між ними"
+
+#: app/src/view/reader.rs
+msgid "前后记录"
+msgstr "Записи до і після"
+
+#: app/src/view/reader.rs
+msgid "写下这条记录的程序没有提供说明文字，可能没有安装在这台电脑上。可以复制 XML 查看全部字段。"
+msgstr "Програма, яка залишила цей запис, не надала опису. Можливо, її не інстальовано на цьому комп'ютері. Скопіюйте XML, щоб побачити всі поля."
+
+#: app/src/view/reader.rs
+msgid "复制原文"
+msgstr "Копіювати текст"
+
+#: app/src/view/reader.rs
+msgid "复制 XML"
+msgstr "Копіювати XML"
+
+#: app/src/view/reader.rs
+msgid "在全部记录中定位"
+msgstr "Знайти в усіх записах"
+
+#: app/src/view/reader.rs
+msgid "全部日志里"
+msgstr "усі журнали"
+
+#: app/src/view/reader.rs
+msgid "最近 24 小时里"
+msgstr "останні 24 години"
+
+#: app/src/view/reader.rs
+msgid "最近 7 天里"
+msgstr "останні 7 днів"
+
+#: app/src/view/reader.rs
+msgid "最近 30 天里"
+msgstr "останні 30 днів"
+
+#: app/src/view/reader.rs
+msgid "{from} 到 {to} 之间"
+msgstr "{from} – {to}"
+
+#: app/src/view/reader.rs
+msgid "{period}没有发现问题"
+msgstr "Проблем не знайдено · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}没有{kind}"
+msgstr "{kind}: немає · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}有 {total} 个问题"
+msgstr "{total|# проблема|# проблеми|# проблем} · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}有 {total} 次{kind}"
+msgstr "{kind}: {total} · {period}"
+
+#: app/src/view/reader.rs
+msgid "这里没有{log}日志，所以看不到{hidden}。"
+msgstr "Тут немає журналу «{log}», тому не видно: {hidden}."
+
+#: app/src/view/reader.rs
+msgid "出现最多"
+msgstr "Найчастіше"
+
+#: app/src/view/reader.rs
+msgid "各出现一次"
+msgstr "Кожна по одному разу"
+
+#: app/src/view/reader.rs
+msgid "{count} 次"
+msgstr "{count|# раз|# рази|# разів}"
+
+#: app/src/view/reader.rs
+msgid "最近 {time}"
+msgstr "Останній раз: {time}"
+
+#: app/src/view/reader.rs
+msgid "另有 {rest} 个出现较少，见左侧列表"
+msgstr "{rest|Ще # рідша|Ще # рідші|Ще # рідших} — у списку поруч"
+
+#: app/src/view/settings.rs
+msgid "返回"
+msgstr "Назад"
+
+#: app/src/view/settings.rs
+msgid "设置"
+msgstr "Налаштування"
+
+#: app/src/view/settings.rs
+msgid "关闭"
+msgstr "Вимк."
+
+#: app/src/view/settings.rs
+msgid "深浅色"
+msgstr "Тема"
+
+#: app/src/view/settings.rs
+msgid "跟着 Windows 变，或固定为一种"
+msgstr "Змінюється разом із Windows або залишається такою, як ви вибрали"
+
+#: app/src/view/settings.rs
+msgid "动画"
+msgstr "Анімація"
+
+#: app/src/view/settings.rs
+msgid "跟随系统时，由 Windows 的“动画效果”开关决定"
+msgstr "У режимі «Як у системі» вирішує перемикач «Ефекти анімації» у Windows"
+
+#: app/src/view/settings.rs
+msgid "打开时先看"
+msgstr "Спочатку показувати"
+
+#: app/src/view/settings.rs
+msgid "下次打开本机日志时的时间范围。打开文件时总是先看全部"
+msgstr "Період, який показується під час відкриття журналів цього комп'ютера. Файли завжди відкриваються повністю"
+
+#: app/src/view/settings.rs
+msgid "界面"
+msgstr "Інтерфейс"
+
+#: app/src/view/settings.rs
+msgid "语言"
+msgstr "Мова"
+
+#: app/src/view/settings.rs
+msgid "跟随系统时，用 Windows 的显示语言。系统写下的原文不受这里影响"
+msgstr "У режимі «Як у системі» використовується мова інтерфейсу Windows. На оригінальні повідомлення системи це не впливає"
+
+#: app/src/view/settings.rs
+msgid "允许"
+msgstr "Дозволити"
+
+#: app/src/view/settings.rs
+msgid "不允许"
+msgstr "Не дозволяти"
+
+#: app/src/view/settings.rs
+msgid "让 Agent 读取诊断和日志"
+msgstr "Доступ ШІ-агентів до діагнозів і журналів"
+
+#: app/src/view/settings.rs
+msgid "只读，通过 MCP 协议。日志内容会交给那个程序，它若使用云端模型，内容也会发到云端"
+msgstr "Лише читання, за протоколом MCP. Вміст журналів передається програмі агента; якщо вона використовує хмарну модель, він потрапить і в хмару"
+
+#: app/src/view/settings.rs
+msgid "把下面的配置加进支持 MCP 的程序，由它在需要时启动 Klio。挪动 klio.exe 之后要重新配置"
+msgstr "Додайте цю конфігурацію до програми з підтримкою MCP, і вона запускатиме Klio, коли буде потрібно. Якщо перемістите klio.exe, налаштуйте все знову"
+
+#: app/src/view/settings.rs
+msgid "复制配置"
+msgstr "Копіювати конфігурацію"
+
+#: app/src/view/settings.rs
+msgid "复制 Claude Code 的添加命令"
+msgstr "Копіювати команду для Claude Code"
+
+#: app/src/view/settings.rs
+msgid "读不到容量：{err}"
+msgstr "Не вдалося дізнатися розмір: {err}"
+
+#: app/src/view/settings.rs
+msgid "上限 {limit} MB，已写满，每来一条新的就丢掉最早的。"
+msgstr "Обмеження — {limit} МБ. Журнал заповнено, і кожен новий запис витісняє найстаріший."
+
+#: app/src/view/settings.rs
+msgid "上限 {limit} MB，用了 {used} MB。"
+msgstr "Обмеження — {limit} МБ, зайнято {used} МБ."
+
+#: app/src/view/settings.rs
+msgid "现在最早到 {since}，{days} 天前。"
+msgstr "Найдавніший запис зараз: {since} ({days|# день|# дні|# днів} тому)."
+
+#: app/src/view/settings.rs
+msgid "想查到更久以前，可以把上限调到 {limit} MB：用管理员身份打开终端，运行下面的命令。Klio 不会替你改系统设置"
+msgstr "Щоб бачити давніші події, збільште обмеження до {limit} МБ: відкрийте термінал від імені адміністратора й виконайте команди нижче. Сама Klio не змінює налаштувань системи"
+
+#: app/src/view/settings.rs
+msgid "复制命令"
+msgstr "Копіювати команди"
+
+#: app/src/view/settings.rs
+msgid "日志能留多久"
+msgstr "За який час зберігаються журнали"
+
+#: app/src/view/settings.rs
+msgid "项目主页"
+msgstr "Сторінка проєкту"
+
+#: app/src/view/settings.rs
+msgid "只读取日志，不修改任何记录，也不联网。MIT 许可证"
+msgstr "Лише читає журнали: не змінює записів і не виходить в інтернет. Ліцензія MIT"
+
+#: app/src/view/settings.rs
+msgid "关于"
+msgstr "Про програму"
+
+#: app/src/view/settings.rs
+msgid "设置（Ctrl+,）"
+msgstr "Налаштування (Ctrl+,)"
+
+#: core/src/codes.rs
+msgid "驱动程序问题"
+msgstr "Проблема з драйвером"
+
+#: core/src/codes.rs
+msgid "驱动程序或内存问题"
+msgstr "Проблема з драйвером або пам'яттю"
+
+#: core/src/codes.rs
+msgid "显卡或显卡驱动问题"
+msgstr "Проблема з відеокартою або її драйвером"
+
+#: core/src/codes.rs
+msgid "硬盘、数据线或存储驱动问题"
+msgstr "Проблема з диском, кабелем або драйвером накопичувача"
+
+#: core/src/codes.rs
+msgid "内存问题，也可能是驱动写坏了内存"
+msgstr "Проблема з пам'яттю або драйвер, що пошкодив дані в пам'яті"
+
+#: core/src/codes.rs
+msgid "内存或主板问题"
+msgstr "Проблема з пам'яттю або материнською платою"
+
+#: core/src/codes.rs
+msgid "注册表损坏或硬盘读取出错"
+msgstr "Пошкодження реєстру або помилка читання диска"
+
+#: core/src/codes.rs
+msgid "主板 BIOS 或硬件不兼容"
+msgstr "Несумісність BIOS материнської плати або обладнання"
+
+#: core/src/codes.rs
+msgid "注册表或启动配置损坏"
+msgstr "Пошкодження реєстру або конфігурації завантаження"
+
+#: core/src/codes.rs
+msgid "系统盘或存储驱动问题"
+msgstr "Проблема із системним диском або драйвером накопичувача"
+
+#: core/src/codes.rs
+msgid "内存、超频不稳定，或驱动程序问题"
+msgstr "Нестабільна пам'ять, нестабільний розгін або проблема з драйвером"
+
+#: core/src/codes.rs
+msgid "硬件故障"
+msgstr "Несправність обладнання"
+
+#: core/src/codes.rs
+msgid "处理器、内存或供电问题"
+msgstr "Проблема з процесором, пам'яттю або живленням"
+
+#: core/src/codes.rs
+msgid "驱动程序在睡眠、唤醒或关机时出错"
+msgstr "Помилка драйвера під час переходу в сон, пробудження або вимкнення"
+
+#: core/src/codes.rs
+msgid "电源管理或睡眠出错"
+msgstr "Помилка керування живленням або режиму сну"
+
+#: core/src/codes.rs
+msgid "主板 BIOS 问题"
+msgstr "Проблема з BIOS материнської плати"
+
+#: core/src/codes.rs
+msgid "“驱动程序验证程序”查出某个驱动有错"
+msgstr "Засіб перевірки драйверів виявив помилку в одному з драйверів"
+
+#: core/src/codes.rs
+msgid "驱动程序问题，常见于网卡驱动"
+msgstr "Проблема з драйвером, часто з драйвером мережевого адаптера"
+
+#: core/src/codes.rs
+msgid "有人用键盘或工具手动触发"
+msgstr "Викликано навмисно з клавіатури або спеціальною програмою"
+
+#: core/src/codes.rs
+msgid "系统盘的文件系统损坏或硬盘问题"
+msgstr "Пошкодження файлової системи на системному диску або проблема із самим диском"
+
+#: core/src/codes.rs
+msgid "关键系统进程意外退出，常见于系统文件损坏或硬盘问题"
+msgstr "Неочікуване завершення важливого системного процесу, часто через пошкоджені системні файли або проблеми з диском"
+
+#: core/src/codes.rs
+msgid "关键系统进程意外退出，常见于硬盘掉线"
+msgstr "Неочікуване завершення важливого системного процесу, часто через втрату зв'язку з диском"
+
+#: core/src/codes.rs
+msgid "USB 设备或它的驱动问题"
+msgstr "Проблема з USB-пристроєм або його драйвером"
+
+#: core/src/codes.rs
+msgid "处理器的某个核心没有响应，超频时更常见"
+msgstr "Одне з ядер процесора перестало відповідати, частіше буває під час розгону"
+
+#: core/src/codes.rs
+msgid "显卡或显卡驱动没有响应"
+msgstr "Відеокарта або її драйвер перестали відповідати"
+
+#: core/src/codes.rs
+msgid "硬件错误报告机制出错"
+msgstr "Збій самого механізму звітування про апаратні помилки"
+
+#: core/src/codes.rs
+msgid "处理器、内存或主板报告了硬件错误"
+msgstr "Процесор, пам'ять або материнська плата повідомили про апаратну помилку"
+
+#: core/src/codes.rs
+msgid "内存硬件问题"
+msgstr "Апаратна проблема з пам'яттю"
+
+#: core/src/codes.rs
+msgid "驱动程序占用处理器过久"
+msgstr "Драйвер надто довго займав процесор"
+
+#: core/src/codes.rs
+msgid "睡眠或唤醒时系统组件没有响应"
+msgstr "Компонент системи не відповів під час переходу в сон або пробудження"
+
+#: core/src/codes.rs
+msgid "硬盘或内存问题"
+msgstr "Проблема з диском або пам'яттю"
+
+#: core/src/codes.rs
+msgid "整个系统长时间没有响应，多见于虚拟机"
+msgstr "Уся система довго не відповідала, найчастіше таке буває у віртуальних машинах"
+
+#: core/src/codes.rs
+msgid "杀毒、代理等网络过滤软件的驱动问题"
+msgstr "Проблема з драйвером програми, яка фільтрує мережу, наприклад антивіруса або проксі"
+
+#: core/src/codes.rs
+msgid "某个设备的驱动没有响应"
+msgstr "Не відповів драйвер одного з пристроїв"
+
+#: core/src/codes.rs
+msgid "先重启电脑再检查更新；仍然失败就运行 Windows 更新疑难解答"
+msgstr "Перезавантажте комп'ютер і знову перевірте наявність оновлень; якщо помилка повториться, запустіть засіб виправлення неполадок Windows Update"
+
+#: core/src/codes.rs
+msgid "用管理员终端依次运行 DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow，再重试"
+msgstr "У терміналі з правами адміністратора виконайте DISM /Online /Cleanup-Image /RestoreHealth, потім sfc /scannow і повторіть спробу"
+
+#: core/src/codes.rs
+msgid "安装时系统正在关机"
+msgstr "Під час інсталяції система вимикалася"
+
+#: core/src/codes.rs
+msgid "下次会自动重试"
+msgstr "Спроба повториться автоматично"
+
+#: core/src/codes.rs
+msgid "这个更新已经不适用，多半是装上了更新的版本"
+msgstr "Це оновлення більше не підходить, найімовірніше, тому, що вже інстальовано новіше"
+
+#: core/src/codes.rs
+msgid "不用处理"
+msgstr "Нічого робити не потрібно"
+
+#: core/src/codes.rs
+msgid "更新要重启后才算完成"
+msgstr "Оновлення завершиться лише після перезавантаження"
+
+#: core/src/codes.rs
+msgid "重启电脑"
+msgstr "Перезавантажте комп'ютер"
+
+#: core/src/codes.rs
+msgid "应用当时正在运行，没法替换它的文件"
+msgstr "Застосунок був запущений, тому замінити його файли не вдалося"
+
+#: core/src/codes.rs
+msgid "完全退出这个应用（包括托盘里的），再到 Microsoft Store 里更新"
+msgstr "Повністю закрийте застосунок (зокрема в області сповіщень), потім оновіть його в Microsoft Store"
+
+#: core/src/codes.rs
+msgid "已经装了更新的版本"
+msgstr "Уже інстальовано новішу версію"
+
+#: core/src/codes.rs
+msgid "它依赖的组件有冲突或缺失"
+msgstr "Компонент, від якого воно залежить, відсутній або конфліктує з іншим"
+
+#: core/src/codes.rs
+msgid "到 Microsoft Store 里重试；仍然失败就重装这个应用"
+msgstr "Повторіть спробу в Microsoft Store; якщо помилка повториться, перевстановіть застосунок"
+
+#: core/src/codes.rs
+msgid "应用安装失败"
+msgstr "Не вдалося інсталювати застосунок"
+
+#: core/src/codes.rs
+msgid "找不到更新需要的文件"
+msgstr "Не знайдено файлів, потрібних для оновлення"
+
+#: core/src/codes.rs
+msgid "没有权限写入需要更新的文件"
+msgstr "Немає прав на запис файлів, які потрібно оновити"
+
+#: core/src/codes.rs
+msgid "暂时关闭第三方杀毒软件后重试"
+msgstr "Тимчасово вимкніть сторонній антивірус і повторіть спробу"
+
+#: core/src/codes.rs
+msgid "需要更新的文件正被其他程序占用"
+msgstr "Файли, які потрібно оновити, зайняті іншою програмою"
+
+#: core/src/codes.rs
+msgid "磁盘空间不足"
+msgstr "Недостатньо місця на диску"
+
+#: core/src/codes.rs
+msgid "清理系统盘后重试"
+msgstr "Звільніть місце на системному диску й повторіть спробу"
+
+#: core/src/codes.rs
+msgid "更新自带的安装程序执行失败"
+msgstr "Помилка інсталятора, що входить до оновлення"
+
+#: core/src/codes.rs
+msgid "系统的组件存储已损坏"
+msgstr "Сховище компонентів системи пошкоджено"
+
+#: core/src/codes.rs
+msgid "找不到修复系统组件所需的源文件"
+msgstr "Не знайдено вихідних файлів для відновлення компонентів системи"
+
+#: core/src/codes.rs
+msgid "安装超时"
+msgstr "Минув час очікування інсталяції"
+
+#: core/src/codes.rs
+msgid "另一个安装正在进行，或者有更新等着重启"
+msgstr "Уже триває інша інсталяція, або одне з оновлень чекає на перезавантаження"
+
+#: core/src/codes.rs
+msgid "重启电脑后重试"
+msgstr "Перезавантажте комп'ютер і повторіть спробу"
+
+#: core/src/codes.rs
+msgid "这一批更新全部失败"
+msgstr "Жодне оновлення із цієї групи не інстальовано"
+
+#: core/src/codes.rs
+msgid "更新没有下载完整"
+msgstr "Оновлення завантажено не повністю"
+
+#: core/src/codes.rs
+msgid "检查网络后重试"
+msgstr "Перевірте мережу й повторіть спробу"
+
+#: core/src/codes.rs
+msgid "连不上更新服务器"
+msgstr "Не вдається зв'язатися із сервером оновлень"
+
+#: core/src/codes.rs
+msgid "检查网络和代理设置后重试"
+msgstr "Перевірте мережу й налаштування проксі-сервера та повторіть спробу"
+
+#: core/src/codes.rs
+msgid "访问了无效的内存地址"
+msgstr "звернення до неприпустимої адреси пам'яті"
+
+#: core/src/codes.rs
+msgid "读取文件时出错，文件所在的磁盘或网络盘可能有问题"
+msgstr "помилка читання файлу; можливо, проблема з диском або мережевим диском, на якому він розташований"
+
+#: core/src/codes.rs
+msgid "执行了处理器不支持的指令"
+msgstr "виконання інструкції, яку процесор не підтримує"
+
+#: core/src/codes.rs
+msgid "整数除以零"
+msgstr "цілочислове ділення на нуль"
+
+#: core/src/codes.rs
+msgid "栈空间耗尽，多半是无限递归"
+msgstr "вичерпано стек, найімовірніше, через нескінченну рекурсію"
+
+#: core/src/codes.rs
+msgid "缺少程序需要的 DLL"
+msgstr "бракує потрібної програмі бібліотеки DLL"
+
+#: core/src/codes.rs
+msgid "DLL 初始化失败"
+msgstr "не вдалося ініціалізувати бібліотеку DLL"
+
+#: core/src/codes.rs
+msgid "堆内存已损坏"
+msgstr "пошкоджено динамічну пам'ять (купу)"
+
+#: core/src/codes.rs
+msgid "程序检测到自身状态异常，主动终止"
+msgstr "програма виявила в себе неприпустимий стан і сама завершила роботу"
+
+#: core/src/codes.rs
+msgid "应用内部出现未处理的错误"
+msgstr "необроблена помилка всередині застосунку"
+
+#: core/src/codes.rs
+msgid "程序检测到严重错误，主动终止"
+msgstr "програма виявила серйозну помилку й сама завершила роботу"
+
+#: core/src/codes.rs
+msgid "程序主动异常终止"
+msgstr "програма сама аварійно завершила роботу"
+
+#: core/src/codes.rs
+msgid "触发断点，通常是程序内部检查没有通过"
+msgstr "спрацювала точка зупинки, зазвичай через непройдену внутрішню перевірку"
+
+#: core/src/codes.rs
+msgid ".NET 程序有未处理的异常"
+msgstr "необроблений виняток у програмі .NET"
+
+#: core/src/codes.rs
+msgid "C++ 程序有未处理的异常"
+msgstr "необроблений виняток у програмі на C++"
+
+#: core/src/diagnose/hardware.rs
+msgid "{count} 条"
+msgstr "{count|# запис|# записи|# записів}"
+
+#: core/src/diagnose/hardware.rs
+msgid "连续记录"
+msgstr "Записи поспіль"
+
+#: core/src/diagnose/hardware.rs
+msgid "来源"
+msgstr "Джерело"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘坏块"
+msgstr "Пошкоджені блоки"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘有坏块"
+msgstr "На диску є пошкоджені блоки"
+
+#: core/src/diagnose/hardware.rs
+msgid "读写磁盘时遇到了坏块，这部分数据可能读不出来。"
+msgstr "Під час читання диска або запису на нього виявлено пошкоджений блок. Можливо, дані в цьому місці не вдасться прочитати."
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘老化或损坏"
+msgstr "Диск зношений або пошкоджений"
+
+#: core/src/diagnose/hardware.rs
+msgid "尽快备份重要数据，再检查硬盘健康状态"
+msgstr "Якнайшвидше створіть резервну копію важливих даних, потім перевірте стан диска"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘预警"
+msgstr "Попередження про збій диска"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘预告自己快要坏了"
+msgstr "Диск попереджає, що скоро вийде з ладу"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘的自我检测认为它即将损坏，随时可能丢失数据。"
+msgstr "За результатами самоперевірки диск скоро вийде з ладу. Дані можуть бути втрачені будь-якої миті."
+
+#: core/src/diagnose/hardware.rs
+msgid "现在就备份数据，然后更换这块硬盘"
+msgstr "Створіть резервну копію даних просто зараз, потім замініть цей диск"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器"
+msgstr "Контролер диска"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器出错"
+msgstr "Помилка контролера диска"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器报告了错误。"
+msgstr "Контролер диска повідомив про помилку."
+
+#: core/src/diagnose/hardware.rs
+msgid "数据线、接口或硬盘有问题"
+msgstr "Проблема з кабелем даних, роз'ємом або диском"
+
+#: core/src/diagnose/hardware.rs
+msgid "重新插好或更换数据线；仍然出现就先备份数据"
+msgstr "Перепід'єднайте або замініть кабель даних; якщо помилка повториться, спочатку створіть резервну копію"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘读写"
+msgstr "Читання і запис диска"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘读写出现异常"
+msgstr "Збої під час читання або запису диска"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘的一次读写没有顺利完成，系统进行了重试。"
+msgstr "Одна з операцій читання або запису диска пройшла зі збоєм, і система її повторила."
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘、数据线或 USB 连接不稳定"
+msgstr "Нестабільна робота диска, кабелю даних або USB-з'єднання"
+
+#: core/src/diagnose/hardware.rs
+msgid "确认是哪块硬盘；如果不是移动硬盘，先备份再检查健康状态"
+msgstr "З'ясуйте, який це диск; якщо він не зовнішній, спочатку створіть резервну копію, потім перевірте його стан"
+
+#: core/src/diagnose/hardware.rs
+msgid "存储重置"
+msgstr "Скидання накопичувача"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘没有及时响应"
+msgstr "Диск не відповів вчасно"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘长时间没有响应，系统重置了它的连接。这会让电脑短暂卡住。"
+msgstr "Диск довго не відповідав, і система скинула з'єднання з ним. Через це комп'ютер може ненадовго зависнути."
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘固件、存储驱动、数据线或节能设置有问题"
+msgstr "Проблема з мікропрограмою диска, драйвером накопичувача, кабелем даних або параметрами енергозбереження"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新硬盘固件和主板驱动；反复出现时先备份数据"
+msgstr "Оновіть мікропрограму диска та драйвери материнської плати; якщо це повторюється, спочатку створіть резервну копію"
+
+#: core/src/diagnose/hardware.rs
+msgid "文件系统"
+msgstr "Файлова система"
+
+#: core/src/diagnose/hardware.rs
+msgid "文件系统有损坏"
+msgstr "Файлову систему пошкоджено"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 发现磁盘上的文件系统结构有损坏。"
+msgstr "Windows виявила пошкодження у структурі файлової системи на диску."
+
+#: core/src/diagnose/hardware.rs
+msgid "异常断电，或硬盘出现故障"
+msgstr "Раптове зникнення живлення або несправність диска"
+
+#: core/src/diagnose/hardware.rs
+msgid "先备份，再对该磁盘运行错误检查"
+msgstr "Спочатку створіть резервну копію, потім запустіть для цього диска перевірку на помилки"
+
+#: core/src/diagnose/hardware.rs
+msgid "写入丢失"
+msgstr "Втрата даних під час запису"
+
+#: core/src/diagnose/hardware.rs
+msgid "有数据没能写进磁盘"
+msgstr "Частина даних не записалася на диск"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 没能把缓存里的数据写进磁盘，那部分内容已经丢失。"
+msgstr "Windows не змогла записати на диск дані з кешу, і ці дані втрачено."
+
+#: core/src/diagnose/hardware.rs
+msgid "移动硬盘或 U 盘没有安全弹出就拔掉，或者连接中断"
+msgstr "Зовнішній диск або флешку від'єднали без безпечного вилучення, або перервалося з'єднання"
+
+#: core/src/diagnose/hardware.rs
+msgid "检查当时正在写的文件；如果是固定硬盘，尽快备份并检查健康状态"
+msgstr "Перевірте файли, які записувалися в той момент; якщо це внутрішній диск, якнайшвидше створіть резервну копію та перевірте його стан"
+
+#: core/src/diagnose/hardware.rs
+msgid "还原点"
+msgstr "Точки відновлення"
+
+#: core/src/diagnose/hardware.rs
+msgid "还原点被系统删除"
+msgstr "Система видалила точки відновлення"
+
+#: core/src/diagnose/hardware.rs
+msgid "系统没法继续保留卷影副本，已把它们删掉。这个盘之前的还原点和“以前的版本”不能再用。"
+msgstr "Система не змогла зберегти тіньові копії та видалила їх. Попередніми точками відновлення та «Попередніми версіями» на цьому диску скористатися вже не можна."
+
+#: core/src/diagnose/hardware.rs
+msgid "留给还原点的空间不够，或当时磁盘太忙"
+msgstr "Замало місця для точок відновлення, або диск у той момент був перевантажений"
+
+#: core/src/diagnose/hardware.rs
+msgid "需要还原点的话，在“系统保护”里调大它能用的空间"
+msgstr "Якщо точки відновлення вам потрібні, виділіть для них більше місця в розділі «Захист системи»"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘 {number}"
+msgstr "Диск {number}"
+
+#: core/src/diagnose/hardware.rs
+msgid "在“磁盘管理”里能看到这个编号对应哪块硬盘"
+msgstr "Який це накопичувач, можна дізнатися за номером у «Керуванні дисками»"
+
+#: core/src/diagnose/hardware.rs
+msgid "设备"
+msgstr "Пристрій"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器 APIC ID {id}"
+msgstr "Процесор, APIC ID {id}"
+
+#: core/src/diagnose/hardware.rs
+msgid "已纠正的硬件错误"
+msgstr "Виправлені апаратні помилки"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬件错误（已自动纠正）"
+msgstr "Апаратна помилка (виправлено автоматично)"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器、内存或 PCIe 设备报告了一个错误，硬件已自动纠正。"
+msgstr "Процесор, пам'ять або пристрій PCIe повідомили про помилку, і обладнання автоматично її виправило."
+
+#: core/src/diagnose/hardware.rs
+msgid "超频、供电或某个设备接触不良"
+msgstr "Розгін, живлення або поганий контакт одного з пристроїв"
+
+#: core/src/diagnose/hardware.rs
+msgid "偶尔出现可以忽略；大量出现时先取消超频，再更新主板 BIOS"
+msgstr "Якщо таке буває зрідка, можна не зважати; якщо помилок багато, спочатку скасуйте розгін, потім оновіть BIOS материнської плати"
+
+#: core/src/diagnose/hardware.rs
+msgid "严重硬件错误"
+msgstr "Серйозна апаратна помилка"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器、内存或 PCIe 设备报告了无法纠正的错误。"
+msgstr "Процесор, пам'ять або пристрій PCIe повідомили про помилку, яку не вдалося виправити."
+
+#: core/src/diagnose/hardware.rs
+msgid "超频不稳定、温度过高，或硬件有故障"
+msgstr "Нестабільний розгін, перегрівання або несправність обладнання"
+
+#: core/src/diagnose/hardware.rs
+msgid "先取消超频并检查温度；仍然出现就逐一排查内存和处理器"
+msgstr "Спочатку скасуйте розгін і перевірте температуру; якщо помилка повториться, по черзі перевірте пам'ять і процесор"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动"
+msgstr "Драйвер відеокарти"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动停止响应"
+msgstr "Драйвер відеокарти перестав відповідати"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动一度没有响应，系统已将它恢复。当时屏幕可能黑了一下。"
+msgstr "Драйвер відеокарти на мить перестав відповідати, і система його відновила. Екран у цей момент міг ненадовго згаснути."
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动有缺陷、超频或显卡过热"
+msgstr "Помилка в драйвері відеокарти, розгін або перегрівання відеокарти"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频"
+msgstr "Оновіть драйвер відеокарти та скасуйте її розгін"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动报告错误"
+msgstr "Драйвер відеокарти повідомив про помилку"
+
+#: core/src/diagnose/hardware.rs
+msgid "NVIDIA 显卡驱动记下了一个错误。当时画面可能卡住、花屏或闪黑。"
+msgstr "Драйвер відеокарти NVIDIA записав помилку. Зображення в цей момент могло зависнути, спотворитися або блимнути чорним."
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动有缺陷、超频不稳定或显卡过热"
+msgstr "Помилка в драйвері відеокарти, нестабільний розгін або перегрівання відеокарти"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频；只在某个游戏里出现时先更新那个游戏"
+msgstr "Оновіть драйвер відеокарти та скасуйте її розгін; якщо це стається лише в одній грі, спочатку оновіть цю гру"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡重置"
+msgstr "Скидання мережевого адаптера"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡被重置"
+msgstr "Мережевий адаптер було скинуто"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡没有正常工作，系统把它重置了。网络会短暂中断。"
+msgstr "Мережевий адаптер працював неправильно, і система його скинула. Мережа при цьому ненадовго зникає."
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡驱动有缺陷，或网卡节能设置有问题"
+msgstr "Помилка в драйвері мережевого адаптера або проблема з параметрами його енергозбереження"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新网卡驱动；反复出现时，在设备管理器里关掉它的节能选项"
+msgstr "Оновіть драйвер мережевого адаптера; якщо це повторюється, вимкніть його енергозбереження в Диспетчері пристроїв"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器"
+msgstr "Адаптер Bluetooth"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器停止工作"
+msgstr "Адаптер Bluetooth перестав працювати"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器出错，系统停用了它。蓝牙设备会全部断开。"
+msgstr "В адаптері Bluetooth стався збій, і система його вимкнула. Усі пристрої Bluetooth при цьому від'єднуються."
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙驱动有缺陷，或适配器接触不良"
+msgstr "Помилка в драйвері Bluetooth або поганий контакт адаптера"
+
+#: core/src/diagnose/hardware.rs
+msgid "重启电脑；反复出现时更新蓝牙驱动，USB 适配器换一个接口"
+msgstr "Перезавантажте комп'ютер; якщо це повторюється, оновіть драйвер Bluetooth, а USB-адаптер під'єднайте до іншого роз'єму"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存检测"
+msgstr "Перевірка пам'яті"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存检测发现错误"
+msgstr "Перевірка пам'яті виявила помилки"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 内存诊断查出内存有硬件错误。这会造成蓝屏、程序崩溃和文件损坏。"
+msgstr "Засіб діагностики пам'яті Windows виявив апаратні помилки пам'яті. Вони призводять до синіх екранів, збоїв програм і пошкодження файлів."
+
+#: core/src/diagnose/hardware.rs
+msgid "内存条损坏、没插好，或内存超频不稳定"
+msgstr "Модуль пам'яті несправний чи погано вставлений, або розгін пам'яті нестабільний"
+
+#: core/src/diagnose/hardware.rs
+msgid "先恢复内存默认频率并重新插好；再测仍有错误，就逐条测试并更换坏的那条"
+msgstr "Спочатку поверніть пам'яті стандартну частоту та вставте модулі заново; якщо помилки залишаться, перевірте модулі по одному й замініть несправний"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡一度停止响应"
+msgstr "Відеокарта на мить перестала відповідати"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡没有及时完成工作，系统重置了它，没有蓝屏。当时画面可能卡住或闪黑。"
+msgstr "Відеокарта не встигла вчасно закінчити роботу, і система її скинула, обійшлося без синього екрана. Зображення в цей момент могло зависнути або блимнути чорним."
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频；只在某个程序里出现时先更新那个程序"
+msgstr "Оновіть драйвер відеокарти та скасуйте її розгін; якщо це стається лише в одній програмі, спочатку оновіть цю програму"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器"
+msgstr "Контролер USB"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器出错"
+msgstr "Помилка контролера USB"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器或某个 USB 设备出错，系统把它恢复了，没有蓝屏。"
+msgstr "У контролері USB або одному з USB-пристроїв стався збій, і система його виправила, обійшлося без синього екрана."
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 设备、线材或主板芯片组驱动有问题"
+msgstr "Проблема з USB-пристроєм, кабелем або драйвером чипсета материнської плати"
+
+#: core/src/diagnose/hardware.rs
+msgid "回想当时插拔或使用了哪个 USB 设备，换一个接口再试"
+msgstr "Пригадайте, який USB-пристрій ви тоді під'єднували, від'єднували чи використовували, і спробуйте інший роз'єм"
+
+#: core/src/diagnose/hardware.rs
+msgid "内核错误"
+msgstr "Помилка ядра"
+
+#: core/src/diagnose/hardware.rs
+msgid "系统内核出过一次错"
+msgstr "У ядрі системи сталася помилка"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 内核或某个驱动出错，系统自己恢复了，没有蓝屏。"
+msgstr "У ядрі Windows або одному з драйверів стався збій, система відновилася сама, обійшлося без синього екрана."
+
+#: core/src/diagnose/hardware.rs
+msgid "驱动程序有缺陷"
+msgstr "Помилка в драйвері"
+
+#: core/src/diagnose/hardware.rs
+msgid "偶尔一次可以忽略；反复出现时更新主板、显卡和网卡驱动"
+msgstr "Якщо таке буває зрідка, можна не зважати; якщо повторюється, оновіть драйвери материнської плати, відеокарти та мережевого адаптера"
+
+#: core/src/diagnose/hardware.rs
+msgid "错误代码"
+msgstr "Код помилки"
+
+#: core/src/diagnose/hardware.rs
+msgid "写错误报告的时刻，出错会更早一点"
+msgstr "Час запису звіту про помилку; сама помилка сталася трохи раніше"
+
+#: core/src/diagnose/hardware.rs
+msgctxt "小数点"
+msgid "."
+msgstr ","
+
+#: core/src/diagnose/hardware.rs
+msgid "内存不足"
+msgstr "Брак пам'яті"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存不够用了"
+msgstr "Комп'ютеру забракло пам'яті"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存和虚拟内存几乎用尽。这时程序会变得很慢，也可能崩溃。"
+msgstr "Пам'ять і віртуальна пам'ять майже вичерпалися. Програми в цей час працюють дуже повільно й можуть аварійно завершуватися."
+
+#: core/src/diagnose/hardware.rs
+msgid "某个程序占用过多内存，或者内存在慢慢泄漏"
+msgstr "Якась програма займає забагато пам'яті, або відбувається поступовий витік пам'яті"
+
+#: core/src/diagnose/hardware.rs
+msgid "关掉占用最多的程序；经常出现时让系统自动管理虚拟内存，或加装内存"
+msgstr "Закрийте програми, які займають найбільше пам'яті; якщо це трапляється часто, довірте системі керування віртуальною пам'яттю або додайте оперативної пам'яті"
+
+#: core/src/diagnose/hardware.rs
+msgid "占用最多"
+msgstr "Найбільше зайняли"
+
+#: core/src/diagnose/program.rs
+msgid ".NET 异常"
+msgstr "Виняток .NET"
+
+#: core/src/diagnose/program.rs
+msgid ".NET 未处理异常"
+msgstr "Необроблений виняток .NET"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 因未处理的 .NET 异常而退出。"
+msgstr "Програма {app} завершилася через необроблений виняток .NET."
+
+#: core/src/diagnose/program.rs
+msgid "程序自身的缺陷，或它依赖的文件、配置有问题"
+msgstr "Помилка в самій програмі або проблема з файлами чи налаштуваннями, від яких вона залежить"
+
+#: core/src/diagnose/program.rs
+msgid "更新程序；如果是你自己开发的，原始记录里有调用栈"
+msgstr "Оновіть програму; якщо ви її розробляєте, в оригінальному записі є стек викликів"
+
+#: core/src/diagnose/program.rs
+msgid "异常代码"
+msgstr "Код винятку"
+
+#: core/src/diagnose/program.rs
+msgid "出错模块"
+msgstr "Модуль зі збоєм"
+
+#: core/src/diagnose/program.rs
+msgid "程序版本"
+msgstr "Версія програми"
+
+#: core/src/diagnose/program.rs
+msgid "程序路径"
+msgstr "Шлях до програми"
+
+#: core/src/diagnose/program.rs
+msgid "模块路径"
+msgstr "Шлях до модуля"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 意外退出，原因是{reason}。"
+msgstr "Програма {app} неочікувано завершилася. Причина: {reason}."
+
+#: core/src/diagnose/program.rs
+msgid "{app} 意外退出。"
+msgstr "Програма {app} неочікувано завершилася."
+
+#: core/src/diagnose/program.rs
+msgid "出错模块 {module}"
+msgstr "Модуль зі збоєм: {module}"
+
+#: core/src/diagnose/program.rs
+msgid "日志没有记下崩溃发生在哪个模块"
+msgstr "У журналі не вказано, у якому модулі стався збій"
+
+#: core/src/diagnose/program.rs
+msgid "更新或重装这个程序"
+msgstr "Оновіть або перевстановіть цю програму"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在程序自己的代码里，多半是程序缺陷"
+msgstr "Збій стався в коді самої програми, найімовірніше, це помилка в ній"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在显卡驱动 {module} 里"
+msgstr "Збій стався в драйвері відеокарти {module}"
+
+#: core/src/diagnose/program.rs
+msgid "更新显卡驱动；如果最近刚更新过，试试回退到上一版"
+msgstr "Оновіть драйвер відеокарти; якщо ви нещодавно його оновлювали, спробуйте повернутися до попередньої версії"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在公共系统组件 {module} 里，但通常是程序自身或它的插件用错了，不代表 Windows 坏了"
+msgstr "Збій стався у спільному системному компоненті {module}, але зазвичай річ у тім, що його неправильно використала сама програма або її плагін. Це не означає, що Windows несправна"
+
+#: core/src/diagnose/program.rs
+msgid "更新这个程序，并停用它的插件再试"
+msgstr "Оновіть цю програму та спробуйте запустити її з вимкненими плагінами"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在 {module} 里，它可能是程序的组件，也可能是注入进来的其他软件"
+msgstr "Збій стався в модулі {module}: це може бути компонент програми або інше ПЗ, упроваджене в неї"
+
+#: core/src/diagnose/program.rs
+msgid "更新程序和这个模块所属的软件"
+msgstr "Оновіть програму та ПЗ, якому належить цей модуль"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 的窗口停止响应，随后被关闭。"
+msgstr "Вікно програми {app} перестало відповідати, після чого його закрили."
+
+#: core/src/diagnose/program.rs
+msgid "停止响应后被关闭"
+msgstr "Закрито після зависання"
+
+#: core/src/diagnose/program.rs
+msgid "程序正在等待磁盘、网络或其他程序"
+msgstr "Програма чекала на відповідь від диска, мережі або іншої програми"
+
+#: core/src/diagnose/program.rs
+msgid "程序内部死锁或计算量过大"
+msgstr "Взаємне блокування всередині програми або надто великий обсяг обчислень"
+
+#: core/src/diagnose/program.rs
+msgid "偶尔一次可以忽略；反复出现时更新程序，并看看当时磁盘是否繁忙"
+msgstr "Якщо таке буває зрідка, можна не зважати; якщо повторюється, оновіть програму й подивіться, чи не був у цей час завантажений диск"
+
+#: core/src/diagnose/remark.rs
+msgid "写下它的时候系统正在关机，别的组件已经停了，所以才报错。重新开机后就没事。"
+msgstr "Коли з'явився цей запис, система вимикалася й інші компоненти вже зупинилися, звідси й помилка. Після наступного ввімкнення все гаразд."
+
+#: core/src/diagnose/remark.rs
+msgid "网卡的接口被移除时留下的说明，原文里也写了它不一定是错误。睡眠唤醒、开关 VPN 或虚拟网卡时都会出现。"
+msgstr "Позначка про видалення мережевого інтерфейсу; у її тексті сказано, що це не обов'язково помилка. З'являється під час виходу зі сну, а також у разі ввімкнення чи вимкнення VPN або віртуального мережевого адаптера."
+
+#: core/src/diagnose/remark.rs
+msgid "后台组件想用一个没有权限的功能，被系统拒绝。微软说明这是设计如此，不影响使用。"
+msgstr "Фоновий компонент спробував скористатися функцією, на яку не має дозволу, і система йому відмовила. За словами Microsoft, так і задумано, на роботу це не впливає."
+
+#: core/src/diagnose/remark.rs
+msgid "某个后台组件没有按时启动。偶尔出现不影响使用，系统需要时会再试。"
+msgstr "Один із фонових компонентів не запустився вчасно. Якщо таке буває зрідка, це не заважає роботі: система повторить спробу, коли він буде потрібен."
+
+#: core/src/diagnose/remark.rs
+msgid "错误 {code}：{meaning}。{advice}。"
+msgstr "Помилка {code}: {meaning}. {advice}."
+
+#: core/src/diagnose/remark.rs
+msgid "一个性能分析工具想附加到 .NET 程序上，没有成功。程序本身照常运行。"
+msgstr "Інструмент аналізу продуктивності безуспішно намагався під'єднатися до програми .NET. Сама програма працює як завжди."
+
+#: core/src/diagnose/remark.rs
+msgid "某个软件的性能计数器没法读取，只影响性能监视，不影响使用。"
+msgstr "Не вдається прочитати лічильники продуктивності однієї з програм. Це впливає лише на моніторинг продуктивності, а не на звичайну роботу."
+
+#: core/src/diagnose/remark.rs
+msgid "蓝牙适配器有一次回应不符合预期，驱动已经跳过它。蓝牙设备没有断开的话不用管。"
+msgstr "Адаптер Bluetooth один раз відповів не так, як очікувалося, і драйвер пропустив цю відповідь. Якщо пристрої Bluetooth не від'єднувалися, нічого робити не потрібно."
+
+#: core/src/diagnose/remark.rs
+msgid "快速启动没有成功，这次改成了普通开机，只是慢一点，不影响使用。"
+msgstr "Швидкий запуск не спрацював, і комп'ютер увімкнувся звичайним способом. Це лише трохи довше й нічому не заважає."
+
+#: core/src/diagnose/remark.rs
+msgid "某个设备的驱动在开机时没有马上加载好，通常随后会自动重试。设备能用就不用管。"
+msgstr "Драйвер одного з пристроїв не завантажився одразу під час увімкнення. Зазвичай невдовзі відбувається нова спроба. Якщо пристрій працює, нічого робити не потрібно."
+
+#: core/src/diagnose/remark.rs
+msgid "有驱动没有在开机时加载。其中 dam 在台式机上常年如此；其他名字多半来自已经不用的软件。"
+msgstr "Деякі драйвери не завантажилися під час увімкнення. На настільних комп'ютерах серед них завжди є dam; інші назви здебільшого залишилися від програм, якими вже не користуються."
+
+#: core/src/diagnose/remark.rs
+msgid "安装程序想先关掉一个正在运行的程序，没有成功。最多是装完要重启一次。"
+msgstr "Інсталятор безуспішно намагався спочатку закрити запущену програму. У найгіршому разі після інсталяції знадобиться перезавантаження."
+
+#: core/src/diagnose/remark.rs
+msgid "这个程序"
+msgstr "Ця програма"
+
+#: core/src/diagnose/remark.rs
+msgid "{file} 需要的运行库没有找到。如果它打不开，安装对应的 Microsoft Visual C++ 运行库；能正常打开就不用管。"
+msgstr "{file}: не знайдено потрібної бібліотеки часу виконання. Якщо програма не відкривається, інсталюйте відповідний розповсюджуваний пакет Microsoft Visual C++; якщо відкривається нормально, нічого робити не потрібно."
+
+#: core/src/diagnose/remark.rs
+msgid "{file} 自带的清单文件写得不合规范。它能正常打开就不用管，打不开就重装。"
+msgstr "{file}: вбудований файл маніфесту складено з помилками. Якщо програма відкривається нормально, нічого робити не потрібно; якщо ні, перевстановіть її."
+
+#: core/src/diagnose/remark.rs
+msgid "Windows 搜索的索引没法接着用，服务会自动重启并重建索引。这段时间里搜索可能找不全。"
+msgstr "Індекс пошуку Windows більше не можна використовувати. Служба сама перезапуститься й побудує його заново. До того часу пошук може знаходити не все."
+
+#: core/src/diagnose/remark.rs
+msgid "系统没能为蓝屏转储做好准备，以后蓝屏可能不会留下转储文件。检查虚拟内存是否被关掉。"
+msgstr "Система не змогла підготуватися до запису дампів, тому після наступних синіх екранів файлу дампа може не залишитися. Перевірте, чи не вимкнено віртуальну пам'ять."
+
+#: core/src/diagnose/remark.rs
+msgid "某个程序"
+msgstr "Одна з програм"
+
+#: core/src/diagnose/remark.rs
+msgid "Windows 发现 {app} 的内存占用涨得比较快，记下来做统计。不代表它一定有问题；如果它一直越用越多，可以重启它。"
+msgstr "{app}: Windows помітила, що ця програма досить швидко займає дедалі більше пам'яті, і відзначила це для статистики. Це не обов'язково свідчить про проблему; якщо обсяг зростатиме й далі, перезапустіть програму."
+
+#: core/src/diagnose/remark.rs
+msgid "Microsoft Store 的一次安装或更新没有完成，这是给微软的统计，会自动重试。"
+msgstr "Інсталяція або оновлення з Microsoft Store не завершилися. Це статистика для Microsoft, спроба повториться автоматично."
+
+#: core/src/diagnose/remark.rs
+msgid "{app} 自带的错误上报组件留下的记录，不是 Windows 发现的故障。"
+msgstr "{app}: цей запис залишив власний компонент програми для надсилання звітів про помилки. Це не збій, який виявила Windows."
+
+#: core/src/diagnose/service.rs
+msgid "服务所属的软件有缺陷，或它依赖的组件不可用"
+msgstr "Помилка у програмі, якій належить служба, або недоступний компонент, від якого вона залежить"
+
+#: core/src/diagnose/service.rs
+msgid "如果相关软件工作正常，可以忽略；否则更新或重装那个软件"
+msgstr "Якщо пов'язана зі службою програма працює нормально, можна не зважати; якщо ні, оновіть або перевстановіть її"
+
+#: core/src/diagnose/service.rs
+msgid "本次开机累计"
+msgstr "Від моменту ввімкнення"
+
+#: core/src/diagnose/service.rs
+msgid "意外终止"
+msgstr "Неочікувано завершилася"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”意外终止。"
+msgstr "Служба «{name}» неочікувано завершилася."
+
+#: core/src/diagnose/service.rs
+msgid "启动失败"
+msgstr "Не запустилася"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”没能启动。"
+msgstr "Не вдалося запустити службу «{name}»."
+
+#: core/src/diagnose/service.rs
+msgid "出错停止"
+msgstr "Зупинилася через помилку"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”出错后停止。"
+msgstr "Служба «{name}» зупинилася через помилку."
+
+#: core/src/diagnose/service.rs
+msgid "它依赖的服务“{needs}”没有启动成功"
+msgstr "Не запустилася служба, від якої вона залежить: «{needs}»"
+
+#: core/src/diagnose/service.rs
+msgid "先解决它依赖的那个服务，这一个通常会跟着恢复"
+msgstr "Спочатку виправте службу, від якої залежить ця; зазвичай слідом за нею відновлюється і ця"
+
+#: core/src/diagnose/service.rs
+msgid "依赖的服务"
+msgstr "Залежить від служби"
+
+#: core/src/diagnose/service.rs
+msgid "等待了"
+msgstr "Час очікування"
+
+#: core/src/diagnose/service.rs
+msgid "当时磁盘或处理器很忙，或者服务自己卡住了"
+msgstr "Диск або процесор був дуже завантажений, або зависла сама служба"
+
+#: core/src/diagnose/service.rs
+msgid "刚开机时偶尔一次可以忽略；反复出现时更新它所属的软件"
+msgstr "Якщо таке буває зрідка одразу після ввімкнення, можна не зважати; якщо повторюється, оновіть програму, якій належить служба"
+
+#: core/src/diagnose/service.rs
+msgid "没有响应"
+msgstr "Немає відповіді"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”迟迟没有响应。"
+msgstr "Служба «{name}» довго не відповідала."
+
+#: core/src/diagnose/service.rs
+msgid "服务自定义代码"
+msgstr "Код самої служби"
+
+#: core/src/diagnose/service.rs
+msgid "登录账户"
+msgstr "Обліковий запис входу"
+
+#: core/src/diagnose/service.rs
+msgid "账户的密码改过，或者账户被停用、没有登录权限"
+msgstr "Пароль облікового запису змінено, або його вимкнено чи він не має права на вхід"
+
+#: core/src/diagnose/service.rs
+msgid "在“服务”管理工具里打开它的属性，重新填写登录账户的密码"
+msgstr "Відкрийте властивості служби у вікні «Служби» та знову введіть пароль облікового запису для входу"
+
+#: core/src/diagnose/service.rs
+msgid "登录失败"
+msgstr "Не вдалося ввійти"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”没能用指定的账户登录。"
+msgstr "Служба «{name}» не змогла ввійти із зазначеним обліковим записом."
+
+#: core/src/diagnose/service.rs
+msgid "出错的步骤"
+msgstr "Крок із помилкою"
+
+#: core/src/diagnose/service.rs
+msgid "错误"
+msgstr "Помилка"
+
+#: core/src/diagnose/service.rs
+msgid "卷影复制"
+msgstr "Тіньове копіювання тому"
+
+#: core/src/diagnose/service.rs
+msgid "卷影复制出错"
+msgstr "Помилка тіньового копіювання тому"
+
+#: core/src/diagnose/service.rs
+msgid "还原点或备份可能没做成"
+msgstr "Точки відновлення або резервні копії могли не створитися"
+
+#: core/src/diagnose/service.rs
+msgid "负责生成还原点和备份快照的服务出错了，当时的备份可能没有完成。"
+msgstr "У службі, яка створює точки відновлення та знімки для резервного копіювання, сталася помилка. Резервне копіювання в той момент могло не завершитися."
+
+#: core/src/diagnose/service.rs
+msgid "磁盘空间不足，或者两个备份软件同时在运行"
+msgstr "Недостатньо місця на диску, або одночасно працюють дві програми резервного копіювання"
+
+#: core/src/diagnose/service.rs
+msgid "备份软件的组件损坏或没有卸载干净"
+msgstr "Компоненти програми резервного копіювання пошкоджено або видалено не повністю"
+
+#: core/src/diagnose/service.rs
+msgid "打开备份软件，确认最近一次备份是否成功；没有就手动再做一次"
+msgstr "Відкрийте програму резервного копіювання та переконайтеся, що останню копію створено успішно; якщо ні, запустіть копіювання вручну"
+
+#: core/src/diagnose/stop.rs
+msgid "最后一条日志"
+msgstr "Останній запис"
+
+#: core/src/diagnose/stop.rs
+msgid "重新开机"
+msgstr "Знову ввімкнено"
+
+#: core/src/diagnose/stop.rs
+msgid "中断时长"
+msgstr "Час простою"
+
+#: core/src/diagnose/stop.rs
+msgid "异常关机"
+msgstr "Аварійне вимкнення"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑没有正常关机"
+msgstr "Комп'ютер було вимкнено неправильно"
+
+#: core/src/diagnose/stop.rs
+msgid "中断 {span}"
+msgstr "Простій: {span}"
+
+#: core/src/diagnose/stop.rs
+msgid "过热关机"
+msgstr "Вимкнення через перегрівання"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑因过热关机"
+msgstr "Комп'ютер вимкнувся через перегрівання"
+
+#: core/src/diagnose/stop.rs
+msgid "温度达到了主板设定的上限，Windows 为了保护硬件把电脑关掉了。"
+msgstr "Температура досягла межі, заданої материнською платою, і Windows вимкнула комп'ютер, щоб захистити обладнання."
+
+#: core/src/diagnose/stop.rs
+msgid "散热器积灰、风扇不转或硅脂老化"
+msgstr "Пил у системі охолодження, зупинений вентилятор або стара термопаста"
+
+#: core/src/diagnose/stop.rs
+msgid "通风不好，或长时间高负载"
+msgstr "Погана вентиляція або тривала робота під високим навантаженням"
+
+#: core/src/diagnose/stop.rs
+msgid "先清灰并确认风扇在转，再看看高负载时的温度"
+msgstr "Спочатку видаліть пил і переконайтеся, що вентилятори обертаються, потім простежте за температурою під навантаженням"
+
+#: core/src/diagnose/stop.rs
+msgid "长按电源键强制关机"
+msgstr "Вимкнено довгим натисканням кнопки живлення"
+
+#: core/src/diagnose/stop.rs
+msgid "强制关机"
+msgstr "Примусове вимкнення"
+
+#: core/src/diagnose/stop.rs
+msgid "日志记录到电源键被长按，电脑因此被强制关闭。"
+msgstr "За даними журналу, кнопку живлення утримували натиснутою, і тому комп'ютер примусово вимкнувся."
+
+#: core/src/diagnose/stop.rs
+msgid "通常是系统卡死后手动强制关机"
+msgstr "Зазвичай так вимикають комп'ютер вручну після зависання системи"
+
+#: core/src/diagnose/stop.rs
+msgid "如果经常卡死，留意卡死前在运行什么程序"
+msgstr "Якщо система часто зависає, зверніть увагу, які програми працювали перед цим"
+
+#: core/src/diagnose/stop.rs
+msgid "关机过程没有完成"
+msgstr "Вимкнення не завершилося"
+
+#: core/src/diagnose/stop.rs
+msgid "系统收到了关机或重启请求，但没有走完关机流程就停止了。"
+msgstr "Система отримала запит на вимкнення або перезавантаження, але зупинилася раніше, ніж закінчила вимикатися."
+
+#: core/src/diagnose/stop.rs
+msgid "某个驱动或程序卡住了关机过程"
+msgstr "Драйвер або програма не дали вимкненню завершитися"
+
+#: core/src/diagnose/stop.rs
+msgid "关机时被切断了电源"
+msgstr "Під час вимкнення зникло живлення"
+
+#: core/src/diagnose/stop.rs
+msgid "如果反复出现，先更新主板、显卡和网卡驱动"
+msgstr "Якщо це повторюється, спочатку оновіть драйвери материнської плати, відеокарти та мережевого адаптера"
+
+#: core/src/diagnose/stop.rs
+msgid "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。停止后过了 {span}才重新开机，不是自动重启。日志只能证明没有正常关机，看不出具体原因。"
+msgstr "Система раптово зупинилася: ні записів про вимкнення, ні коду синього екрана немає. Комп'ютер знову ввімкнули лише через {span}, тож це не було автоматичне перезавантаження. Журнал доводить лише те, що комп'ютер вимкнувся неправильно; конкретної причини за ним не видно."
+
+#: core/src/diagnose/stop.rs
+msgid "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。日志只能证明没有正常关机，看不出具体原因。"
+msgstr "Система раптово зупинилася: ні записів про вимкнення, ні коду синього екрана немає. Журнал доводить лише те, що комп'ютер вимкнувся неправильно; конкретної причини за ним не видно."
+
+#: core/src/diagnose/stop.rs
+msgid "停电、关掉插排或拔了电源"
+msgstr "Відключення електроенергії, вимкнений подовжувач або висмикнутий кабель"
+
+#: core/src/diagnose/stop.rs
+msgid "长按电源键或按了重启键"
+msgstr "Довге натискання кнопки живлення або натискання кнопки перезавантаження"
+
+#: core/src/diagnose/stop.rs
+msgid "系统彻底卡死，来不及写日志"
+msgstr "Система повністю зависла й не встигла нічого записати в журнал"
+
+#: core/src/diagnose/stop.rs
+msgid "电源或主板供电不稳"
+msgstr "Нестабільна робота блока живлення або кіл живлення материнської плати"
+
+#: core/src/diagnose/stop.rs
+msgid "先回想当时有没有断电或手动断开电源"
+msgstr "Спочатку пригадайте, чи не зникала тоді електрика й чи не від'єднував хтось живлення"
+
+#: core/src/diagnose/stop.rs
+msgid "如果没有，且总在高负载时发生，再检查电源和温度"
+msgstr "Якщо ні, але це завжди трапляється під високим навантаженням, перевірте блок живлення та температуру"
+
+#: core/src/diagnose/stop.rs
+msgid "蓝屏代码"
+msgstr "Код синього екрана"
+
+#: core/src/diagnose/stop.rs
+msgid "转储文件"
+msgstr "Файл дампа"
+
+#: core/src/diagnose/stop.rs
+msgid "写入时出错，没有留下"
+msgstr "Помилка під час запису, файлу не залишилося"
+
+#: core/src/diagnose/stop.rs
+msgid "蓝屏 {hex}"
+msgstr "Синій екран {hex}"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑蓝屏"
+msgstr "Синій екран"
+
+#: core/src/diagnose/stop.rs
+msgid "Windows 遇到无法恢复的错误，蓝屏后重新启动。"
+msgstr "Windows зіткнулася з помилкою, після якої не змогла відновитися, показала синій екран і перезапустилася."
+
+#: core/src/diagnose/stop.rs
+msgid "这个代码常见于：{cause}"
+msgstr "Часті причини цього коду: {cause}"
+
+#: core/src/diagnose/stop.rs
+msgid "回想蓝屏前是否新装了驱动、软件或硬件"
+msgstr "Пригадайте, чи не інсталювали ви незадовго до цього драйвер, програму або нове обладнання"
+
+#: core/src/diagnose/stop.rs
+msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
+msgstr "Оновіть відповідний драйвер або поверніть його попередню версію; якщо сині екрани повторюються, перевірте пам'ять і диск"
+
+#: core/src/diagnose/stop.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "Інстальовано оновлення Windows: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "新增了驱动：{name}"
+msgstr "Додано новий драйвер: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "安装了设备驱动：{name}"
+msgstr "Інстальовано драйвер пристрою: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "安装了软件：{name}"
+msgstr "Інстальовано програму: {name}"
+
+#: core/src/diagnose/update.rs
+msgid "失败次数"
+msgstr "Не вдалося інсталювати"
+
+#: core/src/diagnose/update.rs
+msgid "系统的说明"
+msgstr "Пояснення Windows"
+
+#: core/src/diagnose/update.rs
+msgid "来自"
+msgstr "Джерело"
+
+#: core/src/diagnose/update.rs
+msgid "安装途中出错，日志只留下了代码"
+msgstr "Під час інсталяції сталася помилка, у журналі залишився лише її код"
+
+#: core/src/diagnose/update.rs
+msgid "重启电脑后再检查更新；仍然失败就用错误代码搜索"
+msgstr "Перезавантажте комп'ютер і знову перевірте наявність оновлень; якщо помилка повториться, пошукайте інформацію за її кодом"
+
+#: core/src/diagnose/update.rs
+msgid "更新没装上"
+msgstr "Оновлення не інстальовано"
+
+#: core/src/diagnose/update.rs
+msgid "应用“{name}”的更新没有装上，之后也没有成功的记录。"
+msgstr "Оновлення застосунку «{name}» не інстальовано, і записів про пізнішу успішну інсталяцію немає."
+
+#: core/src/diagnose/update.rs
+msgid "“{name}”没有装上，之后也没有成功的记录。"
+msgstr "Не інстальовано: «{name}». Записів про пізнішу успішну інсталяцію немає."
+
+#: core/src/diagnose/update.rs
+msgid "版本"
+msgstr "Версія"
+
+#: core/src/diagnose/update.rs
+msgid "发布者"
+msgstr "Видавець"
+
+#: core/src/diagnose/update.rs
+msgid "安装失败"
+msgstr "Помилка інсталяції"
+
+#: core/src/diagnose/update.rs
+msgid "安装“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "Не вдалося інсталювати «{name}», інсталятор скасував внесені зміни."
+
+#: core/src/diagnose/update.rs
+msgid "卸载失败"
+msgstr "Помилка видалення"
+
+#: core/src/diagnose/update.rs
+msgid "卸载“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "Не вдалося видалити «{name}», інсталятор скасував внесені зміни."
+
+#: core/src/diagnose/update.rs
+msgid "修改失败"
+msgstr "Не вдалося змінити"
+
+#: core/src/diagnose/update.rs
+msgid "修改“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "Не вдалося змінити «{name}», інсталятор скасував внесені зміни."
+
+#: core/src/diagnose/update.rs
+msgid "打补丁失败"
+msgstr "Виправлення не інстальовано"
+
+#: core/src/diagnose/update.rs
+msgid "给“{name}”打补丁时失败，安装程序已经撤销了改动。"
+msgstr "Не вдалося інсталювати виправлення для «{name}», інсталятор скасував внесені зміни."
+
+#: core/src/diagnose/update.rs
+msgid "另一个安装正在进行"
+msgstr "Уже триває інша інсталяція"
+
+#: core/src/diagnose/update.rs
+msgid "系统策略不允许安装"
+msgstr "Політика системи не дозволяє інсталяцію"
+
+#: core/src/diagnose/update.rs
+msgid "已经装了这个软件的另一个版本"
+msgstr "Уже інстальовано іншу версію цієї програми"
+
+#: core/src/diagnose/update.rs
+msgid "安装程序执行到一半出错，常见于旧版本没卸干净或权限不足"
+msgstr "Інсталятор перервався на півдорозі, часто через не повністю видалену стару версію або брак прав"
+
+#: core/src/diagnose/update.rs
+msgid "重启后以管理员身份再装一次；仍然失败就先卸载旧版本"
+msgstr "Перезавантажте комп'ютер і повторіть інсталяцію від імені адміністратора; якщо помилка повториться, спочатку видаліть стару версію"
+
+#: core/src/diagnose.rs
+msgid "蓝屏与异常关机"
+msgstr "Сині екрани та вимкнення"
+
+#: core/src/diagnose.rs
+msgid "程序崩溃"
+msgstr "Збої програм"
+
+#: core/src/diagnose.rs
+msgid "程序无响应"
+msgstr "Зависання програм"
+
+#: core/src/diagnose.rs
+msgid "服务故障"
+msgstr "Збої служб"
+
+#: core/src/diagnose.rs
+msgid "磁盘与硬件"
+msgstr "Диски й обладнання"
+
+#: core/src/diagnose.rs
+msgid "更新与安装"
+msgstr "Оновлення та інсталяція"
+
+#: core/src/diagnose.rs
+msgid "{s} 秒"
+msgstr "{s} с"
+
+#: core/src/diagnose.rs
+msgid "{m} 分 {s} 秒"
+msgstr "{m} хв {s} с"
+
+#: core/src/diagnose.rs
+msgid "{h} 小时 {m} 分"
+msgstr "{h} год {m} хв"
+
+#: core/src/diagnose.rs
+msgid "{d} 天 {h} 小时"
+msgstr "{d} д {h} год"
+
+#: core/src/dump/admin.rs
+msgid "没能启动读取程序"
+msgstr "Не вдалося запустити програму читання"
+
+#: core/src/dump/admin.rs
+msgid "没有得到许可"
+msgstr "Дозволу не отримано"
+
+#: core/src/dump/admin.rs
+msgid "无法建立管道"
+msgstr "Не вдалося створити канал"
+
+#: core/src/dump/admin.rs
+msgid "读取程序没有回应"
+msgstr "Програма читання не відповіла"
+
+#: core/src/dump/admin.rs
+msgid "读取中断"
+msgstr "Читання перервано"
+
+#: core/src/dump/admin.rs
+msgid "收到的内容太大"
+msgstr "Отримані дані завеликі"
+
+#: core/src/dump/admin.rs
+msgid "参数不对"
+msgstr "Неправильні аргументи"
+
+#: core/src/dump/admin.rs
+msgid "管道名不对"
+msgstr "Неправильна назва каналу"
+
+#: core/src/dump/admin.rs
+msgid "管理员也没有权限读取转储文件夹"
+msgstr "Навіть адміністратор не має прав на читання папки з дампами"
+
+#: core/src/dump/verdict.rs
+msgid "这个代码由处理器或主板直接报告，当时在运行哪个驱动没有参考价值。"
+msgstr "Про цей код безпосередньо повідомив процесор або материнська плата. Який драйвер працював у той момент, не має значення."
+
+#: core/src/dump/verdict.rs
+msgid "先取消处理器和内存超频，检查温度和供电"
+msgstr "Спочатку скасуйте розгін процесора та пам'яті, потім перевірте температуру й живлення"
+
+#: core/src/dump/verdict.rs
+msgid "仍然出现就逐条测试内存，并更新主板 BIOS"
+msgstr "Якщо це повториться, перевірте модулі пам'яті по одному й оновіть BIOS материнської плати"
+
+#: core/src/dump/verdict.rs
+msgid "硬件报告了错误，不是某个驱动的问题"
+msgstr "Про помилку повідомило обладнання, річ не в драйвері"
+
+#: core/src/dump/verdict.rs
+msgid "更新“{product}”；如果最近刚更新过，退回上一版"
+msgstr "Оновіть «{product}»; якщо ви нещодавно вже оновлювали цей драйвер, поверніться до попередньої версії"
+
+#: core/src/dump/verdict.rs
+msgid "查清 {name} 属于哪个软件或设备，更新或卸载它"
+msgstr "З'ясуйте, якій програмі чи якому пристрою належить {name}, і оновіть або видаліть цей драйвер"
+
+#: core/src/dump/verdict.rs
+msgid "出错的指令就在 {name} 里。"
+msgstr "Інструкція, що спричинила помилку, міститься саме в драйвері {name}."
+
+#: core/src/dump/verdict.rs
+msgid "很可能是 {driver} 引起的"
+msgstr "Найімовірніше, причина — {driver}"
+
+#: core/src/dump/verdict.rs
+msgid "系统记下的出错驱动是 {name}。"
+msgstr "Система вказала на помилку в драйвері {name}."
+
+#: core/src/dump/verdict.rs
+msgid "很可能和 {driver} 有关"
+msgstr "Найімовірніше, пов'язано з драйвером {driver}"
+
+#: core/src/dump/verdict.rs
+msgid "出错的线程上有 {name} 的痕迹，但出错的指令不在它里面，它也可能只是碰巧经过。"
+msgstr "У потоці з помилкою є сліди драйвера {name}, але інструкція, що спричинила помилку, не в ньому. Можливо, він опинився там випадково."
+
+#: core/src/dump/verdict.rs
+msgid "只有一次时先观察；几次蓝屏都指向它，才能认定"
+msgstr "Якщо це сталося один раз, поки що просто спостерігайте; упевнено винуватити його можна, лише якщо на нього вкажуть кілька синіх екранів"
+
+#: core/src/dump/verdict.rs
+msgid "可能和 {driver} 有关，还不能确定"
+msgstr "Можливо, пов'язано з драйвером {driver}, але це не точно"
+
+#: core/src/dump/verdict.rs
+msgid "这是完整或内核转储，Klio 只读取了其中的代码和参数，没有分析驱动。"
+msgstr "Це повний дамп або дамп ядра. Klio прочитала з нього лише код і параметри й не аналізувала драйвери."
+
+#: core/src/dump/verdict.rs
+msgid "C:\\Windows\\Minidump 里通常有同一次蓝屏的小型转储，打开那一份"
+msgstr "У папці C:\\Windows\\Minidump зазвичай є малий дамп того самого синього екрана; відкрийте його"
+
+#: core/src/dump/verdict.rs
+msgid "只看得到蓝屏代码"
+msgstr "Видно лише код синього екрана"
+
+#: core/src/dump/verdict.rs
+msgid "转储里没有驱动列表，可能没有写完整。"
+msgstr "У дампі немає списку драйверів. Можливо, його записано не повністю."
+
+#: core/src/dump/verdict.rs
+msgid "出错的线程上只有 Windows 自己的组件。多半是别的驱动或内存先写坏了数据，系统后来才发现。"
+msgstr "У потоці з помилкою є лише компоненти самої Windows. Найімовірніше, дані раніше пошкодив інший драйвер або пам'ять, а система помітила це пізніше."
+
+#: core/src/dump/verdict.rs
+msgid "运行 Windows 内存诊断；反复蓝屏时对比几次的代码是否相同"
+msgstr "Запустіть Засіб діагностики пам'яті Windows; якщо сині екрани повторюються, порівняйте, чи однакові їхні коди"
+
+#: core/src/dump/verdict.rs
+msgid "看不出是哪个驱动"
+msgstr "Визначити драйвер не вдалося"
+
+#: core/src/dump/verdict.rs
+msgid "这个代码表示内存里的数据已经被写坏，发现问题的地方不一定就是写坏它的地方。"
+msgstr "Цей код означає, що дані в пам'яті вже було пошкоджено. Місце, де це виявилося, не обов'язково те, де їх було зіпсовано."
+
+#: core/src/dump/verdict.rs
+msgid "参数"
+msgstr "Параметри"
+
+#: core/src/dump/verdict.rs
+msgid "出错位置"
+msgstr "Місце помилки"
+
+#: core/src/dump/verdict.rs
+msgid "蓝屏前运行了"
+msgstr "Робота до синього екрана"
+
+#: core/src/dump/verdict.rs
+msgid "系统版本"
+msgstr "Версія системи"
+
+#: core/src/dump/verdict.rs
+msgid "已加载驱动"
+msgstr "Завантажено драйверів"
+
+#: core/src/dump/verdict.rs
+msgid "{count} 个"
+msgstr "{count}"
+
+#: core/src/dump/verdict.rs
+msgid "{driver}，现在的版本 {version}"
+msgstr "{driver}, зараз інстальовано версію {version}"
+
+#: core/src/dump/verdict.rs
+msgid "可疑的驱动"
+msgstr "Підозрілий драйвер"
+
+#: core/src/dump/verdict.rs
+msgid "某个设备太久没有完成睡眠、唤醒或关机的请求。"
+msgstr "Один із пристроїв надто довго виконував запит на перехід у сон, пробудження або вимкнення."
+
+#: core/src/dump/verdict.rs
+msgid "处理器报告了机器检查错误，常见于处理器、内存或供电。"
+msgstr "Процесор повідомив про помилку машинної перевірки; зазвичай річ у процесорі, пам'яті або живленні."
+
+#: core/src/dump/verdict.rs
+msgid "PCIe 设备报告了无法纠正的错误，常见于显卡、固态硬盘或它们的插槽。"
+msgstr "Пристрій PCIe повідомив про помилку, яку не вдалося виправити; зазвичай річ у відеокарті, SSD або їхньому роз'ємі."
+
+#: core/src/dump/verdict.rs
+msgid "某个驱动的一次后台处理超过了时限。"
+msgstr "Одне з фонових завдань драйвера перевищило відведений час."
+
+#: core/src/dump/verdict.rs
+msgid "系统长时间忙于驱动的后台处理，抽不出身。"
+msgstr "Система надто довго була зайнята фоновими завданнями драйверів."
+
+#: core/src/dump/verdict.rs
+msgid "读取硬盘时遇到坏块。"
+msgstr "Під час читання диска виявлено пошкоджений блок."
+
+#: core/src/dump/verdict.rs
+msgid "读取时硬盘掉线了，检查连接和供电。"
+msgstr "Під час читання зник зв'язок із диском. Перевірте його під'єднання та живлення."
+
+#: core/src/dump/verdict.rs
+msgid "读取硬盘时出错，常见于数据线或接口接触不良。"
+msgstr "Помилка читання диска, часто через поганий контакт у кабелі даних або роз'ємі."
+
+#: core/src/dump.rs
+msgid "这是 32 位系统的转储，Klio 只能分析 64 位的"
+msgstr "Це дамп 32-розрядної системи, а Klio вміє аналізувати лише 64-розрядні"
+
+#: core/src/dump.rs
+msgid "这是某个程序崩溃时的转储，不是蓝屏转储，Klio 不分析它"
+msgstr "Це дамп програми, що аварійно завершилася, а не синього екрана; Klio такі не аналізує"
+
+#: core/src/dump.rs
+msgid "它不是蓝屏转储，或者已经损坏"
+msgstr "Файл не є дампом синього екрана або пошкоджений"
+
+#: core/src/dump.rs
+msgid "转储文件不完整"
+msgstr "Файл дампа неповний"
+
+#: core/src/dump.rs
+msgid "没有权限读取 {path}"
+msgstr "Немає прав на читання {path}"
+
+#: core/src/dump.rs
+msgid "找不到 {path}"
+msgstr "Не вдається знайти {path}"
+
+#: core/src/dump.rs
+msgid "无法读取 {path}：{err}"
+msgstr "Не вдається прочитати {path}: {err}"
+
+#: core/src/evt.rs
+msgid "无法打开"
+msgstr "Не вдається відкрити"
+
+#: core/src/evt.rs
+msgid "无法打开 {path}：{err}"
+msgstr "Не вдається відкрити {path}: {err}"
+
+#: core/src/evt.rs
+msgid "找不到这个文件"
+msgstr "Не вдається знайти цей файл"
+
+#: core/src/evt.rs
+msgid "它不是有效的事件日志，或者已经损坏"
+msgstr "Файл не є журналом подій або пошкоджений"
+
+#: core/src/evt.rs
+msgid "读取事件失败"
+msgstr "Не вдалося прочитати події"
+
+#: core/src/evt.rs
+msgid "无法订阅{log}日志"
+msgstr "Не вдається стежити за журналом «{log}»"
+
+#: core/src/evt.rs
+msgid "系统字段不完整"
+msgstr "Системні поля заповнено не повністю"
+
+#: core/src/evt.rs
+msgid "找不到这条记录，可能已被系统清除"
+msgstr "Не вдається знайти цей запис; можливо, система його вже видалила"
+
+#: core/src/lang.rs
+msgctxt "列举"
+msgid "、"
+msgstr ", "
+
+#: core/src/lang.rs
+msgid "{name}（{note}）"
+msgstr "{name} ({note})"
+
+#: core/src/lang.rs
+msgctxt "千位分隔"
+msgid ","
+msgstr " "
+
+#: core/src/model.rs
+msgid "系统"
+msgstr "Система"
+
+#: core/src/model.rs
+msgid "应用程序"
+msgstr "Застосунок"
+
+#: core/src/model.rs
+msgid "严重"
+msgstr "Критичний"
+
+#: core/src/model.rs
+msgid "警告"
+msgstr "Попередження"
+
+#: core/src/model.rs
+msgid "信息"
+msgstr "Відомості"

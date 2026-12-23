@@ -49,15 +49,20 @@ fn query(path: &HSTRING, filter: PCWSTR, flags: u32) -> windows::core::Result<Ha
 pub fn read_channel(channel: Channel, sink: impl FnMut(Vec<Event>)) -> Result<()> {
     let path = HSTRING::from(channel.name());
     let flags = EvtQueryChannelPath.0 | EvtQueryReverseDirection.0;
-    let results = query(&path, PCWSTR::null(), flags).context("无法打开")?;
+    let results = query(&path, PCWSTR::null(), flags).context(t!("无法打开"))?;
     drain(&results, sink)
 }
 
 /// 读取导出的 `.evtx` 文件，顺序同上。
 pub fn read_file(path: &Path, sink: impl FnMut(Vec<Event>)) -> Result<()> {
     let flags = EvtQueryFilePath.0 | EvtQueryReverseDirection.0;
-    let results = query(&HSTRING::from(path), PCWSTR::null(), flags)
-        .map_err(|err| anyhow!("无法打开 {}：{}", path.display(), explain(&err)))?;
+    let results = query(&HSTRING::from(path), PCWSTR::null(), flags).map_err(|err| {
+        anyhow!(tf!(
+            "无法打开 {path}：{err}",
+            path = path.display(),
+            err = explain(&err)
+        ))
+    })?;
     drain(&results, sink)
 }
 
@@ -65,14 +70,14 @@ pub fn read_file(path: &Path, sink: impl FnMut(Vec<Event>)) -> Result<()> {
 fn explain(err: &windows::core::Error) -> String {
     let any = |codes: &[WIN32_ERROR]| codes.iter().any(|&code| is(err, code));
     if any(&[ERROR_FILE_NOT_FOUND, ERROR_PATH_NOT_FOUND]) {
-        "找不到这个文件".into()
+        t!("找不到这个文件").into()
     } else if any(&[
         ERROR_UNIDENTIFIED_ERROR,
         ERROR_EVENTLOG_FILE_CORRUPT,
         ERROR_FILE_CORRUPT,
         ERROR_INVALID_DATA,
     ]) {
-        "它不是有效的事件日志，或者已经损坏".into()
+        t!("它不是有效的事件日志，或者已经损坏").into()
     } else {
         err.to_string()
     }
@@ -112,7 +117,7 @@ fn next(results: &Handle, max: usize) -> Result<Vec<Handle>> {
                 return Ok(Vec::new());
             }
             Err(err) if is(&err, ERROR_TIMEOUT) => continue,
-            Err(err) => return Err(err).context("读取事件失败"),
+            Err(err) => return Err(err).context(t!("读取事件失败")),
         }
     }
 }
@@ -189,7 +194,7 @@ pub fn watch(sink: impl Fn(Vec<Event>) + Send + 'static) -> Result<Watch> {
                 EvtSubscribeToFutureEvents.0,
             )
         };
-        let feed = feed.with_context(|| format!("无法订阅{}日志", channel.label()))?;
+        let feed = feed.with_context(|| tf!("无法订阅{log}日志", log = channel.label()))?;
         feeds.push((Handle(feed), ready));
     }
     let halt = stop.clone();
@@ -252,7 +257,7 @@ impl Reader {
         let count = render_values(&self.system, event, &mut self.buffer)?;
         let values = values(&self.buffer, count);
         if values.len() <= EvtSystemEventRecordId.0 as usize {
-            bail!("系统字段不完整");
+            bail!(t!("系统字段不完整"));
         }
         let at = |id: EVT_SYSTEM_PROPERTY_ID| &values[id.0 as usize];
         let name = text(at(EvtSystemProviderName));
@@ -409,7 +414,7 @@ pub fn read_raw(origin: &Origin, source: Source) -> Result<Raw> {
     loop {
         let batch = next(&results, 8)?;
         if batch.is_empty() {
-            bail!("找不到这条记录，可能已被系统清除");
+            bail!(t!("找不到这条记录，可能已被系统清除"));
         }
         for handle in batch {
             let event = reader.event(&handle)?;

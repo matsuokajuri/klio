@@ -3,6 +3,7 @@
 use std::path::{Path, PathBuf};
 
 use gpui::{App, Bounds, DisplayId, Global, Window, WindowBounds, point, px, size};
+use klio_core::lang::{self, Lang};
 use serde::{Deserialize, Serialize};
 
 use crate::data::Range;
@@ -21,9 +22,9 @@ impl Look {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::System => "跟随系统",
-            Self::Light => "浅色",
-            Self::Dark => "深色",
+            Self::System => t!("跟随系统"),
+            Self::Light => t!("浅色"),
+            Self::Dark => t!("深色"),
         }
     }
 }
@@ -80,6 +81,8 @@ impl Place {
 #[serde(default)]
 pub struct Settings {
     pub look: Look,
+    /// 语言的名字，例如 `ja`。None 表示跟随 Windows 的显示语言。
+    pub language: Option<String>,
     /// 关掉后不管系统怎么设，都没有动画。
     pub motion: bool,
     /// 打开时先看多长一段时间。
@@ -93,6 +96,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             look: Look::System,
+            language: None,
             motion: true,
             range: Range::Month,
             agent: true,
@@ -128,6 +132,12 @@ impl Settings {
         std::fs::rename(draft, path)
     }
 
+    /// 界面和诊断该用的语言。
+    pub fn lang(&self) -> &'static Lang {
+        let chosen = self.language.as_deref().and_then(lang::by_tag);
+        chosen.unwrap_or_else(lang::system)
+    }
+
     pub fn get(cx: &App) -> &Self {
         cx.global()
     }
@@ -151,10 +161,10 @@ impl Settings {
         if cfg!(test) {
             return Ok(());
         }
-        let path = file().ok_or("找不到存放设置的文件夹")?;
+        let path = file().ok_or(t!("找不到存放设置的文件夹"))?;
         settings
             .write(&path)
-            .map_err(|err| format!("设置没能存下来：{err}"))
+            .map_err(|err| tf!("设置没能存下来：{err}", err))
     }
 }
 
@@ -169,6 +179,7 @@ mod tests {
         assert_eq!(Settings::read(&path), Settings::default());
         let settings = Settings {
             look: Look::Dark,
+            language: Some("ja".into()),
             range: Range::Week,
             agent: false,
             place: Some(Place {
@@ -187,6 +198,13 @@ mod tests {
         std::fs::write(&path, r#"{"look":"light","later":1}"#).unwrap();
         let read = Settings::read(&path);
         assert_eq!((read.look, read.agent), (Look::Light, true));
+        assert_eq!(settings.lang().tag, "ja");
+        // 以后的版本才有的语言，当作没有选过。
+        let unknown = Settings {
+            language: Some("xx".into()),
+            ..read
+        };
+        assert_eq!(unknown.lang().tag, lang::system().tag);
         std::fs::write(&path, "{").unwrap();
         assert_eq!(Settings::read(&path), Settings::default());
         std::fs::remove_dir_all(&folder).unwrap();

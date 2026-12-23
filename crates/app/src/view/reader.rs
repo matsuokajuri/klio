@@ -5,9 +5,10 @@ use gpui::{
     Transformation, div, percentage, prelude::*, px,
 };
 use gpui_component::scroll::ScrollableElement as _;
-use klio_core::{Event, Incident, Kind, Level, Source, remark, span};
+use klio_core::{Event, Incident, Kind, Level, Source, lang, remark, span};
 
-use super::{count, icon, kind_icon, level_icon, pressable, short_provider, text_button, tile};
+use super::flow::{Flow as _, line, mirrored, prose, rtl};
+use super::{icon, kind_icon, level_icon, pressable, short_provider, text_button, tile};
 use crate::app::{Current, Klio, Mode};
 use crate::data::{Nearby, Range, channel_of, source_of};
 use crate::motion::{MOVE, SWAP, ease};
@@ -19,7 +20,7 @@ pub(super) fn section(title: &'static str, p: &Palette) -> Div {
             .text_size(theme::FS_CAPTION)
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(p.text_muted)
-            .child(title),
+            .child(line(title)),
     )
 }
 
@@ -30,7 +31,7 @@ pub(super) fn bullets(items: &[String], p: &Palette) -> Div {
         .gap(px(4.))
         .children(items.iter().map(|item| {
             div()
-                .flex()
+                .row()
                 .gap(px(8.))
                 .child(
                     div()
@@ -40,12 +41,7 @@ pub(super) fn bullets(items: &[String], p: &Palette) -> Div {
                         .rounded_full()
                         .bg(p.text_subtle),
                 )
-                .child(
-                    div()
-                        .flex_1()
-                        .min_w_0()
-                        .child(SharedString::from(item.clone())),
-                )
+                .child(prose(item.clone()).flex_1().min_w_0())
         }))
 }
 
@@ -57,16 +53,15 @@ pub(super) fn facts(items: impl Iterator<Item = (&'static str, String)>, p: &Pal
         .text_size(theme::FS_BODY)
         .children(items.map(|(label, value)| {
             div()
-                .flex()
+                .row()
                 .gap(px(12.))
                 .child(
-                    div()
-                        .w(px(84.))
+                    prose(label)
+                        .w(theme::fact_label_w())
                         .flex_none()
-                        .text_color(p.text_subtle)
-                        .child(label),
+                        .text_color(p.text_subtle),
                 )
-                .child(div().flex_1().min_w_0().child(value))
+                .child(prose(value).flex_1().min_w_0())
         }))
 }
 
@@ -79,7 +74,7 @@ pub(super) fn heading(
     p: &Palette,
 ) -> Div {
     div()
-        .flex()
+        .row()
         .items_center()
         .gap(px(12.))
         .child(tile)
@@ -93,16 +88,16 @@ pub(super) fn heading(
                         .text_size(theme::FS_TITLE)
                         .line_height(px(27.))
                         .font_weight(FontWeight::SEMIBOLD)
-                        .child(title),
+                        .child(prose(title)),
                 )
                 .child(
                     div()
                         .text_size(theme::FS_CAPTION)
                         .text_color(p.text_muted)
-                        .child(note),
+                        .child(prose(note)),
                 ),
         )
-        .child(div().flex().flex_none().gap(px(6.)).children(actions))
+        .child(div().row().flex_none().gap(px(6.)).children(actions))
 }
 
 impl Klio {
@@ -152,7 +147,7 @@ impl Klio {
     ) -> Stateful<Div> {
         let done = self.copied == Some(id);
         let (name, label) = if done {
-            ("check", "已复制")
+            ("check", t!("已复制"))
         } else {
             ("copy", normal)
         };
@@ -163,7 +158,7 @@ impl Klio {
         let p = Palette::get(cx);
         let time = self.clock(incident.time, "%Y-%m-%d %H:%M:%S");
         let copy = self
-            .copy_button("report", "复制诊断", p)
+            .copy_button("report", t!("复制诊断"), p)
             .on_click(cx.listener(|this, _, _, cx| this.copy_current(cx)));
         let mut story = div()
             .flex_1()
@@ -173,15 +168,17 @@ impl Klio {
             .flex()
             .flex_col()
             .gap(px(18.))
-            .child(section("发生了什么", &p).child(incident.what.clone()))
+            .child(section(t!("发生了什么"), &p).child(prose(incident.what.clone())))
             .children(self.dump_section(incident, cx));
         // 从转储里得出的建议更具体，排在前面。
         let mut advice = incident.advice.clone();
         if let Some(autopsy) = self.autopsy(incident) {
             advice.splice(0..0, autopsy.verdict.advice.iter().cloned());
         }
-        for (title, items) in [("可能的原因", &incident.causes), ("可以这样做", &advice)]
-        {
+        for (title, items) in [
+            (t!("可能的原因"), &incident.causes),
+            (t!("可以这样做"), &advice),
+        ] {
             if !items.is_empty() {
                 story = story.child(section(title, &p).child(bullets(items, &p)));
             }
@@ -197,7 +194,7 @@ impl Klio {
             )
             .into_any_element(),
             div()
-                .flex()
+                .row()
                 .flex_wrap()
                 .gap(px(32.))
                 .child(story)
@@ -210,7 +207,7 @@ impl Klio {
                         .flex_col()
                         .gap(px(18.))
                         .when(!incident.facts.is_empty(), |d| {
-                            d.child(section("日志里的依据", &p).child(evidence))
+                            d.child(section(t!("日志里的依据"), &p).child(evidence))
                         })
                         .children(self.dump_evidence(incident, &p))
                         .children(self.changes(incident, &p))
@@ -228,7 +225,7 @@ impl Klio {
         }
         let rows = incident.changes.iter().map(|(time, text)| {
             div()
-                .flex()
+                .row()
                 .gap(px(12.))
                 .child(
                     div()
@@ -237,10 +234,10 @@ impl Klio {
                         .text_color(p.text_subtle)
                         .child(self.clock(*time, "%-m-%d %H:%M")),
                 )
-                .child(div().flex_1().min_w_0().child(text.clone()))
+                .child(prose(text.clone()).flex_1().min_w_0())
         });
         Some(
-            section("出事前三天的变化", p)
+            section(t!("出事前三天的变化"), p)
                 .child(
                     div()
                         .flex()
@@ -250,10 +247,9 @@ impl Klio {
                         .children(rows),
                 )
                 .child(
-                    div()
+                    prose(t!("只是时间上接近，不代表就是原因。"))
                         .text_size(theme::FS_CAPTION)
-                        .text_color(p.text_subtle)
-                        .child("只是时间上接近，不代表就是原因。"),
+                        .text_color(p.text_subtle),
                 ),
         )
     }
@@ -296,15 +292,18 @@ impl Klio {
         });
         let rest = same.len().saturating_sub(SHOWN);
         Some(
-            section("同样的问题", &p)
-                .child(div().text_size(theme::FS_BODY).child(format!(
-                    "{}一共出现 {} 次",
-                    self.period(),
-                    same.len()
-                )))
+            section(t!("同样的问题"), &p)
+                .child(
+                    prose(tf!(
+                        "{period}一共出现 {count} 次",
+                        period = self.period(),
+                        count = same.len()
+                    ))
+                    .text_size(theme::FS_BODY),
+                )
                 .child(
                     div()
-                        .flex()
+                        .row()
                         .flex_wrap()
                         .items_center()
                         .gap(px(6.))
@@ -314,7 +313,7 @@ impl Klio {
                                 div()
                                     .text_size(theme::FS_CAPTION)
                                     .text_color(p.text_subtle)
-                                    .child(format!("另有 {rest} 次")),
+                                    .child(line(tf!("另有 {rest} 次", rest))),
                             )
                         }),
                 ),
@@ -324,13 +323,13 @@ impl Klio {
     fn record_page(&self, event: &Event, cx: &Context<Self>) -> Vec<AnyElement> {
         let p = Palette::get(cx);
         let color = p.level(event.level);
-        let note = format!(
-            "{} · 事件 ID {} · {} · {}日志第 {} 条",
-            event.level.label(),
-            event.id,
-            self.clock(event.time, "%Y-%m-%d %H:%M:%S%.3f"),
-            event.channel.label(),
-            event.record
+        let note = tf!(
+            "{level} · 事件 ID {id} · {time} · {log}日志第 {record} 条",
+            level = event.level.label(),
+            id = event.id,
+            time = self.clock(event.time, "%Y-%m-%d %H:%M:%S%.3f"),
+            log = event.channel.label(),
+            record = event.record
         );
         let mut out = vec![
             heading(
@@ -360,16 +359,16 @@ impl Klio {
                             .min_w_0()
                             .truncate()
                             .text_size(theme::FS_BODY)
-                            .child(format!("{}：{}", incident.kind.label(), incident.title)),
+                            .child(line(lang::pair(incident.kind.label(), &incident.title))),
                     )
                     .child(
                         div()
                             .flex_none()
                             .text_size(theme::FS_CAPTION)
                             .text_color(p.text_subtle)
-                            .child("看诊断"),
+                            .child(line(t!("看诊断"))),
                     )
-                    .child(icon("chevron-right", 16., p.text_subtle))
+                    .child(mirrored(icon("chevron-right", 16., p.text_subtle)))
                     .on_click(cx.listener(move |this, _, _, cx| this.pick_incident(index, cx)))
                     .into_any_element(),
             );
@@ -377,14 +376,16 @@ impl Klio {
         let all = self.data.as_ref().map_or(&[][..], |d| &d.events);
         if let Some(remark) = remark(all, event) {
             let title = if remark.ignorable {
-                "通常可以忽略"
+                t!("通常可以忽略")
             } else {
-                "这条记录的意思"
+                t!("这条记录的意思")
             };
             out.push(
                 section(title, &p)
+                    .w_full()
                     .max_w(theme::PROSE_W)
-                    .child(remark.text)
+                    .at_start()
+                    .child(prose(remark.text))
                     .into_any_element(),
             );
         }
@@ -415,37 +416,38 @@ impl Klio {
             }
             Nearby::Gap(gap) => div()
                 .h(px(32.))
-                .flex()
+                .row()
                 .items_center()
                 .gap(px(12.))
                 .text_size(theme::FS_CAPTION)
                 .text_color(p.text_muted)
                 .child(div().w(px(24.)).h(px(1.)).bg(p.line_strong))
-                .child(format!("这 {}里没有任何记录", span(*gap)))
+                .child(line(tf!("这 {span}里没有任何记录", span = span(*gap))))
                 .child(div().flex_1().h(px(1.)).bg(p.line_strong))
                 .into_any_element(),
             Nearby::Folded { count: total, open } => {
                 let open = *open;
-                let place = match n {
-                    0 => "更早",
-                    n if n == last => "之后",
-                    _ => "中间",
+                let count = lang::count(*total);
+                let text = match n {
+                    0 => tf!("更早还有 {count} 条", count),
+                    n if n == last => tf!("之后还有 {count} 条", count),
+                    _ => tf!("中间还有 {count} 条", count),
                 };
                 pressable(("unfold", n), p)
                     .h(px(28.))
                     .w_full()
                     .px(px(6.))
                     .gap(px(8.))
-                    .justify_start()
+                    .justify_first()
                     .text_size(theme::FS_CAPTION)
                     .text_color(p.text_subtle)
                     .child(icon("unfold-vertical", 14., p.text_subtle))
-                    .child(format!("{place}还有 {} 条", count(*total)))
+                    .child(line(text))
                     .on_click(cx.listener(move |this, _, _, cx| this.unfold(open, cx)))
                     .into_any_element()
             }
         });
-        section("前后记录", &p).child(div().flex().flex_col().children(rows))
+        section(t!("前后记录"), &p).child(div().flex().flex_col().children(rows))
     }
 
     fn nearby_row(
@@ -463,15 +465,21 @@ impl Klio {
             None => (0., None),
         };
         let mine = mark.is_some();
+        // 收起时指向行尾，展开时指向下方。
+        let turn = if rtl() {
+            0.5 - share * 0.25
+        } else {
+            share * 0.25
+        };
         let color = p.level(event.level);
-        let cell = |width: f32| div().w(px(width)).flex_none().truncate();
+        let cell = |width| div().w(width).flex_none().truncate();
         let line = pressable(("nearby", n), p)
             .relative()
             .h(px(30.))
             .w_full()
             .px(px(6.))
             .gap(px(8.))
-            .justify_start()
+            .justify_first()
             .rounded(theme::R_SMALL)
             .text_size(theme::FS_BODY)
             .text_color(if mine { p.text } else { p.text_muted })
@@ -480,9 +488,9 @@ impl Klio {
             })
             .child(
                 icon("chevron-right", 14., p.text_subtle)
-                    .with_transformation(Transformation::rotate(percentage(share * 0.25))),
+                    .with_transformation(Transformation::rotate(percentage(turn))),
             )
-            .child(cell(106.).child(self.clock(event.time, "%-m-%d %H:%M:%S")))
+            .child(cell(theme::moment_w()).child(self.clock(event.time, "%-m-%d %H:%M:%S")))
             .child(icon(
                 level_icon(event.level),
                 14.,
@@ -492,11 +500,11 @@ impl Klio {
                     color
                 },
             ))
-            .child(cell(168.).child(SharedString::from(
+            .child(cell(px(168.)).child(SharedString::from(
                 short_provider(&event.provider).to_owned(),
             )))
             .child(
-                cell(46.)
+                cell(px(46.))
                     .text_color(p.text_subtle)
                     .child(event.id.to_string()),
             )
@@ -534,7 +542,7 @@ impl Klio {
         let p = Palette::get(cx);
         let boxed = |text: String, color| {
             div()
-                .ml(px(28.))
+                .ms(px(28.))
                 .mt(px(4.))
                 .mb(px(10.))
                 .p(px(12.))
@@ -543,16 +551,16 @@ impl Klio {
                 .text_size(theme::FS_BODY)
                 .line_height(px(20.))
                 .text_color(color)
-                .child(text)
+                .child(prose(text))
         };
         let raw = match self.raws.get(&source) {
-            None | Some(None) => return boxed("正在读取…".into(), p.text_subtle),
+            None | Some(None) => return boxed(t!("正在读取…").into(), p.text_subtle),
             Some(Some(Err(err))) => return boxed(err.clone(), p.danger),
             Some(Some(Ok(raw))) => raw,
         };
         let message = raw.message.clone().filter(|m| !m.is_empty());
         let shown = message.clone().unwrap_or_else(|| {
-            "写下这条记录的程序没有提供说明文字，可能没有安装在这台电脑上。可以复制 XML 查看全部字段。"
+            t!("写下这条记录的程序没有提供说明文字，可能没有安装在这台电脑上。可以复制 XML 查看全部字段。")
                 .into()
         });
         let xml = raw.xml.clone();
@@ -562,16 +570,16 @@ impl Klio {
         boxed(shown, p.text).child(
             div()
                 .mt(px(10.))
-                .flex()
+                .row()
                 .flex_wrap()
                 .gap(px(6.))
                 .children(message.map(|text| {
-                    button("copy-text", "copy", "复制原文").on_click(
+                    button("copy-text", "copy", t!("复制原文")).on_click(
                         cx.listener(move |this, _, _, cx| this.copy("text", text.clone(), cx)),
                     )
                 }))
                 .child(
-                    button("copy-xml", "copy", "复制 XML").on_click(
+                    button("copy-xml", "copy", t!("复制 XML")).on_click(
                         cx.listener(move |this, _, _, cx| this.copy("xml", xml.clone(), cx)),
                     ),
                 )
@@ -579,7 +587,7 @@ impl Klio {
                     self.mode == Mode::Issues || self.picked != Some(source),
                     |d| {
                         d.child(
-                            button("reveal", "locate-fixed", "在全部记录中定位").on_click(
+                            button("reveal", "locate-fixed", t!("在全部记录中定位")).on_click(
                                 cx.listener(move |this, _, window, cx| {
                                     this.reveal(source, window, cx)
                                 }),
@@ -590,13 +598,13 @@ impl Klio {
                 .when(matches!(self.copied, Some("text" | "xml")), |d| {
                     d.child(
                         div()
-                            .flex()
+                            .row()
                             .items_center()
                             .gap(px(4.))
                             .text_size(theme::FS_CAPTION)
                             .text_color(p.text_muted)
                             .child(icon("check", 14., p.text_muted))
-                            .child("已复制"),
+                            .child(line(t!("已复制"))),
                     )
                 }),
         )
@@ -605,8 +613,10 @@ impl Klio {
     /// 所选时间的说法，放在句首。
     fn period(&self) -> String {
         match self.preset {
-            Some(Range::All) => "全部日志里".into(),
-            Some(range) => format!("最近 {}里", range.label()),
+            Some(Range::All) => t!("全部日志里").into(),
+            Some(Range::Day) => t!("最近 24 小时里").into(),
+            Some(Range::Week) => t!("最近 7 天里").into(),
+            Some(Range::Month) => t!("最近 30 天里").into(),
             None => {
                 let day = |time| self.clock(time, "%-m-%d");
                 let (from, to) = (self.view.from, self.view.to);
@@ -616,7 +626,7 @@ impl Klio {
                     "%-m-%d %H:%M"
                 };
                 let (from, to) = (self.clock(from, "%-m-%d %H:%M"), self.clock(to, until));
-                format!("{from} 到 {to} 之间")
+                tf!("{from} 到 {to} 之间", from, to)
             }
         }
     }
@@ -628,17 +638,22 @@ impl Klio {
         let total: usize = self.ranking.iter().map(|r| r.count).sum();
         let period = self.period();
         let title = match (total, self.kind) {
-            (0, None) => format!("{period}没有发现问题"),
-            (0, Some(kind)) => format!("{period}没有{}", kind.label()),
-            (_, None) => format!("{period}有 {total} 个问题"),
-            (_, Some(kind)) => format!("{period}有 {total} 次{}", kind.label()),
+            (0, None) => tf!("{period}没有发现问题", period),
+            (0, Some(kind)) => tf!("{period}没有{kind}", period, kind = kind.label()),
+            (_, None) => tf!("{period}有 {total} 个问题", period, total),
+            (_, Some(kind)) => tf!(
+                "{period}有 {total} 次{kind}",
+                period,
+                total,
+                kind = kind.label()
+            ),
         };
         let mut out = vec![
             div()
                 .font(theme::display())
                 .text_size(theme::FS_TITLE)
                 .font_weight(FontWeight::SEMIBOLD)
-                .child(title)
+                .child(prose(title))
                 .into_any_element(),
         ];
         // 日志没有覆盖到的时段不能算“没有问题”，要说出来。
@@ -649,16 +664,16 @@ impl Klio {
         };
         let mut short: Vec<(&str, String)> = Vec::new();
         for kind in kinds() {
-            let channel = channel_of(kind).label();
-            if short.iter().any(|(c, _)| *c == channel) {
+            let log = channel_of(kind).label();
+            if short.iter().any(|(l, _)| *l == log) {
                 continue;
             }
             match self.data.as_ref().and_then(|d| d.coverage(kind)) {
                 Some(start) if start > self.view.from && self.preset != Some(Range::Day) => {
                     let since = self.clock(start, "%Y-%m-%d");
                     short.push((
-                        channel,
-                        format!("{channel}日志最早只到 {since}，更早的情况查不到。"),
+                        log,
+                        tf!("{log}日志最早只到 {since}，更早的情况查不到。", log, since),
                     ));
                 }
                 None => {
@@ -666,10 +681,10 @@ impl Klio {
                         .filter(|&k| channel_of(k) == channel_of(kind))
                         .map(Kind::label)
                         .collect();
-                    let hidden = hidden.join("、");
+                    let hidden = lang::list(&hidden);
                     short.push((
-                        channel,
-                        format!("这里没有{channel}日志，所以看不到{hidden}。"),
+                        log,
+                        tf!("这里没有{log}日志，所以看不到{hidden}。", log, hidden),
                     ));
                 }
                 _ => {}
@@ -680,86 +695,89 @@ impl Klio {
                 div()
                     .mt(px(-14.))
                     .text_color(p.text_muted)
-                    .children(short.into_iter().map(|(_, text)| div().child(text)))
+                    .children(short.into_iter().map(|(_, text)| prose(text)))
                     .into_any_element(),
             );
         }
         if !self.ranking.is_empty() {
             let max = self.ranking[0].count as f32;
             let title = if max > 1. {
-                "出现最多"
+                t!("出现最多")
             } else {
-                "各出现一次"
+                t!("各出现一次")
             };
-            let rows =
-                self.ranking
-                    .iter()
-                    .take(SHOWN)
-                    .enumerate()
-                    .map(|(n, rank)| {
-                        let color = p.kind(rank.kind);
-                        let newest = self.incident(rank.newest).map(|i| i.time);
-                        let share = rank.count as f32 / max;
-                        let picked = rank.clone();
-                        pressable(("rank", n), p)
-                            .h(px(34.))
-                            .w_full()
-                            .px(px(8.))
-                            .gap(px(12.))
-                            .justify_start()
-                            .child(icon(kind_icon(rank.kind), 16., color))
-                            .child(
+            let [times, latest] = theme::rank_w();
+            let rows = self
+                .ranking
+                .iter()
+                .take(SHOWN)
+                .enumerate()
+                .map(|(n, rank)| {
+                    let color = p.kind(rank.kind);
+                    let newest = self.incident(rank.newest).map(|i| i.time);
+                    let share = rank.count as f32 / max;
+                    let picked = rank.clone();
+                    pressable(("rank", n), p)
+                        .h(px(34.))
+                        .w_full()
+                        .px(px(8.))
+                        .gap(px(12.))
+                        .justify_first()
+                        .child(icon(kind_icon(rank.kind), 16., color))
+                        .child(
+                            div()
+                                .flex_1()
+                                .min_w(px(200.))
+                                .truncate()
+                                .child(line(rank.subject.clone())),
+                        )
+                        .child(div().row().w(px(120.)).min_w(px(32.)).when(max > 1., |d| {
+                            d.child(
                                 div()
-                                    .flex_1()
-                                    .min_w_0()
-                                    .truncate()
-                                    .child(rank.subject.clone()),
+                                    .h(px(6.))
+                                    .min_w(px(3.))
+                                    .rounded(px(3.))
+                                    .bg(color)
+                                    .with_animation(
+                                        ("rank-bar", n),
+                                        Animation::new(MOVE * 2).with_easing(ease),
+                                        move |d, t| d.w(gpui::relative(t * share)),
+                                    ),
                             )
-                            .child(div().w(px(120.)).flex_none().when(max > 1., |d| {
-                                d.child(
-                                    div()
-                                        .h(px(6.))
-                                        .min_w(px(3.))
-                                        .rounded(px(3.))
-                                        .bg(color)
-                                        .with_animation(
-                                            ("rank-bar", n),
-                                            Animation::new(MOVE * 2).with_easing(ease),
-                                            move |d, t| d.w(gpui::relative(t * share)),
-                                        ),
-                                )
-                            }))
-                            .child(
-                                div()
-                                    .w(px(48.))
-                                    .flex_none()
-                                    .child(format!("{} 次", rank.count)),
-                            )
-                            .child(
-                                div()
-                                    .w(px(130.))
-                                    .flex_none()
-                                    .text_size(theme::FS_CAPTION)
-                                    .text_color(p.text_subtle)
-                                    .children(newest.map(|t| {
-                                        format!("最近 {}", self.clock(t, "%-m-%d %H:%M"))
-                                    })),
-                            )
-                            .on_click(cx.listener(move |this, _, window, cx| {
-                                this.focus_subject(&picked, window, cx)
-                            }))
-                    });
+                        }))
+                        .child(
+                            div()
+                                .w(times)
+                                .flex_none()
+                                .child(line(tf!("{count} 次", count = rank.count))),
+                        )
+                        .child(
+                            div()
+                                .w(latest)
+                                .flex_none()
+                                .text_size(theme::FS_CAPTION)
+                                .text_color(p.text_subtle)
+                                .children(newest.map(|t| {
+                                    line(tf!("最近 {time}", time = self.clock(t, "%-m-%d %H:%M")))
+                                })),
+                        )
+                        .on_click(cx.listener(move |this, _, window, cx| {
+                            this.focus_subject(&picked, window, cx)
+                        }))
+                });
             let rest = self.ranking.len().saturating_sub(SHOWN);
             out.push(
                 section(title, &p)
+                    .w_full()
                     .max_w(px(760.))
+                    .at_start()
                     .child(div().mx(px(-8.)).flex().flex_col().children(rows))
                     .when(rest > 0, |d| {
                         d.child(
                             div()
                                 .text_size(theme::FS_CAPTION)
                                 .text_color(p.text_subtle)
-                                .child(format!("另有 {rest} 个出现较少，见左侧列表")),
+                                .child(prose(tf!("另有 {rest} 个出现较少，见左侧列表", rest))),
                         )
                     })
                     .into_any_element(),

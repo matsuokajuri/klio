@@ -1,5 +1,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+#[macro_use]
+extern crate klio_core;
+
 mod app;
 mod autopsy;
 mod data;
@@ -20,8 +23,8 @@ use gpui::{
 };
 
 use app::*;
-use klio_core::Origin;
 use klio_core::dump::admin;
+use klio_core::{Origin, lang};
 use settings::Settings;
 
 /// 云母材质从 Windows 11 22H2 起才有公开接口，更早的系统用纯色背景。
@@ -39,7 +42,10 @@ fn init(cx: &mut App) {
     } else {
         Settings::load()
     });
-    gpui_component::set_locale("zh-CN");
+    if !cfg!(test) {
+        lang::set(Settings::get(cx).lang());
+    }
+    theme::follow_language(cx);
     let (scope, in_search) = (Some("Klio"), Some("Klio > Input"));
     cx.bind_keys([
         KeyBinding::new("ctrl-f", FocusSearch, scope),

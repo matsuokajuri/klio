@@ -3,8 +3,8 @@
 use std::collections::{HashMap, HashSet};
 
 use super::{Incident, Kind, closing, source};
-use crate::codes;
 use crate::model::Event;
+use crate::{codes, lang};
 
 const CLIENT: &str = "Microsoft-Windows-WindowsUpdateClient";
 
@@ -103,8 +103,9 @@ fn updates(events: &[Event]) -> Vec<Incident> {
     }
     for incident in &mut out {
         if incident.sources.len() > 1 {
-            let count = format!("{} 次", incident.sources.len());
-            incident.facts.push(("失败次数", count));
+            let count = incident.sources.len();
+            let count = tf!("{count} 次", count);
+            incident.facts.push((t!("失败次数"), count));
         }
     }
     out
@@ -118,29 +119,29 @@ fn failed(
 ) -> Incident {
     let mut facts = Vec::new();
     if let Some(code) = code {
-        facts.push(("错误代码", format!("0x{code:08X}")));
+        facts.push((t!("错误代码"), format!("0x{code:08X}")));
         // 更新组件自己的代码不在系统的说明表里，查出来只有一句“未知错误”。
         if known.is_none() && code >> 16 == 0x8007 {
-            facts.push(("系统的说明", codes::system_text(code)));
+            facts.push((t!("系统的说明"), codes::system_text(code)));
         }
     }
     if title.store {
-        facts.push(("来自", "Microsoft Store".into()));
+        facts.push((t!("来自"), "Microsoft Store".into()));
     }
     let name = &title.name;
     let (cause, advice) = match known {
         Some(known) => (known.meaning, known.advice),
         None => (
-            "安装途中出错，日志只留下了代码",
-            "重启电脑后再检查更新；仍然失败就用错误代码搜索",
+            t!("安装途中出错，日志只留下了代码"),
+            t!("重启电脑后再检查更新；仍然失败就用错误代码搜索"),
         ),
     };
     Incident {
-        note: "更新没装上".into(),
+        note: t!("更新没装上").into(),
         what: if title.store {
-            format!("应用“{name}”的更新没有装上，之后也没有成功的记录。")
+            tf!("应用“{name}”的更新没有装上，之后也没有成功的记录。", name)
         } else {
-            format!("“{name}”没有装上，之后也没有成功的记录。")
+            tf!("“{name}”没有装上，之后也没有成功的记录。", name)
         },
         causes: vec![cause.into()],
         advice: vec![advice.into()],
@@ -153,16 +154,9 @@ fn failed(
 
 /// 用 MSI 安装包安装、修改或卸载软件失败。
 fn package(event: &Event) -> Option<Incident> {
-    if !event.provider.eq_ignore_ascii_case("MsiInstaller") {
+    if !event.provider.eq_ignore_ascii_case("MsiInstaller") || !matches!(event.id, 1033..=1036) {
         return None;
     }
-    let action = match event.id {
-        1033 => "安装",
-        1034 => "卸载",
-        1035 => "修改",
-        1036 => "打补丁",
-        _ => return None,
-    };
     // 0 是成功，1602 是用户取消，1641 和 3010 是成功但要重启。
     let status: u32 = event.arg(3)?.parse().ok()?;
     if matches!(status, 0 | 1602 | 1641 | 3010) {
@@ -170,26 +164,44 @@ fn package(event: &Event) -> Option<Incident> {
     }
     let name = event.arg(0)?;
     let mut facts = vec![(
-        "错误代码",
-        format!("{status}（{}）", codes::system_text(status)),
+        t!("错误代码"),
+        lang::aside(status, codes::system_text(status)),
     )];
-    for (label, index) in [("版本", 1), ("发布者", 4)] {
+    for (label, index) in [(t!("版本"), 1), (t!("发布者"), 4)] {
         if let Some(value) = event.arg(index).filter(|v| *v != "(NULL)") {
             facts.push((label, value.to_owned()));
         }
     }
+    let (note, what) = match event.id {
+        1033 => (
+            t!("安装失败"),
+            tf!("安装“{name}”时失败，安装程序已经撤销了改动。", name),
+        ),
+        1034 => (
+            t!("卸载失败"),
+            tf!("卸载“{name}”时失败，安装程序已经撤销了改动。", name),
+        ),
+        1035 => (
+            t!("修改失败"),
+            tf!("修改“{name}”时失败，安装程序已经撤销了改动。", name),
+        ),
+        _ => (
+            t!("打补丁失败"),
+            tf!("给“{name}”打补丁时失败，安装程序已经撤销了改动。", name),
+        ),
+    };
     Some(Incident {
         subject: name.to_owned(),
         title: name.to_owned(),
-        note: format!("{action}失败"),
-        what: format!("{action}“{name}”时失败，安装程序已经撤销了改动。"),
+        note: note.into(),
+        what,
         causes: vec![match status {
-            1618 => "另一个安装正在进行".into(),
-            1625 | 1643 => "系统策略不允许安装".into(),
-            1638 => "已经装了这个软件的另一个版本".into(),
-            _ => "安装程序执行到一半出错，常见于旧版本没卸干净或权限不足".into(),
+            1618 => t!("另一个安装正在进行").into(),
+            1625 | 1643 => t!("系统策略不允许安装").into(),
+            1638 => t!("已经装了这个软件的另一个版本").into(),
+            _ => t!("安装程序执行到一半出错，常见于旧版本没卸干净或权限不足").into(),
         }],
-        advice: vec!["重启后以管理员身份再装一次；仍然失败就先卸载旧版本".into()],
+        advice: vec![t!("重启后以管理员身份再装一次；仍然失败就先卸载旧版本").into()],
         facts,
         ..Incident::at(Kind::Update, event)
     })

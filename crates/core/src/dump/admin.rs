@@ -32,6 +32,7 @@ use windows::Win32::UI::WindowsAndMessaging::SW_HIDE;
 use windows::core::{HSTRING, PCWSTR, w};
 
 use super::{Found, LARGEST, locate, read};
+use crate::lang;
 
 /// 命令行的第一个参数是它时，这个进程就是来读转储的。
 pub const FLAG: &str = "--read-dump";
@@ -69,9 +70,9 @@ pub fn read_elevated(exe: &Path, from: Timestamp, to: Timestamp) -> Result<Optio
         // SAFETY: 结构里的字符串在调用期间有效，返回的进程句柄交给 Owned 关闭。
         match unsafe { ShellExecuteExW(&mut info) } {
             Ok(()) if !info.hProcess.is_invalid() => Ok(Owned(info.hProcess)),
-            Ok(()) => bail!("没能启动读取程序"),
-            Err(err) if err.code() == ERROR_CANCELLED.to_hresult() => bail!("没有得到许可"),
-            Err(err) => Err(err).context("没能启动读取程序"),
+            Ok(()) => bail!(t!("没能启动读取程序")),
+            Err(err) if err.code() == ERROR_CANCELLED.to_hresult() => bail!(t!("没有得到许可")),
+            Err(err) => Err(err).context(t!("没能启动读取程序")),
         }
     })
 }
@@ -105,7 +106,7 @@ fn ask(
         )
     };
     if pipe.is_invalid() {
-        return Err(windows::core::Error::from_thread()).context("无法建立管道");
+        return Err(windows::core::Error::from_thread()).context(t!("无法建立管道"));
     }
     let pipe = Owned(pipe);
     // SAFETY: 不传入任何指针。
@@ -119,7 +120,7 @@ fn ask(
         Ok(()) => true,
         Err(err) if err.code() == ERROR_PIPE_CONNECTED.to_hresult() => true,
         Err(err) if err.code() == ERROR_IO_PENDING.to_hresult() => false,
-        Err(err) => return Err(err).context("无法建立管道"),
+        Err(err) => return Err(err).context(t!("无法建立管道")),
     };
     // 之后不管怎么结束，都要先取消还没完成的等待，waiting 才能释放。
     let cancel = || {
@@ -131,9 +132,10 @@ fn ask(
         }
     };
     let process = match start(format!(
-        "{FLAG} {name} {} {}",
+        "{FLAG} {name} {} {} {}",
         from.as_second(),
-        to.as_second()
+        to.as_second(),
+        lang::current().tag
     )) {
         Ok(process) => process,
         Err(err) => {
@@ -148,7 +150,7 @@ fn ask(
         let woke = unsafe { WaitForMultipleObjects(&[ready.0, process.0], false, 60_000) };
         if woke != WAIT_OBJECT_0 {
             cancel();
-            bail!("读取程序没有回应");
+            bail!(t!("读取程序没有回应"));
         }
     }
     let reply = drain(&pipe)?;
@@ -156,7 +158,7 @@ fn ask(
         Some((&DATA, bytes)) => Ok(Some(bytes.to_vec())),
         Some((&NOTHING, _)) => Ok(None),
         Some((&FAILED, text)) => bail!("{}", String::from_utf8_lossy(text)),
-        _ => bail!("读取程序没有回应"),
+        _ => bail!(t!("读取程序没有回应")),
     }
 }
 
@@ -184,21 +186,23 @@ fn drain(pipe: &Owned) -> Result<Vec<u8>> {
             Err(err) if err.code() == ERROR_MORE_DATA.to_hresult() => {
                 all.extend_from_slice(&chunk[..count as usize]);
             }
-            Err(err) => return Err(err).context("读取中断"),
+            Err(err) => return Err(err).context(t!("读取中断")),
         }
         if all.len() as u64 > LARGEST + 1 {
-            bail!("收到的内容太大");
+            bail!(t!("收到的内容太大"));
         }
     }
 }
 
 /// 提升权限的一方。`arguments` 是 [`FLAG`] 之后的参数。
 pub fn serve(arguments: &[String]) -> Result<()> {
-    let [name, from, to] = arguments else {
-        bail!("参数不对");
+    let [name, from, to, tag] = arguments else {
+        bail!(t!("参数不对"));
     };
+    // 这边写的错误说明会原样显示在那边。
+    lang::by_tag(tag).map(lang::set);
     if name.contains(['\\', '/']) {
-        bail!("管道名不对");
+        bail!(t!("管道名不对"));
     }
     let (from, to) = (
         Timestamp::from_second(from.parse()?)?,
@@ -211,7 +215,7 @@ pub fn serve(arguments: &[String]) -> Result<()> {
         .open(format!(r"\\.\pipe\{name}"))?;
     let reply = match locate(from, to) {
         Found::Nothing => vec![NOTHING],
-        Found::Denied => failed("管理员也没有权限读取转储文件夹"),
+        Found::Denied => failed(t!("管理员也没有权限读取转储文件夹")),
         Found::File(path) => match read(&path) {
             Ok(bytes) => [&[DATA], &*bytes].concat(),
             Err(err) => failed(&format!("{err:#}")),

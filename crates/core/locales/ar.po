@@ -1,0 +1,2258 @@
+
+
+#: app/src/app.rs
+msgid "搜索程序、来源、事件 ID、错误代码"
+msgstr "ابحث عن برامج أو مصادر أو معرّفات أحداث أو رموز أخطاء"
+
+#: app/src/app.rs
+msgctxt "分句"
+msgid "；"
+msgstr "؛ "
+
+#: app/src/app.rs
+msgid "不能自动刷新，要按 F5 更新：{err}"
+msgstr "يتعذّر التحديث تلقائيًا؛ اضغط F5 للتحديث: {err}"
+
+#: app/src/app.rs
+msgid "打开事件日志或蓝屏转储"
+msgstr "فتح سجل أحداث أو ملف تفريغ شاشة زرقاء"
+
+#: app/src/app.rs
+msgid "事件日志和蓝屏转储"
+msgstr "سجلات الأحداث وملفات تفريغ الشاشة الزرقاء"
+
+#: app/src/data.rs
+msgid "读取线程意外退出"
+msgstr "توقفت عملية القراءة بشكل غير متوقع"
+
+#: app/src/data.rs
+msgid "{log}日志"
+msgstr "سجل {log}"
+
+#: app/src/data.rs
+msgid "24 小时"
+msgstr "24 ساعة"
+
+#: app/src/data.rs
+msgid "7 天"
+msgstr "7 أيام"
+
+#: app/src/data.rs
+msgid "30 天"
+msgstr "30 يومًا"
+
+#: app/src/data.rs
+msgid "全部"
+msgstr "الكل"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "M-dd"
+msgstr "d/M"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "yyyy' 年'"
+msgstr "yyyy"
+
+#: app/src/data.rs
+msgctxt "日期"
+msgid "M' 月'"
+msgstr "MMM"
+
+#: app/src/data.rs
+msgid "时间"
+msgstr "الوقت"
+
+#: app/src/data.rs
+msgid "{title}："
+msgstr "{title}:"
+
+#: app/src/data.rs
+msgid "可能的原因"
+msgstr "الأسباب المحتملة"
+
+#: app/src/data.rs
+msgid "可以这样做"
+msgstr "ما يمكنك فعله"
+
+#: app/src/data.rs
+msgid "日志里的依据"
+msgstr "الأدلة في السجل"
+
+#: app/src/data.rs
+msgid "转储分析"
+msgstr "تحليل ملف التفريغ"
+
+#: app/src/data.rs
+msgid "出事前三天的变化（只是时间上接近）"
+msgstr "التغييرات في الأيام الثلاثة السابقة (قريبة في الوقت لا أكثر)"
+
+#: app/src/data.rs
+msgid "系统原文"
+msgstr "رسالة النظام الأصلية"
+
+#: app/src/data.rs
+msgid "蓝屏转储"
+msgstr "ملف تفريغ الشاشة الزرقاء"
+
+#: app/src/mcp/tools.rs
+msgid "没有名为 {name} 的工具"
+msgstr "لا توجد أداة باسم {name}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 应该是字符串，收到的是 {other}"
+msgstr "يجب أن تكون قيمة {name} سلسلة نصية، لكن القيمة المستلمة هي {other}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 应该是不小于 0 的整数，收到的是 {value}"
+msgstr "يجب أن تكون قيمة {name} عددًا صحيحًا لا يقل عن 0، لكن القيمة المستلمة هي {value}"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 只能是 {options}"
+msgstr "لا تقبل {name} إلا إحدى القيم التالية: {options}"
+
+#: app/src/mcp/tools.rs
+msgid "（后面还有，已省略）"
+msgstr "(حُذف الباقي للاختصار)"
+
+#: app/src/mcp/tools.rs
+msgid "{name} 不是能识别的时间：{asked}"
+msgstr "تعذّر فهم الوقت في {name}: {asked}"
+
+#: app/src/mcp/tools.rs
+msgid "from 比 to 还晚"
+msgstr "وقت from لاحق لوقت to"
+
+#: app/src/mcp/tools.rs
+msgid "缺少 id"
+msgstr "قيمة id مفقودة"
+
+#: app/src/mcp/tools.rs
+msgid "id 应该像 System/12345，收到的是 {asked}"
+msgstr "يجب أن تكون قيمة id على شكل System/12345، لكن القيمة المستلمة هي {asked}"
+
+#: app/src/mcp/tools.rs
+msgid "（读取失败：{err}）"
+msgstr "(تعذّرت القراءة: {err})"
+
+#: app/src/mcp/tools.rs
+msgid "{id} 不属于任何问题；用 get_record 看这条记录本身"
+msgstr "لا ينتمي {id} إلى أي مشكلة؛ استخدم get_record لعرض الحدث نفسه"
+
+#: app/src/mcp/tools.rs
+msgid "{label}：{value}"
+msgstr "{label}: {value}"
+
+#: app/src/mcp/tools.rs
+msgid "转储只有管理员能读。用户可以在 Klio 里打开这个问题，点“以管理员身份读取”。"
+msgstr "لا يستطيع قراءة ملف التفريغ إلا المسؤول. يمكن للمستخدم فتح هذه المشكلة في Klio والنقر فوق «قراءة كمسؤول»."
+
+#: app/src/mcp/tools.rs
+msgid "没有找到这次的转储文件"
+msgstr "لم يُعثر على ملف تفريغ لهذه المرة"
+
+#: app/src/mcp/tools.rs
+msgid "没有 {id}，可能已经被系统覆盖"
+msgstr "لا يوجد {id}؛ ربما كتب النظام فوقه"
+
+#: app/src/mcp.rs
+msgid "用户在 Klio 的设置里关掉了 Agent 读取。请用户自己决定是否打开。"
+msgstr "أوقف المستخدم في إعدادات Klio السماح لوكلاء الذكاء الاصطناعي بالقراءة. اترك للمستخدم قرار تفعيله."
+
+#: app/src/settings.rs
+msgid "跟随系统"
+msgstr "حسب النظام"
+
+#: app/src/settings.rs
+msgid "浅色"
+msgstr "فاتح"
+
+#: app/src/settings.rs
+msgid "深色"
+msgstr "داكن"
+
+#: app/src/settings.rs
+msgid "找不到存放设置的文件夹"
+msgstr "تعذّر العثور على مجلد الإعدادات"
+
+#: app/src/settings.rs
+msgid "设置没能存下来：{err}"
+msgstr "تعذّر حفظ الإعدادات: {err}"
+
+#: app/src/view/autopsy.rs
+msgid "文件"
+msgstr "الملف"
+
+#: app/src/view/autopsy.rs
+msgid "转储里的依据"
+msgstr "الأدلة في ملف التفريغ"
+
+#: app/src/view/autopsy.rs
+msgid "正在找这次的转储文件…"
+msgstr "جارٍ البحث عن ملف تفريغ هذا العطل…"
+
+#: app/src/view/autopsy.rs
+msgid "请在系统弹出的窗口里确认…"
+msgstr "يُرجى التأكيد في النافذة التي فتحها Windows…"
+
+#: app/src/view/autopsy.rs
+msgid "没有找到这次的转储文件，可能已经被清理，或者当时没有写成。"
+msgstr "لم يُعثر على ملف تفريغ لهذا العطل. ربما حُذف أثناء التنظيف، أو لم يُكتب من الأصل."
+
+#: app/src/view/autopsy.rs
+msgid "存放转储的文件夹只有管理员能看。Klio 可以临时用管理员身份读出这一份，只读，不改动任何东西。"
+msgstr "لا يرى المجلد الذي يضم ملفات التفريغ إلا المسؤولون. يستطيع Klio قراءة هذا الملف وحده بصلاحيات المسؤول، لهذه المرة فقط. إنه يقرأ فحسب ولا يغيّر شيئًا."
+
+#: app/src/view/autopsy.rs
+msgid "没能分析转储：{err}。"
+msgstr "تعذّر تحليل ملف التفريغ: {err}."
+
+#: app/src/view/autopsy.rs
+msgid "以管理员身份读取"
+msgstr "قراءة كمسؤول"
+
+#: app/src/view/autopsy.rs
+msgid "复制分析"
+msgstr "نسخ التحليل"
+
+#: app/src/view/autopsy.rs
+msgid "蓝屏转储 · {time}"
+msgstr "ملف تفريغ الشاشة الزرقاء · {time}"
+
+#: app/src/view/autopsy.rs
+msgid "看出了什么"
+msgstr "ما الذي يُظهره"
+
+#: app/src/view/autopsy.rs
+msgid "没能打开"
+msgstr "تعذّر الفتح"
+
+#: app/src/view/autopsy.rs
+msgid "{err}。"
+msgstr "{err}."
+
+#: app/src/view/autopsy.rs
+msgid "正在读取…"
+msgstr "جارٍ القراءة…"
+
+#: app/src/view/lanes.rs
+msgid "点一下恢复显示全部类别"
+msgstr "انقر لعرض كل الفئات من جديد"
+
+#: app/src/view/lanes.rs
+msgid "点一下只看这一类"
+msgstr "انقر لعرض هذه الفئة فقط"
+
+#: app/src/view/lanes.rs
+msgid "拖选或滚轮可放大"
+msgstr "اسحب أو مرّر للتكبير"
+
+#: app/src/view/lanes.rs
+msgid "退出放大"
+msgstr "إلغاء التكبير"
+
+#: app/src/view/lanes.rs
+msgid "这个文件里没有{log}日志，无法判断有没有出过问题。"
+msgstr "لا يحتوي هذا الملف على سجل {log}، لذا لا يمكن معرفة ما إذا كانت قد حدثت مشكلة أم لا."
+
+#: app/src/view/lanes.rs
+msgid "{log}日志最早只到 {since}，更早的情况查不到。"
+msgstr "أقدم ما في سجل {log} يعود إلى {since}. لا يمكن الاطلاع على ما قبل ذلك."
+
+#: app/src/view/lanes.rs
+msgid "{kind} {total} 次"
+msgstr "{kind}: {total}"
+
+#: app/src/view/lanes.rs
+msgid "另有 {rest} 次，放大可逐个查看"
+msgstr "{rest|حالة واحدة أخرى|حالتان أخريان|# حالات أخرى|# حالة أخرى|# حالة أخرى}؛ كبّر لعرض كل حالة على حدة"
+
+#: app/src/view/list.rs
+msgid "问题"
+msgstr "المشكلات"
+
+#: app/src/view/list.rs
+msgid "全部记录"
+msgstr "كل الأحداث"
+
+#: app/src/view/list.rs
+msgid "隐藏“{level}”级别的记录"
+msgstr "إخفاء الأحداث من المستوى «{level}»"
+
+#: app/src/view/list.rs
+msgid "显示“{level}”级别的记录"
+msgstr "إظهار الأحداث من المستوى «{level}»"
+
+#: app/src/view/list.rs
+msgid "没有符合条件的问题"
+msgstr "لا توجد مشكلات مطابقة"
+
+#: app/src/view/list.rs
+msgid "按 Esc 取消搜索和筛选"
+msgstr "اضغط Esc لمسح البحث وعوامل التصفية"
+
+#: app/src/view/list.rs
+msgid "这段时间没有发现问题"
+msgstr "لم يُعثر على مشكلات في هذه الفترة"
+
+#: app/src/view/list.rs
+msgid "可以在右上角选择更长的时间"
+msgstr "يمكنك اختيار فترة أطول في الأعلى"
+
+#: app/src/view/list.rs
+msgid "{total} 次"
+msgstr "{total|مشكلة واحدة|مشكلتان|# مشكلات|# مشكلة|# مشكلة}"
+
+#: app/src/view/list.rs
+msgctxt "日期"
+msgid "M' 月 'd' 日 'ddd"
+msgstr "ddd'، 'd MMMM"
+
+#: app/src/view/list.rs
+msgctxt "日期"
+msgid "yyyy' 年 'M' 月 'd' 日 'ddd"
+msgstr "ddd'، 'd MMMM yyyy"
+
+#: app/src/view/list.rs
+msgid "今天"
+msgstr "اليوم"
+
+#: app/src/view/list.rs
+msgid "昨天"
+msgstr "أمس"
+
+#: app/src/view/list.rs
+msgid "没有符合条件的记录"
+msgstr "لا توجد أحداث مطابقة"
+
+#: app/src/view/list.rs
+msgid "换个搜索词，或放宽级别和时间"
+msgstr "جرّب بحثًا آخر، أو اسمح بمستويات أكثر أو بفترة أطول"
+
+#: app/src/view/mod.rs
+msgid "点一下打开别的文件（Ctrl+O）"
+msgstr "انقر لفتح ملف آخر (Ctrl+O)"
+
+#: app/src/view/mod.rs
+msgid "打开导出的 .evtx 日志或 .dmp 蓝屏转储（Ctrl+O），也可以直接拖进来"
+msgstr "افتح سجلًا مصدَّرًا بامتداد .evtx أو ملف تفريغ شاشة زرقاء بامتداد .dmp (Ctrl+O)، أو اسحبه إلى هنا مباشرة"
+
+#: app/src/view/mod.rs
+msgid "本机"
+msgstr "هذا الكمبيوتر"
+
+#: app/src/view/mod.rs
+msgid "这台电脑的日志，有新记录时自动更新"
+msgstr "سجلات هذا الكمبيوتر، تُحدَّث تلقائيًا عند وصول أحداث جديدة"
+
+#: app/src/view/mod.rs
+msgid "打开文件"
+msgstr "فتح ملف"
+
+#: app/src/view/mod.rs
+msgid "还没有打开日志"
+msgstr "لم يُفتح أي سجل بعد"
+
+#: app/src/view/mod.rs
+msgid "按 Ctrl+O 打开文件，或点左上角的“本机”"
+msgstr "اضغط Ctrl+O لفتح ملف، أو انقر فوق «هذا الكمبيوتر» في الأعلى"
+
+#: app/src/view/mod.rs
+msgid "正在读取日志…"
+msgstr "جارٍ قراءة السجلات…"
+
+#: app/src/view/mod.rs
+msgid "通常不到一秒"
+msgstr "يستغرق ذلك عادةً أقل من ثانية"
+
+#: app/src/view/reader.rs
+msgid "已复制"
+msgstr "تم النسخ"
+
+#: app/src/view/reader.rs
+msgid "复制诊断"
+msgstr "نسخ التشخيص"
+
+#: app/src/view/reader.rs
+msgid "发生了什么"
+msgstr "ماذا حدث"
+
+#: app/src/view/reader.rs
+msgid "出事前三天的变化"
+msgstr "التغييرات في الأيام الثلاثة السابقة"
+
+#: app/src/view/reader.rs
+msgid "只是时间上接近，不代表就是原因。"
+msgstr "إنها قريبة في الوقت فقط، وهذا لا يعني أنها السبب."
+
+#: app/src/view/reader.rs
+msgid "同样的问题"
+msgstr "المشكلة نفسها"
+
+#: app/src/view/reader.rs
+msgid "{period}一共出现 {count} 次"
+msgstr "{count|وقعت مرة واحدة|وقعت مرتين|وقعت # مرات|وقعت # مرة|وقعت # مرة} · {period}"
+
+#: app/src/view/reader.rs
+msgid "另有 {rest} 次"
+msgstr "{rest|حالة واحدة أخرى|حالتان أخريان|# حالات أخرى|# حالة أخرى|# حالة أخرى}"
+
+#: app/src/view/reader.rs
+msgid "{level} · 事件 ID {id} · {time} · {log}日志第 {record} 条"
+msgstr "{level} · معرّف الحدث {id} · {time} · سجل {log}، الرقم {record}"
+
+#: app/src/view/reader.rs
+msgid "看诊断"
+msgstr "عرض التشخيص"
+
+#: app/src/view/reader.rs
+msgid "通常可以忽略"
+msgstr "يمكن تجاهله عادةً"
+
+#: app/src/view/reader.rs
+msgid "这条记录的意思"
+msgstr "معنى هذا الحدث"
+
+#: app/src/view/reader.rs
+msgid "这 {span}里没有任何记录"
+msgstr "لا توجد أي أحداث طوال {span}"
+
+#: app/src/view/reader.rs
+msgid "更早还有 {count} 条"
+msgstr "{count|حدث سابق واحد|حدثان سابقان|# أحداث سابقة|# حدثًا سابقًا|# حدث سابق}"
+
+#: app/src/view/reader.rs
+msgid "之后还有 {count} 条"
+msgstr "{count|حدث لاحق واحد|حدثان لاحقان|# أحداث لاحقة|# حدثًا لاحقًا|# حدث لاحق}"
+
+#: app/src/view/reader.rs
+msgid "中间还有 {count} 条"
+msgstr "{count|حدث واحد بينهما|حدثان بينهما|# أحداث بينهما|# حدثًا بينهما|# حدث بينهما}"
+
+#: app/src/view/reader.rs
+msgid "前后记录"
+msgstr "الأحداث السابقة واللاحقة"
+
+#: app/src/view/reader.rs
+msgid "写下这条记录的程序没有提供说明文字，可能没有安装在这台电脑上。可以复制 XML 查看全部字段。"
+msgstr "لا يوفّر البرنامج الذي سجّل هذا الحدث وصفًا له، وقد لا يكون مثبّتًا على هذا الكمبيوتر. انسخ XML لرؤية كل الحقول."
+
+#: app/src/view/reader.rs
+msgid "复制原文"
+msgstr "نسخ الرسالة"
+
+#: app/src/view/reader.rs
+msgid "复制 XML"
+msgstr "نسخ XML"
+
+#: app/src/view/reader.rs
+msgid "在全部记录中定位"
+msgstr "إظهاره ضمن كل الأحداث"
+
+#: app/src/view/reader.rs
+msgid "全部日志里"
+msgstr "كل السجلات"
+
+#: app/src/view/reader.rs
+msgid "最近 24 小时里"
+msgstr "آخر 24 ساعة"
+
+#: app/src/view/reader.rs
+msgid "最近 7 天里"
+msgstr "آخر 7 أيام"
+
+#: app/src/view/reader.rs
+msgid "最近 30 天里"
+msgstr "آخر 30 يومًا"
+
+#: app/src/view/reader.rs
+msgid "{from} 到 {to} 之间"
+msgstr "من {from} إلى {to}"
+
+#: app/src/view/reader.rs
+msgid "{period}没有发现问题"
+msgstr "لم يُعثر على مشكلات · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}没有{kind}"
+msgstr "{kind}: لا يوجد · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}有 {total} 个问题"
+msgstr "{total|مشكلة واحدة|مشكلتان|# مشكلات|# مشكلة|# مشكلة} · {period}"
+
+#: app/src/view/reader.rs
+msgid "{period}有 {total} 次{kind}"
+msgstr "{kind}: {total} · {period}"
+
+#: app/src/view/reader.rs
+msgid "这里没有{log}日志，所以看不到{hidden}。"
+msgstr "لا يوجد سجل {log} هنا، لذا لا يمكن عرض ما يلي: {hidden}."
+
+#: app/src/view/reader.rs
+msgid "出现最多"
+msgstr "الأكثر تكرارًا"
+
+#: app/src/view/reader.rs
+msgid "各出现一次"
+msgstr "وقعت كل منها مرة واحدة"
+
+#: app/src/view/reader.rs
+msgid "{count} 次"
+msgstr "{count|مرة واحدة|مرتان|# مرات|# مرة|# مرة}"
+
+#: app/src/view/reader.rs
+msgid "最近 {time}"
+msgstr "الأحدث: {time}"
+
+#: app/src/view/reader.rs
+msgid "另有 {rest} 个出现较少，见左侧列表"
+msgstr "{rest|مشكلة واحدة أقل تكرارًا|مشكلتان أقل تكرارًا|# مشكلات أقل تكرارًا|# مشكلة أقل تكرارًا|# مشكلة أقل تكرارًا} في القائمة المجاورة"
+
+#: app/src/view/settings.rs
+msgid "返回"
+msgstr "رجوع"
+
+#: app/src/view/settings.rs
+msgid "设置"
+msgstr "الإعدادات"
+
+#: app/src/view/settings.rs
+msgid "关闭"
+msgstr "إيقاف"
+
+#: app/src/view/settings.rs
+msgid "深浅色"
+msgstr "المظهر"
+
+#: app/src/view/settings.rs
+msgid "跟着 Windows 变，或固定为一种"
+msgstr "يتغيّر مع Windows، أو يبقى كما تختاره"
+
+#: app/src/view/settings.rs
+msgid "动画"
+msgstr "الحركة"
+
+#: app/src/view/settings.rs
+msgid "跟随系统时，由 Windows 的“动画效果”开关决定"
+msgstr "عند اختيار «حسب النظام»، يتحكم مفتاح «تأثيرات الحركة» في Windows بذلك"
+
+#: app/src/view/settings.rs
+msgid "打开时先看"
+msgstr "ما يُعرض أولًا"
+
+#: app/src/view/settings.rs
+msgid "下次打开本机日志时的时间范围。打开文件时总是先看全部"
+msgstr "الفترة التي تُعرض عند فتح سجلات هذا الكمبيوتر في المرة القادمة. أما الملفات فتُعرض كلها دائمًا في البداية"
+
+#: app/src/view/settings.rs
+msgid "界面"
+msgstr "الواجهة"
+
+#: app/src/view/settings.rs
+msgid "语言"
+msgstr "اللغة"
+
+#: app/src/view/settings.rs
+msgid "跟随系统时，用 Windows 的显示语言。系统写下的原文不受这里影响"
+msgstr "عند اختيار «حسب النظام»، تُستخدم لغة العرض في Windows. لا يؤثر ذلك في رسائل النظام الأصلية"
+
+#: app/src/view/settings.rs
+msgid "允许"
+msgstr "السماح"
+
+#: app/src/view/settings.rs
+msgid "不允许"
+msgstr "عدم السماح"
+
+#: app/src/view/settings.rs
+msgid "让 Agent 读取诊断和日志"
+msgstr "السماح لوكلاء الذكاء الاصطناعي بقراءة التشخيصات والسجلات"
+
+#: app/src/view/settings.rs
+msgid "只读，通过 MCP 协议。日志内容会交给那个程序，它若使用云端模型，内容也会发到云端"
+msgstr "للقراءة فقط، عبر MCP. تُسلَّم محتويات السجل إلى ذلك البرنامج؛ وإذا كان يستخدم نموذجًا سحابيًا، فستُرسل إلى السحابة أيضًا"
+
+#: app/src/view/settings.rs
+msgid "把下面的配置加进支持 MCP 的程序，由它在需要时启动 Klio。挪动 klio.exe 之后要重新配置"
+msgstr "أضف هذا التكوين إلى برنامج يدعم MCP، وسيشغّل Klio عند الحاجة. إذا نقلت klio.exe إلى مكان آخر، فأعد هذا الإعداد"
+
+#: app/src/view/settings.rs
+msgid "复制配置"
+msgstr "نسخ التكوين"
+
+#: app/src/view/settings.rs
+msgid "复制 Claude Code 的添加命令"
+msgstr "نسخ أمر Claude Code"
+
+#: app/src/view/settings.rs
+msgid "读不到容量：{err}"
+msgstr "تعذّرت قراءة الحجم: {err}"
+
+#: app/src/view/settings.rs
+msgid "上限 {limit} MB，已写满，每来一条新的就丢掉最早的。"
+msgstr "الحد الأقصى {limit} ميغابايت. السجل ممتلئ، لذا يحل كل حدث جديد محل الأقدم."
+
+#: app/src/view/settings.rs
+msgid "上限 {limit} MB，用了 {used} MB。"
+msgstr "الحد الأقصى {limit} ميغابايت، والمستخدَم منه {used} ميغابايت."
+
+#: app/src/view/settings.rs
+msgid "现在最早到 {since}，{days} 天前。"
+msgstr "يعود السجل الآن إلى {since}، أي قبل {days|يوم واحد|يومين|# أيام|# يومًا|# يوم}."
+
+#: app/src/view/settings.rs
+msgid "想查到更久以前，可以把上限调到 {limit} MB：用管理员身份打开终端，运行下面的命令。Klio 不会替你改系统设置"
+msgstr "للرجوع إلى وقت أقدم، ارفع الحد إلى {limit} ميغابايت: افتح المحطة الطرفية كمسؤول وشغّل الأوامر أدناه. لن يغيّر Klio إعدادات النظام نيابةً عنك"
+
+#: app/src/view/settings.rs
+msgid "复制命令"
+msgstr "نسخ الأوامر"
+
+#: app/src/view/settings.rs
+msgid "日志能留多久"
+msgstr "مدة الاحتفاظ بالسجلات"
+
+#: app/src/view/settings.rs
+msgid "项目主页"
+msgstr "صفحة المشروع"
+
+#: app/src/view/settings.rs
+msgid "只读取日志，不修改任何记录，也不联网。MIT 许可证"
+msgstr "يقرأ السجلات فقط. لا يغيّر أي حدث ولا يتصل بالإنترنت أبدًا. ترخيص MIT"
+
+#: app/src/view/settings.rs
+msgid "关于"
+msgstr "حول"
+
+#: app/src/view/settings.rs
+msgid "设置（Ctrl+,）"
+msgstr "الإعدادات (Ctrl+,)"
+
+#: core/src/codes.rs
+msgid "驱动程序问题"
+msgstr "مشكلة في برنامج تشغيل"
+
+#: core/src/codes.rs
+msgid "驱动程序或内存问题"
+msgstr "مشكلة في برنامج تشغيل أو في الذاكرة"
+
+#: core/src/codes.rs
+msgid "显卡或显卡驱动问题"
+msgstr "مشكلة في بطاقة الرسومات أو برنامج تشغيلها"
+
+#: core/src/codes.rs
+msgid "硬盘、数据线或存储驱动问题"
+msgstr "مشكلة في القرص الصلب أو الكابل أو برنامج تشغيل التخزين"
+
+#: core/src/codes.rs
+msgid "内存问题，也可能是驱动写坏了内存"
+msgstr "مشكلة في الذاكرة، أو برنامج تشغيل أفسد بياناتها"
+
+#: core/src/codes.rs
+msgid "内存或主板问题"
+msgstr "مشكلة في الذاكرة أو اللوحة الأم"
+
+#: core/src/codes.rs
+msgid "注册表损坏或硬盘读取出错"
+msgstr "تلف في سجل Windows (Registry) أو خطأ في قراءة القرص الصلب"
+
+#: core/src/codes.rs
+msgid "主板 BIOS 或硬件不兼容"
+msgstr "عدم توافق BIOS اللوحة الأم أو الأجهزة"
+
+#: core/src/codes.rs
+msgid "注册表或启动配置损坏"
+msgstr "تلف في سجل Windows (Registry) أو في تكوين التمهيد"
+
+#: core/src/codes.rs
+msgid "系统盘或存储驱动问题"
+msgstr "مشكلة في قرص النظام أو برنامج تشغيل التخزين"
+
+#: core/src/codes.rs
+msgid "内存、超频不稳定，或驱动程序问题"
+msgstr "عدم استقرار الذاكرة أو كسر السرعة، أو مشكلة في برنامج تشغيل"
+
+#: core/src/codes.rs
+msgid "硬件故障"
+msgstr "عطل في الأجهزة"
+
+#: core/src/codes.rs
+msgid "处理器、内存或供电问题"
+msgstr "مشكلة في المعالج أو الذاكرة أو مزوّد الطاقة"
+
+#: core/src/codes.rs
+msgid "驱动程序在睡眠、唤醒或关机时出错"
+msgstr "خطأ في برنامج تشغيل أثناء السكون أو الاستيقاظ أو إيقاف التشغيل"
+
+#: core/src/codes.rs
+msgid "电源管理或睡眠出错"
+msgstr "خطأ في إدارة الطاقة أو السكون"
+
+#: core/src/codes.rs
+msgid "主板 BIOS 问题"
+msgstr "مشكلة في BIOS اللوحة الأم"
+
+#: core/src/codes.rs
+msgid "“驱动程序验证程序”查出某个驱动有错"
+msgstr "عثرت أداة التحقق من برامج التشغيل (Driver Verifier) على برنامج تشغيل معيب"
+
+#: core/src/codes.rs
+msgid "驱动程序问题，常见于网卡驱动"
+msgstr "مشكلة في برنامج تشغيل، وغالبًا ما يكون برنامج تشغيل محول الشبكة"
+
+#: core/src/codes.rs
+msgid "有人用键盘或工具手动触发"
+msgstr "إحداثها عمدًا بلوحة المفاتيح أو بأداة"
+
+#: core/src/codes.rs
+msgid "系统盘的文件系统损坏或硬盘问题"
+msgstr "تلف نظام الملفات على قرص النظام، أو مشكلة في القرص الصلب"
+
+#: core/src/codes.rs
+msgid "关键系统进程意外退出，常见于系统文件损坏或硬盘问题"
+msgstr "انتهت عملية أساسية في النظام بشكل غير متوقع، وغالبًا بسبب تلف ملفات النظام أو مشكلة في القرص الصلب"
+
+#: core/src/codes.rs
+msgid "关键系统进程意外退出，常见于硬盘掉线"
+msgstr "انتهت عملية أساسية في النظام بشكل غير متوقع، وغالبًا بسبب انقطاع الاتصال بالقرص الصلب"
+
+#: core/src/codes.rs
+msgid "USB 设备或它的驱动问题"
+msgstr "مشكلة في جهاز USB أو برنامج تشغيله"
+
+#: core/src/codes.rs
+msgid "处理器的某个核心没有响应，超频时更常见"
+msgstr "توقفت إحدى نوى المعالج عن الاستجابة، وهذا أكثر شيوعًا مع كسر السرعة"
+
+#: core/src/codes.rs
+msgid "显卡或显卡驱动没有响应"
+msgstr "توقفت بطاقة الرسومات أو برنامج تشغيلها عن الاستجابة"
+
+#: core/src/codes.rs
+msgid "硬件错误报告机制出错"
+msgstr "خطأ في آلية الإبلاغ عن أخطاء الأجهزة نفسها"
+
+#: core/src/codes.rs
+msgid "处理器、内存或主板报告了硬件错误"
+msgstr "أبلغ المعالج أو الذاكرة أو اللوحة الأم عن خطأ في الأجهزة"
+
+#: core/src/codes.rs
+msgid "内存硬件问题"
+msgstr "مشكلة مادية في الذاكرة"
+
+#: core/src/codes.rs
+msgid "驱动程序占用处理器过久"
+msgstr "انشغال المعالج مدة طويلة جدًا بسبب برنامج تشغيل"
+
+#: core/src/codes.rs
+msgid "睡眠或唤醒时系统组件没有响应"
+msgstr "لم يستجب أحد مكونات النظام أثناء السكون أو الاستيقاظ"
+
+#: core/src/codes.rs
+msgid "硬盘或内存问题"
+msgstr "مشكلة في القرص الصلب أو الذاكرة"
+
+#: core/src/codes.rs
+msgid "整个系统长时间没有响应，多见于虚拟机"
+msgstr "لم يستجب النظام كله لفترة طويلة، ويظهر ذلك غالبًا في الأجهزة الظاهرية"
+
+#: core/src/codes.rs
+msgid "杀毒、代理等网络过滤软件的驱动问题"
+msgstr "مشكلة في برنامج تشغيل يتبع برامج تصفية الشبكة، مثل برامج مكافحة الفيروسات أو الوكيل (proxy)"
+
+#: core/src/codes.rs
+msgid "某个设备的驱动没有响应"
+msgstr "لم يستجب برنامج تشغيل أحد الأجهزة"
+
+#: core/src/codes.rs
+msgid "先重启电脑再检查更新；仍然失败就运行 Windows 更新疑难解答"
+msgstr "أعد تشغيل الكمبيوتر ثم تحقق من التحديثات مجددًا؛ وإذا استمر الفشل، فشغّل مستكشف أخطاء Windows Update ومصلحها"
+
+#: core/src/codes.rs
+msgid "用管理员终端依次运行 DISM /Online /Cleanup-Image /RestoreHealth 和 sfc /scannow，再重试"
+msgstr "في محطة طرفية مفتوحة كمسؤول، شغّل DISM /Online /Cleanup-Image /RestoreHealth ثم sfc /scannow، وحاول مجددًا"
+
+#: core/src/codes.rs
+msgid "安装时系统正在关机"
+msgstr "كان النظام قيد إيقاف التشغيل أثناء التثبيت"
+
+#: core/src/codes.rs
+msgid "下次会自动重试"
+msgstr "ستُعاد المحاولة تلقائيًا في المرة القادمة"
+
+#: core/src/codes.rs
+msgid "这个更新已经不适用，多半是装上了更新的版本"
+msgstr "لم يعد هذا التحديث منطبقًا، على الأرجح لأن تحديثًا أحدث منه قد ثُبّت"
+
+#: core/src/codes.rs
+msgid "不用处理"
+msgstr "لا يلزم أي إجراء"
+
+#: core/src/codes.rs
+msgid "更新要重启后才算完成"
+msgstr "لا يكتمل التحديث إلا بعد إعادة التشغيل"
+
+#: core/src/codes.rs
+msgid "重启电脑"
+msgstr "أعد تشغيل الكمبيوتر"
+
+#: core/src/codes.rs
+msgid "应用当时正在运行，没法替换它的文件"
+msgstr "كان التطبيق قيد التشغيل، فتعذّر استبدال ملفاته"
+
+#: core/src/codes.rs
+msgid "完全退出这个应用（包括托盘里的），再到 Microsoft Store 里更新"
+msgstr "أغلق التطبيق تمامًا (وأيضًا من علبة النظام)، ثم حدّثه من Microsoft Store"
+
+#: core/src/codes.rs
+msgid "已经装了更新的版本"
+msgstr "يوجد إصدار أحدث مثبّت بالفعل"
+
+#: core/src/codes.rs
+msgid "它依赖的组件有冲突或缺失"
+msgstr "أحد المكونات التي يعتمد عليها مفقود أو متعارض"
+
+#: core/src/codes.rs
+msgid "到 Microsoft Store 里重试；仍然失败就重装这个应用"
+msgstr "حاول مجددًا من Microsoft Store؛ وإذا استمر الفشل، فأعد تثبيت التطبيق"
+
+#: core/src/codes.rs
+msgid "应用安装失败"
+msgstr "تعذّر تثبيت التطبيق"
+
+#: core/src/codes.rs
+msgid "找不到更新需要的文件"
+msgstr "تعذّر العثور على ملفات يحتاج إليها التحديث"
+
+#: core/src/codes.rs
+msgid "没有权限写入需要更新的文件"
+msgstr "لا يوجد إذن للكتابة في الملفات المطلوب تحديثها"
+
+#: core/src/codes.rs
+msgid "暂时关闭第三方杀毒软件后重试"
+msgstr "أوقف مؤقتًا برنامج مكافحة الفيروسات إن كان من شركة أخرى، ثم حاول مجددًا"
+
+#: core/src/codes.rs
+msgid "需要更新的文件正被其他程序占用"
+msgstr "الملفات المطلوب تحديثها يستخدمها برنامج آخر"
+
+#: core/src/codes.rs
+msgid "磁盘空间不足"
+msgstr "مساحة القرص غير كافية"
+
+#: core/src/codes.rs
+msgid "清理系统盘后重试"
+msgstr "وفّر مساحة على قرص النظام وحاول مجددًا"
+
+#: core/src/codes.rs
+msgid "更新自带的安装程序执行失败"
+msgstr "فشل برنامج التثبيت المضمَّن في التحديث"
+
+#: core/src/codes.rs
+msgid "系统的组件存储已损坏"
+msgstr "مخزن مكونات النظام تالف"
+
+#: core/src/codes.rs
+msgid "找不到修复系统组件所需的源文件"
+msgstr "تعذّر العثور على الملفات المصدر اللازمة لإصلاح مكونات النظام"
+
+#: core/src/codes.rs
+msgid "安装超时"
+msgstr "انتهت مهلة التثبيت"
+
+#: core/src/codes.rs
+msgid "另一个安装正在进行，或者有更新等着重启"
+msgstr "هناك عملية تثبيت أخرى جارية، أو تحديث ينتظر إعادة التشغيل"
+
+#: core/src/codes.rs
+msgid "重启电脑后重试"
+msgstr "أعد تشغيل الكمبيوتر وحاول مجددًا"
+
+#: core/src/codes.rs
+msgid "这一批更新全部失败"
+msgstr "فشلت كل التحديثات في هذه الدفعة"
+
+#: core/src/codes.rs
+msgid "更新没有下载完整"
+msgstr "لم يكتمل تنزيل التحديث"
+
+#: core/src/codes.rs
+msgid "检查网络后重试"
+msgstr "تحقق من الشبكة وحاول مجددًا"
+
+#: core/src/codes.rs
+msgid "连不上更新服务器"
+msgstr "يتعذّر الوصول إلى خادم التحديث"
+
+#: core/src/codes.rs
+msgid "检查网络和代理设置后重试"
+msgstr "تحقق من الشبكة وإعدادات الوكيل (proxy) وحاول مجددًا"
+
+#: core/src/codes.rs
+msgid "访问了无效的内存地址"
+msgstr "محاولة وصول إلى عنوان غير صالح في الذاكرة"
+
+#: core/src/codes.rs
+msgid "读取文件时出错，文件所在的磁盘或网络盘可能有问题"
+msgstr "خطأ أثناء قراءة ملف؛ قد تكون هناك مشكلة في القرص أو محرك أقراص الشبكة الذي يوجد عليه"
+
+#: core/src/codes.rs
+msgid "执行了处理器不支持的指令"
+msgstr "تنفيذ تعليمة لا يدعمها المعالج"
+
+#: core/src/codes.rs
+msgid "整数除以零"
+msgstr "قسمة عدد صحيح على صفر"
+
+#: core/src/codes.rs
+msgid "栈空间耗尽，多半是无限递归"
+msgstr "نفاد مساحة المكدس، على الأرجح بسبب استدعاء ذاتي لا ينتهي"
+
+#: core/src/codes.rs
+msgid "缺少程序需要的 DLL"
+msgstr "ملف DLL يحتاج إليه البرنامج مفقود"
+
+#: core/src/codes.rs
+msgid "DLL 初始化失败"
+msgstr "فشل تهيئة ملف DLL"
+
+#: core/src/codes.rs
+msgid "堆内存已损坏"
+msgstr "تلف بيانات الذاكرة المخصصة للبرنامج (heap)"
+
+#: core/src/codes.rs
+msgid "程序检测到自身状态异常，主动终止"
+msgstr "اكتشف البرنامج خللًا في حالته فأنهى نفسه"
+
+#: core/src/codes.rs
+msgid "应用内部出现未处理的错误"
+msgstr "خطأ غير معالَج داخل التطبيق"
+
+#: core/src/codes.rs
+msgid "程序检测到严重错误，主动终止"
+msgstr "اكتشف البرنامج خطأً خطيرًا فأنهى نفسه"
+
+#: core/src/codes.rs
+msgid "程序主动异常终止"
+msgstr "أنهى البرنامج نفسه بشكل غير طبيعي"
+
+#: core/src/codes.rs
+msgid "触发断点，通常是程序内部检查没有通过"
+msgstr "توقف عند نقطة توقف برمجية، وهو ما يعني عادةً فشل فحص داخلي في البرنامج"
+
+#: core/src/codes.rs
+msgid ".NET 程序有未处理的异常"
+msgstr "استثناء غير معالَج في برنامج .NET"
+
+#: core/src/codes.rs
+msgid "C++ 程序有未处理的异常"
+msgstr "استثناء غير معالَج في برنامج C++"
+
+#: core/src/diagnose/hardware.rs
+msgid "{count} 条"
+msgstr "{count|حدث واحد|حدثان|# أحداث|# حدثًا|# حدث}"
+
+#: core/src/diagnose/hardware.rs
+msgid "连续记录"
+msgstr "أحداث متتالية"
+
+#: core/src/diagnose/hardware.rs
+msgid "来源"
+msgstr "المصدر"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘坏块"
+msgstr "كتل تالفة على قرص"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘有坏块"
+msgstr "يحتوي أحد الأقراص على كتل تالفة"
+
+#: core/src/diagnose/hardware.rs
+msgid "读写磁盘时遇到了坏块，这部分数据可能读不出来。"
+msgstr "عُثر على كتلة تالفة أثناء القراءة من القرص أو الكتابة عليه. قد تتعذر قراءة البيانات الموجودة فيها."
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘老化或损坏"
+msgstr "تقادم القرص الصلب أو تلفه"
+
+#: core/src/diagnose/hardware.rs
+msgid "尽快备份重要数据，再检查硬盘健康状态"
+msgstr "انسخ البيانات المهمة احتياطيًا في أقرب وقت، ثم تحقق من سلامة القرص الصلب"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘预警"
+msgstr "إنذار من القرص الصلب"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘预告自己快要坏了"
+msgstr "يتنبأ القرص الصلب بقرب تعطله"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘的自我检测认为它即将损坏，随时可能丢失数据。"
+msgstr "يشير الفحص الذاتي للقرص الصلب إلى أنه على وشك التعطل. قد تُفقد البيانات في أي وقت."
+
+#: core/src/diagnose/hardware.rs
+msgid "现在就备份数据，然后更换这块硬盘"
+msgstr "انسخ بياناتك احتياطيًا الآن، ثم استبدل هذا القرص الصلب"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器"
+msgstr "وحدة تحكم القرص"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器出错"
+msgstr "خطأ في وحدة تحكم القرص"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘控制器报告了错误。"
+msgstr "أبلغت وحدة تحكم القرص عن خطأ."
+
+#: core/src/diagnose/hardware.rs
+msgid "数据线、接口或硬盘有问题"
+msgstr "مشكلة في كابل البيانات أو المنفذ أو القرص الصلب"
+
+#: core/src/diagnose/hardware.rs
+msgid "重新插好或更换数据线；仍然出现就先备份数据"
+msgstr "أعد توصيل كابل البيانات أو استبدله؛ وإذا تكرر الخطأ، فانسخ بياناتك احتياطيًا أولًا"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘读写"
+msgstr "قراءة القرص والكتابة عليه"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘读写出现异常"
+msgstr "خلل في قراءة القرص أو الكتابة عليه"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘的一次读写没有顺利完成，系统进行了重试。"
+msgstr "لم تكتمل عملية قراءة أو كتابة على القرص بسلاسة، فأعاد النظام المحاولة."
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘、数据线或 USB 连接不稳定"
+msgstr "عدم استقرار القرص الصلب أو كابل البيانات أو اتصال USB"
+
+#: core/src/diagnose/hardware.rs
+msgid "确认是哪块硬盘；如果不是移动硬盘，先备份再检查健康状态"
+msgstr "اعرف أي قرص صلب هو؛ وإن لم يكن خارجيًا، فانسخ بياناته احتياطيًا أولًا ثم تحقق من سلامته"
+
+#: core/src/diagnose/hardware.rs
+msgid "存储重置"
+msgstr "إعادة تعيين التخزين"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘没有及时响应"
+msgstr "لم يستجب القرص الصلب في الوقت المناسب"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘长时间没有响应，系统重置了它的连接。这会让电脑短暂卡住。"
+msgstr "لم يستجب القرص الصلب لفترة طويلة، فأعاد النظام تعيين اتصاله. قد يؤدي ذلك إلى تجمّد الكمبيوتر للحظات."
+
+#: core/src/diagnose/hardware.rs
+msgid "硬盘固件、存储驱动、数据线或节能设置有问题"
+msgstr "مشكلة في البرنامج الثابت للقرص الصلب أو برنامج تشغيل التخزين أو كابل البيانات أو إعدادات توفير الطاقة"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新硬盘固件和主板驱动；反复出现时先备份数据"
+msgstr "حدّث البرنامج الثابت للقرص الصلب وبرامج تشغيل اللوحة الأم؛ وإذا تكررت المشكلة، فانسخ بياناتك احتياطيًا أولًا"
+
+#: core/src/diagnose/hardware.rs
+msgid "文件系统"
+msgstr "نظام الملفات"
+
+#: core/src/diagnose/hardware.rs
+msgid "文件系统有损坏"
+msgstr "تلف في نظام الملفات"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 发现磁盘上的文件系统结构有损坏。"
+msgstr "اكتشف Windows تلفًا في بنية نظام الملفات على أحد الأقراص."
+
+#: core/src/diagnose/hardware.rs
+msgid "异常断电，或硬盘出现故障"
+msgstr "انقطاع مفاجئ للطاقة، أو عطل في القرص الصلب"
+
+#: core/src/diagnose/hardware.rs
+msgid "先备份，再对该磁盘运行错误检查"
+msgstr "انسخ بياناتك احتياطيًا أولًا، ثم شغّل فحص الأخطاء على هذا القرص"
+
+#: core/src/diagnose/hardware.rs
+msgid "写入丢失"
+msgstr "بيانات لم تُكتب"
+
+#: core/src/diagnose/hardware.rs
+msgid "有数据没能写进磁盘"
+msgstr "تعذّرت كتابة بعض البيانات على القرص"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 没能把缓存里的数据写进磁盘，那部分内容已经丢失。"
+msgstr "لم يتمكن Windows من كتابة بيانات مخزّنة مؤقتًا على القرص، وقد فُقدت تلك البيانات."
+
+#: core/src/diagnose/hardware.rs
+msgid "移动硬盘或 U 盘没有安全弹出就拔掉，或者连接中断"
+msgstr "فصل قرص خارجي أو ذاكرة USB دون إخراج آمن، أو انقطاع الاتصال"
+
+#: core/src/diagnose/hardware.rs
+msgid "检查当时正在写的文件；如果是固定硬盘，尽快备份并检查健康状态"
+msgstr "تحقق من الملفات التي كانت تُكتب حينها؛ وإذا كان القرص داخليًا، فانسخ بياناته احتياطيًا في أقرب وقت وتحقق من سلامته"
+
+#: core/src/diagnose/hardware.rs
+msgid "还原点"
+msgstr "نقاط الاستعادة"
+
+#: core/src/diagnose/hardware.rs
+msgid "还原点被系统删除"
+msgstr "حذف النظام نقاط الاستعادة"
+
+#: core/src/diagnose/hardware.rs
+msgid "系统没法继续保留卷影副本，已把它们删掉。这个盘之前的还原点和“以前的版本”不能再用。"
+msgstr "لم يتمكن النظام من الاحتفاظ بالنسخ الظلية فحذفها. لم يعد بالإمكان استخدام نقاط الاستعادة السابقة و«الإصدارات السابقة» على هذا القرص."
+
+#: core/src/diagnose/hardware.rs
+msgid "留给还原点的空间不够，或当时磁盘太忙"
+msgstr "المساحة المخصصة لنقاط الاستعادة قليلة، أو كان القرص مشغولًا جدًا حينها"
+
+#: core/src/diagnose/hardware.rs
+msgid "需要还原点的话，在“系统保护”里调大它能用的空间"
+msgstr "إذا كنت تحتاج إلى نقاط الاستعادة، فخصّص لها مساحة أكبر في «حماية النظام»"
+
+#: core/src/diagnose/hardware.rs
+msgid "磁盘 {number}"
+msgstr "القرص {number}"
+
+#: core/src/diagnose/hardware.rs
+msgid "在“磁盘管理”里能看到这个编号对应哪块硬盘"
+msgstr "تُظهر «إدارة الأقراص» أي قرص صلب يحمل هذا الرقم"
+
+#: core/src/diagnose/hardware.rs
+msgid "设备"
+msgstr "الجهاز"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器 APIC ID {id}"
+msgstr "المعالج APIC ID {id}"
+
+#: core/src/diagnose/hardware.rs
+msgid "已纠正的硬件错误"
+msgstr "أخطاء أجهزة جرى تصحيحها"
+
+#: core/src/diagnose/hardware.rs
+msgid "硬件错误（已自动纠正）"
+msgstr "خطأ في الأجهزة (صُحِّح تلقائيًا)"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器、内存或 PCIe 设备报告了一个错误，硬件已自动纠正。"
+msgstr "أبلغ المعالج أو الذاكرة أو جهاز PCIe عن خطأ، وصحّحته المكونات نفسها تلقائيًا."
+
+#: core/src/diagnose/hardware.rs
+msgid "超频、供电或某个设备接触不良"
+msgstr "كسر السرعة أو مزوّد الطاقة أو جهاز غير مثبّت بإحكام"
+
+#: core/src/diagnose/hardware.rs
+msgid "偶尔出现可以忽略；大量出现时先取消超频，再更新主板 BIOS"
+msgstr "يمكن تجاهله إن ظهر أحيانًا؛ وإذا كثر، فألغِ كسر السرعة أولًا، ثم حدّث BIOS اللوحة الأم"
+
+#: core/src/diagnose/hardware.rs
+msgid "严重硬件错误"
+msgstr "خطأ خطير في الأجهزة"
+
+#: core/src/diagnose/hardware.rs
+msgid "处理器、内存或 PCIe 设备报告了无法纠正的错误。"
+msgstr "أبلغ المعالج أو الذاكرة أو جهاز PCIe عن خطأ تعذّر تصحيحه."
+
+#: core/src/diagnose/hardware.rs
+msgid "超频不稳定、温度过高，或硬件有故障"
+msgstr "كسر سرعة غير مستقر، أو ارتفاع شديد في الحرارة، أو عطل في الأجهزة"
+
+#: core/src/diagnose/hardware.rs
+msgid "先取消超频并检查温度；仍然出现就逐一排查内存和处理器"
+msgstr "ألغِ كسر السرعة وتحقق من درجات الحرارة أولًا؛ وإذا تكرر الخطأ، فافحص الذاكرة والمعالج كلًا على حدة"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动"
+msgstr "برنامج تشغيل الرسومات"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动停止响应"
+msgstr "توقف برنامج تشغيل الرسومات عن الاستجابة"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动一度没有响应，系统已将它恢复。当时屏幕可能黑了一下。"
+msgstr "توقف برنامج تشغيل الرسومات عن الاستجابة للحظات ثم استعاده النظام. ربما اسودّت الشاشة حينها لوهلة."
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动有缺陷、超频或显卡过热"
+msgstr "خلل في برنامج تشغيل الرسومات، أو كسر السرعة، أو سخونة بطاقة الرسومات"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频"
+msgstr "حدّث برنامج تشغيل الرسومات وألغِ كسر سرعة بطاقة الرسومات"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动报告错误"
+msgstr "أبلغ برنامج تشغيل الرسومات عن خطأ"
+
+#: core/src/diagnose/hardware.rs
+msgid "NVIDIA 显卡驱动记下了一个错误。当时画面可能卡住、花屏或闪黑。"
+msgstr "سجّل برنامج تشغيل رسومات NVIDIA خطأً. ربما تجمّدت الصورة حينها أو تشوّهت أو اسودّت لوهلة."
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡驱动有缺陷、超频不稳定或显卡过热"
+msgstr "خلل في برنامج تشغيل الرسومات، أو كسر سرعة غير مستقر، أو سخونة بطاقة الرسومات"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频；只在某个游戏里出现时先更新那个游戏"
+msgstr "حدّث برنامج تشغيل الرسومات وألغِ كسر سرعة بطاقة الرسومات؛ وإذا كان ذلك يحدث في لعبة واحدة فقط، فحدّث تلك اللعبة أولًا"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡重置"
+msgstr "إعادة تعيين محول الشبكة"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡被重置"
+msgstr "أُعيد تعيين محول الشبكة"
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡没有正常工作，系统把它重置了。网络会短暂中断。"
+msgstr "لم يكن محول الشبكة يعمل كما ينبغي، فأعاد النظام تعيينه. تنقطع الشبكة عندها للحظات."
+
+#: core/src/diagnose/hardware.rs
+msgid "网卡驱动有缺陷，或网卡节能设置有问题"
+msgstr "خلل في برنامج تشغيل الشبكة، أو مشكلة في إعدادات توفير الطاقة للمحول"
+
+#: core/src/diagnose/hardware.rs
+msgid "更新网卡驱动；反复出现时，在设备管理器里关掉它的节能选项"
+msgstr "حدّث برنامج تشغيل الشبكة؛ وإذا تكررت المشكلة، فأوقف خيار توفير الطاقة الخاص بالمحول في إدارة الأجهزة"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器"
+msgstr "محول Bluetooth"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器停止工作"
+msgstr "توقف محول Bluetooth عن العمل"
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙适配器出错，系统停用了它。蓝牙设备会全部断开。"
+msgstr "حدث خطأ في محول Bluetooth فأوقفه النظام. ينقطع عندها اتصال كل أجهزة Bluetooth."
+
+#: core/src/diagnose/hardware.rs
+msgid "蓝牙驱动有缺陷，或适配器接触不良"
+msgstr "خلل في برنامج تشغيل Bluetooth، أو محول غير مثبّت بإحكام"
+
+#: core/src/diagnose/hardware.rs
+msgid "重启电脑；反复出现时更新蓝牙驱动，USB 适配器换一个接口"
+msgstr "أعد تشغيل الكمبيوتر؛ وإذا تكررت المشكلة، فحدّث برنامج تشغيل Bluetooth، أو انقل محول USB إلى منفذ آخر"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存检测"
+msgstr "اختبار الذاكرة"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存检测发现错误"
+msgstr "عثر اختبار الذاكرة على أخطاء"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 内存诊断查出内存有硬件错误。这会造成蓝屏、程序崩溃和文件损坏。"
+msgstr "عثرت أداة تشخيص ذاكرة Windows على أخطاء مادية في الذاكرة. تتسبب هذه الأخطاء في ظهور شاشات زرقاء وتعطل البرامج وتلف الملفات."
+
+#: core/src/diagnose/hardware.rs
+msgid "内存条损坏、没插好，或内存超频不稳定"
+msgstr "وحدة ذاكرة تالفة أو غير مركّبة جيدًا، أو كسر سرعة غير مستقر للذاكرة"
+
+#: core/src/diagnose/hardware.rs
+msgid "先恢复内存默认频率并重新插好；再测仍有错误，就逐条测试并更换坏的那条"
+msgstr "أعد الذاكرة إلى سرعتها الافتراضية وأعد تركيبها؛ وإذا ظلت الأخطاء تظهر، فاختبر الوحدات واحدة تلو الأخرى واستبدل التالفة"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡一度停止响应"
+msgstr "توقفت بطاقة الرسومات عن الاستجابة للحظات"
+
+#: core/src/diagnose/hardware.rs
+msgid "显卡没有及时完成工作，系统重置了它，没有蓝屏。当时画面可能卡住或闪黑。"
+msgstr "لم تُنهِ بطاقة الرسومات عملها في الوقت المناسب، فأعاد النظام تعيينها دون ظهور شاشة زرقاء. ربما تجمّدت الصورة حينها أو اسودّت لوهلة."
+
+#: core/src/diagnose/hardware.rs
+msgid "更新显卡驱动，取消显卡超频；只在某个程序里出现时先更新那个程序"
+msgstr "حدّث برنامج تشغيل الرسومات وألغِ كسر سرعة بطاقة الرسومات؛ وإذا كان ذلك يحدث في برنامج واحد فقط، فحدّث ذلك البرنامج أولًا"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器"
+msgstr "وحدة تحكم USB"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器出错"
+msgstr "خطأ في وحدة تحكم USB"
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 控制器或某个 USB 设备出错，系统把它恢复了，没有蓝屏。"
+msgstr "حدث خطأ في وحدة تحكم USB أو في أحد أجهزة USB، وعالجه النظام دون ظهور شاشة زرقاء."
+
+#: core/src/diagnose/hardware.rs
+msgid "USB 设备、线材或主板芯片组驱动有问题"
+msgstr "مشكلة في جهاز USB أو كابل أو برنامج تشغيل مجموعة شرائح اللوحة الأم"
+
+#: core/src/diagnose/hardware.rs
+msgid "回想当时插拔或使用了哪个 USB 设备，换一个接口再试"
+msgstr "تذكّر أي جهاز USB وصلته أو فصلته أو استخدمته حينها، وجرّب منفذًا آخر"
+
+#: core/src/diagnose/hardware.rs
+msgid "内核错误"
+msgstr "خطأ في النواة"
+
+#: core/src/diagnose/hardware.rs
+msgid "系统内核出过一次错"
+msgstr "حدث خطأ في نواة النظام"
+
+#: core/src/diagnose/hardware.rs
+msgid "Windows 内核或某个驱动出错，系统自己恢复了，没有蓝屏。"
+msgstr "حدث خطأ في نواة Windows أو في أحد برامج التشغيل، وتعافى النظام من تلقاء نفسه دون ظهور شاشة زرقاء."
+
+#: core/src/diagnose/hardware.rs
+msgid "驱动程序有缺陷"
+msgstr "خلل في برنامج تشغيل"
+
+#: core/src/diagnose/hardware.rs
+msgid "偶尔一次可以忽略；反复出现时更新主板、显卡和网卡驱动"
+msgstr "يمكن تجاهله إن حدث مرة بين حين وآخر؛ وإذا تكرر، فحدّث برامج تشغيل اللوحة الأم والرسومات والشبكة"
+
+#: core/src/diagnose/hardware.rs
+msgid "错误代码"
+msgstr "رمز الخطأ"
+
+#: core/src/diagnose/hardware.rs
+msgid "写错误报告的时刻，出错会更早一点"
+msgstr "هذا وقت كتابة تقرير الخطأ؛ أما الخطأ نفسه فوقع قبله بقليل"
+
+#: core/src/diagnose/hardware.rs
+msgctxt "小数点"
+msgid "."
+msgstr "."
+
+#: core/src/diagnose/hardware.rs
+msgid "内存不足"
+msgstr "نقص الذاكرة"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存不够用了"
+msgstr "لم تعد ذاكرة الكمبيوتر كافية"
+
+#: core/src/diagnose/hardware.rs
+msgid "内存和虚拟内存几乎用尽。这时程序会变得很慢，也可能崩溃。"
+msgstr "كادت الذاكرة والذاكرة الظاهرية تنفدان. في هذه الحالة تصبح البرامج بطيئة جدًا وقد تتعطل."
+
+#: core/src/diagnose/hardware.rs
+msgid "某个程序占用过多内存，或者内存在慢慢泄漏"
+msgstr "برنامج يستهلك ذاكرة أكثر من اللازم، أو تسرّب بطيء في الذاكرة"
+
+#: core/src/diagnose/hardware.rs
+msgid "关掉占用最多的程序；经常出现时让系统自动管理虚拟内存，或加装内存"
+msgstr "أغلق البرامج الأكثر استهلاكًا؛ وإذا تكرر ذلك كثيرًا، فدع النظام يدير الذاكرة الظاهرية أو أضف ذاكرة"
+
+#: core/src/diagnose/hardware.rs
+msgid "占用最多"
+msgstr "الأكثر استهلاكًا"
+
+#: core/src/diagnose/program.rs
+msgid ".NET 异常"
+msgstr "استثناء .NET"
+
+#: core/src/diagnose/program.rs
+msgid ".NET 未处理异常"
+msgstr "استثناء .NET غير معالَج"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 因未处理的 .NET 异常而退出。"
+msgstr "أُغلق {app} بسبب استثناء .NET غير معالَج."
+
+#: core/src/diagnose/program.rs
+msgid "程序自身的缺陷，或它依赖的文件、配置有问题"
+msgstr "خلل في البرنامج نفسه، أو مشكلة في الملفات أو الإعدادات التي يعتمد عليها"
+
+#: core/src/diagnose/program.rs
+msgid "更新程序；如果是你自己开发的，原始记录里有调用栈"
+msgstr "حدّث البرنامج؛ وإذا كنت أنت من طوّره، فستجد مكدس الاستدعاءات في الحدث الأصلي"
+
+#: core/src/diagnose/program.rs
+msgid "异常代码"
+msgstr "رمز الاستثناء"
+
+#: core/src/diagnose/program.rs
+msgid "出错模块"
+msgstr "وحدة الخطأ"
+
+#: core/src/diagnose/program.rs
+msgid "程序版本"
+msgstr "إصدار البرنامج"
+
+#: core/src/diagnose/program.rs
+msgid "程序路径"
+msgstr "مسار البرنامج"
+
+#: core/src/diagnose/program.rs
+msgid "模块路径"
+msgstr "مسار الوحدة"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 意外退出，原因是{reason}。"
+msgstr "أُغلق {app} بشكل غير متوقع. السبب: {reason}."
+
+#: core/src/diagnose/program.rs
+msgid "{app} 意外退出。"
+msgstr "أُغلق {app} بشكل غير متوقع."
+
+#: core/src/diagnose/program.rs
+msgid "出错模块 {module}"
+msgstr "وحدة الخطأ {module}"
+
+#: core/src/diagnose/program.rs
+msgid "日志没有记下崩溃发生在哪个模块"
+msgstr "لا يذكر السجل الوحدة التي وقع فيها التعطل"
+
+#: core/src/diagnose/program.rs
+msgid "更新或重装这个程序"
+msgstr "حدّث هذا البرنامج أو أعد تثبيته"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在程序自己的代码里，多半是程序缺陷"
+msgstr "وقع التعطل في تعليمات البرنامج نفسه، والأرجح أنه خلل في البرنامج"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在显卡驱动 {module} 里"
+msgstr "وقع التعطل في برنامج تشغيل الرسومات {module}"
+
+#: core/src/diagnose/program.rs
+msgid "更新显卡驱动；如果最近刚更新过，试试回退到上一版"
+msgstr "حدّث برنامج تشغيل الرسومات؛ وإذا كنت قد حدّثته مؤخرًا، فجرّب العودة إلى الإصدار السابق"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在公共系统组件 {module} 里，但通常是程序自身或它的插件用错了，不代表 Windows 坏了"
+msgstr "وقع التعطل في مكوّن النظام المشترك {module}، لكن السبب عادةً أن البرنامج نفسه أو إحدى إضافاته استخدمه بشكل خاطئ. هذا لا يعني أن Windows معطوب"
+
+#: core/src/diagnose/program.rs
+msgid "更新这个程序，并停用它的插件再试"
+msgstr "حدّث هذا البرنامج، وجرّبه بعد إيقاف إضافاته"
+
+#: core/src/diagnose/program.rs
+msgid "崩溃发生在 {module} 里，它可能是程序的组件，也可能是注入进来的其他软件"
+msgstr "وقع التعطل في {module}، وقد يكون جزءًا من البرنامج أو من برنامج آخر أُدخل فيه"
+
+#: core/src/diagnose/program.rs
+msgid "更新程序和这个模块所属的软件"
+msgstr "حدّث البرنامج، وكذلك البرنامج الذي تنتمي إليه هذه الوحدة"
+
+#: core/src/diagnose/program.rs
+msgid "{app} 的窗口停止响应，随后被关闭。"
+msgstr "توقفت نافذة {app} عن الاستجابة ثم أُغلقت."
+
+#: core/src/diagnose/program.rs
+msgid "停止响应后被关闭"
+msgstr "أُغلق بعد توقفه عن الاستجابة"
+
+#: core/src/diagnose/program.rs
+msgid "程序正在等待磁盘、网络或其他程序"
+msgstr "كان البرنامج ينتظر القرص أو الشبكة أو برنامجًا آخر"
+
+#: core/src/diagnose/program.rs
+msgid "程序内部死锁或计算量过大"
+msgstr "توقف متبادل (deadlock) داخل البرنامج، أو عمليات حسابية كثيرة جدًا"
+
+#: core/src/diagnose/program.rs
+msgid "偶尔一次可以忽略；反复出现时更新程序，并看看当时磁盘是否繁忙"
+msgstr "يمكن تجاهله إن حدث مرة بين حين وآخر؛ وإذا تكرر، فحدّث البرنامج وتحقق مما إذا كان القرص مشغولًا حينها"
+
+#: core/src/diagnose/remark.rs
+msgid "写下它的时候系统正在关机，别的组件已经停了，所以才报错。重新开机后就没事。"
+msgstr "كان النظام قيد إيقاف التشغيل عند تسجيل هذا الحدث، وكانت مكونات أخرى قد توقفت بالفعل، ولهذا ظهر الخطأ. يعود كل شيء إلى طبيعته بعد التشغيل التالي."
+
+#: core/src/diagnose/remark.rs
+msgid "网卡的接口被移除时留下的说明，原文里也写了它不一定是错误。睡眠唤醒、开关 VPN 或虚拟网卡时都会出现。"
+msgstr "ملاحظة تُترك عند إزالة واجهة شبكة، ونصها نفسه يذكر أنها قد لا تكون خطأ. تظهر عند الاستيقاظ من السكون وعند تشغيل VPN أو محول شبكة ظاهري أو إيقافه."
+
+#: core/src/diagnose/remark.rs
+msgid "后台组件想用一个没有权限的功能，被系统拒绝。微软说明这是设计如此，不影响使用。"
+msgstr "حاول مكوّن يعمل في الخلفية استخدام ميزة ليس لديه إذن لها، فرفض النظام. تقول Microsoft إن هذا مقصود في التصميم ولا يؤثر في الاستخدام."
+
+#: core/src/diagnose/remark.rs
+msgid "某个后台组件没有按时启动。偶尔出现不影响使用，系统需要时会再试。"
+msgstr "لم يبدأ أحد المكونات التي تعمل في الخلفية في الوقت المناسب. لا ضرر من ذلك إن حدث أحيانًا؛ وسيحاول النظام مجددًا عند الحاجة."
+
+#: core/src/diagnose/remark.rs
+msgid "错误 {code}：{meaning}。{advice}。"
+msgstr "الخطأ {code}: {meaning}. {advice}."
+
+#: core/src/diagnose/remark.rs
+msgid "一个性能分析工具想附加到 .NET 程序上，没有成功。程序本身照常运行。"
+msgstr "حاولت أداة لتحليل الأداء الارتباط ببرنامج .NET ولم تنجح. يستمر البرنامج نفسه في العمل كالمعتاد."
+
+#: core/src/diagnose/remark.rs
+msgid "某个软件的性能计数器没法读取，只影响性能监视，不影响使用。"
+msgstr "تتعذّر قراءة عدادات الأداء الخاصة بأحد البرامج. يؤثر ذلك في مراقبة الأداء فقط، لا في الاستخدام العادي."
+
+#: core/src/diagnose/remark.rs
+msgid "蓝牙适配器有一次回应不符合预期，驱动已经跳过它。蓝牙设备没有断开的话不用管。"
+msgstr "أرسل محول Bluetooth ردًا غير متوقع مرة واحدة، فتخطّاه برنامج التشغيل. إذا لم ينقطع اتصال أي جهاز Bluetooth، فلا يلزم أي إجراء."
+
+#: core/src/diagnose/remark.rs
+msgid "快速启动没有成功，这次改成了普通开机，只是慢一点，不影响使用。"
+msgstr "لم ينجح بدء التشغيل السريع، فبدأ الكمبيوتر هذه المرة بالطريقة العادية. هذا أبطأ قليلًا فقط ولا يسبب ضررًا."
+
+#: core/src/diagnose/remark.rs
+msgid "某个设备的驱动在开机时没有马上加载好，通常随后会自动重试。设备能用就不用管。"
+msgstr "لم يُحمَّل برنامج تشغيل أحد الأجهزة فورًا عند بدء التشغيل. تُعاد المحاولة تلقائيًا في العادة بعد قليل. إذا كان الجهاز يعمل، فلا يلزم أي إجراء."
+
+#: core/src/diagnose/remark.rs
+msgid "有驱动没有在开机时加载。其中 dam 在台式机上常年如此；其他名字多半来自已经不用的软件。"
+msgstr "لم تُحمَّل بعض برامج التشغيل عند بدء التشغيل. في أجهزة الكمبيوتر المكتبية يكون dam من بينها دائمًا؛ أما الأسماء الأخرى فمعظمها من برامج لم تعد مستخدمة."
+
+#: core/src/diagnose/remark.rs
+msgid "安装程序想先关掉一个正在运行的程序，没有成功。最多是装完要重启一次。"
+msgstr "حاول برنامج التثبيت إغلاق برنامج قيد التشغيل أولًا ولم ينجح. في أسوأ الأحوال، ستلزم إعادة التشغيل مرة واحدة بعد التثبيت."
+
+#: core/src/diagnose/remark.rs
+msgid "这个程序"
+msgstr "هذا البرنامج"
+
+#: core/src/diagnose/remark.rs
+msgid "{file} 需要的运行库没有找到。如果它打不开，安装对应的 Microsoft Visual C++ 运行库；能正常打开就不用管。"
+msgstr "لم يُعثر على مكتبة وقت التشغيل التي يحتاج إليها {file}. إذا كان لا يُفتح، فثبّت حزمة Microsoft Visual C++ المناسبة؛ وإذا كان يُفتح بشكل طبيعي، فلا يلزم أي إجراء."
+
+#: core/src/diagnose/remark.rs
+msgid "{file} 自带的清单文件写得不合规范。它能正常打开就不用管，打不开就重装。"
+msgstr "ملف البيان (manifest) المضمَّن في {file} غير مكتوب بشكل صحيح. إذا كان يُفتح بشكل طبيعي، فلا يلزم أي إجراء؛ وإلا فأعد تثبيته."
+
+#: core/src/diagnose/remark.rs
+msgid "Windows 搜索的索引没法接着用，服务会自动重启并重建索引。这段时间里搜索可能找不全。"
+msgstr "تعذّر الاستمرار في استخدام فهرس بحث Windows. ستُعيد الخدمة تشغيل نفسها وبناء الفهرس تلقائيًا. حتى ذلك الحين، قد لا يُظهر البحث كل النتائج."
+
+#: core/src/diagnose/remark.rs
+msgid "系统没能为蓝屏转储做好准备，以后蓝屏可能不会留下转储文件。检查虚拟内存是否被关掉。"
+msgstr "لم يتمكن النظام من الاستعداد لحفظ ملفات تفريغ الشاشة الزرقاء، لذا قد لا تترك الشاشات الزرقاء القادمة ملف تفريغ. تحقق مما إذا كانت الذاكرة الظاهرية متوقفة."
+
+#: core/src/diagnose/remark.rs
+msgid "某个程序"
+msgstr "أحد البرامج"
+
+#: core/src/diagnose/remark.rs
+msgid "Windows 发现 {app} 的内存占用涨得比较快，记下来做统计。不代表它一定有问题；如果它一直越用越多，可以重启它。"
+msgstr "لاحظ Windows أن استخدام {app} للذاكرة كان يزداد بسرعة، فسجّل ذلك لأغراض إحصائية. هذا لا يعني بالضرورة وجود مشكلة؛ وإذا استمرت الزيادة، فأعد تشغيل البرنامج."
+
+#: core/src/diagnose/remark.rs
+msgid "Microsoft Store 的一次安装或更新没有完成，这是给微软的统计，会自动重试。"
+msgstr "لم تكتمل عملية تثبيت أو تحديث من Microsoft Store. هذه إحصائية موجّهة إلى Microsoft، وستُعاد المحاولة تلقائيًا."
+
+#: core/src/diagnose/remark.rs
+msgid "{app} 自带的错误上报组件留下的记录，不是 Windows 发现的故障。"
+msgstr "هذا الحدث سجّله مكوّن الإبلاغ عن الأخطاء المضمَّن في {app}، وليس عطلًا اكتشفه Windows."
+
+#: core/src/diagnose/service.rs
+msgid "服务所属的软件有缺陷，或它依赖的组件不可用"
+msgstr "خلل في البرنامج الذي تتبعه الخدمة، أو مكوّن تعتمد عليه غير متاح"
+
+#: core/src/diagnose/service.rs
+msgid "如果相关软件工作正常，可以忽略；否则更新或重装那个软件"
+msgstr "إذا كان البرنامج المعني يعمل بشكل طبيعي، فيمكن تجاهل ذلك؛ وإلا فحدّثه أو أعد تثبيته"
+
+#: core/src/diagnose/service.rs
+msgid "本次开机累计"
+msgstr "منذ بدء التشغيل"
+
+#: core/src/diagnose/service.rs
+msgid "意外终止"
+msgstr "توقف غير متوقع"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”意外终止。"
+msgstr "توقفت الخدمة «{name}» بشكل غير متوقع."
+
+#: core/src/diagnose/service.rs
+msgid "启动失败"
+msgstr "فشل البدء"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”没能启动。"
+msgstr "تعذّر بدء الخدمة «{name}»."
+
+#: core/src/diagnose/service.rs
+msgid "出错停止"
+msgstr "توقف بسبب خطأ"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”出错后停止。"
+msgstr "توقفت الخدمة «{name}» بعد حدوث خطأ."
+
+#: core/src/diagnose/service.rs
+msgid "它依赖的服务“{needs}”没有启动成功"
+msgstr "الخدمة التي تعتمد عليها، «{needs}»، لم تبدأ"
+
+#: core/src/diagnose/service.rs
+msgid "先解决它依赖的那个服务，这一个通常会跟着恢复"
+msgstr "أصلح الخدمة التي تعتمد عليها أولًا؛ وعادةً ما تتعافى هذه الخدمة معها"
+
+#: core/src/diagnose/service.rs
+msgid "依赖的服务"
+msgstr "تعتمد على"
+
+#: core/src/diagnose/service.rs
+msgid "等待了"
+msgstr "مدة الانتظار"
+
+#: core/src/diagnose/service.rs
+msgid "当时磁盘或处理器很忙，或者服务自己卡住了"
+msgstr "كان القرص أو المعالج مشغولًا جدًا حينها، أو علقت الخدمة نفسها"
+
+#: core/src/diagnose/service.rs
+msgid "刚开机时偶尔一次可以忽略；反复出现时更新它所属的软件"
+msgstr "يمكن تجاهله إن حدث مرة بين حين وآخر بعد بدء التشغيل مباشرة؛ وإذا تكرر، فحدّث البرنامج الذي تتبعه الخدمة"
+
+#: core/src/diagnose/service.rs
+msgid "没有响应"
+msgstr "لا توجد استجابة"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”迟迟没有响应。"
+msgstr "لم تستجب الخدمة «{name}» لفترة طويلة."
+
+#: core/src/diagnose/service.rs
+msgid "服务自定义代码"
+msgstr "رمز خاص بالخدمة"
+
+#: core/src/diagnose/service.rs
+msgid "登录账户"
+msgstr "حساب تسجيل الدخول"
+
+#: core/src/diagnose/service.rs
+msgid "账户的密码改过，或者账户被停用、没有登录权限"
+msgstr "تغيّرت كلمة مرور الحساب، أو أن الحساب معطّل أو غير مسموح له بتسجيل الدخول"
+
+#: core/src/diagnose/service.rs
+msgid "在“服务”管理工具里打开它的属性，重新填写登录账户的密码"
+msgstr "افتح خصائصها في أداة «الخدمات» وأدخل كلمة مرور حساب تسجيل الدخول من جديد"
+
+#: core/src/diagnose/service.rs
+msgid "登录失败"
+msgstr "فشل تسجيل الدخول"
+
+#: core/src/diagnose/service.rs
+msgid "服务“{name}”没能用指定的账户登录。"
+msgstr "تعذّر على الخدمة «{name}» تسجيل الدخول بالحساب المحدد لها."
+
+#: core/src/diagnose/service.rs
+msgid "出错的步骤"
+msgstr "الخطوة التي فشلت"
+
+#: core/src/diagnose/service.rs
+msgid "错误"
+msgstr "خطأ"
+
+#: core/src/diagnose/service.rs
+msgid "卷影复制"
+msgstr "النسخ الظلي لوحدة التخزين"
+
+#: core/src/diagnose/service.rs
+msgid "卷影复制出错"
+msgstr "خطأ في النسخ الظلي لوحدة التخزين"
+
+#: core/src/diagnose/service.rs
+msgid "还原点或备份可能没做成"
+msgstr "ربما لم تُنشأ نقاط الاستعادة أو النسخ الاحتياطية"
+
+#: core/src/diagnose/service.rs
+msgid "负责生成还原点和备份快照的服务出错了，当时的备份可能没有完成。"
+msgstr "حدث خطأ في الخدمة التي تنشئ نقاط الاستعادة ولقطات النسخ الاحتياطي. ربما لم يكتمل النسخ الاحتياطي الذي كان جاريًا حينها."
+
+#: core/src/diagnose/service.rs
+msgid "磁盘空间不足，或者两个备份软件同时在运行"
+msgstr "مساحة القرص غير كافية، أو برنامجا نسخ احتياطي يعملان في الوقت نفسه"
+
+#: core/src/diagnose/service.rs
+msgid "备份软件的组件损坏或没有卸载干净"
+msgstr "مكونات أحد برامج النسخ الاحتياطي تالفة أو لم تُزل بالكامل"
+
+#: core/src/diagnose/service.rs
+msgid "打开备份软件，确认最近一次备份是否成功；没有就手动再做一次"
+msgstr "افتح برنامج النسخ الاحتياطي وتأكد من نجاح آخر نسخة احتياطية؛ وإن لم تنجح، فأنشئ نسخة يدويًا مرة أخرى"
+
+#: core/src/diagnose/stop.rs
+msgid "最后一条日志"
+msgstr "آخر حدث في السجل"
+
+#: core/src/diagnose/stop.rs
+msgid "重新开机"
+msgstr "التشغيل التالي"
+
+#: core/src/diagnose/stop.rs
+msgid "中断时长"
+msgstr "مدة الانقطاع"
+
+#: core/src/diagnose/stop.rs
+msgid "异常关机"
+msgstr "إيقاف تشغيل غير متوقع"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑没有正常关机"
+msgstr "لم يُوقَف تشغيل الكمبيوتر بشكل سليم"
+
+#: core/src/diagnose/stop.rs
+msgid "中断 {span}"
+msgstr "انقطاع لمدة {span}"
+
+#: core/src/diagnose/stop.rs
+msgid "过热关机"
+msgstr "إيقاف بسبب السخونة"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑因过热关机"
+msgstr "توقف الكمبيوتر بسبب ارتفاع الحرارة"
+
+#: core/src/diagnose/stop.rs
+msgid "温度达到了主板设定的上限，Windows 为了保护硬件把电脑关掉了。"
+msgstr "بلغت الحرارة الحد الذي تضبطه اللوحة الأم، فأوقف Windows تشغيل الكمبيوتر لحماية مكوناته."
+
+#: core/src/diagnose/stop.rs
+msgid "散热器积灰、风扇不转或硅脂老化"
+msgstr "غبار على المبرّد، أو مروحة لا تدور، أو معجون حراري قديم"
+
+#: core/src/diagnose/stop.rs
+msgid "通风不好，或长时间高负载"
+msgstr "تهوية سيئة، أو حِمل ثقيل لفترة طويلة"
+
+#: core/src/diagnose/stop.rs
+msgid "先清灰并确认风扇在转，再看看高负载时的温度"
+msgstr "نظّف الغبار أولًا وتأكد من دوران المراوح، ثم راقب الحرارة تحت الحِمل الثقيل"
+
+#: core/src/diagnose/stop.rs
+msgid "长按电源键强制关机"
+msgstr "إيقاف إجباري بضغط مطوّل على زر الطاقة"
+
+#: core/src/diagnose/stop.rs
+msgid "强制关机"
+msgstr "إيقاف إجباري"
+
+#: core/src/diagnose/stop.rs
+msgid "日志记录到电源键被长按，电脑因此被强制关闭。"
+msgstr "يُظهر السجل أن زر الطاقة ضُغط ضغطًا مطوّلًا، فتوقف الكمبيوتر إجباريًا."
+
+#: core/src/diagnose/stop.rs
+msgid "通常是系统卡死后手动强制关机"
+msgstr "عادةً ما يكون إيقافًا يدويًا بعد تجمّد النظام"
+
+#: core/src/diagnose/stop.rs
+msgid "如果经常卡死，留意卡死前在运行什么程序"
+msgstr "إذا كان يتجمّد كثيرًا، فلاحظ البرامج التي كانت تعمل قبل ذلك مباشرة"
+
+#: core/src/diagnose/stop.rs
+msgid "关机过程没有完成"
+msgstr "لم يكتمل إيقاف التشغيل"
+
+#: core/src/diagnose/stop.rs
+msgid "系统收到了关机或重启请求，但没有走完关机流程就停止了。"
+msgstr "تلقّى النظام طلبًا لإيقاف التشغيل أو إعادته، لكنه توقف قبل اكتمال العملية."
+
+#: core/src/diagnose/stop.rs
+msgid "某个驱动或程序卡住了关机过程"
+msgstr "برنامج تشغيل أو برنامج علق أثناء إيقاف التشغيل"
+
+#: core/src/diagnose/stop.rs
+msgid "关机时被切断了电源"
+msgstr "انقطاع الطاقة أثناء إيقاف التشغيل"
+
+#: core/src/diagnose/stop.rs
+msgid "如果反复出现，先更新主板、显卡和网卡驱动"
+msgstr "إذا تكرر ذلك، فحدّث أولًا برامج تشغيل اللوحة الأم والرسومات والشبكة"
+
+#: core/src/diagnose/stop.rs
+msgid "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。停止后过了 {span}才重新开机，不是自动重启。日志只能证明没有正常关机，看不出具体原因。"
+msgstr "توقف النظام فجأة، دون أي حدث يشير إلى إيقاف التشغيل ودون رمز شاشة زرقاء. لم يُشغَّل من جديد إلا بعد {span}، أي إنها لم تكن إعادة تشغيل تلقائية. يثبت السجل فقط أن الكمبيوتر لم يُوقَف بشكل سليم، ولا يوضح السبب."
+
+#: core/src/diagnose/stop.rs
+msgid "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。日志只能证明没有正常关机，看不出具体原因。"
+msgstr "توقف النظام فجأة، دون أي حدث يشير إلى إيقاف التشغيل ودون رمز شاشة زرقاء. يثبت السجل فقط أن الكمبيوتر لم يُوقَف بشكل سليم، ولا يوضح السبب."
+
+#: core/src/diagnose/stop.rs
+msgid "停电、关掉插排或拔了电源"
+msgstr "انقطاع الكهرباء، أو إطفاء مشترك الكهرباء، أو فصل السلك"
+
+#: core/src/diagnose/stop.rs
+msgid "长按电源键或按了重启键"
+msgstr "ضغط مطوّل على زر الطاقة، أو ضغط زر إعادة التشغيل"
+
+#: core/src/diagnose/stop.rs
+msgid "系统彻底卡死，来不及写日志"
+msgstr "تجمّد النظام تمامًا ولم يتسنَّ له كتابة السجل"
+
+#: core/src/diagnose/stop.rs
+msgid "电源或主板供电不稳"
+msgstr "عدم استقرار مزوّد الطاقة أو تغذية اللوحة الأم بالطاقة"
+
+#: core/src/diagnose/stop.rs
+msgid "先回想当时有没有断电或手动断开电源"
+msgstr "تذكّر أولًا: هل انقطعت الكهرباء حينها، أو فصل أحدهم سلك الطاقة؟"
+
+#: core/src/diagnose/stop.rs
+msgid "如果没有，且总在高负载时发生，再检查电源和温度"
+msgstr "إن لم يحدث ذلك، وكانت المشكلة تقع دائمًا تحت الحِمل الثقيل، فافحص مزوّد الطاقة ودرجات الحرارة"
+
+#: core/src/diagnose/stop.rs
+msgid "蓝屏代码"
+msgstr "رمز الشاشة الزرقاء"
+
+#: core/src/diagnose/stop.rs
+msgid "转储文件"
+msgstr "ملف التفريغ"
+
+#: core/src/diagnose/stop.rs
+msgid "写入时出错，没有留下"
+msgstr "حدث خطأ أثناء الكتابة؛ لم يبقَ أي ملف"
+
+#: core/src/diagnose/stop.rs
+msgid "蓝屏 {hex}"
+msgstr "شاشة زرقاء {hex}"
+
+#: core/src/diagnose/stop.rs
+msgid "电脑蓝屏"
+msgstr "شاشة زرقاء"
+
+#: core/src/diagnose/stop.rs
+msgid "Windows 遇到无法恢复的错误，蓝屏后重新启动。"
+msgstr "واجه Windows خطأً لا يمكن التعافي منه، فعرض شاشة زرقاء ثم أعاد التشغيل."
+
+#: core/src/diagnose/stop.rs
+msgid "这个代码常见于：{cause}"
+msgstr "الأسباب الشائعة لهذا الرمز: {cause}"
+
+#: core/src/diagnose/stop.rs
+msgid "回想蓝屏前是否新装了驱动、软件或硬件"
+msgstr "تذكّر: هل ثُبّت برنامج تشغيل أو برنامج أو قطعة جديدة قبل الشاشة الزرقاء بقليل؟"
+
+#: core/src/diagnose/stop.rs
+msgid "更新或回退相关驱动；反复蓝屏时检查内存和硬盘"
+msgstr "حدّث برنامج التشغيل المعني أو أعده إلى إصدار سابق؛ وإذا تكررت الشاشات الزرقاء، فافحص الذاكرة والقرص الصلب"
+
+#: core/src/diagnose/stop.rs
+msgid "装上了 Windows 更新：{name}"
+msgstr "تم تثبيت تحديث Windows: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "新增了驱动：{name}"
+msgstr "أُضيف برنامج تشغيل جديد: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "安装了设备驱动：{name}"
+msgstr "تم تثبيت برنامج تشغيل جهاز: {name}"
+
+#: core/src/diagnose/stop.rs
+msgid "安装了软件：{name}"
+msgstr "تم تثبيت برنامج: {name}"
+
+#: core/src/diagnose/update.rs
+msgid "失败次数"
+msgstr "المحاولات الفاشلة"
+
+#: core/src/diagnose/update.rs
+msgid "系统的说明"
+msgstr "وصف النظام"
+
+#: core/src/diagnose/update.rs
+msgid "来自"
+msgstr "وارد من"
+
+#: core/src/diagnose/update.rs
+msgid "安装途中出错，日志只留下了代码"
+msgstr "حدث خطأ أثناء التثبيت؛ ولا يحتوي السجل إلا على الرمز"
+
+#: core/src/diagnose/update.rs
+msgid "重启电脑后再检查更新；仍然失败就用错误代码搜索"
+msgstr "أعد تشغيل الكمبيوتر وتحقق من التحديثات مجددًا؛ وإذا استمر الفشل، فابحث عن رمز الخطأ"
+
+#: core/src/diagnose/update.rs
+msgid "更新没装上"
+msgstr "لم يُثبَّت التحديث"
+
+#: core/src/diagnose/update.rs
+msgid "应用“{name}”的更新没有装上，之后也没有成功的记录。"
+msgstr "لم يُثبَّت تحديث التطبيق «{name}»، ولا يوجد ما يشير إلى نجاحه لاحقًا."
+
+#: core/src/diagnose/update.rs
+msgid "“{name}”没有装上，之后也没有成功的记录。"
+msgstr "لم يُثبَّت «{name}»، ولا يوجد ما يشير إلى نجاحه لاحقًا."
+
+#: core/src/diagnose/update.rs
+msgid "版本"
+msgstr "الإصدار"
+
+#: core/src/diagnose/update.rs
+msgid "发布者"
+msgstr "الناشر"
+
+#: core/src/diagnose/update.rs
+msgid "安装失败"
+msgstr "فشل التثبيت"
+
+#: core/src/diagnose/update.rs
+msgid "安装“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "فشل تثبيت «{name}»، وتراجع برنامج التثبيت عن تغييراته."
+
+#: core/src/diagnose/update.rs
+msgid "卸载失败"
+msgstr "فشل إلغاء التثبيت"
+
+#: core/src/diagnose/update.rs
+msgid "卸载“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "فشل إلغاء تثبيت «{name}»، وتراجع برنامج التثبيت عن تغييراته."
+
+#: core/src/diagnose/update.rs
+msgid "修改失败"
+msgstr "فشل التعديل"
+
+#: core/src/diagnose/update.rs
+msgid "修改“{name}”时失败，安装程序已经撤销了改动。"
+msgstr "فشل تعديل «{name}»، وتراجع برنامج التثبيت عن تغييراته."
+
+#: core/src/diagnose/update.rs
+msgid "打补丁失败"
+msgstr "فشل التصحيح"
+
+#: core/src/diagnose/update.rs
+msgid "给“{name}”打补丁时失败，安装程序已经撤销了改动。"
+msgstr "فشل تطبيق التصحيح على «{name}»، وتراجع برنامج التثبيت عن تغييراته."
+
+#: core/src/diagnose/update.rs
+msgid "另一个安装正在进行"
+msgstr "هناك عملية تثبيت أخرى جارية"
+
+#: core/src/diagnose/update.rs
+msgid "系统策略不允许安装"
+msgstr "لا تسمح سياسة النظام بالتثبيت"
+
+#: core/src/diagnose/update.rs
+msgid "已经装了这个软件的另一个版本"
+msgstr "يوجد إصدار آخر من هذا البرنامج مثبّت بالفعل"
+
+#: core/src/diagnose/update.rs
+msgid "安装程序执行到一半出错，常见于旧版本没卸干净或权限不足"
+msgstr "فشل برنامج التثبيت قبل أن ينتهي، وغالبًا لأن إصدارًا قديمًا لم يُزل بالكامل أو لأن الأذونات غير كافية"
+
+#: core/src/diagnose/update.rs
+msgid "重启后以管理员身份再装一次；仍然失败就先卸载旧版本"
+msgstr "أعد تشغيل الكمبيوتر وثبّت البرنامج مجددًا كمسؤول؛ وإذا استمر الفشل، فألغِ تثبيت الإصدار القديم أولًا"
+
+#: core/src/diagnose.rs
+msgid "蓝屏与异常关机"
+msgstr "شاشات زرقاء وإيقاف مفاجئ"
+
+#: core/src/diagnose.rs
+msgid "程序崩溃"
+msgstr "تعطل البرامج"
+
+#: core/src/diagnose.rs
+msgid "程序无响应"
+msgstr "برامج لا تستجيب"
+
+#: core/src/diagnose.rs
+msgid "服务故障"
+msgstr "أعطال الخدمات"
+
+#: core/src/diagnose.rs
+msgid "磁盘与硬件"
+msgstr "الأقراص والأجهزة"
+
+#: core/src/diagnose.rs
+msgid "更新与安装"
+msgstr "التحديثات والتثبيت"
+
+#: core/src/diagnose.rs
+msgid "{s} 秒"
+msgstr "{s} ث"
+
+#: core/src/diagnose.rs
+msgid "{m} 分 {s} 秒"
+msgstr "{m} د {s} ث"
+
+#: core/src/diagnose.rs
+msgid "{h} 小时 {m} 分"
+msgstr "{h} س {m} د"
+
+#: core/src/diagnose.rs
+msgid "{d} 天 {h} 小时"
+msgstr "{d} ي {h} س"
+
+#: core/src/dump/admin.rs
+msgid "没能启动读取程序"
+msgstr "تعذّر تشغيل برنامج القراءة"
+
+#: core/src/dump/admin.rs
+msgid "没有得到许可"
+msgstr "لم يُمنح الإذن"
+
+#: core/src/dump/admin.rs
+msgid "无法建立管道"
+msgstr "تعذّر إنشاء قناة الاتصال (pipe)"
+
+#: core/src/dump/admin.rs
+msgid "读取程序没有回应"
+msgstr "لم يستجب برنامج القراءة"
+
+#: core/src/dump/admin.rs
+msgid "读取中断"
+msgstr "انقطعت القراءة"
+
+#: core/src/dump/admin.rs
+msgid "收到的内容太大"
+msgstr "المحتوى المستلم كبير جدًا"
+
+#: core/src/dump/admin.rs
+msgid "参数不对"
+msgstr "الوسيطات غير صحيحة"
+
+#: core/src/dump/admin.rs
+msgid "管道名不对"
+msgstr "اسم قناة الاتصال (pipe) غير صحيح"
+
+#: core/src/dump/admin.rs
+msgid "管理员也没有权限读取转储文件夹"
+msgstr "حتى المسؤول لا يملك إذنًا لقراءة مجلد ملفات التفريغ"
+
+#: core/src/dump/verdict.rs
+msgid "这个代码由处理器或主板直接报告，当时在运行哪个驱动没有参考价值。"
+msgstr "أبلغ المعالج أو اللوحة الأم عن هذا الرمز مباشرةً. لا تفيد معرفة برنامج التشغيل الذي كان يعمل حينها."
+
+#: core/src/dump/verdict.rs
+msgid "先取消处理器和内存超频，检查温度和供电"
+msgstr "ألغِ كسر سرعة المعالج والذاكرة أولًا، ثم افحص درجات الحرارة ومزوّد الطاقة"
+
+#: core/src/dump/verdict.rs
+msgid "仍然出现就逐条测试内存，并更新主板 BIOS"
+msgstr "إذا تكرر ذلك، فاختبر وحدات الذاكرة واحدة تلو الأخرى وحدّث BIOS اللوحة الأم"
+
+#: core/src/dump/verdict.rs
+msgid "硬件报告了错误，不是某个驱动的问题"
+msgstr "أبلغت مكونات الكمبيوتر نفسها عن خطأ؛ ليست المشكلة في برنامج تشغيل"
+
+#: core/src/dump/verdict.rs
+msgid "更新“{product}”；如果最近刚更新过，退回上一版"
+msgstr "حدّث «{product}»؛ وإذا كنت قد حدّثته مؤخرًا، فعُد إلى الإصدار السابق"
+
+#: core/src/dump/verdict.rs
+msgid "查清 {name} 属于哪个软件或设备，更新或卸载它"
+msgstr "اعرف البرنامج أو الجهاز الذي ينتمي إليه {name}، ثم حدّثه أو ألغِ تثبيته"
+
+#: core/src/dump/verdict.rs
+msgid "出错的指令就在 {name} 里。"
+msgstr "كانت التعليمة التي فشلت داخل {name} نفسه."
+
+#: core/src/dump/verdict.rs
+msgid "很可能是 {driver} 引起的"
+msgstr "السبب على الأرجح هو {driver}"
+
+#: core/src/dump/verdict.rs
+msgid "系统记下的出错驱动是 {name}。"
+msgstr "برنامج التشغيل الذي فشل بحسب النظام هو {name}."
+
+#: core/src/dump/verdict.rs
+msgid "很可能和 {driver} 有关"
+msgstr "مرتبط على الأرجح ببرنامج التشغيل {driver}"
+
+#: core/src/dump/verdict.rs
+msgid "出错的线程上有 {name} 的痕迹，但出错的指令不在它里面，它也可能只是碰巧经过。"
+msgstr "في مسار التنفيذ الذي فشل آثار من {name}، لكن التعليمة التي فشلت ليست فيه. ربما كان وجوده هناك مجرد مصادفة."
+
+#: core/src/dump/verdict.rs
+msgid "只有一次时先观察；几次蓝屏都指向它，才能认定"
+msgstr "إذا حدث ذلك مرة واحدة فقط، فانتظر وراقب؛ لا يمكن الجزم إلا إذا أشارت إليه عدة شاشات زرقاء"
+
+#: core/src/dump/verdict.rs
+msgid "可能和 {driver} 有关，还不能确定"
+msgstr "ربما يرتبط ببرنامج التشغيل {driver}، لكن ذلك غير مؤكد"
+
+#: core/src/dump/verdict.rs
+msgid "这是完整或内核转储，Klio 只读取了其中的代码和参数，没有分析驱动。"
+msgstr "هذا ملف تفريغ كامل أو ملف تفريغ للنواة. قرأ Klio رمزه ومعلماته فقط ولم يحلل برامج التشغيل."
+
+#: core/src/dump/verdict.rs
+msgid "C:\\Windows\\Minidump 里通常有同一次蓝屏的小型转储，打开那一份"
+msgstr "يحتوي C:\\Windows\\Minidump عادةً على ملف تفريغ صغير للشاشة الزرقاء نفسها؛ افتح ذلك الملف"
+
+#: core/src/dump/verdict.rs
+msgid "只看得到蓝屏代码"
+msgstr "لا يظهر سوى رمز الشاشة الزرقاء"
+
+#: core/src/dump/verdict.rs
+msgid "转储里没有驱动列表，可能没有写完整。"
+msgstr "لا توجد في ملف التفريغ قائمة ببرامج التشغيل. ربما لم يُكتب بالكامل."
+
+#: core/src/dump/verdict.rs
+msgid "出错的线程上只有 Windows 自己的组件。多半是别的驱动或内存先写坏了数据，系统后来才发现。"
+msgstr "لا يضم مسار التنفيذ الذي فشل سوى مكونات Windows نفسه. على الأرجح أن برنامج تشغيل آخر أو الذاكرة أفسد البيانات قبل ذلك، ولم يلاحظ النظام إلا لاحقًا."
+
+#: core/src/dump/verdict.rs
+msgid "运行 Windows 内存诊断；反复蓝屏时对比几次的代码是否相同"
+msgstr "شغّل أداة تشخيص ذاكرة Windows؛ وإذا تكررت الشاشات الزرقاء، فقارن الرموز لترى إن كانت متطابقة"
+
+#: core/src/dump/verdict.rs
+msgid "看不出是哪个驱动"
+msgstr "لا يتضح أي برنامج تشغيل هو السبب"
+
+#: core/src/dump/verdict.rs
+msgid "这个代码表示内存里的数据已经被写坏，发现问题的地方不一定就是写坏它的地方。"
+msgstr "يعني هذا الرمز أن بيانات في الذاكرة كانت قد تلفت بالفعل. المكان الذي اكتُشفت فيه المشكلة ليس بالضرورة المكان الذي أتلفها."
+
+#: core/src/dump/verdict.rs
+msgid "参数"
+msgstr "المعلمات"
+
+#: core/src/dump/verdict.rs
+msgid "出错位置"
+msgstr "موضع الخطأ"
+
+#: core/src/dump/verdict.rs
+msgid "蓝屏前运行了"
+msgstr "مدة التشغيل قبلها"
+
+#: core/src/dump/verdict.rs
+msgid "系统版本"
+msgstr "إصدار النظام"
+
+#: core/src/dump/verdict.rs
+msgid "已加载驱动"
+msgstr "برامج التشغيل المحمّلة"
+
+#: core/src/dump/verdict.rs
+msgid "{count} 个"
+msgstr "{count}"
+
+#: core/src/dump/verdict.rs
+msgid "{driver}，现在的版本 {version}"
+msgstr "برنامج التشغيل {driver}، إصداره الحالي {version}"
+
+#: core/src/dump/verdict.rs
+msgid "可疑的驱动"
+msgstr "برنامج تشغيل مشتبه به"
+
+#: core/src/dump/verdict.rs
+msgid "某个设备太久没有完成睡眠、唤醒或关机的请求。"
+msgstr "استغرق أحد الأجهزة وقتًا طويلًا جدًا لإكمال طلب السكون أو الاستيقاظ أو إيقاف التشغيل."
+
+#: core/src/dump/verdict.rs
+msgid "处理器报告了机器检查错误，常见于处理器、内存或供电。"
+msgstr "أبلغ المعالج عن خطأ فحص الجهاز (machine check)، وهو شائع مع مشكلات المعالج أو الذاكرة أو الطاقة."
+
+#: core/src/dump/verdict.rs
+msgid "PCIe 设备报告了无法纠正的错误，常见于显卡、固态硬盘或它们的插槽。"
+msgstr "أبلغ جهاز PCIe عن خطأ تعذّر تصحيحه، وهو شائع مع بطاقات الرسومات أو أقراص SSD أو فتحاتها."
+
+#: core/src/dump/verdict.rs
+msgid "某个驱动的一次后台处理超过了时限。"
+msgstr "تجاوزت إحدى مهام الخلفية لبرنامج تشغيل المهلة المحددة لها."
+
+#: core/src/dump/verdict.rs
+msgid "系统长时间忙于驱动的后台处理，抽不出身。"
+msgstr "ظل النظام مشغولًا بمهام الخلفية لبرامج التشغيل مدة أطول من اللازم."
+
+#: core/src/dump/verdict.rs
+msgid "读取硬盘时遇到坏块。"
+msgstr "عُثر على كتلة تالفة أثناء قراءة القرص الصلب."
+
+#: core/src/dump/verdict.rs
+msgid "读取时硬盘掉线了，检查连接和供电。"
+msgstr "انقطع الاتصال بالقرص الصلب أثناء القراءة منه. تحقق من توصيله وتغذيته بالطاقة."
+
+#: core/src/dump/verdict.rs
+msgid "读取硬盘时出错，常见于数据线或接口接触不良。"
+msgstr "خطأ أثناء قراءة القرص الصلب، وهو شائع عند ضعف اتصال كابل البيانات أو المنفذ."
+
+#: core/src/dump.rs
+msgid "这是 32 位系统的转储，Klio 只能分析 64 位的"
+msgstr "هذا ملف تفريغ من نظام 32 بت؛ ولا يستطيع Klio إلا تحليل ملفات 64 بت"
+
+#: core/src/dump.rs
+msgid "这是某个程序崩溃时的转储，不是蓝屏转储，Klio 不分析它"
+msgstr "هذا ملف تفريغ لبرنامج تعطل، وليس لشاشة زرقاء؛ ولا يحلله Klio"
+
+#: core/src/dump.rs
+msgid "它不是蓝屏转储，或者已经损坏"
+msgstr "ليس ملف تفريغ شاشة زرقاء، أو أنه تالف"
+
+#: core/src/dump.rs
+msgid "转储文件不完整"
+msgstr "ملف التفريغ غير مكتمل"
+
+#: core/src/dump.rs
+msgid "没有权限读取 {path}"
+msgstr "لا يوجد إذن لقراءة {path}"
+
+#: core/src/dump.rs
+msgid "找不到 {path}"
+msgstr "يتعذّر العثور على {path}"
+
+#: core/src/dump.rs
+msgid "无法读取 {path}：{err}"
+msgstr "تتعذّر قراءة {path}: {err}"
+
+#: core/src/evt.rs
+msgid "无法打开"
+msgstr "يتعذّر الفتح"
+
+#: core/src/evt.rs
+msgid "无法打开 {path}：{err}"
+msgstr "يتعذّر فتح {path}: {err}"
+
+#: core/src/evt.rs
+msgid "找不到这个文件"
+msgstr "يتعذّر العثور على هذا الملف"
+
+#: core/src/evt.rs
+msgid "它不是有效的事件日志，或者已经损坏"
+msgstr "ليس سجل أحداث صالحًا، أو أنه تالف"
+
+#: core/src/evt.rs
+msgid "读取事件失败"
+msgstr "فشلت قراءة الأحداث"
+
+#: core/src/evt.rs
+msgid "无法订阅{log}日志"
+msgstr "تتعذّر متابعة سجل {log}"
+
+#: core/src/evt.rs
+msgid "系统字段不完整"
+msgstr "حقول النظام غير مكتملة"
+
+#: core/src/evt.rs
+msgid "找不到这条记录，可能已被系统清除"
+msgstr "يتعذّر العثور على هذا الحدث؛ ربما حذفه النظام"
+
+#: core/src/lang.rs
+msgctxt "列举"
+msgid "、"
+msgstr "، "
+
+#: core/src/lang.rs
+msgid "{name}（{note}）"
+msgstr "{name} ({note})"
+
+#: core/src/lang.rs
+msgctxt "千位分隔"
+msgid ","
+msgstr ","
+
+#: core/src/model.rs
+msgid "系统"
+msgstr "النظام"
+
+#: core/src/model.rs
+msgid "应用程序"
+msgstr "التطبيق"
+
+#: core/src/model.rs
+msgid "严重"
+msgstr "حرج"
+
+#: core/src/model.rs
+msgid "警告"
+msgstr "تحذير"
+
+#: core/src/model.rs
+msgid "信息"
+msgstr "معلومات"

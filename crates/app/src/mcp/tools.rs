@@ -2,7 +2,7 @@
 
 use jiff::civil::{Date, DateTime};
 use jiff::{SignedDuration, Timestamp, tz::TimeZone};
-use klio_core::{Channel, Event, Incident, Kind, Level, Source, evt, remark};
+use klio_core::{Channel, Event, Incident, Kind, Level, Source, evt, lang, remark};
 use serde_json::{Value, json};
 
 use super::Outcome;
@@ -157,7 +157,7 @@ pub fn list() -> Vec<Value> {
 
 pub fn call(name: &str, arguments: &Value, data: &Loaded, tz: &TimeZone) -> Outcome {
     if data.events.is_empty() && !data.errors.is_empty() {
-        return Err(data.errors.join("；"));
+        return Err(data.errors.join(tc!("分句", "；")));
     }
     let query = Query { data, tz };
     match name {
@@ -166,7 +166,7 @@ pub fn call(name: &str, arguments: &Value, data: &Loaded, tz: &TimeZone) -> Outc
         "get_incident" => query.incident(arguments),
         "search_records" => query.records(arguments),
         "get_record" => query.record(arguments),
-        _ => Err(format!("没有名为 {name} 的工具")),
+        _ => Err(tf!("没有名为 {name} 的工具", name)),
     }
 }
 
@@ -175,7 +175,7 @@ fn text<'a>(arguments: &'a Value, name: &str) -> Result<Option<&'a str>, String>
     match arguments.get(name) {
         None | Some(Value::Null) => Ok(None),
         Some(Value::String(text)) => Ok(Some(text.trim()).filter(|t| !t.is_empty())),
-        Some(other) => Err(format!("{name} 应该是字符串，收到的是 {other}")),
+        Some(other) => Err(tf!("{name} 应该是字符串，收到的是 {other}", name, other)),
     }
 }
 
@@ -184,7 +184,11 @@ fn whole(arguments: &Value, name: &str) -> Result<Option<usize>, String> {
         None | Some(Value::Null) => Ok(None),
         Some(value) => match value.as_u64() {
             Some(n) => Ok(Some(n as usize)),
-            None => Err(format!("{name} 应该是不小于 0 的整数，收到的是 {value}")),
+            None => Err(tf!(
+                "{name} 应该是不小于 0 的整数，收到的是 {value}",
+                name,
+                value
+            )),
         },
     }
 }
@@ -203,7 +207,11 @@ fn choice<T: Copy>(
         .find(|&&o| key(o).eq_ignore_ascii_case(asked));
     found.copied().map(Some).ok_or_else(|| {
         let known: Vec<_> = options.iter().map(|&o| key(o)).collect();
-        format!("{name} 只能是 {}", known.join("、"))
+        tf!(
+            "{name} 只能是 {options}",
+            name,
+            options = lang::list(&known)
+        )
     })
 }
 
@@ -211,7 +219,7 @@ fn choice<T: Copy>(
 fn cut(text: &str) -> String {
     let text = text.replace(['\u{200E}', '\u{200F}'], "");
     match text.char_indices().nth(LONGEST) {
-        Some((end, _)) => format!("{}…（后面还有，已省略）", &text[..end]),
+        Some((end, _)) => format!("{}… {}", &text[..end], t!("（后面还有，已省略）")),
         None => text,
     }
 }
@@ -255,14 +263,14 @@ impl Query<'_> {
         });
         found
             .map(Some)
-            .ok_or_else(|| format!("{name} 不是能识别的时间：{asked}"))
+            .ok_or_else(|| tf!("{name} 不是能识别的时间：{asked}", name, asked))
     }
 
     fn range(&self, arguments: &Value) -> Result<(Timestamp, Timestamp), String> {
         let from = self.moment(arguments, "from")?.unwrap_or(Timestamp::MIN);
         let to = self.moment(arguments, "to")?.unwrap_or(Timestamp::MAX);
         if from > to {
-            return Err("from 比 to 还晚".into());
+            return Err(t!("from 比 to 还晚").into());
         }
         Ok((from, to))
     }
@@ -386,7 +394,7 @@ impl Query<'_> {
     }
 
     fn source(&self, arguments: &Value) -> Result<Source, String> {
-        let asked = text(arguments, "id")?.ok_or("缺少 id")?;
+        let asked = text(arguments, "id")?.ok_or(t!("缺少 id"))?;
         let parsed = asked.split_once('/').and_then(|(log, record)| {
             let known = Channel::LOCAL.into_iter();
             let mut known = known.filter(|c| c.name().eq_ignore_ascii_case(log));
@@ -395,7 +403,7 @@ impl Query<'_> {
                 record: record.parse().ok()?,
             })
         });
-        parsed.ok_or_else(|| format!("id 应该像 System/12345，收到的是 {asked}"))
+        parsed.ok_or_else(|| tf!("id 应该像 System/12345，收到的是 {asked}", asked))
     }
 
     fn owner(&self, source: Source) -> Option<&Incident> {
@@ -408,22 +416,22 @@ impl Query<'_> {
     fn message(&self, source: Source) -> Value {
         match evt::read_raw(&self.data.origin, source) {
             Ok(raw) => json!(raw.message.map(|m| cut(&m))),
-            Err(err) => json!(format!("（读取失败：{err:#}）")),
+            Err(err) => json!(tf!("（读取失败：{err}）", err = format!("{err:#}"))),
         }
     }
 
     fn incident(&self, arguments: &Value) -> Outcome {
         let source = self.source(arguments)?;
         let incident = self.owner(source).ok_or_else(|| {
-            format!(
-                "{} 不属于任何问题；用 get_record 看这条记录本身",
-                id_of(source)
+            tf!(
+                "{id} 不属于任何问题；用 get_record 看这条记录本身",
+                id = id_of(source)
             )
         })?;
         let facts = |facts: &[(&'static str, String)]| -> Vec<Value> {
             let lines = facts.iter();
             lines
-                .map(|(label, value)| json!(format!("{label}：{value}")))
+                .map(|(label, value)| json!(tf!("{label}：{value}", label, value)))
                 .collect()
         };
         let mut out = self.brief(incident);
@@ -451,10 +459,10 @@ impl Query<'_> {
                 })),
                 _ if !window.expected => None,
                 Examined::Denied => Some(json!({
-                    "notAvailable": "转储只有管理员能读。用户可以在 Klio 里打开这个问题，点“以管理员身份读取”。"
+                    "notAvailable": t!("转储只有管理员能读。用户可以在 Klio 里打开这个问题，点“以管理员身份读取”。")
                 })),
                 Examined::Failed(err) => Some(json!({ "notAvailable": err })),
-                _ => Some(json!({ "notAvailable": "没有找到这次的转储文件" })),
+                _ => Some(json!({ "notAvailable": t!("没有找到这次的转储文件") })),
             };
             if let Some(dump) = dump {
                 out["crashDump"] = dump;
@@ -476,7 +484,7 @@ impl Query<'_> {
         let at = events
             .iter()
             .position(|e| source_of(e) == source)
-            .ok_or_else(|| format!("没有 {}，可能已经被系统覆盖", id_of(source)))?;
+            .ok_or_else(|| tf!("没有 {id}，可能已经被系统覆盖", id = id_of(source)))?;
         let mut out = self.line(&events[at]);
         out["data"] = events[at].data.iter().map(|d| json!(cut(d))).collect();
         out["message"] = self.message(source);

@@ -94,11 +94,11 @@ pub fn parse(bytes: &[u8]) -> Result<Dump> {
     let data = Bytes(bytes);
     match bytes.get(..8) {
         Some(b"PAGEDU64") => {}
-        Some(b"PAGEDUMP") => bail!("这是 32 位系统的转储，Klio 只能分析 64 位的"),
+        Some(b"PAGEDUMP") => bail!(t!("这是 32 位系统的转储，Klio 只能分析 64 位的")),
         Some(head) if head.starts_with(b"MDMP") => {
-            bail!("这是某个程序崩溃时的转储，不是蓝屏转储，Klio 不分析它")
+            bail!(t!("这是某个程序崩溃时的转储，不是蓝屏转储，Klio 不分析它"))
         }
-        _ => bail!("它不是蓝屏转储，或者已经损坏"),
+        _ => bail!(t!("它不是蓝屏转储，或者已经损坏")),
     }
     let header = || {
         // x64 是 0x8664，ARM64 是 0xAA64。两者的寄存器布局不同。
@@ -130,7 +130,7 @@ pub fn parse(bytes: &[u8]) -> Result<Dump> {
             stack: Vec::new(),
         })
     };
-    let mut dump = header().context("转储文件不完整")?;
+    let mut dump = header().context(t!("转储文件不完整"))?;
     if dump.form == Form::Small {
         dump.modules = modules(&data);
         dump.stack = stack(&data).unwrap_or_default();
@@ -180,10 +180,13 @@ impl Dump {
 
 /// 读出分析需要的部分：小型转储读全部，更大的只读文件头。
 pub fn read(path: &Path) -> Result<Vec<u8>> {
+    let shown = path.display();
     let explain = |err: io::Error| match err.kind() {
-        io::ErrorKind::PermissionDenied => anyhow::anyhow!("没有权限读取 {}", path.display()),
-        io::ErrorKind::NotFound => anyhow::anyhow!("找不到 {}", path.display()),
-        _ => anyhow::anyhow!("无法读取 {}：{err}", path.display()),
+        io::ErrorKind::PermissionDenied => {
+            anyhow::anyhow!(tf!("没有权限读取 {path}", path = shown))
+        }
+        io::ErrorKind::NotFound => anyhow::anyhow!(tf!("找不到 {path}", path = shown)),
+        _ => anyhow::anyhow!(tf!("无法读取 {path}：{err}", path = shown, err)),
     };
     let mut file = File::open(path).map_err(explain)?;
     let mut bytes = Vec::new();

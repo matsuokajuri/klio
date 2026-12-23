@@ -4,7 +4,7 @@ use std::collections::{BTreeSet, HashSet};
 
 use jiff::{SignedDuration, Timestamp, ToSpan as _, civil::Date, tz::TimeZone};
 use klio_core::dump::{Dump, Verdict};
-use klio_core::{Channel, Event, Incident, Kind, Origin, Source, between, diagnose, evt};
+use klio_core::{Channel, Event, Incident, Kind, Origin, Source, between, diagnose, evt, lang};
 
 pub fn source_of(event: &Event) -> Source {
     Source {
@@ -48,11 +48,14 @@ impl Loaded {
                 });
                 for result in results {
                     let Ok((channel, read, result)) = result else {
-                        errors.push("读取线程意外退出".to_owned());
+                        errors.push(t!("读取线程意外退出").to_owned());
                         continue;
                     };
                     if let Err(err) = result {
-                        errors.push(format!("{}日志：{err:#}", channel.label()));
+                        errors.push(lang::pair(
+                            tf!("{log}日志", log = channel.label()),
+                            format!("{err:#}"),
+                        ));
                     }
                     events.extend(read);
                 }
@@ -150,10 +153,10 @@ impl Range {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Day => "24 小时",
-            Self::Week => "7 天",
-            Self::Month => "30 天",
-            Self::All => "全部",
+            Self::Day => t!("24 小时"),
+            Self::Week => t!("7 天"),
+            Self::Month => t!("30 天"),
+            Self::All => t!("全部"),
         }
     }
 
@@ -303,11 +306,11 @@ pub fn ticks(view: View, max: usize, tz: &TimeZone) -> Vec<(Timestamp, String)> 
                 }
                 if time >= view.from {
                     let format = match (n, step) {
-                        (0, _) => "%-m-%d",
+                        (0, _) => lang::SHORT_DATE,
                         (_, ..60) => "%H:%M:%S",
                         _ => "%H:%M",
                     };
-                    let label = time.to_zoned(tz.clone()).strftime(format).to_string();
+                    let label = lang::clock(&time.to_zoned(tz.clone()), format);
                     out.push((time, label));
                 }
             }
@@ -321,7 +324,7 @@ pub fn ticks(view: View, max: usize, tz: &TimeZone) -> Vec<(Timestamp, String)> 
         if !out.iter().any(dated)
             && let Some((time, label)) = out.first_mut()
         {
-            let day = time.to_zoned(tz.clone()).strftime("%-m-%d").to_string();
+            let day = lang::clock(&time.to_zoned(tz.clone()), lang::SHORT_DATE);
             *label = format!("{day} {label}");
         }
         return out;
@@ -354,11 +357,12 @@ pub fn ticks(view: View, max: usize, tz: &TimeZone) -> Vec<(Timestamp, String)> 
             break;
         }
         if time >= view.from && fits(date) {
-            let label = match (long, date.month()) {
-                (false, _) => date.strftime("%-m-%d").to_string(),
-                (true, 1) => format!("{} 年", date.year()),
-                (true, month) => format!("{month} 月"),
+            let picture = match (long, date.month()) {
+                (false, _) => tc!("日期", "M-dd"),
+                (true, 1) => tc!("日期", "yyyy' 年'"),
+                (true, _) => tc!("日期", "M' 月'"),
             };
+            let label = lang::date(date, picture);
             out.push((time, label));
         }
         let Ok(next) = date.tomorrow() else { break };
@@ -536,38 +540,44 @@ pub fn report(
 ) -> String {
     let time = incident.time.to_zoned(tz.clone());
     let mut out = format!(
-        "{}（{}）\n时间：{}\n\n{}\n",
-        incident.title,
-        incident.kind.label(),
-        time.strftime("%Y-%m-%d %H:%M:%S"),
+        "{}\n{}\n\n{}\n",
+        lang::aside(&incident.title, incident.kind.label()),
+        lang::pair(t!("时间"), time.strftime("%Y-%m-%d %H:%M:%S")),
         incident.what
     );
+    let head = |title: &str| format!("\n{}\n", tf!("{title}：", title));
     for (title, items) in [
-        ("可能的原因", &incident.causes),
-        ("可以这样做", &incident.advice),
+        (t!("可能的原因"), &incident.causes),
+        (t!("可以这样做"), &incident.advice),
     ] {
         if !items.is_empty() {
-            out.push_str(&format!("\n{title}：\n"));
+            out.push_str(&head(title));
             out.extend(items.iter().map(|i| format!("- {i}\n")));
         }
     }
     if !incident.facts.is_empty() {
-        out.push_str("\n日志里的依据：\n");
-        out.extend(incident.facts.iter().map(|(l, v)| format!("- {l}：{v}\n")));
+        out.push_str(&head(t!("日志里的依据")));
+        out.extend(
+            incident
+                .facts
+                .iter()
+                .map(|(l, v)| format!("- {}\n", lang::pair(l, v))),
+        );
     }
     if let Some(verdict) = verdict {
-        out.push_str("\n转储分析：\n");
+        out.push_str(&head(t!("转储分析")));
         out.push_str(&verdict_text(verdict));
     }
     if !incident.changes.is_empty() {
-        out.push_str("\n出事前三天的变化（只是时间上接近）：\n");
+        out.push_str(&head(t!("出事前三天的变化（只是时间上接近）")));
         out.extend(incident.changes.iter().map(|(time, text)| {
             let time = time.to_zoned(tz.clone());
-            format!("- {} {text}\n", time.strftime("%m-%d %H:%M"))
+            format!("- {} {text}\n", lang::clock(&time, "%-m-%d %H:%M"))
         }));
     }
     if let Some(message) = message.filter(|m| !m.is_empty()) {
-        out.push_str(&format!("\n系统原文：\n{message}\n"));
+        out.push_str(&head(t!("系统原文")));
+        out.push_str(&format!("{message}\n"));
     }
     out
 }
@@ -576,8 +586,9 @@ pub fn report(
 pub fn dump_report(dump: &Dump, verdict: &Verdict, tz: &TimeZone) -> String {
     let time = dump.time.to_zoned(tz.clone());
     format!(
-        "蓝屏转储\n时间：{}\n\n{}",
-        time.strftime("%Y-%m-%d %H:%M:%S"),
+        "{}\n{}\n\n{}",
+        t!("蓝屏转储"),
+        lang::pair(t!("时间"), time.strftime("%Y-%m-%d %H:%M:%S")),
         verdict_text(verdict)
     )
 }
@@ -586,7 +597,12 @@ fn verdict_text(verdict: &Verdict) -> String {
     let mut out = format!("{}\n", verdict.headline);
     let lines = verdict.reasons.iter().chain(&verdict.advice);
     out.extend(lines.map(|line| format!("- {line}\n")));
-    out.extend(verdict.facts.iter().map(|(l, v)| format!("- {l}：{v}\n")));
+    out.extend(
+        verdict
+            .facts
+            .iter()
+            .map(|(l, v)| format!("- {}\n", lang::pair(l, v))),
+    );
     out
 }
 

@@ -1,6 +1,7 @@
 //! 窗口骨架和各处共用的小部件。
 
 mod autopsy;
+mod flow;
 mod lanes;
 mod list;
 mod reader;
@@ -15,15 +16,15 @@ use gpui::{
 };
 use gpui_component::input::Input;
 use gpui_component::resizable::{h_resizable, resizable_panel};
-use gpui_component::tooltip::Tooltip;
 use jiff::Timestamp;
-use klio_core::{Kind, Level, Origin};
+use klio_core::{Kind, Level, Origin, lang};
 
 use crate::app::*;
 use crate::data::Range;
 use crate::motion::{QUICK, Thumb, ease};
 use crate::theme::{self, Palette};
 
+use flow::{Flow as _, hint, line, mirrored, prose, rtl};
 pub use lanes::chart_width;
 
 const LOGO: &[u8] = include_bytes!("../../assets/klio.svg");
@@ -62,23 +63,10 @@ fn short_provider(name: &str) -> &str {
     name.strip_prefix("Microsoft-Windows-").unwrap_or(name)
 }
 
-/// 带千位分隔的数字。
-fn count(n: usize) -> String {
-    let digits = n.to_string();
-    let mut out = String::new();
-    for (i, c) in digits.chars().enumerate() {
-        if i > 0 && (digits.len() - i).is_multiple_of(3) {
-            out.push(',');
-        }
-        out.push(c);
-    }
-    out
-}
-
 /// 同色淡底的图标方块，放在阅读区标题前。
 fn tile(name: &str, color: Hsla, p: &Palette) -> Div {
     div()
-        .flex()
+        .row()
         .flex_none()
         .items_center()
         .justify_center()
@@ -107,7 +95,7 @@ fn count_badge(count: usize, color: Hsla, p: &Palette) -> Option<Div> {
 fn pressable(id: impl Into<ElementId>, p: Palette) -> Stateful<Div> {
     div()
         .id(id)
-        .flex()
+        .row()
         .flex_none()
         .items_center()
         .justify_center()
@@ -126,6 +114,8 @@ fn text_button(
     label: &'static str,
     p: Palette,
 ) -> Stateful<Div> {
+    let mark = icon(name, 14., p.text_muted);
+    let pointed = matches!(name, "arrow-left" | "undo-2");
     pressable(id, p)
         .h(px(28.))
         .px(px(10.))
@@ -134,15 +124,15 @@ fn text_button(
         .bg(p.control)
         .text_size(theme::FS_CAPTION)
         .text_color(p.text)
-        .child(icon(name, 14., p.text_muted))
-        .child(label)
+        .child(if pointed { mirrored(mark) } else { mark })
+        .child(line(label))
 }
 
 /// 列表为空或出错时居中显示的说明。
 fn empty_state(
     name: &str,
     title: impl Into<SharedString>,
-    hint: impl Into<SharedString>,
+    note: impl Into<SharedString>,
     p: &Palette,
 ) -> AnyElement {
     div()
@@ -152,18 +142,20 @@ fn empty_state(
         .items_center()
         .justify_center()
         .gap(px(8.))
+        .px(px(24.))
+        .text_center()
         .child(icon(name, 32., p.text_subtle))
         .child(
             div()
                 .text_size(px(15.))
                 .text_color(p.text_muted)
-                .child(title.into()),
+                .child(line(title)),
         )
         .child(
             div()
                 .text_size(theme::FS_CAPTION)
                 .text_color(p.text_subtle)
-                .child(hint.into()),
+                .child(prose(note)),
         )
         .into_any_element()
 }
@@ -186,7 +178,7 @@ fn segmented(
         .child(under.absolute().size_full())
         .children(parts)
         .relative()
-        .flex()
+        .row()
         .flex_none()
         .p(px(2.))
         .gap(px(2.))
@@ -209,7 +201,7 @@ fn segment(id: impl Into<ElementId>, on: bool, p: Palette) -> Stateful<Div> {
 
 impl Klio {
     fn clock(&self, time: Timestamp, format: &str) -> String {
-        time.to_zoned(self.tz.clone()).strftime(format).to_string()
+        lang::clock(&time.to_zoned(self.tz.clone()), format)
     }
 
     /// 按屏幕的实际像素画标志，缩放比例改变时重画。交给 gpui 去缩放会发虚。
@@ -251,13 +243,13 @@ impl Klio {
             .h(theme::TOP_BAR_H)
             .flex_none()
             .w_full()
-            .flex()
+            .row()
             .items_center()
             .child(
                 drag()
-                    .pl(theme::GUTTER)
-                    .pr(px(12.))
-                    .flex()
+                    .ps(theme::GUTTER)
+                    .pe(px(12.))
+                    .row()
                     .items_center()
                     .child(
                         div()
@@ -295,8 +287,8 @@ impl Klio {
                 .into_owned()
         });
         let tip = match &file {
-            Some(path) => format!("{}\n点一下打开别的文件（Ctrl+O）", path.display()),
-            None => "打开导出的 .evtx 日志或 .dmp 蓝屏转储（Ctrl+O），也可以直接拖进来".into(),
+            Some(path) => format!("{}\n{}", path.display(), t!("点一下打开别的文件（Ctrl+O）")),
+            None => t!("打开导出的 .evtx 日志或 .dmp 蓝屏转储（Ctrl+O），也可以直接拖进来").into(),
         };
         let on = match (local, opened) {
             (true, _) => Some(0),
@@ -310,9 +302,9 @@ impl Klio {
                     14.,
                     if local { p.accent } else { p.text_subtle },
                 ))
-                .child("本机")
+                .child(line(t!("本机")))
                 .tooltip(|window, cx| {
-                    Tooltip::new("这台电脑的日志，有新记录时自动更新").build(window, cx)
+                    hint(t!("这台电脑的日志，有新记录时自动更新")).build(window, cx)
                 })
                 .on_click(cx.listener(move |this, _, window, cx| {
                     if !local {
@@ -329,9 +321,9 @@ impl Klio {
                     div()
                         .max_w(px(150.))
                         .truncate()
-                        .child(name.unwrap_or_else(|| "打开文件".into())),
+                        .child(line(name.unwrap_or_else(|| t!("打开文件").into()))),
                 )
-                .tooltip(move |window, cx| Tooltip::new(tip.clone()).build(window, cx))
+                .tooltip(move |window, cx| hint(tip.clone()).build(window, cx))
                 .on_click(cx.listener(|this, _, window, cx| this.choose_file(window, cx))),
         ];
         segmented(&self.origin_thumb, on, parts, p)
@@ -342,15 +334,17 @@ impl Klio {
         let search = self.search.read(cx);
         let focused = search.focus_handle(cx).is_focused(window);
         let empty = search.value().is_empty();
+        let hint = t!("搜索程序、来源、事件 ID、错误代码");
+        // 窄窗口里把位置让给说明文字。
+        let roomy = window.viewport_size().width >= px(1100.);
         div()
-            .flex_1()
+            .w(px(420.))
             .min_w(px(180.))
-            .max_w(px(420.))
             .h(px(32.))
-            .flex()
+            .row()
             .items_center()
-            .pl(px(10.))
-            .pr(px(6.))
+            .ps(px(10.))
+            .pe(px(6.))
             .gap(px(6.))
             .rounded(theme::R_CONTROL)
             .border_1()
@@ -358,14 +352,33 @@ impl Klio {
             .bg(p.control)
             .child(icon("search", 15., p.text_subtle))
             .child(
-                div().flex_1().min_w_0().child(
-                    Input::new(&self.search)
-                        .appearance(false)
-                        .cleanable(true)
-                        .text_size(theme::FS_BODY),
-                ),
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .relative()
+                    // 输入框自带的说明放不下时会被生硬切断，所以自己写。
+                    .when(empty, |d| {
+                        d.child(
+                            div()
+                                .absolute()
+                                .inset_0()
+                                .px(px(10.))
+                                .row()
+                                .items_center()
+                                .text_size(theme::FS_BODY)
+                                .text_color(p.text_subtle)
+                                .child(div().min_w_0().truncate().child(line(hint))),
+                        )
+                    })
+                    .child(
+                        Input::new(&self.search)
+                            .appearance(false)
+                            .cleanable(true)
+                            .aria_label(hint)
+                            .text_size(theme::FS_BODY),
+                    ),
             )
-            .when(!focused && empty, |d| {
+            .when(!focused && empty && roomy, |d| {
                 d.child(
                     div()
                         .flex_none()
@@ -385,7 +398,7 @@ impl Klio {
         let on = Range::ALL.iter().position(|&r| self.preset == Some(r));
         let parts = Range::ALL.map(|range| {
             segment(range.label(), self.preset == Some(range), p)
-                .child(range.label())
+                .child(line(range.label()))
                 .on_click(cx.listener(move |this, _, _, cx| this.set_range(range, cx)))
         });
         segmented(&self.range_thumb, on, parts, p)
@@ -405,7 +418,7 @@ impl Klio {
             .window_control_area(area)
             .w(px(46.))
             .h_full()
-            .flex()
+            .row()
             .flex_none()
             .items_center()
             .justify_center()
@@ -431,7 +444,7 @@ impl Klio {
                 .mb(px(8.))
                 .px(px(12.))
                 .py(px(6.))
-                .flex()
+                .row()
                 .flex_none()
                 .items_center()
                 .gap(px(8.))
@@ -439,7 +452,7 @@ impl Klio {
                 .bg(p.tint(p.danger))
                 .text_size(theme::FS_BODY)
                 .child(icon("triangle-alert", 15., p.danger))
-                .child(div().flex_1().min_w_0().child(text))
+                .child(prose(text).flex_1().min_w_0())
                 .child(
                     pressable("notice-close", p)
                         .size(px(24.))
@@ -492,8 +505,8 @@ impl Render for Klio {
                 .into_any_element(),
             (None, None) => empty_state(
                 "file-search",
-                "还没有打开日志",
-                "按 Ctrl+O 打开文件，或点左上角的“本机”",
+                t!("还没有打开日志"),
+                t!("按 Ctrl+O 打开文件，或点左上角的“本机”"),
                 &p,
             ),
             (None, Some(_)) => {
@@ -503,8 +516,8 @@ impl Render for Klio {
                     .size_full()
                     .child(empty_state(
                         "chart-gantt",
-                        "正在读取日志…",
-                        "通常不到一秒",
+                        t!("正在读取日志…"),
+                        t!("通常不到一秒"),
                         &p,
                     ))
                     .with_animation("loading", animation.with_easing(breath), |d, t| {
@@ -512,27 +525,33 @@ impl Render for Klio {
                     })
                     .into_any_element()
             }
-            (Some(_), _) => h_resizable("main")
-                .child(
-                    resizable_panel()
-                        .size(theme::LIST_W[0])
-                        .size_range(theme::LIST_W[1]..theme::LIST_W[2])
-                        .fixed()
-                        .child(self.list(cx)),
-                )
-                .child(
-                    resizable_panel().child(
-                        div()
-                            .size_full()
-                            .rounded_tl(theme::R_SURFACE)
-                            .border_t_1()
-                            .border_l_1()
-                            .border_color(p.line)
-                            .bg(p.layer)
-                            .child(self.reader(cx)),
-                    ),
-                )
-                .into_any_element(),
+            (Some(_), _) => {
+                let list = resizable_panel()
+                    .size(theme::LIST_W[0])
+                    .size_range(theme::LIST_W[1]..theme::LIST_W[2])
+                    .fixed()
+                    .child(self.list(cx));
+                let reader = div()
+                    .size_full()
+                    .border_t_1()
+                    .border_color(p.line)
+                    .bg(p.layer)
+                    .child(self.reader(cx));
+                // 分栏按位置记住宽度，两个方向各记各的。
+                if rtl() {
+                    let reader = reader.rounded_tr(theme::R_SURFACE).border_r_1();
+                    h_resizable("main-rtl")
+                        .child(resizable_panel().child(reader))
+                        .child(list)
+                        .into_any_element()
+                } else {
+                    let reader = reader.rounded_tl(theme::R_SURFACE).border_l_1();
+                    h_resizable("main")
+                        .child(list)
+                        .child(resizable_panel().child(reader))
+                        .into_any_element()
+                }
+            }
         };
         div()
             .size_full()
@@ -541,6 +560,7 @@ impl Render for Klio {
             .font(theme::sans())
             .text_size(theme::FS_ROW)
             .text_color(p.text)
+            .when(rtl(), |d| d.text_right())
             .when(!crate::has_mica(), |d| d.bg(p.frame))
             .key_context("Klio")
             .track_focus(&self.focus)

@@ -6,8 +6,8 @@ use super::{
     DumpWindow, Incident, KERNEL_GENERAL, Kind, SERVICES, Source, between, mins, source, span,
     update,
 };
-use crate::codes;
 use crate::model::Event;
+use crate::{codes, lang};
 
 const KERNEL_POWER: &str = "Microsoft-Windows-Kernel-Power";
 const BUGCHECK: &str = "Microsoft-Windows-WER-SystemErrorReporting";
@@ -55,17 +55,13 @@ fn stop(events: &[Event], event: &Event, tz: &TimeZone) -> Incident {
     let last = events.get(events.partition_point(|e| e.time >= cutoff));
 
     let mut facts = Vec::new();
-    let clock = |t: Timestamp| {
-        t.to_zoned(tz.clone())
-            .strftime("%m-%d %H:%M:%S")
-            .to_string()
-    };
+    let clock = |t: Timestamp| lang::clock(&t.to_zoned(tz.clone()), "%-m-%d %H:%M:%S");
     if let Some(last) = last {
-        facts.push(("最后一条日志", clock(last.time)));
+        facts.push((t!("最后一条日志"), clock(last.time)));
     }
-    facts.push(("重新开机", clock(boot)));
+    facts.push((t!("重新开机"), clock(boot)));
     if let Some(last) = last {
-        facts.push(("中断时长", span(boot.duration_since(last.time))));
+        facts.push((t!("中断时长"), span(boot.duration_since(last.time))));
     }
 
     let mut sources: Vec<Source> = [power, dump, unexpected, heat]
@@ -107,21 +103,21 @@ fn stop(events: &[Event], event: &Event, tz: &TimeZone) -> Incident {
     }
     let gap = last.map(|l| boot.duration_since(l.time));
     let base = Incident {
-        subject: "异常关机".into(),
-        title: "电脑没有正常关机".into(),
-        note: gap.map_or_else(String::new, |g| format!("中断 {}", span(g))),
+        subject: t!("异常关机").into(),
+        title: t!("电脑没有正常关机").into(),
+        note: gap.map_or_else(String::new, |g| tf!("中断 {span}", span = span(g))),
         ..base
     };
     if heat.is_some() {
         return Incident {
-            subject: "过热关机".into(),
-            title: "电脑因过热关机".into(),
-            what: "温度达到了主板设定的上限，Windows 为了保护硬件把电脑关掉了。".into(),
+            subject: t!("过热关机").into(),
+            title: t!("电脑因过热关机").into(),
+            what: t!("温度达到了主板设定的上限，Windows 为了保护硬件把电脑关掉了。").into(),
             causes: vec![
-                "散热器积灰、风扇不转或硅脂老化".into(),
-                "通风不好，或长时间高负载".into(),
+                t!("散热器积灰、风扇不转或硅脂老化").into(),
+                t!("通风不好，或长时间高负载").into(),
             ],
-            advice: vec!["先清灰并确认风扇在转，再看看高负载时的温度".into()],
+            advice: vec![t!("先清灰并确认风扇在转，再看看高负载时的温度").into()],
             // 温度的事和装了什么关系不大，列出来反而误导。
             changes: Vec::new(),
             ..base
@@ -138,47 +134,49 @@ fn stop(events: &[Event], event: &Event, tz: &TimeZone) -> Incident {
     });
     if held {
         Incident {
-            title: "长按电源键强制关机".into(),
-            subject: "强制关机".into(),
-            what: "日志记录到电源键被长按，电脑因此被强制关闭。".into(),
-            causes: vec!["通常是系统卡死后手动强制关机".into()],
-            advice: vec!["如果经常卡死，留意卡死前在运行什么程序".into()],
+            title: t!("长按电源键强制关机").into(),
+            subject: t!("强制关机").into(),
+            what: t!("日志记录到电源键被长按，电脑因此被强制关闭。").into(),
+            causes: vec![t!("通常是系统卡死后手动强制关机").into()],
+            advice: vec![t!("如果经常卡死，留意卡死前在运行什么程序").into()],
             ..base
         }
     } else if let Some(request) = request {
         let mut base = base;
         base.sources.push(source(request));
         Incident {
-            title: "关机过程没有完成".into(),
-            what: "系统收到了关机或重启请求，但没有走完关机流程就停止了。".into(),
+            title: t!("关机过程没有完成").into(),
+            what: t!("系统收到了关机或重启请求，但没有走完关机流程就停止了。").into(),
             causes: vec![
-                "某个驱动或程序卡住了关机过程".into(),
-                "关机时被切断了电源".into(),
+                t!("某个驱动或程序卡住了关机过程").into(),
+                t!("关机时被切断了电源").into(),
             ],
-            advice: vec!["如果反复出现，先更新主板、显卡和网卡驱动".into()],
+            advice: vec![t!("如果反复出现，先更新主板、显卡和网卡驱动").into()],
             ..base
         }
     } else {
         // 蓝屏或死机重启通常一两分钟就回来；隔很久才开机，说明是有人重新按了电源。
-        let away = gap
-            .filter(|&g| g >= mins(30))
-            .map_or_else(String::new, |g| {
-                format!("停止后过了 {}才重新开机，不是自动重启。", span(g))
-            });
+        let away = gap.filter(|&g| g >= mins(30)).map(span);
         Incident {
-            what: format!(
-                "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。{away}\
-                 日志只能证明没有正常关机，看不出具体原因。"
-            ),
+            what: match away {
+                Some(span) => tf!(
+                    "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。停止后过了 {span}才重新开机，不是自动重启。日志只能证明没有正常关机，看不出具体原因。",
+                    span
+                ),
+                None => t!(
+                    "系统突然停止，之前没有任何关机记录，也没有留下蓝屏代码。日志只能证明没有正常关机，看不出具体原因。"
+                )
+                .into(),
+            },
             causes: vec![
-                "停电、关掉插排或拔了电源".into(),
-                "长按电源键或按了重启键".into(),
-                "系统彻底卡死，来不及写日志".into(),
-                "电源或主板供电不稳".into(),
+                t!("停电、关掉插排或拔了电源").into(),
+                t!("长按电源键或按了重启键").into(),
+                t!("系统彻底卡死，来不及写日志").into(),
+                t!("电源或主板供电不稳").into(),
             ],
             advice: vec![
-                "先回想当时有没有断电或手动断开电源".into(),
-                "如果没有，且总在高负载时发生，再检查电源和温度".into(),
+                t!("先回想当时有没有断电或手动断开电源").into(),
+                t!("如果没有，且总在高负载时发生，再检查电源和温度").into(),
             ],
             ..base
         }
@@ -189,24 +187,24 @@ fn blue_screen(code: u64, dump: Option<&Event>, failed: bool, base: Incident) ->
     let known = codes::bugcheck(code);
     let hex = format!("0x{code:08X}");
     let mut facts = base.facts;
-    facts.insert(0, ("蓝屏代码", codes::bugcheck_label(code)));
+    facts.insert(0, (t!("蓝屏代码"), codes::bugcheck_label(code)));
     let path = dump.and_then(|e| e.arg(1)).filter(|_| !failed);
     if let Some(path) = path {
-        facts.push(("转储文件", path.to_owned()));
+        facts.push((t!("转储文件"), path.to_owned()));
     } else if failed {
-        facts.push(("转储文件", "写入时出错，没有留下".into()));
+        facts.push((t!("转储文件"), t!("写入时出错，没有留下").into()));
     }
     Incident {
-        subject: format!("蓝屏 {hex}"),
-        title: "电脑蓝屏".into(),
+        subject: tf!("蓝屏 {hex}", hex),
+        title: t!("电脑蓝屏").into(),
         note: known.map_or(hex, |(name, _)| name.to_owned()),
-        what: "Windows 遇到无法恢复的错误，蓝屏后重新启动。".into(),
+        what: t!("Windows 遇到无法恢复的错误，蓝屏后重新启动。").into(),
         causes: known
-            .map(|(_, cause)| vec![format!("这个代码常见于：{cause}")])
+            .map(|(_, cause)| vec![tf!("这个代码常见于：{cause}", cause)])
             .unwrap_or_default(),
         advice: vec![
-            "回想蓝屏前是否新装了驱动、软件或硬件".into(),
-            "更新或回退相关驱动；反复蓝屏时检查内存和硬盘".into(),
+            t!("回想蓝屏前是否新装了驱动、软件或硬件").into(),
+            t!("更新或回退相关驱动；反复蓝屏时检查内存和硬盘").into(),
         ],
         facts,
         dump: base.dump.filter(|_| !failed),
@@ -246,22 +244,23 @@ fn change(event: &Event) -> Option<String> {
         // 商店应用和每天几次的病毒库更新碰不到内核，列出来只会淹没有用的。
         return title
             .system
-            .then(|| format!("装上了 Windows 更新：{}", title.name));
+            .then(|| tf!("装上了 Windows 更新：{name}", name = title.name));
     }
     if event.is(SERVICES, 7045) {
         // 路径以 .sys 结尾的是驱动；服务类型的文字随系统语言变化，不能用。
         let path = event.arg(1)?.trim_matches('"').to_ascii_lowercase();
         return path
             .ends_with(".sys")
-            .then(|| event.arg(0).map(|name| format!("新增了驱动：{name}")))?;
+            .then(|| event.arg(0).map(|name| tf!("新增了驱动：{name}", name)))?;
     }
     if event.is("Microsoft-Windows-UserPnp", 20001) {
         let name = event.arg(9).or_else(|| event.arg(0))?;
-        return Some(format!("安装了设备驱动：{name}"));
+        return Some(tf!("安装了设备驱动：{name}", name));
     }
     if event.is("MsiInstaller", 1033) && event.arg(3) == Some("0") {
         let version = event.arg(1).unwrap_or_default();
-        return Some(format!("安装了软件：{} {version}", event.arg(0)?));
+        let name = format!("{} {version}", event.arg(0)?);
+        return Some(tf!("安装了软件：{name}", name));
     }
     None
 }

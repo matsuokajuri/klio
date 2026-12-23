@@ -5,14 +5,14 @@ use gpui::{
     Stateful, div, prelude::*, px, uniform_list,
 };
 use gpui_component::scroll::ScrollableElement as _;
-use gpui_component::tooltip::Tooltip;
 use gpui_component::v_virtual_list;
-use jiff::civil::{Date, Weekday};
+use jiff::civil::Date;
 use jiff::{Timestamp, ToSpan as _};
-use klio_core::{Group, Level};
+use klio_core::{Group, Level, lang};
 
+use super::flow::{Flow as _, hint, line};
 use super::{
-    count, count_badge, empty_state, icon, kind_icon, level_icon, pressable, segment, segmented,
+    count_badge, empty_state, icon, kind_icon, level_icon, pressable, segment, segmented,
     short_provider,
 };
 use crate::app::{Klio, Mode, Row};
@@ -40,9 +40,9 @@ fn row(id: impl Into<ElementId>, on: Option<f32>, p: Palette) -> Stateful<Div> {
         .id(id)
         .relative()
         .w_full()
-        .pl(theme::GUTTER)
-        .pr(px(14.))
-        .flex()
+        .ps(theme::GUTTER)
+        .pe(px(14.))
+        .row()
         .items_center()
         .gap(px(12.))
         .cursor_pointer()
@@ -56,7 +56,7 @@ fn row(id: impl Into<ElementId>, on: Option<f32>, p: Palette) -> Stateful<Div> {
             d.bg(p.accent_wash).child(
                 div()
                     .absolute()
-                    .left_0()
+                    .inset_s(px(0.))
                     .top(short)
                     .bottom(short)
                     .w(px(3.))
@@ -73,7 +73,7 @@ fn two_lines(title: impl IntoElement, time: String, note: String, p: Palette) ->
         .min_w_0()
         .child(
             div()
-                .flex()
+                .row()
                 .items_center()
                 .gap(px(8.))
                 .line_height(px(20.))
@@ -93,7 +93,7 @@ fn two_lines(title: impl IntoElement, time: String, note: String, p: Palette) ->
                 .line_height(px(17.))
                 .text_size(theme::FS_CAPTION)
                 .text_color(p.text_subtle)
-                .child(SharedString::from(note)),
+                .child(line(note)),
         )
 }
 
@@ -112,18 +112,18 @@ impl Klio {
                    cx: &mut Context<Self>| {
             let on = self.mode == mode;
             segment(id, on, p)
-                .child(label)
+                .child(line(label))
                 .child(
                     div()
                         .font_weight(FontWeight::NORMAL)
                         .text_color(p.text_subtle)
-                        .child(count(total)),
+                        .child(lang::count(total)),
                 )
                 .on_click(cx.listener(move |this, _, _, cx| this.set_mode(mode, cx)))
         };
         let tabs = [
-            tab(Mode::Issues, "tab-issues", "问题", issues, cx),
-            tab(Mode::Records, "tab-records", "全部记录", records, cx),
+            tab(Mode::Issues, "tab-issues", t!("问题"), issues, cx),
+            tab(Mode::Records, "tab-records", t!("全部记录"), records, cx),
         ];
         let levels = Level::ALL.map(|level| {
             let on = self.levels[level as usize];
@@ -134,8 +134,13 @@ impl Klio {
                 .when(on, |d| d.bg(p.wash_strong))
                 .child(icon(level_icon(level), 14., color))
                 .tooltip(move |window, cx| {
-                    let action = if on { "隐藏" } else { "显示" };
-                    Tooltip::new(format!("{action}“{}”级别的记录", level.label())).build(window, cx)
+                    let level = level.label();
+                    let text = if on {
+                        tf!("隐藏“{level}”级别的记录", level)
+                    } else {
+                        tf!("显示“{level}”级别的记录", level)
+                    };
+                    hint(text).build(window, cx)
                 })
                 .on_click(cx.listener(move |this, _, _, cx| this.toggle_level(level, cx)))
         });
@@ -148,7 +153,7 @@ impl Klio {
                     .h(px(42.))
                     .flex_none()
                     .px(px(12.))
-                    .flex()
+                    .row()
                     .items_center()
                     .gap(px(3.))
                     .child(segmented(
@@ -180,15 +185,15 @@ impl Klio {
             return if self.filtering(cx) || self.kind.is_some() {
                 empty_state(
                     "search-x",
-                    "没有符合条件的问题",
-                    "按 Esc 取消搜索和筛选",
+                    t!("没有符合条件的问题"),
+                    t!("按 Esc 取消搜索和筛选"),
                     &p,
                 )
             } else {
                 empty_state(
                     "circle-check",
-                    "这段时间没有发现问题",
-                    "可以在右上角选择更长的时间",
+                    t!("这段时间没有发现问题"),
+                    t!("可以在右上角选择更长的时间"),
                     &p,
                 )
             };
@@ -227,10 +232,10 @@ impl Klio {
         div()
             .h(theme::DAY_H)
             .w_full()
-            .pl(theme::GUTTER)
-            .pr(px(14.))
+            .ps(theme::GUTTER)
+            .pe(px(14.))
             .pb(px(5.))
-            .flex()
+            .row()
             .items_end()
             .justify_between()
             .text_size(theme::FS_CAPTION)
@@ -238,35 +243,30 @@ impl Klio {
             .child(
                 div()
                     .font_weight(FontWeight::SEMIBOLD)
-                    .child(self.day_label(date)),
+                    .child(line(self.day_label(date))),
             )
-            .child(div().text_color(p.text_subtle).child(format!("{total} 次")))
+            .child(
+                div()
+                    .text_color(p.text_subtle)
+                    .child(line(tf!("{total} 次", total))),
+            )
     }
 
     fn day_label(&self, date: Date) -> String {
         let today = Timestamp::now().to_zoned(self.tz.clone()).date();
-        let week = match date.weekday() {
-            Weekday::Monday => "周一",
-            Weekday::Tuesday => "周二",
-            Weekday::Wednesday => "周三",
-            Weekday::Thursday => "周四",
-            Weekday::Friday => "周五",
-            Weekday::Saturday => "周六",
-            Weekday::Sunday => "周日",
+        let picture = if date.year() == today.year() {
+            tc!("日期", "M' 月 'd' 日 'ddd")
+        } else {
+            tc!("日期", "yyyy' 年 'M' 月 'd' 日 'ddd")
         };
-        let near = if date == today {
-            "今天 · "
+        let day = lang::date(date, picture);
+        if date == today {
+            format!("{} · {day}", t!("今天"))
         } else if today.checked_sub(1.day()).is_ok_and(|y| y == date) {
-            "昨天 · "
+            format!("{} · {day}", t!("昨天"))
         } else {
-            ""
-        };
-        let year = if date.year() == today.year() {
-            String::new()
-        } else {
-            format!("{} 年 ", date.year())
-        };
-        format!("{near}{year}{} 月 {} 日 {week}", date.month(), date.day())
+            day
+        }
     }
 
     fn issue_row(&self, n: usize, group: &Group, on: bool, cx: &Context<Self>) -> Stateful<Div> {
@@ -277,7 +277,7 @@ impl Klio {
         };
         let color = p.kind(group.kind);
         let title = div()
-            .flex()
+            .row()
             .min_w_0()
             .items_center()
             .gap(px(8.))
@@ -285,7 +285,7 @@ impl Klio {
                 div()
                     .min_w_0()
                     .truncate()
-                    .child(SharedString::from(incident.title.clone())),
+                    .child(line(incident.title.clone())),
             )
             .children(count_badge(group.members.len(), color, &p));
         let time = self.clock(incident.time, "%H:%M");
@@ -307,8 +307,8 @@ impl Klio {
         if total == 0 {
             return empty_state(
                 "search-x",
-                "没有符合条件的记录",
-                "换个搜索词，或放宽级别和时间",
+                t!("没有符合条件的记录"),
+                t!("换个搜索词，或放宽级别和时间"),
                 &p,
             );
         }
@@ -338,7 +338,7 @@ impl Klio {
         let source = source_of(event);
         let loud = event.level <= Level::Error;
         let title = div()
-            .flex()
+            .row()
             .min_w_0()
             .gap(px(8.))
             .text_size(theme::FS_BODY)

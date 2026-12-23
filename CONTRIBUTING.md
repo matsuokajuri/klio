@@ -22,13 +22,13 @@ cargo test --workspace
 
 ## 代码结构
 
-- `crates/core`：读取日志、实时订阅（`evt.rs`）、诊断规则（`diagnose/`）、错误代码的含义（`codes.rs`）和转储分析（`dump/`），不依赖界面。
+- `crates/core`：读取日志、实时订阅（`evt.rs`）、诊断规则（`diagnose/`）、错误代码的含义（`codes.rs`）、转储分析（`dump/`）和翻译（`lang.rs`），不依赖界面。
 - `crates/app/src/data.rs`：时间轴、统计、前后记录等计算，也不依赖界面。
 - `crates/app/src/app.rs`：界面状态和操作。
-- `crates/app/src/view/`：画面，分为顶栏（`mod.rs`）、时间轴（`lanes.rs`）、列表（`list.rs`）、阅读区（`reader.rs`）、转储（`autopsy.rs`）和设置页（`settings.rs`）。
+- `crates/app/src/view/`：画面，分为顶栏（`mod.rs`）、时间轴（`lanes.rs`）、列表（`list.rs`）、阅读区（`reader.rs`）、转储（`autopsy.rs`）和设置页（`settings.rs`）。左右方向和从右往左的文字由 `flow.rs` 处理。
 - `crates/app/src/mcp.rs` 和 `mcp/tools.rs`：MCP 协议和各个工具。
 - `crates/app/src/settings.rs`：设置，存在 `%APPDATA%\Klio\settings.json`。
-- `crates/app/src/theme.rs`：全部颜色和尺寸。
+- `crates/app/src/theme.rs`：全部颜色、尺寸和各语言的字体。
 
 要增加一条诊断规则，先在 `diagnose/` 里对应类别的文件中按“来源 + 事件 ID”匹配，再到 `crates/core/tests/rules.rs` 加上取自真实日志的样本。不算问题、只是值得说明的记录放在 `diagnose/remark.rs`。
 
@@ -39,6 +39,33 @@ cargo run --release -p klio-core --example dump
 ```
 
 开发时可以用环境变量 `KLIO_THEME=light` 或 `KLIO_THEME=dark` 固定配色。
+
+## 翻译
+
+代码里直接写简体中文原文，译文在 `crates/core/locales/` 里，每种语言一个 `.po` 文件，用文本编辑器或 [Poedit](https://poedit.net/) 都能改。
+
+写代码时：
+
+- 不变的文字用 `t!("原文")`，带数值的用 `tf!("磁盘 {number}", number)`。同一个词在不同场合要分开翻译时，用 `tc!("场合", "原文")`。
+- 句子要写完整，不要把几段译文拼成一句，别的语言语序不同。
+- 日期和时间交给 `lang::clock`、`lang::date`，不要自己拼。
+- 界面里单行的文字用 `line()`，会折行的用 `prose()`，横排用 `.row()`，这样从右往左的语言才排得对。
+
+加了或改了原文之后运行下面的命令，新的句子会以空译文加进每个文件，不再使用的会去掉：
+
+```powershell
+$env:KLIO_UPDATE_LOCALES = 1; cargo test -p klio-core --test locales every_language_is; $env:KLIO_UPDATE_LOCALES = $null
+```
+
+译文要注意：
+
+- `{name}` 这样的占位符要原样保留，前后次序可以变。
+- 随数量变化的说法写成 `{count|1 problem|# problems}`，`#` 是数值。每种语言有几种说法，见 `lang.rs` 里的 `Plural`。
+- 场合是“日期”的几条是 Windows 的[日期格式](https://learn.microsoft.com/windows/win32/intl/day--month--year--and-era-format-pictures)，不是普通文字。
+
+译文缺了、占位符对不上或说法个数不对，`cargo test` 都会指出来。
+
+要加一种语言，在 `lang.rs` 的 `ALL` 里加一行，建一个同名的 `.po` 空文件，再运行上面的命令。
 
 ## 发布
 

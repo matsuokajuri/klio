@@ -37,9 +37,13 @@ pub fn has_mica() -> bool {
 /// 组件库和快捷键。测试也从这里开始，保证测的是真正的按键。
 fn init(cx: &mut App) {
     gpui_component::init(cx);
-    // 测试不受这台电脑上的设置影响。
+    // 测试不受这台电脑上的设置影响。语言是整个程序共用的，各个测试又同时在跑，
+    // 所以固定用一种，免得改设置的测试把别的测试也换成系统的语言。
     cx.set_global(if cfg!(test) {
-        Settings::default()
+        Settings {
+            language: Some("zh-CN".into()),
+            ..Settings::default()
+        }
     } else {
         Settings::load()
     });

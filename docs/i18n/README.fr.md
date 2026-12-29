@@ -46,7 +46,7 @@ Le programme n’a pas de signature numérique. Au premier lancement, Windows pe
 Pour vérifier que le téléchargement est complet, calculez son empreinte SHA-256 et comparez-la à celle du fichier `.sha256` proposé sur la même page :
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Mode d’emploi

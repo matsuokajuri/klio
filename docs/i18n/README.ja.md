@@ -46,7 +46,7 @@ Klio はまだ試作段階です。イベント ログとブルースクリー�
 ダウンロードしたファイルが壊れていないかを確認するには、SHA-256 を計算し、同じページにある `.sha256` ファイルの値と比べてください。
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>使い方

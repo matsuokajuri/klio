@@ -46,7 +46,7 @@ The program is not code-signed, so Windows may show a SmartScreen message, “Wi
 To check that the download is complete, compute its SHA-256 and compare it with the `.sha256` file on the same page:
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>How to use it

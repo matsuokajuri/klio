@@ -46,7 +46,7 @@ El programa no tiene firma digital, así que es posible que Windows muestre un a
 Para comprobar que la descarga está completa, calcula su SHA-256 y compáralo con el del archivo `.sha256` de la misma página:
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Cómo se usa

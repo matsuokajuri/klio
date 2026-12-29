@@ -46,7 +46,7 @@ Il programma non ha una firma digitale, quindi al primo avvio Windows potrebbe m
 Per verificare che il download sia completo, calcola l’hash SHA-256 del file e confrontalo con quello nel file `.sha256` della stessa pagina:
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Come si usa

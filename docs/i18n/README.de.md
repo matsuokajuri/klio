@@ -46,7 +46,7 @@ Das Programm ist nicht signiert. Beim ersten Start zeigt Windows deshalb viellei
 Ob der Download vollständig ist, können Sie mit dem SHA-256-Wert prüfen. Berechnen Sie ihn und vergleichen Sie ihn mit der `.sha256`-Datei auf derselben Seite:
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Bedienung

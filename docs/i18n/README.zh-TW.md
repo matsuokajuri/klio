@@ -46,7 +46,7 @@ Klio 目前還是原型。它只讀取事件記錄檔和藍畫面傾印檔，不
 想確認下載的檔案是否完整，可以算出它的 SHA-256，再和同一頁面上的 `.sha256` 檔案比對：
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>使用方式

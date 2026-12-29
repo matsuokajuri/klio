@@ -46,7 +46,7 @@ Klio는 아직 프로토타입입니다. 이벤트 로그와 블루 스크린 �
 파일을 온전히 받았는지 확인하려면 SHA-256 값을 계산하여 같은 페이지에 있는 `.sha256` 파일과 비교하세요.
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>사용 방법

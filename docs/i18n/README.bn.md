@@ -46,7 +46,7 @@ Klio এখনও প্রোটোটাইপ। এটি শুধু ই�
 ডাউনলোড সম্পূর্ণ হয়েছে কি না দেখতে ফাইলটির SHA-256 বের করুন এবং একই পেজের `.sha256` ফাইলের সঙ্গে মিলিয়ে নিন:
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>কীভাবে ব্যবহার করবেন

@@ -46,7 +46,7 @@ Chương trình không có chữ ký số, nên lần đầu chạy, Windows có
 Để kiểm tra tệp tải về có nguyên vẹn không, hãy tính mã SHA-256 của tệp rồi so với tệp `.sha256` trên cùng trang đó:
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Cách dùng

@@ -46,7 +46,7 @@
 ถ้าอยากตรวจว่าไฟล์ที่ดาวน์โหลดมาครบถ้วน ให้คำนวณค่า SHA-256 ของไฟล์ แล้วเทียบกับไฟล์ `.sha256` ในหน้าเดียวกัน:
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>วิธีใช้

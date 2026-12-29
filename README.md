@@ -46,7 +46,7 @@ Klio 目前是原型。它只读取日志和蓝屏转储，不会修改或清除
 想确认下载的文件完整，可以算出它的 SHA-256，和同一页面上 `.sha256` 文件里的对照：
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## 怎么用

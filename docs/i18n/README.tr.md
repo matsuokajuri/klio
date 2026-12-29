@@ -46,7 +46,7 @@ Programın kod imzası yok. Bu yüzden ilk çalıştırmada Windows, “Windows 
 Dosyanın eksiksiz indiğinden emin olmak için SHA-256 değerini hesaplayıp aynı sayfadaki `.sha256` dosyasıyla karşılaştırın:
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Nasıl kullanılır

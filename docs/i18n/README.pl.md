@@ -46,7 +46,7 @@ Program nie ma podpisu cyfrowego, więc przy pierwszym uruchomieniu może się p
 Aby sprawdzić, czy plik pobrał się w całości, oblicz jego sumę SHA-256 i porównaj ją z sumą podaną w pliku `.sha256` na tej samej stronie:
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Jak używać

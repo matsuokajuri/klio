@@ -46,7 +46,7 @@ O programa não tem assinatura digital, então o Windows pode mostrar um aviso d
 Para conferir se o download está completo, calcule o SHA-256 dele e compare com o do arquivo `.sha256` na mesma página:
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Como usar

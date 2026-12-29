@@ -46,7 +46,7 @@ Klio अभी एक प्रोटोटाइप है। यह सिर�
 डाउनलोड पूरा हुआ है या नहीं, यह जाँचने के लिए फ़ाइल का SHA-256 निकालें और उसी पेज की `.sha256` फ़ाइल से मिलाएँ:
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>इस्तेमाल कैसे करें

@@ -46,7 +46,7 @@ Program ini tidak memiliki tanda tangan digital, jadi saat pertama kali dijalank
 Untuk memastikan file terunduh dengan utuh, hitung SHA-256-nya, lalu cocokkan dengan file `.sha256` di halaman yang sama:
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 ## <a id="usage"></a>Cara memakai

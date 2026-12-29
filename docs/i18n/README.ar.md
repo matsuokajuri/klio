@@ -50,7 +50,7 @@
 </div>
 
 ```powershell
-Get-FileHash klio-v0.2.0-windows-x64.zip
+Get-FileHash klio-v0.3.0-windows-x64.zip
 ```
 
 <div dir="rtl">
